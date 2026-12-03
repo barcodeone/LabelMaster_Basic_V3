@@ -2111,7 +2111,7 @@ namespace BarcodePrint.ViewModel
             var dlg = new Microsoft.Win32.OpenFileDialog
             {
                 Title = "라벨에 삽입할 이미지 선택",
-                Filter = "이미지 파일 (*.png;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|모든 파일 (*.*)|*.*"
+                Filter = ImageFormatHelper.OpenFileDialogFilter
             };
 
             if (dlg.ShowDialog() == true)
@@ -2128,10 +2128,34 @@ namespace BarcodePrint.ViewModel
             {
                 if (CurrentTemplate == null) InitializeDefaultTemplateFromCurrentSettings();
 
-                double elemW = Math.Min(30.0, EffectivePaperWidth - 4.0);
-                double elemH = Math.Min(30.0, EffectivePaperHeight - 4.0);
-                double elemX = Math.Max(2.0, (EffectivePaperWidth - elemW) / 2.0);
-                double elemY = Math.Max(2.0, (EffectivePaperHeight - elemH) / 2.0);
+                double maxW = Math.Max(10.0, Math.Min(EffectivePaperWidth * 0.75, EffectivePaperWidth - 4.0));
+                double maxH = Math.Max(10.0, Math.Min(EffectivePaperHeight * 0.75, EffectivePaperHeight - 4.0));
+                double elemW = Math.Min(35.0, maxW);
+                double elemH = Math.Min(35.0, maxH);
+
+                // 원본 이미지 비율을 읽어와 찌그러짐 없이 원본 가로세로 비율 그대로 삽입
+                var loadedBmp = ImageFormatHelper.LoadBitmapSource(filePath, 1000);
+                if (loadedBmp != null && loadedBmp.PixelWidth > 0 && loadedBmp.PixelHeight > 0)
+                {
+                    double aspect = (double)loadedBmp.PixelWidth / loadedBmp.PixelHeight;
+                    double targetW = Math.Min(35.0, maxW);
+                    double targetH = targetW / aspect;
+                    if (targetH > maxH)
+                    {
+                        targetH = maxH;
+                        targetW = targetH * aspect;
+                    }
+                    if (targetW > maxW)
+                    {
+                        targetW = maxW;
+                        targetH = targetW / aspect;
+                    }
+                    elemW = Math.Max(6.0, Math.Round(targetW, 1));
+                    elemH = Math.Max(6.0, Math.Round(targetH, 1));
+                }
+
+                double elemX = Math.Max(2.0, Math.Round((EffectivePaperWidth - elemW) / 2.0, 1));
+                double elemY = Math.Max(2.0, Math.Round((EffectivePaperHeight - elemH) / 2.0, 1));
 
                 var imgElem = new TemplateElement
                 {
@@ -2149,7 +2173,7 @@ namespace BarcodePrint.ViewModel
                 CurrentTemplate.Elements.Add(imgElem);
                 SelectedElement = imgElem;
                 OnPropertyChanged(nameof(TemplateElements));
-                StatusMessage = $"이미지 파일이 라벨에 추가되었습니다: {System.IO.Path.GetFileName(filePath)}";
+                StatusMessage = $"이미지 파일이 원본 비율로 라벨에 추가되었습니다: {System.IO.Path.GetFileName(filePath)}";
                 UpdatePreview();
             }
             catch (Exception ex)
@@ -3053,7 +3077,16 @@ namespace BarcodePrint.ViewModel
         public void CopySelectedElement()
         {
             if (SelectedElement == null) return;
-            _clipboardElement = SelectedElement.Clone();
+            var copied = SelectedElement.Clone();
+            if (!copied.IsSerial && (copied.Type == ElementType.TEXT || copied.Type == ElementType.BARCODE || copied.Type == ElementType.QR_CODE))
+            {
+                string effectiveContent = GetElementEffectiveContent(SelectedElement);
+                if (!string.IsNullOrEmpty(effectiveContent))
+                {
+                    copied.Content = effectiveContent;
+                }
+            }
+            _clipboardElement = copied;
             StatusMessage = $"'{SelectedElement.HeaderName ?? SelectedElement.Type.ToString()}' 요소가 복사되었습니다 (Ctrl+C).";
         }
 
@@ -3069,13 +3102,32 @@ namespace BarcodePrint.ViewModel
             var pasted = _clipboardElement.Clone();
             pasted.X = Math.Min(EffectivePaperWidth - 5.0, pasted.X + 3.0);
             pasted.Y = Math.Min(EffectivePaperHeight - 5.0, pasted.Y + 3.0);
-            pasted.HeaderName = pasted.HeaderName + " (복사)";
+            pasted.HeaderName = (pasted.HeaderName ?? "항목") + " (복사)";
+            pasted.IsSelected = false;
+
+            if (pasted.IsVariable)
+            {
+                int nextOrder = CurrentTemplate.Elements.Where(e => e.IsVariable).Select(e => e.InputOrder).DefaultIfEmpty(0).Max() + 1;
+                pasted.InputOrder = nextOrder;
+            }
 
             CurrentTemplate.Elements.Add(pasted);
+
+            if (pasted.IsVariable && ActiveColumnCount < 100)
+            {
+                ActiveColumnCount = Math.Max(ActiveColumnCount, pasted.InputOrder);
+                if (pasted.InputOrder <= 8)
+                {
+                    SyncElementToLegacyColumn(pasted);
+                }
+            }
+
             SelectedElement = pasted;
+            SyncPagesToTemplate();
             OnPropertyChanged(nameof(TemplateElements));
             StatusMessage = "요소가 붙여넣기되었습니다 (Ctrl+V).";
             UpdatePreview();
+            RequestPreviewRedraw?.Invoke();
         }
 
         private readonly List<TemplateElement> _selectedElements = new List<TemplateElement>();
@@ -3388,6 +3440,15 @@ namespace BarcodePrint.ViewModel
                 copy.HeaderName = (src.HeaderName ?? "항목") + " (복사)";
                 copy.IsSelected = false;
 
+                if (!copy.IsSerial && (copy.Type == ElementType.TEXT || copy.Type == ElementType.BARCODE || copy.Type == ElementType.QR_CODE))
+                {
+                    string effectiveContent = GetElementEffectiveContent(src);
+                    if (!string.IsNullOrEmpty(effectiveContent))
+                    {
+                        copy.Content = effectiveContent;
+                    }
+                }
+
                 if (copy.IsVariable)
                 {
                     int nextOrder = CurrentTemplate.Elements.Where(e => e.IsVariable).Select(e => e.InputOrder).DefaultIfEmpty(0).Max() + 1;
@@ -3395,6 +3456,16 @@ namespace BarcodePrint.ViewModel
                 }
 
                 CurrentTemplate.Elements.Add(copy);
+
+                if (copy.IsVariable && ActiveColumnCount < 100)
+                {
+                    ActiveColumnCount = Math.Max(ActiveColumnCount, copy.InputOrder);
+                    if (copy.InputOrder <= 8)
+                    {
+                        SyncElementToLegacyColumn(copy);
+                    }
+                }
+
                 created.Add(copy);
             }
 

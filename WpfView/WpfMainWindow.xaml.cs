@@ -100,6 +100,8 @@ namespace BarcodePrint.WpfView
         public WpfMainWindow()
         {
             InitializeComponentSafely();
+            // XAML LoadComponent 스택과 MainViewModel 생성자 스택을 분리하여 스택 오버플로우(0xc00000fd) 방지
+            this.DataContext = new MainViewModel();
             Loaded += WpfMainWindow_Loaded;
 
             // 작업 중 비정상 종료 시에도 최근 작업 내역이 유실되지 않도록 60초 주기로 백그라운드 자동 저장
@@ -119,6 +121,16 @@ namespace BarcodePrint.WpfView
             Closing += (s, e) =>
             {
                 CommitInlineCanvasTextEdit();
+                bool isTouchPadModal = !string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath);
+
+                if (isTouchPadModal)
+                {
+                    SaveCurrentTemplateForTouchPad(TouchPadEditTargetLbmPath);
+                    _autoSaveTimer?.Stop();
+                    ViewModel?.StopRealtimeStatusMonitoring();
+                    return;
+                }
+
                 if (!_isReturningToDashboard && ViewModel != null && !ViewModel.ConfirmSaveAllOpenTabs())
                 {
                     e.Cancel = true;
@@ -138,6 +150,134 @@ namespace BarcodePrint.WpfView
                     BarcodePrint.Model.PrinterOnlineDetector.WaitForWmiCompletion(600);
                 }
             };
+
+            BarcodePrint.Services.StoreLicenseService.Instance.LicenseChanged += OnAddonLicenseChanged;
+            Loaded += (s, e) =>
+            {
+                RefreshTouchPadButtonVisibility();
+                RefreshPaperSizePresetList();
+            };
+        }
+
+        private sealed class PaperSizePresetItem
+        {
+            public string Icon { get; set; }
+            public string Title { get; set; }
+            public string Category { get; set; }
+            public double WidthMm { get; set; }
+            public double HeightMm { get; set; }
+            public string SizeBadge => $"{WidthMm:0}×{HeightMm:0} mm";
+        }
+
+        private static readonly List<PaperSizePresetItem> AllPaperSizePresets = new List<PaperSizePresetItem>
+        {
+            new PaperSizePresetItem { Icon = "🏷️", Title = "초소형 정사각형 · QR", Category = "BARCODE", WidthMm = 20, HeightMm = 20 },
+            new PaperSizePresetItem { Icon = "🏷️", Title = "소형 가로형 바코드", Category = "BARCODE", WidthMm = 40, HeightMm = 15 },
+            new PaperSizePresetItem { Icon = "📦", Title = "쿠팡 로켓그로스 표준", Category = "BARCODE", WidthMm = 40, HeightMm = 20 },
+            new PaperSizePresetItem { Icon = "🏷️", Title = "소형 상품 바코드", Category = "BARCODE", WidthMm = 40, HeightMm = 30 },
+            new PaperSizePresetItem { Icon = "🏷️", Title = "표준 상품 바코드 (범용)", Category = "BARCODE", WidthMm = 50, HeightMm = 30 },
+            new PaperSizePresetItem { Icon = "🥗", Title = "식품 · 유통기한 · 중형 상품", Category = "FOOD", WidthMm = 60, HeightMm = 40 },
+            new PaperSizePresetItem { Icon = "🥗", Title = "식품 원재료 · 성분표", Category = "FOOD", WidthMm = 70, HeightMm = 50 },
+            new PaperSizePresetItem { Icon = "🏪", Title = "가격표 · 창고 재고", Category = "FOOD", WidthMm = 80, HeightMm = 50 },
+            new PaperSizePresetItem { Icon = "📦", Title = "박스 · 출고 안내 라벨", Category = "SHIPPING", WidthMm = 100, HeightMm = 75 },
+            new PaperSizePresetItem { Icon = "📦", Title = "박스 · 중형 출고 라벨", Category = "SHIPPING", WidthMm = 100, HeightMm = 80 },
+            new PaperSizePresetItem { Icon = "📦", Title = "물류 박스 · 정사각형", Category = "SHIPPING", WidthMm = 100, HeightMm = 100 },
+            new PaperSizePresetItem { Icon = "🚚", Title = "국내 운송장 표준", Category = "SHIPPING", WidthMm = 100, HeightMm = 123 },
+            new PaperSizePresetItem { Icon = "🚚", Title = "택배 운송장 표준 (4×6)", Category = "SHIPPING", WidthMm = 100, HeightMm = 150 }
+        };
+
+        private string _activePaperPresetCategory = "ALL";
+
+        private void RefreshPaperSizePresetList()
+        {
+            if (PaperPresetList == null) return;
+            string q = (TxtPaperPresetSearch?.Text ?? "").Trim();
+            if (TxtPaperPresetSearchHint != null)
+            {
+                TxtPaperPresetSearchHint.Visibility = string.IsNullOrEmpty(q) ? Visibility.Visible : Visibility.Collapsed;
+            }
+
+            var filtered = AllPaperSizePresets.Where(item =>
+            {
+                bool catOk = _activePaperPresetCategory == "ALL" ||
+                             string.Equals(item.Category, _activePaperPresetCategory, StringComparison.OrdinalIgnoreCase);
+                if (!catOk) return false;
+                if (string.IsNullOrEmpty(q)) return true;
+                return item.Title.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                       item.SizeBadge.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                       $"{item.WidthMm:0}x{item.HeightMm:0}".IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0;
+            }).ToList();
+
+            PaperPresetList.ItemsSource = filtered;
+        }
+
+        private void OnPaperPresetSearchChanged(object sender, TextChangedEventArgs e)
+        {
+            RefreshPaperSizePresetList();
+        }
+
+        private void OnPaperPresetCategoryChanged(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Tag is string cat)
+            {
+                _activePaperPresetCategory = cat;
+                RefreshPaperSizePresetList();
+            }
+        }
+
+        private void OnPaperPresetItemClick(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is PaperSizePresetItem item && ViewModel != null)
+            {
+                ViewModel.PaperWidthStr = item.WidthMm.ToString("0");
+                ViewModel.PaperHeightStr = item.HeightMm.ToString("0");
+                if (BtnPaperSizePopover != null) BtnPaperSizePopover.IsChecked = false;
+            }
+        }
+
+        private void OnTabPaperSizeKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                Keyboard.ClearFocus();
+                e.Handled = true;
+            }
+        }
+
+        private void OnAddonLicenseChanged(object sender, BarcodePrint.Model.Addons.AddonModuleType module)
+        {
+            if (module == BarcodePrint.Model.Addons.AddonModuleType.QuickTouchPad)
+            {
+                Dispatcher.BeginInvoke(new Action(RefreshTouchPadButtonVisibility));
+            }
+        }
+
+        private void RefreshTouchPadButtonVisibility()
+        {
+            if (!BarcodePrint.Services.AppFeatureFlags.EnableAddonStudios)
+            {
+                if (BtnRegisterTouchPad != null) BtnRegisterTouchPad.Visibility = Visibility.Collapsed;
+                if (MenuRegisterTouchPad != null) MenuRegisterTouchPad.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            if (BtnRegisterTouchPad == null) return;
+            bool isTouchPadEditMode = !string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath);
+            bool isTouchPadActivated = false;
+            try
+            {
+                var st = BarcodePrint.Services.StoreLicenseService.Instance.GetModuleState(BarcodePrint.Model.Addons.AddonModuleType.QuickTouchPad);
+                isTouchPadActivated = st != null && st.IsPurchased;
+            }
+            catch { }
+
+            BtnRegisterTouchPad.Visibility = (isTouchPadActivated || isTouchPadEditMode)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+            if (MenuRegisterTouchPad != null)
+            {
+                MenuRegisterTouchPad.Visibility = Visibility.Visible;
+            }
         }
 
         private System.Windows.Interop.HwndSource _hwndSource;
@@ -179,6 +319,7 @@ namespace BarcodePrint.WpfView
                     BarcodePrint.Model.UsbPrinterHelper.IsAppExiting = true;
                 }
                 _hwndSource?.RemoveHook(WndProcDeviceChange);
+                BarcodePrint.Services.StoreLicenseService.Instance.LicenseChanged -= OnAddonLicenseChanged;
                 ViewModel?.StopRealtimeStatusMonitoring();
                 AppSettings.Default?.SaveImmediate();
                 if (!_isReturningToDashboard)
@@ -207,9 +348,144 @@ namespace BarcodePrint.WpfView
             }
         }
 
+        /// <summary>
+        /// 터치 원클릭 패드 카드 설정에서 '편집화면에서 디자인/수정'으로 열린 경우 자동 저장할 대상 .lbm 경로
+        /// </summary>
+        public string TouchPadEditTargetLbmPath { get; set; }
+
+        public void LoadTemplateFileForTouchPad(string lbmPath)
+        {
+            if (!string.IsNullOrWhiteSpace(lbmPath) && System.IO.File.Exists(lbmPath))
+            {
+                ViewModel?.LoadTemplateFromFile(lbmPath);
+            }
+            if (BtnRegisterTouchPad != null && !string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath))
+            {
+                BtnRegisterTouchPad.Content = "💾 저장 후 터치 완료";
+                BtnRegisterTouchPad.ToolTip = "편집한 서식을 저장하고 터치 메뉴 카드 설정으로 돌아갑니다.";
+                BtnRegisterTouchPad.Visibility = Visibility.Visible;
+            }
+        }
+
+        private bool SaveCurrentTemplateForTouchPad(string targetLbmPath)
+        {
+            if (string.IsNullOrWhiteSpace(targetLbmPath) || ViewModel?.CurrentTemplate == null) return false;
+            try
+            {
+                string dir = System.IO.Path.GetDirectoryName(targetLbmPath);
+                if (!string.IsNullOrEmpty(dir) && !System.IO.Directory.Exists(dir))
+                {
+                    System.IO.Directory.CreateDirectory(dir);
+                }
+                var svc = new BarcodePrint.Services.TemplateService();
+                return svc.ExportTemplateModel(ViewModel.CurrentTemplate, targetLbmPath, out _);
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void OnRegisterToTouchPadClick(object sender, RoutedEventArgs e)
+        {
+            CommitInlineCanvasTextEdit();
+
+            // 터치 패드 설정 창에서 모달로 열린 편집 모드라면 즉시 저장 후 터치 카드 설정 창으로 복귀
+            if (!string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath))
+            {
+                SaveCurrentTemplateForTouchPad(TouchPadEditTargetLbmPath);
+                this.Close();
+                return;
+            }
+
+            if (ViewModel?.CurrentTemplate == null)
+            {
+                MessageBox.Show("등록할 라벨 디자인이 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            try
+            {
+                string baseName = !string.IsNullOrWhiteSpace(ViewModel.CurrentTemplate.TemplateName)
+                    ? ViewModel.CurrentTemplate.TemplateName
+                    : $"터치라벨_{DateTime.Now:MMdd_HHmm}";
+                foreach (char ch in System.IO.Path.GetInvalidFileNameChars()) baseName = baseName.Replace(ch, '_');
+
+                string lbmPath = System.IO.Path.Combine(
+                    Addons.TouchCardEditDialog.TouchPadTemplatesDirectory,
+                    $"{baseName}_{DateTime.Now:yyyyMMdd_HHmmss}.lbm");
+
+                if (!SaveCurrentTemplateForTouchPad(lbmPath))
+                {
+                    MessageBox.Show("현재 라벨 서식을 저장하지 못했습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                var boardData = BarcodePrint.Model.Addons.TouchPad.TouchPadBoardStore.Load();
+                var draftCard = new BarcodePrint.Model.Addons.TouchPad.TouchCardItem
+                {
+                    CardTitle = baseName,
+                    Category = boardData.Categories.FirstOrDefault() ?? "일반",
+                    PaperWidthMm = ViewModel.CurrentTemplate.WidthMm > 0 ? ViewModel.CurrentTemplate.WidthMm : ViewModel.EffectivePaperWidth,
+                    PaperHeightMm = ViewModel.CurrentTemplate.HeightMm > 0 ? ViewModel.CurrentTemplate.HeightMm : ViewModel.EffectivePaperHeight,
+                    LinkedLbmPath = lbmPath
+                };
+
+                var dlg = new Addons.TouchCardEditDialog(draftCard, boardData.Categories, draftCard.Category)
+                {
+                    Owner = this
+                };
+                if (dlg.ShowDialog() == true && !dlg.IsDeleteRequested)
+                {
+                    boardData.Cards.Add(dlg.Card);
+                    if (!string.IsNullOrWhiteSpace(dlg.Card.Category) && !boardData.Categories.Contains(dlg.Card.Category))
+                    {
+                        boardData.Categories.Add(dlg.Card.Category);
+                    }
+                    BarcodePrint.Model.Addons.TouchPad.TouchPadBoardStore.Save(boardData);
+                    ViewModel.StatusMessage = $"⚡ '{dlg.Card.CardTitle}' 메뉴가 터치 패드 [{dlg.Card.Category}] 카테고리에 등록되었습니다.";
+                    var goTouch = MessageBox.Show(
+                        $"'{dlg.Card.CardTitle}' 버튼이 터치 원클릭 패드 [{dlg.Card.Category}] 카테고리에 등록되었습니다.\n\n지금 바로 원클릭 터치 패드 화면으로 이동할까요?",
+                        "터치 패드 등록 완료",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Information);
+                    if (goTouch == MessageBoxResult.Yes)
+                    {
+                        _isReturningToDashboard = true;
+                        _autoSaveTimer?.Stop();
+                        ViewModel?.SaveSettingsSilently(immediate: true);
+                        AppSettings.Default?.SaveImmediate();
+                        if (DashboardWindow != null)
+                        {
+                            WindowLocationHelper.SyncWindowBounds(this, DashboardWindow);
+                            DashboardWindow.Show();
+                            DashboardWindow.Activate();
+                            DashboardWindow.OpenTouchPadStudio();
+                            this.Close();
+                        }
+                        else
+                        {
+                            var start = new StartWindow();
+                            WindowLocationHelper.TransitionToWindow(this, start);
+                            start.OpenTouchPadStudio();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"터치 패드 등록 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
         private void OnGoHomeClick(object sender, RoutedEventArgs e)
         {
             CommitInlineCanvasTextEdit();
+            if (!string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath))
+            {
+                this.Close();
+                return;
+            }
             if (ViewModel != null && !ViewModel.ConfirmSaveAllOpenTabs())
             {
                 return;
@@ -634,7 +910,8 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"XAML Load Component Exception: {ex.Message}");
+                BarcodePrint.Services.CrashLogger.LogException("WpfMainWindow.InitializeComponentSafely", ex);
+                throw;
             }
         }
 
@@ -717,7 +994,7 @@ namespace BarcodePrint.WpfView
         {
             return ext == ".xlsx" || ext == ".xls" ||
                    ext == ".pdf" ||
-                   ext == ".png" || ext == ".jpg" || ext == ".jpeg" || ext == ".bmp" || ext == ".gif" || ext == ".webp" || ext == ".tif" || ext == ".tiff" ||
+                   ImageFormatHelper.IsSupportedImageExtension(ext) ||
                    ext == ".lbm" || ext == ".json";
         }
 
@@ -1566,6 +1843,7 @@ namespace BarcodePrint.WpfView
             }
 
             int activeCount = Math.Max(0, Math.Min(8, ViewModel.ActiveColumnCount));
+            var renderedLegacyElements = new HashSet<TemplateElement>();
 
             // 바코드 컬럼 여부 확인 및 텍스트 컬럼 리스트 추출
             var textColIndices = new List<int>();
@@ -1762,6 +2040,7 @@ namespace BarcodePrint.WpfView
                         int i = colNum - 1;
                         string val = values[i] ?? "";
                         TemplateElement elem = ViewModel.CurrentTemplate?.Elements?.FirstOrDefault(el => el.IsVariable && el.InputOrder == colNum);
+                        if (elem != null) renderedLegacyElements.Add(elem);
                         if (elem != null && (!string.IsNullOrEmpty(elem.DataSourceColumn) || ViewModel.CurrentPreviewIndex > 0))
                         {
                             val = ViewModel.GetElementEffectiveContent(elem);
@@ -1880,6 +2159,7 @@ namespace BarcodePrint.WpfView
                         int i = colNum - 1;
                         string val = values[i] ?? "";
                         TemplateElement elem = ViewModel.CurrentTemplate?.Elements?.FirstOrDefault(el => el.IsVariable && el.InputOrder == colNum);
+                        if (elem != null) renderedLegacyElements.Add(elem);
                         if (elem != null && (!string.IsNullOrEmpty(elem.DataSourceColumn) || ViewModel.CurrentPreviewIndex > 0))
                         {
                             val = ViewModel.GetElementEffectiveContent(elem);
@@ -2029,6 +2309,7 @@ namespace BarcodePrint.WpfView
                     TemplateElement elem = ViewModel.CurrentTemplate?.Elements?.FirstOrDefault(el => el.IsVariable && el.InputOrder == colNum);
                     if (elem != null)
                     {
+                        renderedLegacyElements.Add(elem);
                         if (elem.Type == ElementType.BARCODE || elem.Type == ElementType.QR_CODE)
                         {
                             bType = elem.BarcodeType;
@@ -2074,6 +2355,7 @@ namespace BarcodePrint.WpfView
                     }
                     if (elem != null)
                     {
+                        renderedLegacyElements.Add(elem);
                         isBarcode = (elem.Type == ElementType.BARCODE || elem.Type == ElementType.QR_CODE);
                         if (isBarcode)
                         {
@@ -2108,7 +2390,7 @@ namespace BarcodePrint.WpfView
             }
 
             // 6. 안드로이드 호환 자유 배치 커스텀 요소 렌더링 (선, 도형, 추가 텍스트/바코드 등)
-            RenderCustomTemplateElements(targetCanvas);
+            RenderCustomTemplateElements(targetCanvas, renderedLegacyElements);
 
             // 7. 선택된 요소 변형 조작 핸들 오버레이 (다중 선택 지원 & 레거시 인덱스 선택 연동)
             if (ViewModel.HasMultipleSelectedElements)
@@ -2163,14 +2445,21 @@ namespace BarcodePrint.WpfView
             Panel.SetZIndex(uiElement, zIndex >= 0 ? zIndex * 2 + 10 : 10);
         }
 
-        private void RenderCustomTemplateElements(Canvas targetCanvas)
+        private void RenderCustomTemplateElements(Canvas targetCanvas, HashSet<TemplateElement> renderedLegacyElements = null)
         {
             if (ViewModel == null || ViewModel.CurrentTemplate == null || ViewModel.CurrentTemplate.Elements == null) return;
 
             foreach (var elem in ViewModel.CurrentTemplate.Elements)
             {
-                // 고정 1~8열 변수로 이미 처리된 요소는 중복 렌더링 방지 (9열 이상은 캔버스에서 직접 렌더링)
-                if (elem.IsVariable && elem.InputOrder <= 8 && elem.InputOrder <= ViewModel.ActiveColumnCount)
+                // 고정 1~8열 변수로 이미 실제 렌더링된 요소만 건너뜀 (동일 InputOrder 충돌 시 누락/투명 박스 방지)
+                if (renderedLegacyElements != null)
+                {
+                    if (renderedLegacyElements.Contains(elem))
+                    {
+                        continue;
+                    }
+                }
+                else if (elem.IsVariable && elem.InputOrder <= 8 && elem.InputOrder <= ViewModel.ActiveColumnCount)
                 {
                     continue;
                 }
@@ -2508,12 +2797,8 @@ namespace BarcodePrint.WpfView
                 string key = $"{filePath}_{ticks}";
                 if (_imageFileCache.TryGetValue(key, out var cached)) return cached;
 
-                var bmp = new System.Windows.Media.Imaging.BitmapImage();
-                bmp.BeginInit();
-                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-                bmp.UriSource = new Uri(filePath);
-                bmp.EndInit();
-                if (bmp.CanFreeze) bmp.Freeze();
+                var bmp = ImageFormatHelper.LoadBitmapSource(filePath, 1200);
+                if (bmp == null) return null;
 
                 if (_imageFileCache.Count > 30) _imageFileCache.Clear();
                 _imageFileCache[key] = bmp;

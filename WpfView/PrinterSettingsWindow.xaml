@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BarcodePrint.WpfView"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
         Title="⚙️ 프린터 환경 설정 &amp; 하드웨어 유틸리티 - LabelMaster"
         Width="820" Height="640" MinWidth="760" MinHeight="580"
@@ -255,7 +256,7 @@
             <!-- ============================================================== -->
             <!-- [탭 1: 첫 화면 - 기본 설정 (프린터 검색/선택 + 배출/센서보정)]    -->
             <!-- ============================================================== -->
-            <TabItem Header="⚡ 기본 설정 (프린터 &amp; 인쇄 옵션)">
+            <TabItem Header="{Binding [PS_TabPrintTools], Source={x:Static svc:LocalizationService.Instance}}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel HorizontalAlignment="Stretch" Margin="2,0,2,4">
 
@@ -549,7 +550,7 @@
             <!-- ============================================================== -->
             <!-- [탭 2: 분리된 상세 설정 & 하드웨어 정보 (위치보정/회전 + 전체 스펙)] -->
             <!-- ============================================================== -->
-            <TabItem Header="⚙️ 기기 관리 &amp; 상세 스펙">
+            <TabItem Header="{Binding [PS_TabDeviceSpecs], Source={x:Static svc:LocalizationService.Instance}}">
                 <!-- 2 Columns: 좌측(위치보정/회전+고급유틸) + 우측(하드웨어 스펙 정보) -->
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -565,11 +566,11 @@
                     <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                         <StackPanel Margin="0,0,4,0">
 
-                            <!-- 1. 위치 보정 및 방향 회전 카드 -->
+                            <!-- 1. 인쇄 방향 및 해상도 카드 -->
                             <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <DockPanel Margin="0,0,0,10">
-                                        <TextBlock Text="📐 인쇄 위치 보정 및 방향" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource PrimaryAccentBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="📐 인쇄 방향 및 해상도" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource PrimaryAccentBrush}" VerticalAlignment="Center"/>
                                         <TextBlock Text="{Binding SelectedPrinterName, StringFormat=' ({0})'}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0" TextTrimming="CharacterEllipsis"/>
                                     </DockPanel>
 
@@ -583,31 +584,99 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <!-- 1. Offsets (위치 보정) -->
-                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="인쇄 위치 보정:" VerticalAlignment="Center" Margin="0,4" FontSize="11.5" FontWeight="SemiBold"/>
-                                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,2">
-                                            <TextBlock Text="X:" VerticalAlignment="Center" FontSize="11" FontWeight="Bold"/>
-                                            <Button Content="-" Command="{Binding DecreasePrinterOffsetXCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="22" Margin="3,0,0,0"/>
-                                            <TextBox Text="{Binding PrinterOffsetXStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="32" Height="22" Margin="1,0" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" ToolTip="가로 출력 위치 보정 (양수: 우측, 음수: 좌측, mm)"/>
-                                            <Button Content="+" Command="{Binding IncreasePrinterOffsetXCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="22" Margin="0,0,8,0"/>
-
-                                            <TextBlock Text="Y:" VerticalAlignment="Center" FontSize="11" FontWeight="Bold"/>
-                                            <Button Content="-" Command="{Binding DecreasePrinterOffsetYCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="22" Margin="3,0,0,0"/>
-                                            <TextBox Text="{Binding PrinterOffsetYStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="32" Height="22" Margin="1,0" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" ToolTip="세로 출력 위치 보정 (양수: 하단, 음수: 상단, mm)"/>
-                                            <Button Content="+" Command="{Binding IncreasePrinterOffsetYCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="22" Margin="0,0,4,0"/>
-                                            <TextBlock Text="mm" VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}"/>
-                                        </StackPanel>
-
-                                        <!-- 2. Print Orientation (Rotation) -->
-                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="인쇄 방향 (회전):" VerticalAlignment="Center" Margin="0,4" FontSize="11.5" FontWeight="SemiBold"/>
-                                        <ComboBox Grid.Row="1" Grid.Column="1" Width="145" Height="26" HorizontalAlignment="Left" SelectedValuePath="Tag" SelectedValue="{Binding LabelRotationAngleStr, Mode=TwoWay}" VerticalContentAlignment="Center" FontSize="11" Margin="0,2">
+                                        <!-- 1. Print Orientation (Rotation) -->
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="인쇄 방향 (회전):" VerticalAlignment="Center" Margin="0,4" FontSize="11.5" FontWeight="SemiBold"/>
+                                        <ComboBox Grid.Row="0" Grid.Column="1" Width="145" Height="26" HorizontalAlignment="Left" SelectedValuePath="Tag" SelectedValue="{Binding LabelRotationAngleStr, Mode=TwoWay}" VerticalContentAlignment="Center" FontSize="11" Margin="0,2">
                                             <ComboBoxItem Content="가로 (0° 기본)" Tag="0"/>
                                             <ComboBoxItem Content="세로 (90° 회전)" Tag="90"/>
                                             <ComboBoxItem Content="가로 반전 (180°)" Tag="180"/>
                                             <ComboBoxItem Content="세로 반전 (270°)" Tag="270"/>
                                         </ComboBox>
+
+                                        <!-- 2. Manual Printer DPI -->
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="프린터 해상도:" VerticalAlignment="Center" Margin="0,4" FontSize="11.5" FontWeight="SemiBold"/>
+                                        <ComboBox Grid.Row="1" Grid.Column="1" Width="145" Height="26" HorizontalAlignment="Left" SelectedValuePath="Tag" SelectedValue="{Binding PrinterDpiStr, Mode=TwoWay}" VerticalContentAlignment="Center" FontSize="11" Margin="0,2">
+                                            <ComboBoxItem Content="자동 감지 (Auto)" Tag="0"/>
+                                            <ComboBoxItem Content="203 DPI (8 dots/mm)" Tag="203"/>
+                                            <ComboBoxItem Content="300 DPI (12 dots/mm)" Tag="300"/>
+                                        </ComboBox>
                                     </Grid>
                                 </StackPanel>
+                            </Border>
+
+                            <!-- 1-2. 접이식 상세 설정 (최대 인쇄길이 · 센서감도 · Offset) - 기본 숨김 -->
+                            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="8" Padding="12,10" Margin="0,0,0,8" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+                                <Expander IsExpanded="False" Header="{Binding [MaintAdvancedHeader], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource PrimaryAccentBrush}">
+                                    <StackPanel Margin="0,10,0,2">
+                                        <!-- 최대 인쇄길이 -->
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="115"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding [MaintMaxPrintLength], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBox Text="{Binding LimitFeedMm, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="64" Height="24" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                                <TextBlock Text="mm (0 = 프린터 기본값)" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- 센서 감도 (갭 / 블랙마크 / 연속지 각각 독립) -->
+                                        <TextBlock Text="{Binding [MaintSensorSensitivity], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2,0,4"/>
+                                        <UniformGrid Columns="3" Margin="0,0,0,8">
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,4,0">
+                                                <TextBlock Text="갭:" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                <TextBox Text="{Binding GapIntension, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="38" Height="22" FontSize="11" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="2,0">
+                                                <TextBlock Text="블랙:" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                <TextBox Text="{Binding BlineIntension, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="38" Height="22" FontSize="11" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="4,0,0,0">
+                                                <TextBlock Text="연속:" FontSize="10.5" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                                <TextBox Text="{Binding ContinuousIntension, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="38" Height="22" FontSize="11" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </StackPanel>
+                                        </UniformGrid>
+
+                                        <!-- 용지 공급 Offset -->
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="115"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="용지 공급 오프셋:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Content="-" Command="{Binding DecreasePostPrintOffsetCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="22"/>
+                                                <TextBox Text="{Binding PostPrintOffset, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="34" Height="22" Margin="2,0" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                                <Button Content="+" Command="{Binding IncreasePostPrintOffsetCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="22"/>
+                                                <TextBlock Text="mm" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- 인쇄 위치 Offset X / Y -->
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="115"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="인쇄 위치 보정:" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="X:" VerticalAlignment="Center" FontSize="10.5" FontWeight="Bold"/>
+                                                <Button Content="-" Command="{Binding DecreasePrinterOffsetXCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="16" Height="22" Margin="3,0,0,0"/>
+                                                <TextBox Text="{Binding PrinterOffsetXStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="30" Height="22" Margin="1,0" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" ToolTip="가로 출력 위치 보정 (mm)"/>
+                                                <Button Content="+" Command="{Binding IncreasePrinterOffsetXCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="16" Height="22" Margin="0,0,6,0"/>
+
+                                                <TextBlock Text="Y:" VerticalAlignment="Center" FontSize="10.5" FontWeight="Bold"/>
+                                                <Button Content="-" Command="{Binding DecreasePrinterOffsetYCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="16" Height="22" Margin="3,0,0,0"/>
+                                                <TextBox Text="{Binding PrinterOffsetYStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="30" Height="22" Margin="1,0" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" ToolTip="세로 출력 위치 보정 (mm)"/>
+                                                <Button Content="+" Command="{Binding IncreasePrinterOffsetYCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="16" Height="22" Margin="0,0,4,0"/>
+                                                <TextBlock Text="mm" VerticalAlignment="Center" FontSize="10.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Button Content="{Binding [PS_ApplyAdvBtn], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ApplyAdvancedHardwareSettingsCommand}" Style="{StaticResource ModernButtonStyle}" Background="#2563EB" Height="30" FontSize="11.5"/>
+                                    </StackPanel>
+                                </Expander>
                             </Border>
 
                             <!-- 2. 고급 유틸리티 도구 카드 -->

@@ -47,12 +47,12 @@ namespace BarcodePrint.WpfView
             }
         }
 
+        private bool _isInitializingPrinters = false;
+
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
         {
-            // 1. 프린터 이름 동기화
-            TxtTargetPrinterName.Text = !string.IsNullOrWhiteSpace(_vm.SelectedPrinterName)
-                ? _vm.SelectedPrinterName
-                : "선택된 프린터 없음";
+            // 1. 프린터 목록 로드 및 현재 선택 프린터 동기화
+            LoadPrintersIntoCombo();
 
             // 2. 인쇄 매수 초기화
             int defaultCopies = Math.Max(1, _vm.SinglePrintCopies);
@@ -162,9 +162,12 @@ namespace BarcodePrint.WpfView
             int darkIdx = (dark >= 1 && dark <= 15) ? dark - 1 : 7;
             CboDarkness.SelectedIndex = darkIdx;
 
-            // 7. 용지 간격 / 피드 오프셋
+            // 7. 용지 간격 / 피드 오프셋 / 수동 DPI / XY 오프셋
             TxtGapHeight.Text = _vm.GapHeight.ToString();
             TxtFeedOffset.Text = "0.0";
+            CboPrinterDpi.SelectedIndex = _vm.PrinterDpi == 203 ? 1 : (_vm.PrinterDpi == 300 ? 2 : 0);
+            TxtOffsetX.Text = _vm.PrinterOffsetX.ToString();
+            TxtOffsetY.Text = _vm.PrinterOffsetY.ToString();
 
             // 8. 팝업 오픈 즉시 엔터 키 인쇄를 위한 기본 포커스 설정
             Dispatcher.BeginInvoke(new Action(() =>
@@ -173,8 +176,110 @@ namespace BarcodePrint.WpfView
             }), System.Windows.Threading.DispatcherPriority.Input);
         }
 
+        private void LoadPrintersIntoCombo()
+        {
+            _isInitializingPrinters = true;
+            try
+            {
+                var printers = new List<string>();
+                if (_vm.AvailablePrinters != null && _vm.AvailablePrinters.Count > 0)
+                {
+                    printers.AddRange(_vm.AvailablePrinters.Where(p => !string.IsNullOrWhiteSpace(p)));
+                }
+
+                // 시스템 설치 프린터 목록 병합
+                foreach (string sysPrinter in System.Drawing.Printing.PrinterSettings.InstalledPrinters)
+                {
+                    if (!string.IsNullOrWhiteSpace(sysPrinter) && !printers.Contains(sysPrinter))
+                    {
+                        printers.Add(sysPrinter);
+                    }
+                }
+
+                if (!string.IsNullOrWhiteSpace(_vm.SelectedPrinterName) && !printers.Contains(_vm.SelectedPrinterName))
+                {
+                    printers.Insert(0, _vm.SelectedPrinterName);
+                }
+
+                CboTargetPrinter.ItemsSource = printers;
+                if (!string.IsNullOrWhiteSpace(_vm.SelectedPrinterName) && printers.Contains(_vm.SelectedPrinterName))
+                {
+                    CboTargetPrinter.SelectedItem = _vm.SelectedPrinterName;
+                }
+                else if (printers.Count > 0)
+                {
+                    CboTargetPrinter.SelectedIndex = 0;
+                    _vm.SelectedPrinterName = printers[0];
+                }
+            }
+            finally
+            {
+                _isInitializingPrinters = false;
+            }
+        }
+
+        private void OnTargetPrinterSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (_isInitializingPrinters) return;
+            if (CboTargetPrinter.SelectedItem is string selected && !string.IsNullOrWhiteSpace(selected))
+            {
+                _vm.SelectedPrinterName = selected;
+                _vm.TargetPrinterName = selected;
+            }
+        }
+
+        private void OnRefreshPrintersClick(object sender, RoutedEventArgs e)
+        {
+            LoadPrintersIntoCombo();
+        }
+
+        private bool TryParseOffsetMm(string raw, out int offsetMm)
+        {
+            offsetMm = 0;
+            if (string.IsNullOrWhiteSpace(raw)) return false;
+            string trimmed = raw.Trim();
+            if (int.TryParse(trimmed, out int iv))
+            {
+                offsetMm = Math.Max(-50, Math.Min(50, iv));
+                return true;
+            }
+            if (double.TryParse(trimmed, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double dv) ||
+                double.TryParse(trimmed, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.CurrentCulture, out dv))
+            {
+                offsetMm = Math.Max(-50, Math.Min(50, (int)Math.Round(dv)));
+                return true;
+            }
+            return false;
+        }
+
+        private void ApplyOffsetInputsToViewModel()
+        {
+            if (TxtOffsetX != null)
+            {
+                if (TryParseOffsetMm(TxtOffsetX.Text, out int offXVal))
+                {
+                    _vm.PrinterOffsetX = offXVal;
+                }
+                TxtOffsetX.Text = _vm.PrinterOffsetX.ToString();
+            }
+            if (TxtOffsetY != null)
+            {
+                if (TryParseOffsetMm(TxtOffsetY.Text, out int offYVal))
+                {
+                    _vm.PrinterOffsetY = offYVal;
+                }
+                TxtOffsetY.Text = _vm.PrinterOffsetY.ToString();
+            }
+        }
+
+        private void OnOffsetInputLostFocus(object sender, RoutedEventArgs e)
+        {
+            ApplyOffsetInputsToViewModel();
+        }
+
         private void OnCloseClick(object sender, RoutedEventArgs e)
         {
+            ApplyOffsetInputsToViewModel();
             DialogResult = false;
             Close();
         }
@@ -243,6 +348,18 @@ namespace BarcodePrint.WpfView
 
         private void OnStartPrintClick(object sender, RoutedEventArgs e)
         {
+            // 0. 선택된 출력 프린터 최종 반영 및 확인
+            if (CboTargetPrinter.SelectedItem is string chosenPrinter && !string.IsNullOrWhiteSpace(chosenPrinter))
+            {
+                _vm.SelectedPrinterName = chosenPrinter;
+                _vm.TargetPrinterName = chosenPrinter;
+            }
+            else
+            {
+                MessageBox.Show("출력할 프린터를 선택해 주세요.", "프린터 선택 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             if (!int.TryParse(TxtCopies.Text, out int copies) || copies < 1)
             {
                 copies = 1;
@@ -291,11 +408,16 @@ namespace BarcodePrint.WpfView
                 }
             }
 
-            // 4. 용지 갭 적용
+            // 4. 용지 갭, 수동 DPI 및 XY 오프셋 적용
             if (int.TryParse(TxtGapHeight.Text, out int gapVal))
             {
                 _vm.GapHeight = gapVal;
             }
+            if (CboPrinterDpi.SelectedIndex == 1) _vm.PrinterDpi = 203;
+            else if (CboPrinterDpi.SelectedIndex == 2) _vm.PrinterDpi = 300;
+            else _vm.PrinterDpi = 0;
+
+            ApplyOffsetInputsToViewModel();
 
             // 5. 인쇄 분기 (엑셀 연동 vs 일반 라벨 단건)
             if (_vm.IsExcelFileLoaded && _vm.Records != null && _vm.Records.Count > 0)

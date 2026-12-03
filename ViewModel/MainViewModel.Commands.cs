@@ -151,6 +151,7 @@ namespace BarcodePrint.ViewModel
         public ICommand PreviewPreviousPageCommand { get; private set; }
         public ICommand PreviewNextPageCommand { get; private set; }
         public ICommand PreviewLastPageCommand { get; private set; }
+        public ICommand JumpToExcelRowCommand { get; private set; }
         public ICommand PreviewLiveInputCommand { get; private set; }
 
         // 구간 인쇄 커맨드
@@ -206,8 +207,8 @@ namespace BarcodePrint.ViewModel
             PrintOnlyCommand = new RelayCommand(_ => ExecutePrintOnly(), _ => IsCurrentPrinterAuthorized);
             RecordOnlyCommand = new RelayCommand(_ => ExecuteRecordOnly());
             PrintExecuteCommand = new RelayCommand(_ => ExecutePrintOnly(), _ => IsCurrentPrinterAuthorized);
-            OpenPrintSetupCommand = new RelayCommand(_ => ExecuteOpenPrintSetupDialog(), _ => IsCurrentPrinterAuthorized);
-            SinglePrintCommand = new RelayCommand(_ => ExecuteOpenPrintSetupDialog(), _ => IsCurrentPrinterAuthorized);
+            OpenPrintSetupCommand = new RelayCommand(_ => ExecuteOpenPrintSetupDialog());
+            SinglePrintCommand = new RelayCommand(_ => ExecuteOpenPrintSetupDialog());
             ExportToExcelCommand = new RelayCommand(_ => ExecuteExportToExcel());
             ImportFromExcelCommand = new RelayCommand(_ => ExecuteImportFromExcel());
             ImportFromExcelForElementCommand = new RelayCommand(_ => ExecuteImportExcelForSelectedElement());
@@ -462,6 +463,7 @@ namespace BarcodePrint.ViewModel
             DecreasePostPrintOffsetCommand = new RelayCommand(_ => PostPrintOffset = Math.Max(-50, PostPrintOffset - 1));
             IncreasePostPrintCutIntervalCommand = new RelayCommand(_ => PostPrintCutInterval = Math.Min(999, PostPrintCutInterval + 1));
             DecreasePostPrintCutIntervalCommand = new RelayCommand(_ => PostPrintCutInterval = Math.Max(1, PostPrintCutInterval - 1));
+            ApplyAdvancedHardwareSettingsCommand = new RelayCommand(_ => ExecuteApplyAdvancedHardwareSettings());
 
             IncreaseTableTitleSpacingCommand = new RelayCommand(_ => TableTitleSpacing = Math.Min(50, TableTitleSpacing + 1));
             DecreaseTableTitleSpacingCommand = new RelayCommand(_ => TableTitleSpacing = Math.Max(0, TableTitleSpacing - 1));
@@ -520,6 +522,13 @@ namespace BarcodePrint.ViewModel
             PreviewPreviousPageCommand = new RelayCommand(_ => NavigatePreviewPrev());
             PreviewNextPageCommand = new RelayCommand(_ => NavigatePreviewNext());
             PreviewLastPageCommand = new RelayCommand(_ => NavigatePreviewLast());
+            JumpToExcelRowCommand = new RelayCommand(_ =>
+            {
+                if (Records != null && Records.Count > 0 && int.TryParse(ExcelJumpRowText?.Trim(), out int targetRow))
+                {
+                    CurrentPreviewIndex = Math.Max(1, Math.Min(Records.Count, targetRow));
+                }
+            });
             PreviewLiveInputCommand = new RelayCommand(_ => NavigatePreviewLiveInput());
 
             ConnectPrinterCommand = new RelayCommand(_ => ExecuteConnectPrinter());
@@ -553,6 +562,37 @@ namespace BarcodePrint.ViewModel
         public ICommand DecreasePostPrintOffsetCommand { get; private set; }
         public ICommand IncreasePostPrintCutIntervalCommand { get; private set; }
         public ICommand DecreasePostPrintCutIntervalCommand { get; private set; }
+        public ICommand ApplyAdvancedHardwareSettingsCommand { get; private set; }
+
+        private void ExecuteApplyAdvancedHardwareSettings()
+        {
+            SaveSettingsSilently(immediate: true);
+            if (string.IsNullOrEmpty(SelectedPrinterName))
+            {
+                _dialogService.ShowMessage("프린터가 선택되지 않아 PC 설정만 저장되었습니다.", "안내", MessageBoxImage.Information);
+                return;
+            }
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"OFFSET {PostPrintOffset} mm\r\n");
+            if (LimitFeedMm > 0)
+            {
+                sb.Append(string.Format(System.Globalization.CultureInfo.InvariantCulture, "LIMITFEED {0:F1} mm\r\n", LimitFeedMm));
+            }
+            if (PaperType == "BLINE")
+            {
+                sb.Append($"SET BLINE {BlineIntension}\r\n");
+            }
+            else if (PaperType != "CONTINUOUS")
+            {
+                sb.Append($"SET GAP {GapIntension}\r\n");
+            }
+            byte[] bytes = System.Text.Encoding.ASCII.GetBytes(sb.ToString());
+            bool ok = _printerService.SendLabelPrintBytes(SelectedPrinterName, bytes, _cachedPrinters, out string err);
+            if (ok)
+                _dialogService.ShowMessage("상세 설정(최대 인쇄길이·센서감도·Offset)이 프린터에 적용되었습니다.", "적용 완료", MessageBoxImage.Information);
+            else
+                _dialogService.ShowMessage($"설정은 저장되었으나 프린터 전송에 실패했습니다.\n({err})", "전송 실패", MessageBoxImage.Warning);
+        }
 
         public ICommand IncreaseTableTitleSpacingCommand { get; private set; }
         public ICommand DecreaseTableTitleSpacingCommand { get; private set; }

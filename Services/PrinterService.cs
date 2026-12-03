@@ -588,6 +588,12 @@ namespace BarcodePrint.Services
 
         public static int ResolvePrinterDpi(string printerName, Dictionary<string, string> hardwareDetails = null)
         {
+            int manualDpi = AppSettings.Default?.PrinterDpi ?? 0;
+            if (manualDpi == 203 || manualDpi == 300)
+            {
+                return manualDpi;
+            }
+
             if (hardwareDetails != null)
             {
                 if ((hardwareDetails.TryGetValue("해상도", out string dpiStr) || hardwareDetails.TryGetValue("DPI", out dpiStr)) &&
@@ -604,31 +610,10 @@ namespace BarcodePrint.Services
                 return cachedDpi;
             }
 
-            if (!string.IsNullOrWhiteSpace(printerName))
-            {
-                try
-                {
-                    string cleanName = printerName.Replace("[블루투스]", "").Replace("[네트워크]", "").Trim();
-                    var ps = new System.Drawing.Printing.PrinterSettings { PrinterName = cleanName };
-                    if (ps.IsValid)
-                    {
-                        int xDpi = ps.DefaultPageSettings.PrinterResolution.X;
-                        if (xDpi >= 150 && xDpi <= 1200)
-                        {
-                            return xDpi;
-                        }
-                        foreach (System.Drawing.Printing.PrinterResolution res in ps.PrinterResolutions)
-                        {
-                            if (res.X >= 150 && res.X <= 1200)
-                            {
-                                return res.X;
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-
+            // 주의: PrinterSettings.DefaultPageSettings.PrinterResolution / PrinterResolutions 호출은
+            // 일부 구형/비표준 프린터 드라이버 DLL 내부에서 AccessViolationException(0xc0000005)을 유발해
+            // 편집화면 진입 시 앱이 무음 강제 종료될 수 있으므로 호출하지 않음.
+            // (실제 300 DPI 프린터는 TSPL 직접 통신 캐시 또는 사용자 설정 DPI로 적용)
             return 203;
         }
 
@@ -888,8 +873,14 @@ namespace BarcodePrint.Services
             details["IS_SUCCESS"] = isSuccess ? "true" : "false";
             details["통신 모드"] = (rawDetails.Count > 0) ? "TSPL 양방향 모드" : "Windows 스풀러 인쇄 모드";
 
-            // 해상도 (TSPL 응답 우선 → 미수신 시 Windows 드라이버 해상도 자동 조회 → 기본 203)
-            if (rawDetails.TryGetValue("DPI", out string dpiVal) &&
+            // 해상도 (수동 설정 우선 → TSPL 응답 → Windows 드라이버 해상도 자동 조회 → 기본 203)
+            int manualDpi = AppSettings.Default?.PrinterDpi ?? 0;
+            if (manualDpi == 203 || manualDpi == 300)
+            {
+                details["해상도"] = $"{manualDpi} (수동)";
+                PRINT_INFO_CLASS.PrinterInfo.printer_DPI = manualDpi;
+            }
+            else if (rawDetails.TryGetValue("DPI", out string dpiVal) &&
                 int.TryParse(Regex.Match(dpiVal ?? "", @"\d+").Value, out int tsplDpi) &&
                 tsplDpi >= 150 && tsplDpi <= 1200)
             {
@@ -982,8 +973,14 @@ namespace BarcodePrint.Services
             // 블랙마크 감도(Bline Intensity)
             if (rawDetails.TryGetValue("BLN_INT", out string blnIntVal)) details["블랙마크 감도"] = blnIntVal;
 
+            // 연속지 감도(Continuous Intensity)
+            if (rawDetails.TryGetValue("CON_INT", out string conIntVal)) details["연속지 감도"] = conIntVal;
+
             // 용지 공급 오프셋(Offset)
             if (rawDetails.TryGetValue("OFF", out string offVal)) details["용지 공급 오프셋"] = offVal;
+
+            // 최대 인쇄 거리(Limit Feed)
+            if (rawDetails.TryGetValue("LIM_F", out string limVal)) details["최대 인쇄 거리"] = limVal;
 
             // 인쇄 기준점(Reference Point)
             if (rawDetails.TryGetValue("REFX", out string refX) && rawDetails.TryGetValue("REFY", out string refY))
@@ -1539,7 +1536,9 @@ namespace BarcodePrint.Services
                 "\"|DEN=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"DENSITY\");" +
                 "\"|GAP_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"GAP INTENSION\");" +
                 "\"|BLN_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"BLINE INTENSION\");" +
+                "\"|CON_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"CONTINUOUS INTENSION\");" +
                 "\"|OFF=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"OFFSET\");" +
+                "\"|LIM_F=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"LIMIT FEED\");" +
                 "\"|REFX=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"REFERENCE X\");" +
                 "\"|REFY=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"REFERENCE Y\");\"|END|\"\r\n";
 
@@ -1716,7 +1715,9 @@ namespace BarcodePrint.Services
                             "\"|BLN=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"BLINE SIZE\");" +
                             "\"|GAP_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"GAP INTENSION\");" +
                             "\"|BLN_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"BLINE INTENSION\");" +
+                            "\"|CON_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"CONTINUOUS INTENSION\");" +
                             "\"|OFF=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"OFFSET\");" +
+                            "\"|LIM_F=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"LIMIT FEED\");" +
                             "\"|REFX=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"REFERENCE X\");" +
                             "\"|REFY=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"REFERENCE Y\");" +
                             "\"|RIB=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"RIBBON\");" +
@@ -1831,7 +1832,9 @@ namespace BarcodePrint.Services
                         "\"|BLN=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"BLINE SIZE\");" +
                         "\"|GAP_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"GAP INTENSION\");" +
                         "\"|BLN_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"BLINE INTENSION\");" +
+                        "\"|CON_INT=\";GETSETTING$(\"CONFIG\",\"SENSOR\",\"CONTINUOUS INTENSION\");" +
                         "\"|OFF=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"OFFSET\");" +
+                        "\"|LIM_F=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"LIMIT FEED\");" +
                         "\"|REFX=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"REFERENCE X\");" +
                         "\"|REFY=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"REFERENCE Y\");" +
                         "\"|RIB=\";GETSETTING$(\"CONFIG\",\"TSPL\",\"RIBBON\");" +
@@ -2063,6 +2066,19 @@ namespace BarcodePrint.Services
                             break;
                         case "OFF":
                             details["OFF"] = (v.Contains("mm") || v.Contains("dot")) ? v : $"{v} mm";
+                            break;
+                        case "LIM_F":
+                            if (v.ToLower().Contains("mm")) details["LIM_F"] = v;
+                            else
+                            {
+                                var lfMatch = Regex.Match(v, @"\d+(\.\d+)?");
+                                if (lfMatch.Success && double.TryParse(lfMatch.Value, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double lfDots))
+                                {
+                                    double mm = Math.Round((lfDots * 25.4 / dpi) * 10.0) / 10.0;
+                                    details["LIM_F"] = $"{mm} mm";
+                                }
+                                else details["LIM_F"] = v;
+                            }
                             break;
                         case "REFX":
                             details["REFX"] = v;

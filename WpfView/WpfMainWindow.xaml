@@ -5,6 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:BarcodePrint.ViewModel"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
         Title="{Binding WindowTitle}" 
         Height="1000" Width="1800"
@@ -19,10 +20,6 @@
         KeyDown="Window_KeyDown"
         PreviewKeyDown="Window_PreviewKeyDown"
         PreviewMouseDown="Window_PreviewMouseDown">
-
-    <Window.DataContext>
-        <vm:MainViewModel/>
-    </Window.DataContext>
 
     <Window.InputBindings>
         <KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding ExportTemplateCommand}"/>
@@ -799,86 +796,119 @@
                 <DropShadowEffect BlurRadius="10" Direction="270" ShadowDepth="2" Opacity="0.04"/>
             </Border.Effect>
             <StackPanel>
-                <!-- 1행: 좌측 브랜드 뱃지 + 텍스트 메뉴바 + 우측 용지 사이즈 직접 편집 -->
+                <!-- 1행: 좌측 브랜드 로고(클릭: 대시보드 이동) + 텍스트 메뉴바 + 우측 용지 규격 & 프린터 상태 -->
                 <DockPanel LastChildFill="True" Margin="0,0,0,5">
-                    <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="6" Margin="2,0,8,0" VerticalAlignment="Center" ToolTip="LabelMaster Studio">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#3B82F6" Offset="0"/>
-                                <GradientStop Color="#1D4ED8" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock Text="LM" FontSize="10.5" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Button DockPanel.Dock="Left" Click="OnGoHomeClick" Cursor="Hand" Margin="2,0,8,0" VerticalAlignment="Center" ToolTip="대시보드(홈)로 이동">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="bdr" Width="26" Height="26" CornerRadius="7">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#3B82F6" Offset="0"/>
+                                            <GradientStop Color="#1D4ED8" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <TextBlock Text="LM" FontSize="10.5" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="bdr" Property="Opacity" Value="0.88"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
 
-                    <Button DockPanel.Dock="Right" Content="🖨️ 라벨 인쇄" Command="{Binding SinglePrintCommand}" IsEnabled="{Binding IsCurrentPrinterAuthorized}" Style="{StaticResource ModernButtonStyle}" Background="{StaticResource PrimaryAccentBrush}" Foreground="White" Height="28" Padding="14,0" Margin="8,0,0,0" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" ToolTip="현재 보이는 라벨을 인쇄합니다. (Ctrl+P)"/>
+                    <!-- 우측: 프린터 연결 상태 필 배지 + 터치 등록(활성화 PC 전용) + 인쇄 매수 + 라벨 인쇄 -->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                        <Button Command="{Binding OpenPrinterSettingsCommand}" Cursor="Hand" ToolTip="프린터 연결 상태 확인 및 설정창 열기">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bdr" Background="#F0FDF4" BorderBrush="#BBF7D0" BorderThickness="1" CornerRadius="14" Height="28" Padding="11,0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding PrinterStatusBadge}" Foreground="{Binding PrinterStatusColor}" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding ConnectionInfo}" Foreground="#64748B" FontSize="10.5" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bdr" Property="BorderBrush" Value="#4ADE80"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
 
-                    <Border DockPanel.Dock="Right" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="6,2" VerticalAlignment="Center" Margin="8,0,0,0" ToolTip="라벨 용지 크기 (mm) 직접 수정">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="🏷️" FontSize="11.5" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                            <Button Content="-" Command="{Binding DecreasePaperWidthCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="22" FontSize="12" FontWeight="Bold" Padding="0"/>
-                            <TextBox Text="{Binding PaperWidthStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="40" Height="22" Margin="2,0" FontSize="12" FontWeight="Bold" Foreground="#1E40AF" Background="White" BorderBrush="#BFDBFE" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                            <Button Content="+" Command="{Binding IncreasePaperWidthCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="22" FontSize="12" FontWeight="Bold" Padding="0"/>
-                            <TextBlock Text="×" FontSize="12" FontWeight="Bold" Foreground="#60A5FA" Margin="4,0" VerticalAlignment="Center"/>
-                            <Button Content="-" Command="{Binding DecreasePaperHeightCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="22" FontSize="12" FontWeight="Bold" Padding="0"/>
-                            <TextBox Text="{Binding PaperHeightStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="40" Height="22" Margin="2,0" FontSize="12" FontWeight="Bold" Foreground="#1E40AF" Background="White" BorderBrush="#BFDBFE" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                            <Button Content="+" Command="{Binding IncreasePaperHeightCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="22" FontSize="12" FontWeight="Bold" Padding="0"/>
-                            <TextBlock Text="mm" FontSize="11.5" FontWeight="SemiBold" Foreground="#3B82F6" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
+                        <Button x:Name="BtnRegisterTouchPad" Content="⚡ 터치 등록" Click="OnRegisterToTouchPadClick" Style="{StaticResource ModernButtonStyle}" Background="#059669" Foreground="White" Height="28" Padding="10,0" Margin="6,0,0,0" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center" Visibility="Collapsed" ToolTip="현재 디자인한 라벨을 원클릭 터치 패드 메뉴 버튼으로 바로 등록합니다."/>
+
+                        <!-- 단건 인쇄 매수 스텝퍼 -->
+                        <Border Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="7" Height="28" Padding="7,0" Margin="6,0,0,0" VerticalAlignment="Center" Visibility="{Binding IsExcelFileNotLoaded, Converter={StaticResource BooleanToVisibilityConverter}}" ToolTip="단건 인쇄 매수 설정">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="매수" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <Button Content="-" Command="{Binding DecreaseSinglePrintCopiesCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="21" FontSize="12" FontWeight="Bold" Padding="0"/>
+                                <TextBox Text="{Binding SinglePrintCopies, UpdateSourceTrigger=PropertyChanged}" Width="34" Height="21" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="12" FontWeight="Bold" Foreground="#0F172A" Background="White" BorderBrush="#CBD5E1" Margin="2,0"/>
+                                <Button Content="+" Command="{Binding IncreaseSinglePrintCopiesCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="21" FontSize="12" FontWeight="Bold" Padding="0" Margin="0,0,4,0"/>
+                                <TextBlock Text="매" FontSize="11" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 라벨 인쇄 버튼 -->
+                        <Button Content="🖨️ 라벨 인쇄" Command="{Binding SinglePrintCommand}" Style="{StaticResource ModernButtonStyle}" Background="{StaticResource PrimaryAccentBrush}" Foreground="White" Height="28" Padding="14,0" Margin="6,0,0,0" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" ToolTip="라벨 인쇄 설정 창을 열어 프린터를 선택하고 인쇄합니다. (Ctrl+P)"/>
+                    </StackPanel>
 
                     <Menu Background="Transparent" BorderThickness="0" Padding="0" VerticalAlignment="Center" FontSize="12.5" Foreground="#334155">
-                    <MenuItem Header="파일" Padding="8,3">
-                        <MenuItem Header="새 문서 탭" Command="{Binding NewTabCommand}"/>
-                        <MenuItem Header="템플릿 열기..." Command="{Binding ImportTemplateCommand}"/>
+                    <MenuItem Header="{Binding [MenuFile], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuFileNewTab], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding NewTabCommand}"/>
+                        <MenuItem Header="{Binding [MenuFileOpenTemplate], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ImportTemplateCommand}"/>
                         <Separator/>
-                        <MenuItem Header="저장" InputGestureText="Ctrl+S" Command="{Binding ExportTemplateCommand}"/>
-                        <MenuItem Header="다른 이름으로 저장..." InputGestureText="Ctrl+Shift+S" Command="{Binding SaveAsTemplateCommand}"/>
+                        <MenuItem Header="{Binding [MenuFileSave], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+S" Command="{Binding ExportTemplateCommand}"/>
+                        <MenuItem Header="{Binding [MenuFileSaveAs], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+Shift+S" Command="{Binding SaveAsTemplateCommand}"/>
+                        <MenuItem x:Name="MenuRegisterTouchPad" Header="⚡ 터치 원클릭 패드에 메뉴로 등록" Click="OnRegisterToTouchPadClick"/>
                         <Separator/>
-                        <MenuItem Header="대시보드로 돌아가기" Click="OnGoHomeClick"/>
+                        <MenuItem Header="{Binding [MenuFileBackHome], Source={x:Static svc:LocalizationService.Instance}}" Click="OnGoHomeClick"/>
                     </MenuItem>
-                    <MenuItem Header="수정" Padding="8,3">
-                        <MenuItem Header="실행 취소" InputGestureText="Ctrl+Z" Command="{Binding UndoCommand}"/>
-                        <MenuItem Header="다시 실행" InputGestureText="Ctrl+Y" Command="{Binding RedoCommand}"/>
+                    <MenuItem Header="{Binding [MenuEdit], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuEditUndo], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+Z" Command="{Binding UndoCommand}"/>
+                        <MenuItem Header="{Binding [MenuEditRedo], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+Y" Command="{Binding RedoCommand}"/>
                         <Separator/>
-                        <MenuItem Header="선택 요소 복제" InputGestureText="Ctrl+D" Command="{Binding CopySelectedCommand}"/>
-                        <MenuItem Header="선택 요소 삭제" InputGestureText="Del" Command="{Binding DeleteSelectedElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuEditDuplicate], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+D" Command="{Binding CopySelectedCommand}"/>
+                        <MenuItem Header="{Binding [MenuEditDelete], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Del" Command="{Binding DeleteSelectedElementCommand}"/>
                     </MenuItem>
-                    <MenuItem Header="보기" Padding="8,3">
-                        <MenuItem Header="격자 눈금 표시" IsCheckable="True" IsChecked="{Binding ShowCanvasGrid}"/>
-                        <MenuItem Header="격자 자동 맞춤 (스냅)" IsCheckable="True" IsChecked="{Binding SnapToGrid}"/>
+                    <MenuItem Header="{Binding [MenuView], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuViewShowGrid], Source={x:Static svc:LocalizationService.Instance}}" IsCheckable="True" IsChecked="{Binding ShowCanvasGrid}"/>
+                        <MenuItem Header="{Binding [MenuViewSnapGrid], Source={x:Static svc:LocalizationService.Instance}}" IsCheckable="True" IsChecked="{Binding SnapToGrid}"/>
                         <Separator/>
-                        <MenuItem Header="확대" Command="{Binding ZoomInCommand}"/>
-                        <MenuItem Header="축소" Command="{Binding ZoomOutCommand}"/>
-                        <MenuItem Header="100% 원본 배율" Command="{Binding ResetZoomCommand}"/>
-                        <MenuItem Header="편집 영역 중앙 맞춤" Click="OnCenterCanvasViewClick"/>
+                        <MenuItem Header="{Binding [MenuViewZoomIn], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ZoomInCommand}"/>
+                        <MenuItem Header="{Binding [MenuViewZoomOut], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ZoomOutCommand}"/>
+                        <MenuItem Header="{Binding [MenuViewZoomReset], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ResetZoomCommand}"/>
+                        <MenuItem Header="{Binding [MenuViewCenter], Source={x:Static svc:LocalizationService.Instance}}" Click="OnCenterCanvasViewClick"/>
                     </MenuItem>
-                    <MenuItem Header="삽입" Padding="8,3">
-                        <MenuItem Header="텍스트" Command="{Binding AddTextElementCommand}"/>
-                        <MenuItem Header="1D 바코드" Command="{Binding AddBarcodeElementCommand}"/>
-                        <MenuItem Header="2D QR코드" Command="{Binding AddQrElementCommand}"/>
-                        <MenuItem Header="표 (Table)" Command="{Binding AddTableElementCommand}"/>
-                        <MenuItem Header="이미지" Command="{Binding AddImageElementCommand}"/>
-                        <MenuItem Header="PDF" Command="{Binding ImportPdfCommand}"/>
-                        <MenuItem Header="일시 (날짜/시간)" Command="{Binding AddDateTimeElementCommand}"/>
-                        <MenuItem Header="연속 순번 (일련번호)" Command="{Binding AddSerialElementCommand}"/>
+                    <MenuItem Header="{Binding [MenuInsert], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuInsertText], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddTextElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertBarcode], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddBarcodeElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertQr], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddQrElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertTable], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddTableElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertImage], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddImageElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertPdf], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ImportPdfCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertDateTime], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddDateTimeElementCommand}"/>
+                        <MenuItem Header="{Binding [MenuInsertSerial], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding AddSerialElementCommand}"/>
                     </MenuItem>
-                    <MenuItem Header="서식" Padding="8,3">
-                        <MenuItem Header="위치 초기화" Command="{Binding ResetLayoutCommand}"/>
-                        <MenuItem Header="90° 회전" Command="{Binding Rotate90Command}"/>
+                    <MenuItem Header="{Binding [MenuFormat], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuFormatReset], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ResetLayoutCommand}"/>
+                        <MenuItem Header="{Binding [MenuFormatRotate90], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding Rotate90Command}"/>
                         <Separator/>
-                        <MenuItem Header="맨 앞으로 가져오기" InputGestureText="Ctrl+Shift+]" Command="{Binding BringToFrontCommand}"/>
-                        <MenuItem Header="한 단계 앞으로" InputGestureText="Ctrl+]" Command="{Binding BringForwardCommand}"/>
-                        <MenuItem Header="한 단계 뒤로" InputGestureText="Ctrl+[" Command="{Binding SendBackwardCommand}"/>
-                        <MenuItem Header="맨 뒤로 보내기" InputGestureText="Ctrl+Shift+[" Command="{Binding SendToBackCommand}"/>
+                        <MenuItem Header="{Binding [MenuFormatFront], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+Shift+]" Command="{Binding BringToFrontCommand}"/>
+                        <MenuItem Header="{Binding [MenuFormatForward], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+]" Command="{Binding BringForwardCommand}"/>
+                        <MenuItem Header="{Binding [MenuFormatBackward], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+[" Command="{Binding SendBackwardCommand}"/>
+                        <MenuItem Header="{Binding [MenuFormatBack], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+Shift+[" Command="{Binding SendToBackCommand}"/>
                     </MenuItem>
-                    <MenuItem Header="데이터" Padding="8,3">
-                        <MenuItem Header="엑셀 파일 불러오기..." Command="{Binding ImportFromExcelCommand}"/>
-                        <MenuItem Header="엑셀 연동 해제" Command="{Binding UnlinkExcelCommand}"/>
+                    <MenuItem Header="{Binding [MenuData], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuDataImportExcel], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ImportFromExcelCommand}"/>
+                        <MenuItem Header="{Binding [MenuDataUnlinkExcel], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding UnlinkExcelCommand}"/>
                     </MenuItem>
-                    <MenuItem Header="도구" Padding="8,3">
-                        <MenuItem Header="프린터 설정..." Command="{Binding OpenPrinterSettingsCommand}"/>
-                        <MenuItem Header="라벨 인쇄..." InputGestureText="Ctrl+P" Command="{Binding PrintCommand}"/>
+                    <MenuItem Header="{Binding [MenuTools], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
+                        <MenuItem Header="{Binding [MenuToolsPrinter], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding OpenPrinterSettingsCommand}"/>
+                        <MenuItem Header="{Binding [MenuToolsPrint], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+P" Command="{Binding PrintCommand}"/>
                     </MenuItem>
                 </Menu>
                 </DockPanel>
@@ -1196,8 +1226,8 @@
                 <ColumnDefinition Width="*" MinWidth="180"/>
                 <!-- 2. 스플리터 -->
                 <ColumnDefinition Width="6"/>
-                <!-- 3. 우측 모던 속성 인스펙터 & 작업 패널 (1800x1000 기준 400px) -->
-                <ColumnDefinition Width="400" MinWidth="300"/>
+                <!-- 3. 우측 모던 속성 인스펙터 & 작업 패널 (최소화 컴팩트 폭) -->
+                <ColumnDefinition Width="260" MinWidth="215" MaxWidth="420"/>
             </Grid.ColumnDefinitions>
 
             <!-- ========================================================== -->
@@ -1498,11 +1528,187 @@
 
                     <!-- (서식/정렬 도구모음은 상단 구글 스프레드시트 스타일 알약형 툴바로 통합됨) -->
 
-                    <!-- 1. 다중 문서 탭 바 -->
+                    <!-- 1. 다중 문서 탭 바 + 미리캔버스 스타일 라벨 규격 직접 입력/팝오버 -->
                     <Border Grid.Row="1" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="4,3" Margin="0,0,0,8">
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Command="{Binding NewTabCommand}" ToolTip="새 문서 탭 추가" Width="26" Height="24" Margin="4,0,0,0"
                                     Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand" FontWeight="Bold" FontSize="14" Foreground="#2563EB" Content="+"/>
+
+                            <!-- 미리캔버스 스타일: 탭바 인라인 규격 직접 입력 + 드롭다운 프리셋 팝오버 -->
+                            <Border x:Name="PaperSizeChipBorder" DockPanel.Dock="Right" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Height="24" Padding="6,0,2,0" Margin="6,0,0,0" VerticalAlignment="Center" ToolTip="가로×세로(mm)를 직접 입력하거나 ▾ 버튼을 눌러 인기 규격을 선택하세요">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBox Text="{Binding PaperWidthStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="34" Height="20" FontSize="11.5" FontWeight="Bold" Foreground="#1E293B" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Padding="0" KeyDown="OnTabPaperSizeKeyDown"/>
+                                    <TextBlock Text="×" FontSize="11.5" FontWeight="Bold" Foreground="#94A3B8" VerticalAlignment="Center" Margin="1,0"/>
+                                    <TextBox Text="{Binding PaperHeightStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="34" Height="20" FontSize="11.5" FontWeight="Bold" Foreground="#1E293B" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Padding="0" KeyDown="OnTabPaperSizeKeyDown"/>
+                                    <TextBlock Text="mm" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center" Margin="2,0,3,0"/>
+                                    <ToggleButton x:Name="BtnPaperSizePopover" Width="20" Height="20" Cursor="Hand" ToolTip="라벨 규격 프리셋 목록 열기">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border x:Name="bdr" Background="Transparent" CornerRadius="4">
+                                                    <TextBlock Text="▾" FontSize="11" Foreground="#475569" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="bdr" Property="Background" Value="#EFF6FF"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="bdr" Property="Background" Value="#DBEAFE"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+
+                                    <Popup x:Name="PopupPaperSize"
+                                           IsOpen="{Binding IsChecked, ElementName=BtnPaperSizePopover, Mode=TwoWay}"
+                                           PlacementTarget="{Binding ElementName=PaperSizeChipBorder}"
+                                           Placement="Bottom"
+                                           HorizontalOffset="-165"
+                                           VerticalOffset="6"
+                                           StaysOpen="False"
+                                           AllowsTransparency="True"
+                                           PopupAnimation="Fade">
+                                        <Border Width="310" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="12" Padding="12" Margin="6">
+                                            <Border.Effect>
+                                                <DropShadowEffect BlurRadius="18" ShadowDepth="4" Opacity="0.16" Color="#0F172A"/>
+                                            </Border.Effect>
+                                            <StackPanel>
+                                                <!-- 검색창 -->
+                                                <Border Background="#F8FAFC" BorderBrush="#38BDF8" BorderThickness="1.2" CornerRadius="8" Height="32" Padding="8,0" Margin="0,0,0,8">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Left" Text="🔍" FontSize="12" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#64748B"/>
+                                                        <Grid>
+                                                            <TextBox x:Name="TxtPaperPresetSearch" Background="Transparent" BorderThickness="0" FontSize="12" Foreground="#0F172A" VerticalContentAlignment="Center" TextChanged="OnPaperPresetSearchChanged"/>
+                                                            <TextBlock x:Name="TxtPaperPresetSearchHint" Text="규격 또는 용도 검색 (예: 50, 택배, 쿠팡)" FontSize="11.5" Foreground="#94A3B8" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                                        </Grid>
+                                                    </DockPanel>
+                                                </Border>
+
+                                                <!-- 직접 입력 스텝퍼 + 90도 회전 -->
+                                                <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="8,6" Margin="0,0,0,8">
+                                                    <DockPanel>
+                                                        <Button DockPanel.Dock="Right" Command="{Binding Rotate90Command}" Style="{StaticResource MiniStepBtnStyle}" Height="24" Padding="7,0" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" ToolTip="가로·세로 90° 회전">
+                                                            <TextBlock Text="⟳ 90°"/>
+                                                        </Button>
+                                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                            <Button Content="-" Command="{Binding DecreasePaperWidthCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24" FontSize="12" FontWeight="Bold" Padding="0"/>
+                                                            <TextBox Text="{Binding PaperWidthStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="40" Height="24" Margin="2,0" FontSize="12" FontWeight="Bold" Foreground="#0F172A" Background="White" BorderBrush="#CBD5E1" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                                            <Button Content="+" Command="{Binding IncreasePaperWidthCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24" FontSize="12" FontWeight="Bold" Padding="0"/>
+                                                            <TextBlock Text="×" FontSize="12" FontWeight="Bold" Foreground="#94A3B8" Margin="4,0" VerticalAlignment="Center"/>
+                                                            <Button Content="-" Command="{Binding DecreasePaperHeightCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24" FontSize="12" FontWeight="Bold" Padding="0"/>
+                                                            <TextBox Text="{Binding PaperHeightStr, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" Width="40" Height="24" Margin="2,0" FontSize="12" FontWeight="Bold" Foreground="#0F172A" Background="White" BorderBrush="#CBD5E1" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                                            <Button Content="+" Command="{Binding IncreasePaperHeightCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24" FontSize="12" FontWeight="Bold" Padding="0"/>
+                                                            <TextBlock Text="mm" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                    </DockPanel>
+                                                </Border>
+
+                                                <!-- 카테고리 탭 (미리캔버스 스타일) -->
+                                                <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Margin="0,0,0,6">
+                                                    <UniformGrid Rows="1" Columns="4">
+                                                        <RadioButton x:Name="RbPresetAll" Content="전체" Tag="ALL" IsChecked="True" Checked="OnPaperPresetCategoryChanged" GroupName="PaperPresetCat" Cursor="Hand">
+                                                            <RadioButton.Template>
+                                                                <ControlTemplate TargetType="RadioButton">
+                                                                    <Border x:Name="bdr" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="0,5">
+                                                                        <TextBlock x:Name="txt" Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsChecked" Value="True">
+                                                                            <Setter TargetName="bdr" Property="BorderBrush" Value="#2563EB"/>
+                                                                            <Setter TargetName="txt" Property="Foreground" Value="#0F172A"/>
+                                                                            <Setter TargetName="txt" Property="FontWeight" Value="Bold"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </RadioButton.Template>
+                                                        </RadioButton>
+                                                        <RadioButton x:Name="RbPresetBarcode" Content="바코드" Tag="BARCODE" Checked="OnPaperPresetCategoryChanged" GroupName="PaperPresetCat" Cursor="Hand">
+                                                            <RadioButton.Template>
+                                                                <ControlTemplate TargetType="RadioButton">
+                                                                    <Border x:Name="bdr" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="0,5">
+                                                                        <TextBlock x:Name="txt" Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsChecked" Value="True">
+                                                                            <Setter TargetName="bdr" Property="BorderBrush" Value="#2563EB"/>
+                                                                            <Setter TargetName="txt" Property="Foreground" Value="#0F172A"/>
+                                                                            <Setter TargetName="txt" Property="FontWeight" Value="Bold"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </RadioButton.Template>
+                                                        </RadioButton>
+                                                        <RadioButton x:Name="RbPresetShipping" Content="택배/물류" Tag="SHIPPING" Checked="OnPaperPresetCategoryChanged" GroupName="PaperPresetCat" Cursor="Hand">
+                                                            <RadioButton.Template>
+                                                                <ControlTemplate TargetType="RadioButton">
+                                                                    <Border x:Name="bdr" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="0,5">
+                                                                        <TextBlock x:Name="txt" Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsChecked" Value="True">
+                                                                            <Setter TargetName="bdr" Property="BorderBrush" Value="#2563EB"/>
+                                                                            <Setter TargetName="txt" Property="Foreground" Value="#0F172A"/>
+                                                                            <Setter TargetName="txt" Property="FontWeight" Value="Bold"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </RadioButton.Template>
+                                                        </RadioButton>
+                                                        <RadioButton x:Name="RbPresetFood" Content="식품/유통" Tag="FOOD" Checked="OnPaperPresetCategoryChanged" GroupName="PaperPresetCat" Cursor="Hand">
+                                                            <RadioButton.Template>
+                                                                <ControlTemplate TargetType="RadioButton">
+                                                                    <Border x:Name="bdr" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="0,5">
+                                                                        <TextBlock x:Name="txt" Text="{TemplateBinding Content}" FontSize="11.5" FontWeight="SemiBold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                                                    </Border>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsChecked" Value="True">
+                                                                            <Setter TargetName="bdr" Property="BorderBrush" Value="#2563EB"/>
+                                                                            <Setter TargetName="txt" Property="Foreground" Value="#0F172A"/>
+                                                                            <Setter TargetName="txt" Property="FontWeight" Value="Bold"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </RadioButton.Template>
+                                                        </RadioButton>
+                                                    </UniformGrid>
+                                                </Border>
+
+                                                <!-- 인기 라벨 규격 목록 -->
+                                                <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+                                                    <ItemsControl x:Name="PaperPresetList">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Button Click="OnPaperPresetItemClick" Tag="{Binding}" Cursor="Hand" HorizontalContentAlignment="Stretch" Margin="0,1">
+                                                                    <Button.Template>
+                                                                        <ControlTemplate TargetType="Button">
+                                                                            <Border x:Name="bdr" Background="Transparent" CornerRadius="7" Padding="8,7">
+                                                                                <DockPanel>
+                                                                                    <Border DockPanel.Dock="Right" Background="#EFF6FF" CornerRadius="5" Padding="6,2" VerticalAlignment="Center">
+                                                                                        <TextBlock Text="{Binding SizeBadge}" FontSize="10.5" FontWeight="Bold" Foreground="#1D4ED8"/>
+                                                                                    </Border>
+                                                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                                                        <TextBlock Text="{Binding Icon}" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                                                        <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                                                    </StackPanel>
+                                                                                </DockPanel>
+                                                                            </Border>
+                                                                            <ControlTemplate.Triggers>
+                                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                                    <Setter TargetName="bdr" Property="Background" Value="#F1F5F9"/>
+                                                                                </Trigger>
+                                                                            </ControlTemplate.Triggers>
+                                                                        </ControlTemplate>
+                                                                    </Button.Template>
+                                                                </Button>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </ScrollViewer>
+                                            </StackPanel>
+                                        </Border>
+                                    </Popup>
+                                </StackPanel>
+                            </Border>
                             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <ItemsControl ItemsSource="{Binding OpenTabs}">
@@ -1647,14 +1853,18 @@
                         </Border>
                     </Grid>
 
-                    <!-- 3. Bottom Excel Navigator (하단 페이지 미리보기 제거 -> 하단 상태바 작은 탭으로 이동) -->
+                    <!-- 3. Bottom Excel Navigator (이전/다음 + 처음/끝 + 행 바로 이동) -->
                     <Border Grid.Row="3" Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="6" Padding="8,4" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding IsExcelFileLoaded, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,6,0,0">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Button Content="◀ 이전" Command="{Binding PreviewPreviousPageCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="56" Height="26" FontSize="11.5" FontWeight="Bold" ToolTip="이전 라벨 (이전 행)"/>
-                            <Border Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="12,2" Margin="8,0">
+                            <Button Content="◀◀" Command="{Binding PreviewFirstPageCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="34" Height="26" FontSize="11" FontWeight="Bold" Margin="0,0,4,0" ToolTip="첫 번째 행"/>
+                            <Button Content="{Binding [ExcelPrevRow], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding PreviewPreviousPageCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="54" Height="26" FontSize="11.5" FontWeight="Bold" ToolTip="이전 라벨 (이전 행)"/>
+                            <Border Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="10,2" Margin="6,0">
                                 <TextBlock Text="{Binding PreviewPageText}" FontSize="13" FontWeight="Bold" Foreground="#1E40AF" VerticalAlignment="Center"/>
                             </Border>
-                            <Button Content="다음 ▶" Command="{Binding PreviewNextPageCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="56" Height="26" FontSize="11.5" FontWeight="Bold" ToolTip="다음 라벨 (다음 행)"/>
+                            <Button Content="{Binding [ExcelNextRow], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding PreviewNextPageCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="54" Height="26" FontSize="11.5" FontWeight="Bold" ToolTip="다음 라벨 (다음 행)"/>
+                            <Button Content="▶▶" Command="{Binding PreviewLastPageCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="34" Height="26" FontSize="11" FontWeight="Bold" Margin="4,0,8,0" ToolTip="마지막 행"/>
+                            <TextBox Text="{Binding ExcelJumpRowText, UpdateSourceTrigger=PropertyChanged}" Width="44" Height="24" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" ToolTip="이동할 행 번호 입력"/>
+                            <Button Content="{Binding [ExcelJumpBtn], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding JumpToExcelRowCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="38" Height="24" FontSize="11" FontWeight="Bold" Margin="3,0,0,0" ToolTip="지정한 행으로 이동"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -1679,7 +1889,7 @@
                     </Grid.RowDefinitions>
 
                     <!-- 0. 인스펙터 상단 헤더 (은은한 블루 틴트 헤더) -->
-                    <Border Grid.Row="0" BorderBrush="#DBEAFE" BorderThickness="0,0,0,1" Padding="14,10" CornerRadius="10,10,0,0">
+                    <Border Grid.Row="0" BorderBrush="#DBEAFE" BorderThickness="0,0,0,1" Padding="10,8" CornerRadius="10,10,0,0">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                 <GradientStop Color="#F8FAFC" Offset="0"/>
@@ -1688,9 +1898,9 @@
                         </Border.Background>
                         <DockPanel>
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding SelectedElementTypeText}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding SelectedElementTypeText}" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Button Content="✕ 선택 해제" Command="{Binding DeselectElementCommand}" Visibility="{Binding HasSelectedElement, Converter={StaticResource BooleanToVisibilityConverter}}" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#F1F5F9" Foreground="#64748B" FontSize="11" FontWeight="Bold" BorderBrush="#CBD5E1" BorderThickness="1" Padding="8,3" Cursor="Hand" ToolTip="선택 해제"/>
+                            <Button Content="✕ 해제" Command="{Binding DeselectElementCommand}" Visibility="{Binding HasSelectedElement, Converter={StaticResource BooleanToVisibilityConverter}}" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#F1F5F9" Foreground="#64748B" FontSize="10.5" FontWeight="Bold" BorderBrush="#CBD5E1" BorderThickness="1" Padding="6,2" Cursor="Hand" ToolTip="선택 해제"/>
                         </DockPanel>
                     </Border>
 
@@ -1698,34 +1908,34 @@
                     <Grid Grid.Row="1">
                         <!-- 1-A. 모던 속성 인스펙터 (요소 선택 시 활성화) -->
                         <ScrollViewer Visibility="{Binding HasSelectedElement, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalScrollBarVisibility="Auto">
-                            <StackPanel Margin="10,8">
+                            <StackPanel Margin="7,6">
                                 <!-- 1. 내용 (Content) - 텍스트, 바코드, QR코드, 일시 요소일 때만 표시 -->
-                                <Border Visibility="{Binding IsSelectedElementContentEditable, Converter={StaticResource BooleanToVisibilityConverter}}" Background="#EFF6FF" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="8" Padding="10,8" Margin="0,0,0,8">
+                                <Border Visibility="{Binding IsSelectedElementContentEditable, Converter={StaticResource BooleanToVisibilityConverter}}" Background="#EFF6FF" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="8" Padding="8,7" Margin="0,0,0,7">
                                     <StackPanel>
-                                        <DockPanel Margin="0,0,0,6">
+                                        <DockPanel Margin="0,0,0,5">
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                <TextBlock Text="✏️ 내용 및 데이터 소스" FontWeight="Bold" FontSize="12.5" Foreground="#1D4ED8"/>
+                                                <TextBlock Text="✏️ 내용 · 데이터" FontWeight="Bold" FontSize="12" Foreground="#1D4ED8"/>
                                                 <!-- 직접 수정 가능 상태 -->
-                                                <Border Background="#DBEAFE" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" Visibility="{Binding IsSelectedElementExcelNotLinked, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                    <TextBlock Text="직접 수정" FontSize="10" FontWeight="Bold" Foreground="#1E40AF"/>
+                                                <Border Background="#DBEAFE" CornerRadius="4" Padding="4,1" Margin="5,0,0,0" Visibility="{Binding IsSelectedElementExcelNotLinked, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="직접" FontSize="9.5" FontWeight="Bold" Foreground="#1E40AF"/>
                                                 </Border>
                                                 <!-- 엑셀 컬럼 연동 상태 (직접 수정 제한) -->
-                                                <Border Background="#DCFCE7" CornerRadius="4" Padding="5,1" Margin="6,0,0,0" Visibility="{Binding IsSelectedElementExcelLinked, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                    <TextBlock Text="🔒 엑셀 연동" FontSize="10" FontWeight="Bold" Foreground="#166534"/>
+                                                <Border Background="#DCFCE7" CornerRadius="4" Padding="4,1" Margin="5,0,0,0" Visibility="{Binding IsSelectedElementExcelLinked, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock Text="🔒 엑셀" FontSize="9.5" FontWeight="Bold" Foreground="#166534"/>
                                                 </Border>
                                             </StackPanel>
                                         </DockPanel>
 
                                         <!-- 엑셀 데이터 컬럼 매핑 드롭다운 & 엑셀 파일 열기 버튼 -->
-                                        <DockPanel Margin="0,0,0,8">
-                                            <TextBlock Text="데이터 소스" Width="68" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E40AF" VerticalAlignment="Center"/>
-                                            <Button DockPanel.Dock="Right" Content="📁 엑셀 열기" Command="{Binding ImportFromExcelForElementCommand}" Style="{StaticResource ModernButtonStyle}" Background="#059669" Foreground="White" Height="28" Padding="8,0" FontSize="11" FontWeight="Bold" Margin="6,0,0,0" ToolTip="엑셀 파일(*.xlsx)을 불러와 선택된 요소에 컬럼을 매핑합니다."/>
-                                            <Button DockPanel.Dock="Right" Content="✕ 연동 해제" Command="{Binding UnlinkSelectedElementExcelCommand}" Visibility="{Binding IsSelectedElementExcelLinked, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource ModernButtonStyle}" Background="#EF4444" Foreground="White" Height="28" Padding="8,0" FontSize="11" FontWeight="Bold" Margin="6,0,0,0" ToolTip="현재 요소의 엑셀 연동을 즉시 해제하고 직접 입력 모드로 전환합니다."/>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <TextBlock Text="소스" Width="28" FontSize="11" FontWeight="SemiBold" Foreground="#1E40AF" VerticalAlignment="Center"/>
+                                            <Button DockPanel.Dock="Right" Content="📁 엑셀" Command="{Binding ImportFromExcelForElementCommand}" Style="{StaticResource ModernButtonStyle}" Background="#059669" Foreground="White" Height="26" Padding="6,0" FontSize="10.5" FontWeight="Bold" Margin="4,0,0,0" ToolTip="엑셀 파일(*.xlsx)을 불러와 선택된 요소에 컬럼을 매핑합니다."/>
+                                            <Button DockPanel.Dock="Right" Content="✕ 해제" Command="{Binding UnlinkSelectedElementExcelCommand}" Visibility="{Binding IsSelectedElementExcelLinked, Converter={StaticResource BooleanToVisibilityConverter}}" Style="{StaticResource ModernButtonStyle}" Background="#EF4444" Foreground="White" Height="26" Padding="6,0" FontSize="10.5" FontWeight="Bold" Margin="4,0,0,0" ToolTip="현재 요소의 엑셀 연동을 즉시 해제하고 직접 입력 모드로 전환합니다."/>
                                             <ComboBox ItemsSource="{Binding AvailableExcelColumnOptions}"
                                                       SelectedValue="{Binding SelectedElementExcelColumn}"
                                                       SelectedValuePath="Code"
                                                       DisplayMemberPath="Name"
-                                                      Height="28" FontSize="11.5" VerticalContentAlignment="Center"
+                                                      Height="26" FontSize="11" VerticalContentAlignment="Center"
                                                       ToolTip="엑셀 파일의 열과 매칭하거나 직접 고정 텍스트를 입력할 수 있습니다."/>
                                         </DockPanel>
 
@@ -1902,25 +2112,25 @@
                                             </DockPanel>
 
                                             <!-- 행 1: 자간(글자간격) & 장평 -->
-                                            <Grid Margin="0,0,0,6">
+                                            <Grid Margin="0,0,0,5">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="8"/>
+                                                    <ColumnDefinition Width="5"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
                                                 <!-- 자간(글자간격) Stepper -->
                                                 <DockPanel Grid.Column="0">
-                                                    <TextBlock Text="자간" Width="26" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                                                    <Button Content="-" Command="{Binding StepLetterSpacingCommand}" CommandParameter="-0.05" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="26" Margin="0,0,2,0" ToolTip="자간 0.05 em 감소"/>
-                                                    <Button Content="+" Command="{Binding StepLetterSpacingCommand}" CommandParameter="0.05" DockPanel.Dock="Right" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="26" Margin="2,0,0,0" ToolTip="자간 0.05 em 증가"/>
-                                                    <TextBox Text="{Binding SelectedElementLetterSpacing, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0.00}'}" Height="26" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#CBD5E1" ToolTip="자간 / 글자간격 (em 단위, 기본 0.00)"/>
+                                                    <TextBlock Text="자간" Width="22" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                    <Button Content="-" Command="{Binding StepLetterSpacingCommand}" CommandParameter="-0.05" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="24" Margin="0,0,1,0" ToolTip="자간 0.05 em 감소"/>
+                                                    <Button Content="+" Command="{Binding StepLetterSpacingCommand}" CommandParameter="0.05" DockPanel.Dock="Right" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="24" Margin="1,0,0,0" ToolTip="자간 0.05 em 증가"/>
+                                                    <TextBox Text="{Binding SelectedElementLetterSpacing, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0.00}'}" Height="24" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#CBD5E1" ToolTip="자간 / 글자간격 (em 단위, 기본 0.00)"/>
                                                 </DockPanel>
                                                 <!-- 장평 Stepper -->
                                                 <DockPanel Grid.Column="2">
-                                                    <TextBlock Text="장평" Width="26" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                                                    <Button Content="-" Command="{Binding StepFontScaleXCommand}" CommandParameter="-5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="26" Margin="0,0,2,0" ToolTip="장평 5% 감소"/>
-                                                    <Button Content="+" Command="{Binding StepFontScaleXCommand}" CommandParameter="5" DockPanel.Dock="Right" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="26" Margin="2,0,0,0" ToolTip="장평 5% 증가"/>
-                                                    <TextBox Text="{Binding SelectedElementFontScaleX, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0}'}" Height="26" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#CBD5E1" ToolTip="장평 (글자 가로 비율 %, 기본 100%)"/>
+                                                    <TextBlock Text="장평" Width="22" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                    <Button Content="-" Command="{Binding StepFontScaleXCommand}" CommandParameter="-5" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="24" Margin="0,0,1,0" ToolTip="장평 5% 감소"/>
+                                                    <Button Content="+" Command="{Binding StepFontScaleXCommand}" CommandParameter="5" DockPanel.Dock="Right" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="24" Margin="1,0,0,0" ToolTip="장평 5% 증가"/>
+                                                    <TextBox Text="{Binding SelectedElementFontScaleX, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0}'}" Height="24" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#CBD5E1" ToolTip="장평 (글자 가로 비율 %, 기본 100%)"/>
                                                 </DockPanel>
                                             </Grid>
 
@@ -1928,15 +2138,15 @@
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="8"/>
+                                                    <ColumnDefinition Width="5"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
                                                 <!-- 줄간격 Stepper -->
                                                 <DockPanel Grid.Column="0">
-                                                    <TextBlock Text="줄간격" Width="36" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                                                    <Button Content="-" Command="{Binding StepLineSpacingCommand}" CommandParameter="-0.1" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="26" Margin="0,0,2,0" ToolTip="줄간격 0.1배 감소"/>
-                                                    <Button Content="+" Command="{Binding StepLineSpacingCommand}" CommandParameter="0.1" DockPanel.Dock="Right" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="26" Margin="2,0,0,0" ToolTip="줄간격 0.1배 증가"/>
-                                                    <TextBox Text="{Binding SelectedElementLineSpacing, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0.0}'}" Height="26" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#CBD5E1" ToolTip="줄간격 (행간 배수, 기본 1.0배)"/>
+                                                    <TextBlock Text="줄간" Width="22" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                    <Button Content="-" Command="{Binding StepLineSpacingCommand}" CommandParameter="-0.1" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="24" Margin="0,0,1,0" ToolTip="줄간격 0.1배 감소"/>
+                                                    <Button Content="+" Command="{Binding StepLineSpacingCommand}" CommandParameter="0.1" DockPanel.Dock="Right" Style="{StaticResource MiniStepBtnStyle}" Width="18" Height="24" Margin="1,0,0,0" ToolTip="줄간격 0.1배 증가"/>
+                                                    <TextBox Text="{Binding SelectedElementLineSpacing, UpdateSourceTrigger=LostFocus, StringFormat='{}{0:0.0}'}" Height="24" FontSize="11" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" BorderBrush="#CBD5E1" ToolTip="줄간격 (행간 배수, 기본 1.0배)"/>
                                                 </DockPanel>
                                             </Grid>
                                         </StackPanel>
@@ -2484,17 +2694,22 @@
                             <StackPanel Margin="12,10">
 
                                 <!-- 1. 라벨 규격 및 회전 콤팩트 액션 바 -->
-                                <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
-                                    <DockPanel>
-                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                            <TextBlock Text="🏷️ 용지 설정" FontWeight="Bold" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                            <TextBlock Text="{Binding LabelRotationText}" FontWeight="Bold" FontSize="11.5" Foreground="{StaticResource PrimaryAccentBrush}" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                            <Button Content="🔄 90° 회전" Command="{Binding Rotate90Command}" Style="{StaticResource MiniStepBtnStyle}" Height="24" Padding="8,0" FontSize="11" Margin="0,0,5,0" ToolTip="라벨 용지 방향 90도 회전"/>
-                                            <Button Content="규격 변경" Click="OnNewTemplateWizardClick" Style="{StaticResource MiniStepBtnStyle}" Height="24" Padding="8,0" FontSize="11" FontWeight="SemiBold" ToolTip="라벨 용지 규격 변경"/>
-                                        </StackPanel>
-                                    </DockPanel>
+                                <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="9,7" Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,5">
+                                            <TextBlock Text="🏷️ 용지 설정" FontWeight="Bold" FontSize="11.5" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding LabelRotationText}" FontWeight="Bold" FontSize="11" Foreground="{StaticResource PrimaryAccentBrush}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Button Grid.Column="0" Content="🔄 90° 회전" Command="{Binding Rotate90Command}" Style="{StaticResource MiniStepBtnStyle}" Height="24" Padding="4,0" FontSize="11" ToolTip="라벨 용지 방향 90도 회전"/>
+                                            <Button Grid.Column="2" Content="규격 변경" Click="OnNewTemplateWizardClick" Style="{StaticResource MiniStepBtnStyle}" Height="24" Padding="4,0" FontSize="11" FontWeight="SemiBold" ToolTip="라벨 용지 규격 변경"/>
+                                        </Grid>
+                                    </StackPanel>
                                 </Border>
 
                                 <!-- 2. 직접 입력 항목 관리 (1~8열) Expander -->
@@ -2738,12 +2953,12 @@
                                 </Expander>
 
                                 <!-- 3. 인쇄 설정 및 실행 카드 -->
-                                <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                                <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="8" Padding="12" Margin="0,0,0,12" Visibility="{Binding IsExcelFileLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
                                     <StackPanel>
-                                        <TextBlock Text="🖨️ 인쇄 설정 및 출력" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
+                                        <TextBlock Text="🖨️ 엑셀 일괄 인쇄 및 출력" FontWeight="Bold" FontSize="12.5" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10"/>
 
                                         <!-- A. 엑셀 연동 시 인쇄 옵션 -->
-                                        <StackPanel Visibility="{Binding IsExcelFileLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <StackPanel>
                                             <DockPanel Margin="0,0,0,8">
                                                 <TextBlock Text="인쇄 매수" Width="65" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
                                                 <StackPanel Orientation="Horizontal">
@@ -2771,26 +2986,11 @@
                                                     <ColumnDefinition Width="6"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <Button Grid.Column="0" Content="🖨️ 현재 1건" Command="{Binding SinglePrintCommand}" IsEnabled="{Binding IsCurrentPrinterAuthorized}" Style="{StaticResource ModernButtonStyle}" Background="#3B82F6" Foreground="White" Height="34" FontSize="12" FontWeight="Bold" ToolTip="현재 행 1건만 인쇄"/>
+                                                <Button Grid.Column="0" Content="🖨️ 현재 1건" Command="{Binding SinglePrintCommand}" Style="{StaticResource ModernButtonStyle}" Background="#3B82F6" Foreground="White" Height="34" FontSize="12" FontWeight="Bold" ToolTip="현재 행 1건만 인쇄"/>
                                                 <Button Grid.Column="2" Content="📑 구간 출력" Command="{Binding PrintRangeCommand}" IsEnabled="{Binding IsCurrentPrinterAuthorized}" Style="{StaticResource ModernButtonStyle}" Background="#4F46E5" Foreground="White" Height="34" FontSize="12" FontWeight="Bold" ToolTip="지정 구간 인쇄"/>
                                             </Grid>
 
                                             <Button Content="🚀 엑셀 전체 일괄 인쇄" Command="{Binding PrintAllRecordsCommand}" IsEnabled="{Binding IsCurrentPrinterAuthorized}" Style="{StaticResource ModernButtonStyle}" Background="#059669" Foreground="White" Height="38" FontSize="13" FontWeight="Bold" ToolTip="엑셀 전체 데이터 일괄 인쇄"/>
-                                        </StackPanel>
-
-                                        <!-- B. 엑셀 미연동 시 단건 인쇄 옵션 -->
-                                        <StackPanel Visibility="{Binding IsExcelFileNotLoaded, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <DockPanel Margin="0,0,0,10">
-                                                <TextBlock Text="인쇄 매수" Width="65" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button Content="-" Command="{Binding DecreaseSinglePrintCopiesCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="26" FontSize="13" FontWeight="Bold"/>
-                                                    <TextBox Text="{Binding SinglePrintCopies, UpdateSourceTrigger=PropertyChanged}" Width="40" Height="26" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" FontSize="12.5" FontWeight="Bold" BorderBrush="#CBD5E1" Margin="2,0"/>
-                                                    <Button Content="+" Command="{Binding IncreaseSinglePrintCopiesCommand}" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="26" FontSize="13" FontWeight="Bold" Margin="0,0,6,0"/>
-                                                    <TextBlock Text="매" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"/>
-                                                </StackPanel>
-                                            </DockPanel>
-
-                                            <Button Content="🖨️ 라벨 인쇄 (Enter)" Command="{Binding SinglePrintCommand}" IsEnabled="{Binding IsCurrentPrinterAuthorized}" Style="{StaticResource ModernButtonStyle}" Background="{StaticResource PrimaryAccentBrush}" Foreground="White" Height="40" FontSize="13.5" FontWeight="Bold" ToolTip="현재 보이는 라벨을 인쇄합니다."/>
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
@@ -2895,17 +3095,16 @@
             </Border>
         </Grid>
 
-        <!-- 2. Status Bar (하단 페이지 시트 탭 + 상태 메시지 + 프린터 상태/선택) -->
+        <!-- 2. Status Bar (하단 페이지 시트 탭 + 상태 안내 메시지) -->
         <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="0,6,0,0" Padding="8,4">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- 좌측: 구글 시트 스타일 작은 페이지 탭 ([1P] [2P] [+] [⧉]) -->
-                <Border x:Name="PageNavigatorBorder" Grid.Column="0" Focusable="True" FocusVisualStyle="{x:Null}" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="4,2" VerticalAlignment="Center" Margin="0,0,10,0">
+                <Border x:Name="PageNavigatorBorder" Grid.Column="0" Focusable="True" FocusVisualStyle="{x:Null}" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="4,2" VerticalAlignment="Center" Margin="0,0,12,0">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" MaxWidth="260">
                             <ItemsControl ItemsSource="{Binding TemplatePages}">
@@ -2990,32 +3189,6 @@
                 <!-- 중앙: 상태 안내 메시지 -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextPrimaryBrush}" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-                </StackPanel>
-
-                <!-- 우측: 프린터 상태 뱃지 + 설정 + 대시보드 + 연결정보 -->
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
-                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="5" Height="26" Padding="8,0" Margin="0,0,5,0" VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="상태" Foreground="#64748B" FontSize="11.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                            <TextBlock Text="{Binding PrinterStatusBadge}" Foreground="{Binding PrinterStatusColor}" FontWeight="Bold" FontSize="11.5" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Button Command="{Binding OpenPrinterSettingsCommand}" Style="{StaticResource ModernHeaderBtnStyle}" Background="#F8FAFC" BorderBrush="#BFDBFE" Foreground="#1D4ED8" Height="26" Padding="9,0" Margin="0,0,5,0" ToolTip="프린터 선택 및 하드웨어 설정창 열기 (연결, 농도, 속도, 용지 규격)">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="⚙️" FontSize="11.5" Margin="0,0,4,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="설정" FontSize="11.5" FontWeight="Bold" Foreground="#1D4ED8" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-
-                    <Button Click="OnGoHomeClick" Style="{StaticResource ModernHeaderBtnStyle}" Background="#F8FAFC" BorderBrush="#CBD5E1" Foreground="#1E293B" Height="26" Padding="9,0" Margin="0,0,6,0" Cursor="Hand" ToolTip="초기 메인 화면(대시보드)으로 돌아갑니다">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="🏠" FontSize="11.5" Margin="0,0,4,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="대시보드" FontSize="11.5" FontWeight="Bold" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-
-                    <TextBlock Text="{Binding ConnectionInfo}" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" VerticalAlignment="Center"/>
                 </StackPanel>
             </Grid>
         </Border>

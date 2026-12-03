@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>LabelMaster</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>簡単Excel大量連携 &amp; 高速ラベル印刷システム</value></data>
+  <data name="BtnClose" xml:space="preserve"><value>閉じる</value></data>
+  <data name="BtnSave" xml:space="preserve"><value>保存</value></data>
+  <data name="BtnCancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="BtnPrint" xml:space="preserve"><value>印刷</value></data>
+  <data name="BtnAdd" xml:space="preserve"><value>+ 追加</value></data>
+  <data name="BtnDelete" xml:space="preserve"><value>削除</value></data>
+  <data name="BtnApply" xml:space="preserve"><value>適用</value></data>
+  <data name="AboutCompanyHeader" xml:space="preserve"><value>🏢 開発・提供元情報</value></data>
+  <data name="AboutProgramVersion" xml:space="preserve"><value>プログラムバージョン:</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>開発 / 提供:</value></data>
+  <data name="AboutDeveloperName" xml:space="preserve"><value>Endream Inc.</value></data>
+  <data name="AboutDownload" xml:space="preserve"><value>最新版ダウンロード:</value></data>
+  <data name="AboutLanguageHeader" xml:space="preserve"><value>🌐 言語設定 (Language)</value></data>
+  <data name="AboutLanguageSelect" xml:space="preserve"><value>表示言語:</value></data>
+  <data name="AboutLanguageNotice" xml:space="preserve"><value>選択した言語は即時保存され、対応画面へすぐに反映されます。</value></data>
+  <data name="AboutKeepSettingsHeader" xml:space="preserve"><value>💡 設定引き継ぎ案内</value></data>
+  <data name="AboutOpenInfoFolder" xml:space="preserve"><value>📁 設定(Info)フォルダを開く</value></data>
+  <data name="AboutDownloadPageBtn" xml:space="preserve"><value>⬇️ 最新版ダウンロードページ</value></data>
+  <data name="HomeNewLabel" xml:space="preserve"><value>新規ラベル作成</value></data>
+  <data name="HomePdfPrint" xml:space="preserve"><value>PDF クイック印刷</value></data>
+  <data name="HomePrinterMgmt" xml:space="preserve"><value>プリンター管理</value></data>
+  <data name="HomeRecentWorks" xml:space="preserve"><value>🕒 最近の作業</value></data>
+  <data name="HomeQuickTemplates" xml:space="preserve"><value>人気ラベルサイズ</value></data>
+  <data name="MaintAdvancedHeader" xml:space="preserve"><value>⚙️ 詳細設定 (最大印刷長 · センサー感度 · Offset)</value></data>
+  <data name="MaintMaxPrintLength" xml:space="preserve"><value>最大印刷長(mm):</value></data>
+  <data name="MaintSensorSensitivity" xml:space="preserve"><value>センサー感度 (0 ~ 31)</value></data>
+  <data name="MaintFeedOffset" xml:space="preserve"><value>給紙オフセット:</value></data>
+  <data name="NavQuickMenu" xml:space="preserve"><value>クイックメニュー</value></data>
+  <data name="NavHome" xml:space="preserve"><value>ホーム</value></data>
+  <data name="NavOpenTemplate" xml:space="preserve"><value>テンプレートを開く</value></data>
+  <data name="NavPdfPrint" xml:space="preserve"><value>PDF 印刷</value></data>
+  <data name="NavAddonsStudio" xml:space="preserve"><value>追加機能スタジオ (PRO)</value></data>
+  <data name="NavAddonSplitter" xml:space="preserve"><value>バーコード自動分割</value></data>
+  <data name="NavAddonRibbon" xml:space="preserve"><value>祝花・リボン印刷</value></data>
+  <data name="NavAddonTouch" xml:space="preserve"><value>タッチワンクリック</value></data>
+  <data name="NavSettingsTools" xml:space="preserve"><value>設定・ツール</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>プログラム情報</value></data>
+  <data name="HomePrinterSettingsBtn" xml:space="preserve"><value>プリンター設定</value></data>
+  <data name="HomeHeroBadge" xml:space="preserve"><value>自由サイズウィザード</value></data>
+  <data name="HomeHeroDesc" xml:space="preserve"><value>用紙サイズ・余白・種類を設定して新しいラベルを作成・印刷します。</value></data>
+  <data name="HomeHeroStartBtn" xml:space="preserve"><value>➕ 開始する ➔</value></data>
+  <data name="HomeRecentSub" xml:space="preserve"><value>最近の作業サイズと内容を呼び出して続けます。</value></data>
+  <data name="HomeMyTemplatesBtn" xml:space="preserve"><value>マイテンプレート</value></data>
+  <data name="PS_TabPrintTools" xml:space="preserve"><value>🖨️ 印刷設定とツール</value></data>
+  <data name="PS_TabDeviceSpecs" xml:space="preserve"><value>⚙️ デバイス管理と仕様</value></data>
+  <data name="PS_ApplyAdvBtn" xml:space="preserve"><value>💾 詳細設定を適用</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>ファイル</value></data>
+  <data name="MenuFileNewTab" xml:space="preserve"><value>新規タブ</value></data>
+  <data name="MenuFileOpenTemplate" xml:space="preserve"><value>テンプレートを開く...</value></data>
+  <data name="MenuFileSave" xml:space="preserve"><value>保存</value></data>
+  <data name="MenuFileSaveAs" xml:space="preserve"><value>名前を付けて保存...</value></data>
+  <data name="MenuFileBackHome" xml:space="preserve"><value>ホームに戻る</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>編集</value></data>
+  <data name="MenuEditUndo" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="MenuEditRedo" xml:space="preserve"><value>やり直し</value></data>
+  <data name="MenuEditDuplicate" xml:space="preserve"><value>選択要素を複製</value></data>
+  <data name="MenuEditDelete" xml:space="preserve"><value>選択要素を削除</value></data>
+  <data name="MenuView" xml:space="preserve"><value>表示</value></data>
+  <data name="MenuViewShowGrid" xml:space="preserve"><value>グリッド線を表示</value></data>
+  <data name="MenuViewSnapGrid" xml:space="preserve"><value>グリッドに合わせる</value></data>
+  <data name="MenuViewZoomIn" xml:space="preserve"><value>拡大</value></data>
+  <data name="MenuViewZoomOut" xml:space="preserve"><value>縮小</value></data>
+  <data name="MenuViewZoomReset" xml:space="preserve"><value>100% 実寸</value></data>
+  <data name="MenuViewCenter" xml:space="preserve"><value>中央に配置</value></data>
+  <data name="MenuInsert" xml:space="preserve"><value>挿入</value></data>
+  <data name="MenuInsertText" xml:space="preserve"><value>テキスト</value></data>
+  <data name="MenuInsertBarcode" xml:space="preserve"><value>1D バーコード</value></data>
+  <data name="MenuInsertQr" xml:space="preserve"><value>2D QRコード</value></data>
+  <data name="MenuInsertTable" xml:space="preserve"><value>表 (Table)</value></data>
+  <data name="MenuInsertImage" xml:space="preserve"><value>画像</value></data>
+  <data name="MenuInsertPdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="MenuInsertDateTime" xml:space="preserve"><value>日時</value></data>
+  <data name="MenuInsertSerial" xml:space="preserve"><value>連番 (シリアル)</value></data>
+  <data name="MenuFormat" xml:space="preserve"><value>書式</value></data>
+  <data name="MenuFormatReset" xml:space="preserve"><value>配置リセット</value></data>
+  <data name="MenuFormatRotate90" xml:space="preserve"><value>90° 回転</value></data>
+  <data name="MenuFormatFront" xml:space="preserve"><value>最前面へ</value></data>
+  <data name="MenuFormatForward" xml:space="preserve"><value>前面へ</value></data>
+  <data name="MenuFormatBackward" xml:space="preserve"><value>背面へ</value></data>
+  <data name="MenuFormatBack" xml:space="preserve"><value>最背面へ</value></data>
+  <data name="MenuData" xml:space="preserve"><value>データ</value></data>
+  <data name="MenuDataImportExcel" xml:space="preserve"><value>Excel を読み込む...</value></data>
+  <data name="MenuDataUnlinkExcel" xml:space="preserve"><value>Excel 連携解除</value></data>
+  <data name="MenuTools" xml:space="preserve"><value>ツール</value></data>
+  <data name="MenuToolsPrinter" xml:space="preserve"><value>プリンター設定...</value></data>
+  <data name="MenuToolsPrint" xml:space="preserve"><value>ラベル印刷...</value></data>
+  <data name="ExcelPrevRow" xml:space="preserve"><value>◀ 前へ</value></data>
+  <data name="ExcelNextRow" xml:space="preserve"><value>次へ ▶</value></data>
+  <data name="ExcelJumpBtn" xml:space="preserve"><value>移動</value></data>
+</root>

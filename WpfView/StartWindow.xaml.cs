@@ -8,7 +8,10 @@ using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
 using BarcodePrint.Model;
+using BarcodePrint.Model.Addons;
+using BarcodePrint.Services;
 using BarcodePrint.ViewModel;
+using BarcodePrint.WpfView.Addons;
 
 namespace BarcodePrint.WpfView
 {
@@ -24,6 +27,15 @@ namespace BarcodePrint.WpfView
         {
             SetBrowserEmulationMode();
             InitializeComponent();
+            PreviewKeyDown += (s, e) =>
+            {
+                if (e.Key == System.Windows.Input.Key.Escape &&
+                    _activeHostedAddonWindow is QuickTouchPadWindow qtWin &&
+                    qtWin.ExitEditModeIfActive())
+                {
+                    e.Handled = true;
+                }
+            };
             try
             {
                 var asm = typeof(StartWindow).Assembly;
@@ -56,6 +68,17 @@ namespace BarcodePrint.WpfView
             LoadSavedDocsInfo();
             LoadPresets();
             CheckCurrentPrinterStatus();
+            if (AppFeatureFlags.EnableAddonStudios)
+            {
+                if (AddonStudioNavSection != null) AddonStudioNavSection.Visibility = Visibility.Visible;
+                RefreshAddonBadges();
+                StoreLicenseService.Instance.LicenseChanged += (s, m) => Dispatcher.BeginInvoke(new Action(RefreshAddonBadges));
+                _ = StoreLicenseService.Instance.RefreshStoreProductsAsync();
+            }
+            else
+            {
+                if (AddonStudioNavSection != null) AddonStudioNavSection.Visibility = Visibility.Collapsed;
+            }
 
             this.Loaded += (s, e) =>
             {
@@ -413,20 +436,27 @@ namespace BarcodePrint.WpfView
                     if (i < recentList.Count)
                     {
                         var item = recentList[i];
+                        int elemCount = -1;
+                        string tplPaperType = item.PaperType;
                         if (!string.IsNullOrEmpty(item.TemplateFilePath) && File.Exists(item.TemplateFilePath))
                         {
                             try
                             {
                                 var tpl = LabelTemplateModel.LoadFromFile(item.TemplateFilePath);
-                                if (tpl != null && tpl.WidthMm > 0 && tpl.HeightMm > 0)
+                                if (tpl != null)
                                 {
-                                    int actualW = (int)Math.Round(tpl.WidthMm);
-                                    int actualH = (int)Math.Round(tpl.HeightMm);
-                                    if (item.Width != actualW || item.Height != actualH || item.Rotation != tpl.Rotation)
+                                    elemCount = tpl.Elements != null ? tpl.Elements.Count : 0;
+                                    if (!string.IsNullOrEmpty(tpl.PaperType)) tplPaperType = tpl.PaperType;
+                                    if (tpl.WidthMm > 0 && tpl.HeightMm > 0)
                                     {
-                                        item.Width = actualW;
-                                        item.Height = actualH;
-                                        item.Rotation = tpl.Rotation;
+                                        int actualW = (int)Math.Round(tpl.WidthMm);
+                                        int actualH = (int)Math.Round(tpl.HeightMm);
+                                        if (item.Width != actualW || item.Height != actualH || item.Rotation != tpl.Rotation)
+                                        {
+                                            item.Width = actualW;
+                                            item.Height = actualH;
+                                            item.Rotation = tpl.Rotation;
+                                        }
                                     }
                                 }
                             }
@@ -446,9 +476,10 @@ namespace BarcodePrint.WpfView
                         if (sizes[i] != null) sizes[i].Text = $"{dispW}×{dispH} mm";
                         if (subtitles[i] != null)
                         {
+                            string meta = elemCount >= 0 ? $"요소 {elemCount}개 · {tplPaperType ?? "GAP"}" : (tplPaperType ?? "GAP");
                             subtitles[i].Text = !string.IsNullOrEmpty(item.LastModified)
-                                ? $"최근 작업: {item.LastModified}"
-                                : "편집하던 라벨 작업을 이어서 진행합니다.";
+                                ? $"{meta} · {item.LastModified}"
+                                : $"{meta} · 편집 이어서 하기";
                         }
                     }
                     else
@@ -712,8 +743,29 @@ namespace BarcodePrint.WpfView
             try
             {
                 System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
+                if (mainWindow == null)
+                {
+                    throw new InvalidOperationException("편집 화면 창(WpfMainWindow)이 정상적으로 생성되지 않았습니다.");
+                }
+                if (mainWindow.DataContext == null)
+                {
+                    BarcodePrint.Services.CrashLogger.LogInfo("StartWindow.NavigateToEditor", "DataContext was null on WpfMainWindow; attaching new MainViewModel fallback.");
+                    mainWindow.DataContext = new MainViewModel();
+                }
+
                 mainWindow.DashboardWindow = this;
                 WindowLocationHelper.TransitionToWindow(this, mainWindow, hideInsteadOfClose: true);
+            }
+            catch (Exception ex)
+            {
+                BarcodePrint.Services.CrashLogger.LogException("StartWindow.NavigateToEditor", ex);
+                try
+                {
+                    if (!this.IsVisible) this.Show();
+                    this.Activate();
+                }
+                catch { }
+                BarcodePrint.Services.CrashLogger.ShowCrashAlert("편집 화면 전환 오류", ex);
             }
             finally
             {
@@ -1619,6 +1671,191 @@ namespace BarcodePrint.WpfView
             var mainWindow = new WpfMainWindow(widthMm, heightMm, "GAP", 0);
             NavigateToEditor(mainWindow);
         }
+
+        #region PRO Add-on Studio Hub & License Gate
+
+        private void RefreshAddonBadges()
+        {
+            try
+            {
+                var svc = StoreLicenseService.Instance;
+                var s1 = svc.GetModuleState(AddonModuleType.BarcodeSplitter);
+                var s2 = svc.GetModuleState(AddonModuleType.FlowerRibbon);
+                var s3 = svc.GetModuleState(AddonModuleType.QuickTouchPad);
+
+                if (TxtSideBadgeSplitter != null) TxtSideBadgeSplitter.Text = s1.ShortBadgeText;
+                if (TxtSideBadgeRibbon != null) TxtSideBadgeRibbon.Text = s2.ShortBadgeText;
+                if (TxtSideBadgeTouch != null) TxtSideBadgeTouch.Text = s3.ShortBadgeText;
+            }
+            catch { }
+        }
+
+        private Window _activeHostedAddonWindow = null;
+
+        private void SetActiveSidebarButton(Button activeBtn)
+        {
+            var normalStyle = TryFindResource("SidebarNavItemStyle") as Style;
+            var activeStyle = TryFindResource("SidebarActiveNavItemStyle") as Style;
+            Button[] navBtns = { BtnNavHome, BtnNavSplitter, BtnNavRibbon, BtnNavTouch };
+            foreach (var btn in navBtns)
+            {
+                if (btn == null) continue;
+                btn.Style = (btn == activeBtn) ? activeStyle : normalStyle;
+            }
+        }
+
+        private string _defaultWindowTitle;
+
+        private static void PlaySlideFadeTransition(UIElement target, double fromOffsetX, int durationMs = 240)
+        {
+            if (target == null) return;
+
+            var tt = target.RenderTransform as TranslateTransform;
+            if (tt == null || tt.IsFrozen)
+            {
+                tt = new TranslateTransform();
+                target.RenderTransform = tt;
+            }
+
+            var ease = new System.Windows.Media.Animation.CubicEase
+            {
+                EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut
+            };
+            var dur = TimeSpan.FromMilliseconds(durationMs);
+
+            var slideAnim = new System.Windows.Media.Animation.DoubleAnimation(fromOffsetX, 0, dur)
+            {
+                EasingFunction = ease
+            };
+            var fadeAnim = new System.Windows.Media.Animation.DoubleAnimation(0.0, 1.0, dur)
+            {
+                EasingFunction = ease
+            };
+
+            tt.BeginAnimation(TranslateTransform.XProperty, null);
+            target.BeginAnimation(UIElement.OpacityProperty, null);
+
+            tt.X = fromOffsetX;
+            target.Opacity = 0.0;
+
+            tt.BeginAnimation(TranslateTransform.XProperty, slideAnim);
+            target.BeginAnimation(UIElement.OpacityProperty, fadeAnim);
+        }
+
+        private void CloseHostedAddonIfAny(bool animateDashboardReturn = false)
+        {
+            if (_activeHostedAddonWindow is FlowerRibbonWindow ribbonWin)
+            {
+                ribbonWin.SaveCurrentState();
+            }
+            bool wasAddonVisible = AddonHostBorder != null && AddonHostBorder.Visibility == Visibility.Visible;
+            _activeHostedAddonWindow = null;
+            if (AddonHostContent != null) AddonHostContent.Content = null;
+            if (AddonHostBorder != null) AddonHostBorder.Visibility = Visibility.Collapsed;
+            if (QuickToolsHtmlBorder != null) QuickToolsHtmlBorder.Visibility = Visibility.Visible;
+            if (MainDashboardScrollViewer != null) MainDashboardScrollViewer.Visibility = Visibility.Visible;
+            if (SidebarBorder != null) SidebarBorder.Visibility = Visibility.Visible;
+            if (SidebarColumn != null) SidebarColumn.Width = new GridLength(274);
+            if (!string.IsNullOrEmpty(_defaultWindowTitle)) this.Title = _defaultWindowTitle;
+
+            if (animateDashboardReturn && wasAddonVisible)
+            {
+                PlaySlideFadeTransition(SidebarBorder, -24, 210);
+                PlaySlideFadeTransition(MainDashboardScrollViewer, -32, 230);
+            }
+        }
+
+        private void OnNavHomeClick(object sender, RoutedEventArgs e)
+        {
+            CloseHostedAddonIfAny(animateDashboardReturn: true);
+            SetActiveSidebarButton(BtnNavHome);
+            RefreshAddonBadges();
+        }
+
+        private void OpenAddonWithAccessGate(AddonModuleType moduleType, Func<Window> windowFactory, Button navButton = null)
+        {
+            var svc = StoreLicenseService.Instance;
+            var preCheck = svc.GetModuleState(moduleType);
+
+            if (!preCheck.CanOpenModule)
+            {
+                var purchaseDlg = new AddonPurchaseDialog(moduleType) { Owner = this };
+                if (purchaseDlg.ShowDialog() == true && svc.GetModuleState(moduleType).CanOpenModule)
+                {
+                    RefreshAddonBadges();
+                }
+                else
+                {
+                    RefreshAddonBadges();
+                    return;
+                }
+            }
+
+            svc.EnterModuleAndStartTrialIfNeeded(moduleType);
+            RefreshAddonBadges();
+
+            if (string.IsNullOrEmpty(_defaultWindowTitle))
+            {
+                _defaultWindowTitle = this.Title;
+            }
+
+            CloseHostedAddonIfAny();
+            var win = windowFactory();
+            _activeHostedAddonWindow = win;
+
+            if (win is BarcodeSplitterWindow bsWin) bsWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+            else if (win is FlowerRibbonWindow frWin) frWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+            else if (win is QuickTouchPadWindow qtWin) qtWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+
+            if (win.Content is FrameworkElement fe && AddonHostContent != null && AddonHostBorder != null)
+            {
+                foreach (System.Collections.DictionaryEntry entry in win.Resources)
+                {
+                    if (!fe.Resources.Contains(entry.Key))
+                    {
+                        fe.Resources.Add(entry.Key, entry.Value);
+                    }
+                }
+                win.Content = null;
+                AddonHostContent.Content = fe;
+                if (SidebarBorder != null) SidebarBorder.Visibility = Visibility.Collapsed;
+                if (SidebarColumn != null) SidebarColumn.Width = new GridLength(0);
+                if (QuickToolsHtmlBorder != null) QuickToolsHtmlBorder.Visibility = Visibility.Collapsed;
+                if (MainDashboardScrollViewer != null) MainDashboardScrollViewer.Visibility = Visibility.Collapsed;
+                AddonHostBorder.Visibility = Visibility.Visible;
+                PlaySlideFadeTransition(AddonHostBorder, 42, 240);
+                if (!string.IsNullOrWhiteSpace(win.Title)) this.Title = win.Title;
+                if (navButton != null) SetActiveSidebarButton(navButton);
+            }
+            else
+            {
+                win.Owner = this;
+                win.ShowDialog();
+            }
+            RefreshAddonBadges();
+        }
+
+        private void OnOpenBarcodeSplitterClick(object sender, RoutedEventArgs e)
+        {
+            OpenAddonWithAccessGate(AddonModuleType.BarcodeSplitter, () => new BarcodeSplitterWindow(), BtnNavSplitter);
+        }
+
+        private void OnOpenFlowerRibbonClick(object sender, RoutedEventArgs e)
+        {
+            OpenAddonWithAccessGate(AddonModuleType.FlowerRibbon, () => new FlowerRibbonWindow(), BtnNavRibbon);
+        }
+
+        public void OpenTouchPadStudio()
+        {
+            OpenAddonWithAccessGate(AddonModuleType.QuickTouchPad, () => new QuickTouchPadWindow(), BtnNavTouch);
+        }
+
+        private void OnOpenQuickTouchPadClick(object sender, RoutedEventArgs e)
+        {
+            OpenAddonWithAccessGate(AddonModuleType.QuickTouchPad, () => new QuickTouchPadWindow(), BtnNavTouch);
+        }
+
+        #endregion
 
         #endregion
 

@@ -184,6 +184,14 @@ namespace BarcodePrint.ViewModel
                         }
                         UsbPrinterHelper.GetAvailableComPorts();
 
+                        // 백그라운드 스레드에서 자동 연결 대상 프린터(마지막 연결 프린터 > 기본 Xprinter > Xprinter 1대/준비상태) 미리 판별
+                        var allCandidateNames = freshList
+                            .Select(p => p.Name)
+                            .Where(n => !string.IsNullOrWhiteSpace(n))
+                            .Distinct(StringComparer.OrdinalIgnoreCase)
+                            .ToList();
+                        string autoResolvedPrinter = BarcodePrint.Model.Addons.AddonPrintHelper.ResolvePreferredPrinter(allCandidateNames);
+
                         var dispatcher = System.Windows.Application.Current?.Dispatcher;
                         if (dispatcher != null)
                         {
@@ -194,11 +202,38 @@ namespace BarcodePrint.ViewModel
                                     string prevSelected = SelectedPrinterName;
                                     _cachedPrinters = freshList;
                                     _sharedLastPrinters = new List<UsbPrinterInfo>(freshList);
+
+                                    // 자동 연결 대상 프린터가 현재 필터(USB/LAN/BT)와 달라 누락되는 경우 필터를 해당 프린터에 맞춤
+                                    if (string.IsNullOrEmpty(prevSelected) && !string.IsNullOrEmpty(autoResolvedPrinter))
+                                    {
+                                        var resolvedInfo = freshList.FirstOrDefault(p => p.Name.Equals(autoResolvedPrinter, StringComparison.OrdinalIgnoreCase));
+                                        if (resolvedInfo != null && !string.Equals(SelectedConnectionType, "ALL", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            bool matchesFilter =
+                                                (SelectedConnectionType == "USB" && resolvedInfo.Type.Equals("USB", StringComparison.OrdinalIgnoreCase)) ||
+                                                (SelectedConnectionType == "LAN" && resolvedInfo.Type.Equals("LAN", StringComparison.OrdinalIgnoreCase)) ||
+                                                ((SelectedConnectionType == "BT" || SelectedConnectionType == "Bluetooth") && resolvedInfo.Type.Equals("Bluetooth", StringComparison.OrdinalIgnoreCase));
+                                            if (!matchesFilter)
+                                            {
+                                                _selectedConnectionType = resolvedInfo.Type.Equals("Bluetooth", StringComparison.OrdinalIgnoreCase) ? "BT" : resolvedInfo.Type.ToUpperInvariant();
+                                                OnPropertyChanged(nameof(SelectedConnectionType));
+                                                OnPropertyChanged(nameof(IsFilterAll));
+                                                OnPropertyChanged(nameof(IsFilterUsb));
+                                                OnPropertyChanged(nameof(IsFilterLan));
+                                                OnPropertyChanged(nameof(IsFilterBt));
+                                            }
+                                        }
+                                    }
+
                                     ApplyPrinterFilter();
 
                                     if (!string.IsNullOrEmpty(prevSelected) && AvailablePrinters.Contains(prevSelected))
                                     {
                                         SelectedPrinterName = prevSelected;
+                                    }
+                                    else if (!string.IsNullOrEmpty(autoResolvedPrinter) && AvailablePrinters.Contains(autoResolvedPrinter))
+                                    {
+                                        SelectedPrinterName = autoResolvedPrinter;
                                     }
                                     else if (!string.IsNullOrEmpty(_settings?.LastSelectedPrinterName) && AvailablePrinters.Contains(_settings.LastSelectedPrinterName))
                                     {
@@ -206,7 +241,7 @@ namespace BarcodePrint.ViewModel
                                     }
                                     else if (AvailablePrinters.Count > 0)
                                     {
-                                        SelectedPrinterName = AvailablePrinters[0];
+                                        SelectedPrinterName = BarcodePrint.Model.Addons.AddonPrintHelper.ResolvePreferredPrinter(AvailablePrinters.ToList());
                                     }
                                     else
                                     {
@@ -360,12 +395,17 @@ namespace BarcodePrint.ViewModel
                     }
                     else
                     {
-                        target = AvailablePrinters[0];
+                        target = BarcodePrint.Model.Addons.AddonPrintHelper.ResolvePreferredPrinter(AvailablePrinters.ToList());
                     }
 
                     // 콤보박스(TargetPrinterName)와 내부 상태(SelectedPrinterName)를 확실하게 동기화
                     _selectedPrinterName = target;
                     _targetPrinterName = target;
+                    if (!string.IsNullOrEmpty(target) && _settings != null && string.IsNullOrWhiteSpace(_settings.LastSelectedPrinterName))
+                    {
+                        _settings.LastSelectedPrinterName = target;
+                        _settings.Save();
+                    }
                     OnPropertyChanged(nameof(SelectedPrinterName));
                     OnPropertyChanged(nameof(TargetPrinterName));
                 }
@@ -861,12 +901,8 @@ namespace BarcodePrint.ViewModel
             {
                 dc.DrawRectangle(System.Windows.Media.Brushes.White, null, new Rect(-20, -20, pxW + 40, pxH + 40));
 
-                // 전체 이미지 인쇄 위치 보정 오프셋 (PrinterOffsetX, PrinterOffsetY) 적용
-                bool hasOffset = (PrinterOffsetX != 0 || PrinterOffsetY != 0);
-                if (hasOffset)
-                {
-                    dc.PushTransform(new TranslateTransform(PrinterOffsetX * dotsPerMm, PrinterOffsetY * dotsPerMm));
-                }
+                // X/Y 하드웨어 인쇄 위치 보정(PrinterOffsetX/Y)은 회전 및 다중 배열 합성 이후
+                // SendSheetBitmapToTsplPrinter -> PrintManager.ApplyOffsetToBitmap 단계에서 일괄 적용합니다.
 
                 var colValues = new string[] { col1, col2, col3, col4, col5, col6, col7, col8 };
                 int activeCount = Math.Max(0, Math.Min(8, ActiveColumnCount));
@@ -1316,11 +1352,6 @@ namespace BarcodePrint.ViewModel
                     // 표 활성화 모드에서는 커스텀 요소 후속 렌더링
                     RenderCustomElementsOnDc(dc, dotsPerMm);
                 }
-
-                if (hasOffset)
-                {
-                    dc.Pop();
-                }
             }
 
             var rtb = new RenderTargetBitmap(pxW, pxH, 96, 96, PixelFormats.Pbgra32);
@@ -1573,12 +1604,17 @@ namespace BarcodePrint.ViewModel
                         {
                             try
                             {
-                                var bmp = new System.Windows.Media.Imaging.BitmapImage();
-                                bmp.BeginInit();
-                                bmp.UriSource = new Uri(elem.Content);
-                                bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
-                                bmp.EndInit();
-                                dc.DrawImage(bmp, new Rect(leftPx, topPx, widthPx, heightPx));
+                                int targetPx = Math.Max(1200, (int)Math.Ceiling(Math.Max(widthPx, heightPx) * 1.5));
+                                var bmp = ImageFormatHelper.LoadBitmapSource(elem.Content, targetPx);
+                                if (bmp != null && bmp.PixelWidth > 0 && bmp.PixelHeight > 0)
+                                {
+                                    // 캔버스 화면(Stretch.Uniform, 중앙 정렬)과 100% 동일한 비율·위치로 인쇄 렌더링
+                                    Rect targetRect = ImageFormatHelper.CalculateUniformRect(
+                                        new Rect(leftPx, topPx, widthPx, heightPx),
+                                        bmp.PixelWidth,
+                                        bmp.PixelHeight);
+                                    dc.DrawImage(bmp, targetRect);
+                                }
                             }
                             catch (Exception ex)
                             {
@@ -1928,16 +1964,19 @@ namespace BarcodePrint.ViewModel
             PRINT_INFO_CLASS.PrinterInfo.nDarkness = PrintDarkness;
             PRINT_INFO_CLASS.PrinterInfo.nGAP = GapHeight;
             PRINT_INFO_CLASS.PrinterInfo.bRibbon = IsRibbon;
-            PRINT_INFO_CLASS.PrinterInfo.offset_X = 0;
-            PRINT_INFO_CLASS.PrinterInfo.offset_Y = 0;
+            int prevOffsetX = PRINT_INFO_CLASS.PrinterInfo.offset_X;
+            int prevOffsetY = PRINT_INFO_CLASS.PrinterInfo.offset_Y;
+            PRINT_INFO_CLASS.PrinterInfo.offset_X = PrinterOffsetX;
+            PRINT_INFO_CLASS.PrinterInfo.offset_Y = PrinterOffsetY;
             PRINT_INFO_CLASS.PrinterInfo.bPaperRotated = IsRotated;
             PRINT_INFO_CLASS.PrinterInfo.PaperType = PaperType == "BLINE" ? PAPER_TYPE.BLINE : (PaperType == "CONTINUOUS" ? PAPER_TYPE.CONTINEUS : PAPER_TYPE.GAP);
 
             string extraCmdsStr = null;
-            if (PostPrintAction != "NONE" || PostPrintOffset != 0)
+            if (PostPrintAction != "NONE" || PostPrintOffset != 0 || LimitFeedMm > 0)
             {
                 var extraCmds = new StringBuilder();
                 if (PostPrintOffset != 0) extraCmds.Append($"OFFSET {PostPrintOffset} mm\r\n");
+                if (LimitFeedMm > 0) extraCmds.Append(string.Format(System.Globalization.CultureInfo.InvariantCulture, "LIMITFEED {0:F1} mm\r\n", LimitFeedMm));
 
                 switch (PostPrintAction)
                 {
@@ -1983,6 +2022,8 @@ namespace BarcodePrint.ViewModel
             {
                 PRINT_INFO_CLASS.PrinterInfo.Paper_Width_Mm = 0;
                 PRINT_INFO_CLASS.PrinterInfo.Paper_Height_Mm = 0;
+                PRINT_INFO_CLASS.PrinterInfo.offset_X = prevOffsetX;
+                PRINT_INFO_CLASS.PrinterInfo.offset_Y = prevOffsetY;
             }
         }
 

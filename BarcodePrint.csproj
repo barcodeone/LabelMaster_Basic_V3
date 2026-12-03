@@ -255,6 +255,7 @@
     <Compile Include="Model\AddressSettings.cs" />
     <Compile Include="Model\AppDataPathHelper.cs" />
     <Compile Include="Model\AppSettings.cs" />
+    <Compile Include="Model\ImageFormatHelper.cs" />
     <Compile Include="Model\PresetLabelItem.cs" />
     <Compile Include="Model\PdfRenderHelper.cs" />
     <Compile Include="Model\PrinterOnlineDetector.cs" />
@@ -293,9 +294,24 @@
     <Compile Include="Model\PrinterSettingsSnapshot.cs" />
     <Compile Include="Model\PrintRecordModel.cs" />
     <Compile Include="Model\ExcelExportHelper.cs" />
+    <Compile Include="Model\Addons\AddonModuleType.cs" />
+    <Compile Include="Model\Addons\AddonLicenseState.cs" />
+    <Compile Include="Model\Addons\AddonPrintHelper.cs" />
+    <Compile Include="Model\Addons\Splitter\GridSplitConfig.cs" />
+    <Compile Include="Model\Addons\Splitter\SimpleMultiPagePdfWriter.cs" />
+    <Compile Include="Model\Addons\Splitter\PdfBarcodeSplitterEngine.cs" />
+    <Compile Include="Model\Addons\Ribbon\RibbonProjectModel.cs" />
+    <Compile Include="Model\Addons\Ribbon\RibbonRenderEngine.cs" />
+    <Compile Include="Model\Addons\TouchPad\TouchCardModels.cs" />
+    <Compile Include="Model\Addons\TouchPad\TouchCardRenderEngine.cs" />
+    <Compile Include="Services\IStoreLicenseService.cs" />
+    <Compile Include="Services\StoreLicenseService.cs" />
+    <Compile Include="Services\CrashLogger.cs" />
+    <Compile Include="WpfView\Addons\Controls\InteractiveGridPreviewControl.cs" />
     <Compile Include="Services\IDialogService.cs" />
     <Compile Include="Services\DialogService.cs" />
     <Compile Include="Services\ITemplateService.cs" />
+    <Compile Include="Services\LocalizationService.cs" />
     <Compile Include="Services\TemplateService.cs" />
     <Compile Include="Services\IExcelService.cs" />
     <Compile Include="Services\ExcelService.cs" />
@@ -451,6 +467,41 @@
     <Compile Include="WpfView\PdfPaperPresetManagerDialog.xaml.cs">
       <DependentUpon>PdfPaperPresetManagerDialog.xaml</DependentUpon>
     </Compile>
+    <Page Include="WpfView\Addons\AddonPurchaseDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\AddonPurchaseDialog.xaml.cs">
+      <DependentUpon>AddonPurchaseDialog.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\BarcodeSplitterWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\BarcodeSplitterWindow.xaml.cs">
+      <DependentUpon>BarcodeSplitterWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\FlowerRibbonWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\FlowerRibbonWindow.xaml.cs">
+      <DependentUpon>FlowerRibbonWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\QuickTouchPadWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\QuickTouchPadWindow.xaml.cs">
+      <DependentUpon>QuickTouchPadWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\TouchCardEditDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\TouchCardEditDialog.xaml.cs">
+      <DependentUpon>TouchCardEditDialog.xaml</DependentUpon>
+    </Compile>
     <Resource Include="resource\Logo_LM.jpg" />
 
     <Compile Include="Program.cs" />
@@ -465,6 +516,12 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.resx" />
+    <EmbeddedResource Include="Localization\Strings.ko.resx" />
+    <EmbeddedResource Include="Localization\Strings.en.resx" />
+    <EmbeddedResource Include="Localization\Strings.ja.resx" />
+    <EmbeddedResource Include="Localization\Strings.zh.resx" />
+    <EmbeddedResource Include="Localization\Strings.es.resx" />
     <None Include="app.manifest" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

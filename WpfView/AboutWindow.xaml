@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
         Title="프로그램 정보 - 라벨마스터 (LabelMaster)"
         Width="640" Height="620" MinWidth="580" MinHeight="540"
@@ -92,14 +93,14 @@
 
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="라벨마스터" FontWeight="ExtraBold" FontSize="18" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding [AppTitle], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="ExtraBold" FontSize="18" Foreground="{StaticResource TextPrimaryBrush}"/>
                         <TextBlock Text="LabelMaster" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}" Margin="8,4,0,0"/>
                     </StackPanel>
-                    <TextBlock Text="간편한 엑셀 대량 연동 &amp; 고속 라벨 인쇄 시스템" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding [AppSubtitle], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
                 </StackPanel>
 
                 <Border Grid.Column="2" Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="6" Padding="8,4" VerticalAlignment="Center">
-                    <TextBlock x:Name="TxtVersionBadge" Text="v1.2.0" FontSize="11.5" FontWeight="Bold" Foreground="#059669"/>
+                    <TextBlock x:Name="TxtVersionBadge" Text="v1.2.6" FontSize="11.5" FontWeight="Bold" Foreground="#059669"/>
                 </Border>
             </Grid>
         </Border>
@@ -110,15 +111,15 @@
                 <!-- Card 1: 프로그램 및 개발/공급사 정보 -->
                 <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
                     <StackPanel>
-                        <TextBlock Text="🏢 업체 및 개발 정보" FontWeight="Bold" FontSize="13.5" Foreground="#1E3A8A" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding [AboutCompanyHeader], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#1E3A8A" Margin="0,0,0,8"/>
                         
                         <Grid Margin="0,4">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="프로그램 버전:" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
-                            <TextBlock x:Name="TxtBuildVersionInfo" Grid.Column="1" Text="v1.0.1 (Build 2026.10.23)" FontWeight="Bold" Foreground="#2563EB" FontSize="12.5"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [AboutProgramVersion], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
+                            <TextBlock x:Name="TxtBuildVersionInfo" Grid.Column="1" Text="v1.0.1" FontWeight="Bold" Foreground="#2563EB" FontSize="12.5"/>
                         </Grid>
 
                         <Grid Margin="0,4">
@@ -126,8 +127,8 @@
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="개발 / 공급사:" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
-                            <TextBlock Grid.Column="1" Text="이엔드림 주식회사" FontWeight="Bold" Foreground="#1E293B" FontSize="12.5"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [AboutDeveloper], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
+                            <TextBlock Grid.Column="1" Text="{Binding [AboutDeveloperName], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#1E293B" FontSize="12.5"/>
                         </Grid>
 
                         <Grid Margin="0,4">
@@ -135,7 +136,7 @@
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="최신버전 다운로드:" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [AboutDownload], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
                             <TextBlock Grid.Column="1" FontSize="12">
                                 <Hyperlink NavigateUri="https://xpix.co.kr/labelmaster/windows/download" RequestNavigate="OnHyperlinkRequestNavigate">
                                     https://xpix.co.kr/labelmaster/windows/download
@@ -226,17 +227,39 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Card 3: 기존 설정 유지 & 버전 업데이트 안내 -->
+                <!-- Card 3: 언어 설정 (5개국어 지원) -->
+                <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [AboutLanguageHeader], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#1E3A8A" Margin="0,0,0,8"/>
+                        <Grid Margin="0,2,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding [AboutLanguageSelect], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="CmbLanguage" Grid.Column="1" Width="190" Height="28" HorizontalAlignment="Left" SelectedValuePath="Tag" SelectionChanged="OnLanguageSelectionChanged" VerticalContentAlignment="Center" FontSize="12">
+                                <ComboBoxItem Content="한국어 (Korean)" Tag="ko"/>
+                                <ComboBoxItem Content="English" Tag="en"/>
+                                <ComboBoxItem Content="日本語 (Japanese)" Tag="ja"/>
+                                <ComboBoxItem Content="中文 (Chinese)" Tag="zh"/>
+                                <ComboBoxItem Content="Español (Spanish)" Tag="es"/>
+                            </ComboBox>
+                        </Grid>
+                        <TextBlock Text="{Binding [AboutLanguageNotice], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 4: 기존 설정 유지 & 버전 업데이트 안내 -->
                 <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                            <TextBlock Text="💡 기존 설정 유지 안내" FontWeight="Bold" FontSize="12.5" Foreground="#475569"/>
+                            <TextBlock Text="{Binding [AboutKeepSettingsHeader], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="12.5" Foreground="#475569"/>
                         </StackPanel>
                         <TextBlock Text="새 버전으로 업데이트 시 이전 폴더의 'Info\app_settings.json' 파일을 복사하시면 기존 라벨 서식과 프린터 설정이 그대로 유지됩니다." 
                                    FontSize="11.5" Foreground="#64748B" TextWrapping="Wrap" Margin="0,0,0,8" LineHeight="16"/>
 
                         <!-- Open Info Folder Button -->
-                        <Button Content="📁 설정(Info) 폴더 열기" Click="OnOpenInfoFolderClick" 
+                        <Button Content="{Binding [AboutOpenInfoFolder], Source={x:Static svc:LocalizationService.Instance}}" Click="OnOpenInfoFolderClick" 
                                 Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" FontSize="11.5"
                                 HorizontalAlignment="Left" Background="White"/>
                     </StackPanel>
@@ -246,8 +269,8 @@
 
         <!-- 2. Bottom Action Buttons -->
         <DockPanel Grid.Row="2">
-            <Button Content="⬇️ 최신버전 다운로드 페이지" Click="OnOpenDownloadClick" Style="{StaticResource SecondaryButtonStyle}" Height="36" Padding="14,0" FontSize="12"/>
-            <Button Content="닫기" Click="OnCloseClick" Style="{StaticResource ModernButtonStyle}" HorizontalAlignment="Right" Height="36" Width="80" FontSize="12.5"/>
+            <Button Content="{Binding [AboutDownloadPageBtn], Source={x:Static svc:LocalizationService.Instance}}" Click="OnOpenDownloadClick" Style="{StaticResource SecondaryButtonStyle}" Height="36" Padding="14,0" FontSize="12"/>
+            <Button Content="{Binding [BtnClose], Source={x:Static svc:LocalizationService.Instance}}" Click="OnCloseClick" Style="{StaticResource ModernButtonStyle}" HorizontalAlignment="Right" Height="36" Width="80" FontSize="12.5"/>
         </DockPanel>
     </Grid>
 </Window>

@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
-        Title="라벨마스터 - LabelMaster (v1.2.0)"
+        Title="라벨마스터 - LabelMaster (v1.2.6)"
         Width="1180" Height="720" MinWidth="960" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         FontFamily="Pretendard, 맑은 고딕, Malgun Gothic, Segoe UI, sans-serif"
@@ -90,8 +91,8 @@
         <Style x:Key="SidebarNavItemStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="0,1"/>
             <Setter Property="Padding" Value="14,0"/>
             <Setter Property="Width" Value="230"/>
             <Setter Property="HorizontalAlignment" Value="Center"/>
@@ -221,7 +222,7 @@
     <Grid>
         <Grid.ColumnDefinitions>
             <!-- 1. Left Fixed Sidebar (Width: 274 - 배너 230px + 스크롤바 여유 폭 확보) -->
-            <ColumnDefinition Width="274"/>
+            <ColumnDefinition x:Name="SidebarColumn" Width="274"/>
             <!-- 2. Right Main Dashboard Workspace -->
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
@@ -229,7 +230,7 @@
         <!-- ============================================================== -->
         <!-- [1. LEFT DESKTOP SIDEBAR] (통합 네비게이션 허브)               -->
         <!-- ============================================================== -->
-        <Border Grid.Column="0" Background="{StaticResource SidebarBgBrush}" BorderBrush="{StaticResource SidebarBorderBrush}" BorderThickness="0,0,1,0">
+        <Border x:Name="SidebarBorder" Grid.Column="0" Background="{StaticResource SidebarBgBrush}" BorderBrush="{StaticResource SidebarBorderBrush}" BorderThickness="0,0,1,0">
             <Grid Margin="12,12,6,12">
                 <Grid.RowDefinitions>
                     <!-- Brand Logo & App Name -->
@@ -249,7 +250,7 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="LABEL MASTER" FontWeight="Bold" FontSize="17" Foreground="{StaticResource TextMainBrush}"/>
-                        <TextBlock x:Name="TxtAppVersion" Text="라벨마스터 v1.2.0" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="TxtAppVersion" Text="라벨마스터 v1.2.6" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </DockPanel>
 
@@ -259,13 +260,13 @@
                 <!-- Navigation Menu List -->
                 <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <TextBlock Text="빠른 메뉴" FontSize="11.5" FontWeight="Bold" Foreground="#94A3B8" Margin="6,0,0,4"/>
+                        <TextBlock Text="{Binding [NavQuickMenu], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="Bold" Foreground="#94A3B8" Margin="6,0,0,4"/>
 
                         <!-- 1. 홈 (대시보드) -->
-                        <Button Style="{StaticResource SidebarActiveNavItemStyle}">
+                        <Button x:Name="BtnNavHome" Style="{StaticResource SidebarActiveNavItemStyle}" Click="OnNavHomeClick">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="🏠" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="홈 (대시보드)" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource MacPrimaryBlue}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtNavHome" Text="{Binding [NavHome], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource MacPrimaryBlue}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
@@ -273,7 +274,7 @@
                         <Button Style="{StaticResource SidebarNavItemStyle}" Click="OnNewTemplateClick">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="➕" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="새 라벨 만들기" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [HomeNewLabel], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
@@ -281,7 +282,7 @@
                         <Button Style="{StaticResource SidebarNavItemStyle}" Click="OnLoadTemplateClick">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="📁" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="서식 파일 열기" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [NavOpenTemplate], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
@@ -289,18 +290,53 @@
                         <Button Style="{StaticResource SidebarNavItemStyle}" Click="OnPdfPrintClick">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="📄" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="PDF 문서 인쇄" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [NavPdfPrint], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
-                        <Separator Background="#F1F5F9" Margin="4,8,4,8"/>
-                        <TextBlock Text="환경 설정 및 도구" FontSize="11.5" FontWeight="Bold" Foreground="#94A3B8" Margin="6,0,0,4"/>
+                        <StackPanel x:Name="AddonStudioNavSection">
+                            <Separator Background="#F1F5F9" Margin="4,4,4,4"/>
+                            <TextBlock Text="{Binding [NavAddonsStudio], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="Bold" Foreground="#2563EB" Margin="6,0,0,2"/>
+
+                            <Button x:Name="BtnNavSplitter" Style="{StaticResource SidebarNavItemStyle}" Click="OnOpenBarcodeSplitterClick">
+                                <DockPanel Width="202">
+                                    <TextBlock x:Name="TxtSideBadgeSplitter" DockPanel.Dock="Right" Text="체험" FontSize="10" FontWeight="Bold" Foreground="#1D4ED8" VerticalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="📦" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [NavAddonSplitter], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Button>
+
+                            <Button x:Name="BtnNavRibbon" Style="{StaticResource SidebarNavItemStyle}" Click="OnOpenFlowerRibbonClick">
+                                <DockPanel Width="202">
+                                    <TextBlock x:Name="TxtSideBadgeRibbon" DockPanel.Dock="Right" Text="체험" FontSize="10" FontWeight="Bold" Foreground="#BE185D" VerticalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="🌸" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [NavAddonRibbon], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Button>
+
+                            <Button x:Name="BtnNavTouch" Style="{StaticResource SidebarNavItemStyle}" Click="OnOpenQuickTouchPadClick">
+                                <DockPanel Width="202">
+                                    <TextBlock x:Name="TxtSideBadgeTouch" DockPanel.Dock="Right" Text="체험" FontSize="10" FontWeight="Bold" Foreground="#047857" VerticalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="⚡" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [NavAddonTouch], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <Separator Background="#F1F5F9" Margin="4,4,4,4"/>
+                        <TextBlock Text="{Binding [NavSettingsTools], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="Bold" Foreground="#94A3B8" Margin="6,0,0,2"/>
 
                         <!-- 5. 프린터 관리 -->
                         <Button Style="{StaticResource SidebarNavItemStyle}" Click="OnOpenPrinterSettingsClick">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="⚙️" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="프린터 관리" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [HomePrinterMgmt], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
@@ -308,14 +344,14 @@
                         <Button Style="{StaticResource SidebarNavItemStyle}" Click="OnAboutClick">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="ℹ️" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="프로그램 정보" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [NavAbout], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 
-                        <!-- 7. 사이드바 HTML 배너 공간 (가로 230px, 세로 230px 고정) -->
-                        <Border x:Name="SidebarBannerBorder" Width="230" Height="230" HorizontalAlignment="Center" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Margin="0,8,0,0" Effect="{StaticResource CardShadow}">
+                        <!-- 7. 사이드바 HTML 배너 공간 (세로 스크롤바 방지를 위해 컴팩트 높이 적용) -->
+                        <Border x:Name="SidebarBannerBorder" Width="230" Height="170" HorizontalAlignment="Center" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Margin="0,6,0,0" Effect="{StaticResource CardShadow}">
                             <Border CornerRadius="9" ClipToBounds="True">
-                                <WebBrowser x:Name="SidebarWebBrowser" Width="230" Height="230" Navigating="OnSidebarWebBrowserNavigating" LoadCompleted="OnSidebarWebBrowserLoadCompleted"/>
+                                <WebBrowser x:Name="SidebarWebBrowser" Width="230" Height="170" Navigating="OnSidebarWebBrowserNavigating" LoadCompleted="OnSidebarWebBrowserLoadCompleted"/>
                             </Border>
                         </Border>
                     </StackPanel>
@@ -344,7 +380,7 @@
                     </Grid.ColumnDefinitions>
 
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="라벨마스터" FontWeight="Bold" FontSize="24" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding [AppTitle], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="24" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <!-- Top Right Printer Status Box & Settings Button -->
@@ -363,7 +399,7 @@
                         <Button Click="OnOpenPrinterSettingsClick" Style="{StaticResource MacPrimaryBtnStyle}" Height="36" Padding="14,0" Margin="10,0,0,0" ToolTip="프린터 하드웨어 설정 (인쇄 농도, 속도, 용지 규격, 센서 측정)">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="⚙️" FontSize="13" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="프린터 설정" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [HomePrinterSettingsBtn], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -425,18 +461,18 @@
                             <!-- 제목 및 직관적인 안내 문구 -->
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="새 라벨 만들기" FontSize="21" FontWeight="Bold" Foreground="White"/>
+                                    <TextBlock Text="{Binding [HomeNewLabel], Source={x:Static svc:LocalizationService.Instance}}" FontSize="21" FontWeight="Bold" Foreground="White"/>
                                     <Border Background="#33FFFFFF" BorderBrush="#80FFFFFF" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="12,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="자유 규격 마법사" FontSize="11.5" FontWeight="Bold" Foreground="White"/>
+                                        <TextBlock Text="{Binding [HomeHeroBadge], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="Bold" Foreground="White"/>
                                     </Border>
                                 </StackPanel>
-                                <TextBlock Text="용지 크기(가로×세로 mm)와 여백, 종류를 직접 설정하여 새로운 빈 라벨을 디자인하고 인쇄합니다." FontSize="13" Foreground="#DBEAFE" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding [HomeHeroDesc], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" Foreground="#DBEAFE" Margin="0,6,0,0"/>
                             </StackPanel>
 
                             <!-- 우측 대형 강조 화이트 CTA 버튼 -->
                             <Border Grid.Column="2" Background="White" CornerRadius="9" Padding="20,12" VerticalAlignment="Center" Cursor="Hand">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="➕ 시작하기 ➔" FontSize="14.5" FontWeight="Bold" Foreground="#1D4ED8" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding [HomeHeroStartBtn], Source={x:Static svc:LocalizationService.Instance}}" FontSize="14.5" FontWeight="Bold" Foreground="#1D4ED8" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -447,14 +483,14 @@
                     <!-- ============================================================== -->
                     <DockPanel Margin="2,0,2,8">
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="🕒 최근 작업 내역" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
-                            <TextBlock Text="최근에 작업하던 라벨 크기와 내용을 불러와 바로 작업을 이어갑니다." FontSize="11.5" Foreground="{StaticResource TextSubBrush}" Margin="0,2,0,0"/>
+                            <TextBlock Text="{Binding [HomeRecentWorks], Source={x:Static svc:LocalizationService.Instance}}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                            <TextBlock Text="{Binding [HomeRecentSub], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" Margin="0,2,0,0"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                             <Button Click="OnLoadTemplateClick" Style="{StaticResource MacMiniBtnStyle}" Height="30" Padding="12,0" FontSize="12" FontWeight="SemiBold" Foreground="#7C3AED" Background="#F5F3FF" BorderBrush="#DDD6FE" ToolTip="PC에 저장된 서식 파일(*.lbm)을 엽니다">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="📁" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="내 템플릿 보관함" FontSize="12" FontWeight="Bold" Foreground="#7C3AED" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding [HomeMyTemplatesBtn], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="Bold" Foreground="#7C3AED" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -735,6 +771,11 @@
                     </Border>
                 </Border>
             </Grid>
+
+            <!-- 인플레이스(In-Place) PRO 애드온 스튜디오 호스트 영역 (새 창 없이 메인 우측에 표시) -->
+            <Border x:Name="AddonHostBorder" Grid.Row="0" Grid.RowSpan="2" Background="#F1F5F9" Visibility="Collapsed">
+                <ContentControl x:Name="AddonHostContent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            </Border>
         </Grid>
     </Grid>
 </Window>

@@ -123,22 +123,27 @@ namespace BarcodePrint.Model
                 return Task.Run(async () =>
                 {
                     string fullPath = Path.GetFullPath(pdfPath);
-                    var file = await StorageFile.GetFileFromPathAsync(fullPath);
-                    var doc = await WinPdfDocument.LoadFromFileAsync(file);
-
-                    if (pageIndex < doc.PageCount)
+                    using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    using (var ras = fs.AsRandomAccessStream())
                     {
-                        using (var page = doc.GetPage((uint)pageIndex))
+                        var doc = await WinPdfDocument.LoadFromStreamAsync(ras);
+
+                        if (pageIndex < doc.PageCount)
                         {
-                            var memStream = new InMemoryRandomAccessStream();
-                            var renderOptions = new PdfPageRenderOptions();
-                            renderOptions.DestinationWidth = (uint)(page.Size.Width * (targetDpi / 72.0));
-
-                            await page.RenderToStreamAsync(memStream, renderOptions);
-
-                            using (var netStream = memStream.AsStream())
+                            using (var page = doc.GetPage((uint)pageIndex))
+                            using (var memStream = new InMemoryRandomAccessStream())
                             {
-                                return new Bitmap(netStream);
+                                var renderOptions = new PdfPageRenderOptions();
+                                renderOptions.DestinationWidth = (uint)(page.Size.Width * (targetDpi / 72.0));
+
+                                await page.RenderToStreamAsync(memStream, renderOptions);
+                                memStream.Seek(0);
+
+                                using (var netStream = memStream.AsStream())
+                                using (var tempBmp = new Bitmap(netStream))
+                                {
+                                    return new Bitmap(tempBmp);
+                                }
                             }
                         }
                     }
@@ -173,6 +178,64 @@ namespace BarcodePrint.Model
                 }
             }
             return bmp;
+        }
+
+        /// <summary>
+        /// 바코드 분할기 전용: PDF의 특정 페이지 전체를 WinRT Windows.Data.Pdf로 고해상도 래스터화합니다.
+        /// (PdfPig의 임베디드 단일 이미지 추출을 우회하여 A4 전체 시트의 모든 바코드와 텍스트를 누락 없이 렌더링)
+        /// </summary>
+        public static Bitmap RenderFullPageForSplit(string pdfPath, int pageIndex, int maxDimension = 1800)
+        {
+            if (string.IsNullOrEmpty(pdfPath) || !File.Exists(pdfPath)) return null;
+
+            try
+            {
+                return Task.Run(async () =>
+                {
+                    string fullPath = Path.GetFullPath(pdfPath);
+                    using (var fs = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    using (var ras = fs.AsRandomAccessStream())
+                    {
+                        var doc = await WinPdfDocument.LoadFromStreamAsync(ras);
+
+                        if (pageIndex >= 0 && pageIndex < doc.PageCount)
+                        {
+                            using (var page = doc.GetPage((uint)pageIndex))
+                            {
+                                double w = page.Size.Width;
+                                double h = page.Size.Height;
+                                if (w <= 0 || h <= 0) return null;
+
+                                double scale = Math.Min(maxDimension / w, maxDimension / h);
+                                using (var memStream = new InMemoryRandomAccessStream())
+                                {
+                                    var renderOptions = new PdfPageRenderOptions
+                                    {
+                                        DestinationWidth = Math.Max(100u, (uint)Math.Round(w * scale)),
+                                        DestinationHeight = Math.Max(100u, (uint)Math.Round(h * scale)),
+                                        BackgroundColor = Windows.UI.Colors.White
+                                    };
+
+                                    await page.RenderToStreamAsync(memStream, renderOptions);
+                                    memStream.Seek(0);
+
+                                    using (var netStream = memStream.AsStream())
+                                    using (var tempBmp = new Bitmap(netStream))
+                                    {
+                                        return new Bitmap(tempBmp);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    return null;
+                }).GetAwaiter().GetResult();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[PdfRenderHelper] RenderFullPageForSplit Error: {ex.Message}");
+                return RenderPageToBitmap(pdfPath, pageIndex, 203);
+            }
         }
 
         /// <summary>

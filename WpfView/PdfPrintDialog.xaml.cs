@@ -7,8 +7,10 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using BarcodePrint.Model;
+using BarcodePrint.Services;
 using Microsoft.Win32;
 
 namespace BarcodePrint.WpfView
@@ -31,6 +33,7 @@ namespace BarcodePrint.WpfView
 
         private List<PdfPaperPresetItem> _paperPresets = new List<PdfPaperPresetItem>();
         private bool _isUpdatingRangeText = false;
+        private bool _isSyncingPdfPrintOptions = false;
 
         public PdfPrintDialog(string pdfFilePath, double defaultWidth = 100.0, double defaultHeight = 100.0, Action<string, double, double> importCallback = null)
         {
@@ -46,6 +49,7 @@ namespace BarcodePrint.WpfView
 
             LoadPaperPresets();
             LoadInstalledPrinters();
+            LoadGlobalPrintOptions();
             LoadPdfDocument();
             UpdateRangeUiState();
         }
@@ -328,6 +332,9 @@ namespace BarcodePrint.WpfView
             }
         }
 
+        private int _selectedPresetIndex = -1;
+        private System.Windows.Point _presetDragStartPoint;
+
         private void RenderPresetChips()
         {
             if (PanelPresetChips == null) return;
@@ -335,21 +342,81 @@ namespace BarcodePrint.WpfView
 
             var btnStyle = this.FindResource("MiniStepBtnStyle") as Style;
 
-            foreach (var preset in _paperPresets)
+            for (int i = 0; i < _paperPresets.Count; i++)
             {
+                int idx = i;
+                var preset = _paperPresets[i];
+                bool isSelected = (idx == _selectedPresetIndex) ||
+                                  (_selectedPresetIndex < 0 && Math.Abs(preset.Width - _paperWidthMm) < 0.1 && Math.Abs(preset.Height - _paperHeightMm) < 0.1);
+                if (isSelected && _selectedPresetIndex < 0) _selectedPresetIndex = idx;
+
                 var btn = new System.Windows.Controls.Button
                 {
                     Content = preset.Name,
-                    Tag = $"{preset.Width},{preset.Height}",
+                    Tag = idx,
                     Style = btnStyle,
-                    Height = 22,
-                    Padding = new Thickness(6, 0, 6, 0),
+                    Height = 24,
+                    Padding = new Thickness(8, 0, 8, 0),
                     FontSize = 11,
                     Margin = new Thickness(0, 0, 4, 4),
-                    ToolTip = $"{preset.Name} ({preset.Width} x {preset.Height} mm) - 우클릭으로 수정/삭제"
+                    AllowDrop = true,
+                    ToolTip = $"{preset.Name} ({preset.Width} x {preset.Height} mm) - 드래그하여 순서 변경 / 우클릭으로 수정·삭제"
                 };
 
-                btn.Click += OnPresetSizeClick;
+                if (isSelected)
+                {
+                    btn.Background = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#EFF6FF"));
+                    btn.BorderBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#2563EB"));
+                    btn.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#1D4ED8"));
+                }
+
+                btn.Click += (s, e) =>
+                {
+                    _selectedPresetIndex = idx;
+                    _paperWidthMm = preset.Width;
+                    _paperHeightMm = preset.Height;
+                    TxtPaperWidth.Text = preset.Width.ToString("0.#");
+                    TxtPaperHeight.Text = preset.Height.ToString("0.#");
+                    TxtBottomStatus.Text = $"용지 규격이 {preset.Width}x{preset.Height} mm로 설정되었습니다.";
+                    RenderPresetChips();
+                };
+
+                btn.PreviewMouseLeftButtonDown += (s, e) => { _presetDragStartPoint = e.GetPosition(null); };
+                btn.MouseMove += (s, e) =>
+                {
+                    if (e.LeftButton == System.Windows.Input.MouseButtonState.Pressed)
+                    {
+                        System.Windows.Point cur = e.GetPosition(null);
+                        if (Math.Abs(cur.X - _presetDragStartPoint.X) > SystemParameters.MinimumHorizontalDragDistance ||
+                            Math.Abs(cur.Y - _presetDragStartPoint.Y) > SystemParameters.MinimumVerticalDragDistance)
+                        {
+                            DragDrop.DoDragDrop(btn, idx, DragDropEffects.Move);
+                        }
+                    }
+                };
+                btn.DragOver += (s, e) =>
+                {
+                    if (e.Data.GetDataPresent(typeof(int))) e.Effects = DragDropEffects.Move;
+                    else e.Effects = DragDropEffects.None;
+                    e.Handled = true;
+                };
+                btn.Drop += (s, e) =>
+                {
+                    if (e.Data.GetDataPresent(typeof(int)))
+                    {
+                        int fromIdx = (int)e.Data.GetData(typeof(int));
+                        int toIdx = idx;
+                        if (fromIdx != toIdx && fromIdx >= 0 && fromIdx < _paperPresets.Count && toIdx >= 0 && toIdx < _paperPresets.Count)
+                        {
+                            var moved = _paperPresets[fromIdx];
+                            _paperPresets.RemoveAt(fromIdx);
+                            _paperPresets.Insert(toIdx, moved);
+                            _selectedPresetIndex = toIdx;
+                            SavePaperPresets();
+                            RenderPresetChips();
+                        }
+                    }
+                };
 
                 // 우클릭 컨텍스트 메뉴
                 var cm = new System.Windows.Controls.ContextMenu();
@@ -365,6 +432,40 @@ namespace BarcodePrint.WpfView
 
                 PanelPresetChips.Children.Add(btn);
             }
+        }
+
+        private void OnUpdateSelectedPresetClick(object sender, RoutedEventArgs e)
+        {
+            if (_selectedPresetIndex < 0 || _selectedPresetIndex >= _paperPresets.Count)
+            {
+                OnAddCurrentPresetClick(sender, e);
+                return;
+            }
+            string name = $"{_paperWidthMm:0.#}x{_paperHeightMm:0.#}";
+            _paperPresets[_selectedPresetIndex] = new PdfPaperPresetItem(name, _paperWidthMm, _paperHeightMm);
+            SavePaperPresets();
+            RenderPresetChips();
+            TxtBottomStatus.Text = $"선택한 규격이 '{name}' ({_paperWidthMm}x{_paperHeightMm}mm)로 저장되었습니다.";
+        }
+
+        private void OnDeleteSelectedPresetClick(object sender, RoutedEventArgs e)
+        {
+            if (_selectedPresetIndex < 0 || _selectedPresetIndex >= _paperPresets.Count)
+            {
+                MessageBox.Show("삭제할 용지 규격 칩을 먼저 선택해주세요.", "안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            if (_paperPresets.Count <= 1)
+            {
+                MessageBox.Show("최소 1개 이상의 규격이 유지되어야 합니다.", "삭제 불가", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var target = _paperPresets[_selectedPresetIndex];
+            _paperPresets.RemoveAt(_selectedPresetIndex);
+            _selectedPresetIndex = Math.Min(_selectedPresetIndex, _paperPresets.Count - 1);
+            SavePaperPresets();
+            RenderPresetChips();
+            TxtBottomStatus.Text = $"'{target.Name}' 규격이 삭제되었습니다.";
         }
 
         private void OnAddCurrentPresetClick(object sender, RoutedEventArgs e)
@@ -583,8 +684,125 @@ namespace BarcodePrint.WpfView
 
         private void OnIncreaseCopiesClick(object sender, RoutedEventArgs e)
         {
-            _copies = Math.Min(999, _copies + 1);
+            _copies = Math.Min(10000, _copies + 1);
             TxtCopies.Text = _copies.ToString();
+        }
+
+        private void OnCopiesTextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (TxtCopies == null) return;
+            if (int.TryParse(TxtCopies.Text?.Trim(), out int typed))
+            {
+                int clamped = Math.Max(1, Math.Min(10000, typed));
+                _copies = clamped;
+                if (typed > 10000)
+                {
+                    TxtCopies.Text = "10000";
+                    TxtCopies.CaretIndex = TxtCopies.Text.Length;
+                }
+            }
+        }
+
+        private void LoadGlobalPrintOptions()
+        {
+            _isSyncingPdfPrintOptions = true;
+            try
+            {
+                var s = AppSettings.Default;
+                if (CboPdfPrintMethod != null)
+                {
+                    CboPdfPrintMethod.SelectedIndex = s.IsRibbon ? 1 : 0;
+                }
+                if (CboPdfPaperSensor != null)
+                {
+                    string pt = s.PaperType ?? "GAP";
+                    CboPdfPaperSensor.SelectedIndex = pt == "BLINE" ? 1 : (pt == "CONTINUOUS" ? 2 : 0);
+                }
+                if (CboPdfPostPrintAction != null)
+                {
+                    string act = s.PostPrintAction ?? "DEFAULT";
+                    int idx = 0;
+                    for (int i = 0; i < CboPdfPostPrintAction.Items.Count; i++)
+                    {
+                        if ((CboPdfPostPrintAction.Items[i] as ComboBoxItem)?.Tag?.ToString() == act)
+                        {
+                            idx = i;
+                            break;
+                        }
+                    }
+                    CboPdfPostPrintAction.SelectedIndex = idx;
+                }
+                if (CboPdfPrinterDpi != null)
+                {
+                    CboPdfPrinterDpi.SelectedIndex = s.PrinterDpi == 203 ? 1 : (s.PrinterDpi == 300 ? 2 : 0);
+                }
+                if (TxtPdfOffsetX != null) TxtPdfOffsetX.Text = s.PrinterOffsetX.ToString();
+                if (TxtPdfOffsetY != null) TxtPdfOffsetY.Text = s.PrinterOffsetY.ToString();
+            }
+            finally
+            {
+                _isSyncingPdfPrintOptions = false;
+            }
+        }
+
+        private void SaveGlobalPrintOptions()
+        {
+            if (_isSyncingPdfPrintOptions) return;
+
+            var s = AppSettings.Default;
+            if (CboPdfPrintMethod != null && CboPdfPrintMethod.SelectedIndex >= 0)
+            {
+                s.IsRibbon = (CboPdfPrintMethod.SelectedIndex == 1);
+            }
+            if (CboPdfPaperSensor != null && CboPdfPaperSensor.SelectedItem is ComboBoxItem sensorItem && sensorItem.Tag != null)
+            {
+                s.PaperType = sensorItem.Tag.ToString();
+            }
+            if (CboPdfPostPrintAction != null && CboPdfPostPrintAction.SelectedItem is ComboBoxItem postItem && postItem.Tag != null)
+            {
+                s.PostPrintAction = postItem.Tag.ToString();
+            }
+            if (CboPdfPrinterDpi != null && CboPdfPrinterDpi.SelectedItem is ComboBoxItem dpiItem && int.TryParse(dpiItem.Tag?.ToString(), out int dpiVal))
+            {
+                s.PrinterDpi = (dpiVal == 203 || dpiVal == 300) ? dpiVal : 0;
+            }
+            if (TxtPdfOffsetX != null)
+            {
+                if (int.TryParse(TxtPdfOffsetX.Text?.Trim(), out int offX))
+                {
+                    s.PrinterOffsetX = Math.Max(-50, Math.Min(50, offX));
+                }
+                TxtPdfOffsetX.Text = s.PrinterOffsetX.ToString();
+            }
+            if (TxtPdfOffsetY != null)
+            {
+                if (int.TryParse(TxtPdfOffsetY.Text?.Trim(), out int offY))
+                {
+                    s.PrinterOffsetY = Math.Max(-50, Math.Min(50, offY));
+                }
+                TxtPdfOffsetY.Text = s.PrinterOffsetY.ToString();
+            }
+
+            s.Save();
+
+            if (s.PrinterDpi == 203 || s.PrinterDpi == 300)
+            {
+                PRINT_INFO_CLASS.PrinterInfo.printer_DPI = s.PrinterDpi;
+            }
+            else if (CboPrinters?.SelectedItem != null)
+            {
+                PrinterService.SyncGlobalPrinterDpi(CboPrinters.SelectedItem.ToString());
+            }
+        }
+
+        private void OnPdfPrintOptionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SaveGlobalPrintOptions();
+        }
+
+        private void OnPdfOffsetLostFocus(object sender, RoutedEventArgs e)
+        {
+            SaveGlobalPrintOptions();
         }
 
         private void OnCloseClick(object sender, RoutedEventArgs e)
@@ -653,6 +871,8 @@ namespace BarcodePrint.WpfView
                 return;
             }
 
+            SaveGlobalPrintOptions();
+            if (TxtCopies != null) TxtCopies.Text = _copies.ToString();
             TxtBottomStatus.Text = $"총 {targetPages.Count}개 페이지를 '{printerName}' 프린터로 인쇄 중...";
             this.IsEnabled = false;
 
@@ -685,8 +905,31 @@ namespace BarcodePrint.WpfView
 
         private void ExecuteDirectPrint(string printerName, string pdfPath, List<int> pages, int copies, int rotation, double paperWMm, double paperHMm)
         {
-            int targetDpi = PRINT_INFO_CLASS.PrinterInfo.printer_DPI > 0 ? (int)PRINT_INFO_CLASS.PrinterInfo.printer_DPI : 203;
-            for (int copy = 0; copy < copies; copy++)
+            var settings = AppSettings.Default;
+            int manualDpi = settings.PrinterDpi;
+            int targetDpi = (manualDpi == 203 || manualDpi == 300)
+                ? manualDpi
+                : PrinterService.ResolvePrinterDpi(printerName);
+            if (targetDpi <= 0) targetDpi = 203;
+
+            bool useRibbon = settings.IsRibbon;
+            string paperType = settings.PaperType ?? "GAP";
+            string postAction = settings.PostPrintAction ?? "DEFAULT";
+            int offX = settings.PrinterOffsetX;
+            int offY = settings.PrinterOffsetY;
+            int gapHeight = Math.Max(0, settings.GapHeight);
+            int speed = Math.Max(2, Math.Min(8, settings.PrintSpeed));
+            int darkness = Math.Max(1, Math.Min(15, settings.PrintDarkness));
+
+            string postCmds = BuildPdfPostPrintCommands(postAction, settings.PostPrintOffset, settings.LimitFeedMm);
+            var printerSvc = new PrinterService();
+            var cachedPrinters = new List<UsbPrinterInfo>();
+            try { cachedPrinters = printerSvc.GetVerifiedPrinters(new List<string>()); } catch { }
+
+            int outerLoops = pages.Count == 1 ? 1 : copies;
+            int tsplPageCopies = pages.Count == 1 ? copies : 1;
+
+            for (int copy = 0; copy < outerLoops; copy++)
             {
                 foreach (int pageIdx in pages)
                 {
@@ -704,34 +947,126 @@ namespace BarcodePrint.WpfView
                             }
                         }
 
-                        // Windows PrintDocument를 통한 고품질 래스터 인쇄
-                        using (var printDoc = new PrintDocument())
+                        int dotW = Math.Max(16, (int)Math.Round(paperWMm / 25.4 * targetDpi));
+                        int dotH = Math.Max(16, (int)Math.Round(paperHMm / 25.4 * targetDpi));
+
+                        using (var labelBmp = new Bitmap(dotW, dotH, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
                         {
-                            printDoc.PrinterSettings.PrinterName = printerName;
-                            printDoc.PrintController = new StandardPrintController(); // 인쇄 진행 팝업 생략
-
-                            // 용지 크기 설정 (1/100 inch 단위)
-                            int widthHundredths = (int)Math.Round(paperWMm / 25.4 * 100);
-                            int heightHundredths = (int)Math.Round(paperHMm / 25.4 * 100);
-                            printDoc.DefaultPageSettings.PaperSize = new PaperSize("CustomLabel", widthHundredths, heightHundredths);
-                            printDoc.DefaultPageSettings.Margins = new Margins(0, 0, 0, 0);
-
-                            printDoc.PrintPage += (s, ev) =>
+                            using (var g = Graphics.FromImage(labelBmp))
                             {
-                                ev.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                                ev.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
-                                ev.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                                g.Clear(Color.White);
+                                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+                                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                                g.DrawImage(bmp, 0, 0, dotW, dotH);
+                            }
 
-                                // 전체 영역 채움
-                                ev.Graphics.DrawImage(bmp, ev.MarginBounds);
-                                ev.HasMorePages = false;
-                            };
+                            bool sentTspl = false;
+                            int prevPaperWInt = PRINT_INFO_CLASS.PrinterInfo.Paper_Width;
+                            int prevPaperHInt = PRINT_INFO_CLASS.PrinterInfo.Paper_Height;
+                            double prevW = PRINT_INFO_CLASS.PrinterInfo.Paper_Width_Mm;
+                            double prevH = PRINT_INFO_CLASS.PrinterInfo.Paper_Height_Mm;
+                            string prevType = PRINT_INFO_CLASS.PrinterInfo.PaperType;
+                            bool prevRibbon = PRINT_INFO_CLASS.PrinterInfo.bRibbon;
+                            int prevOffX = PRINT_INFO_CLASS.PrinterInfo.offset_X;
+                            int prevOffY = PRINT_INFO_CLASS.PrinterInfo.offset_Y;
+                            float prevDpi = PRINT_INFO_CLASS.PrinterInfo.printer_DPI;
+                            int prevGap = PRINT_INFO_CLASS.PrinterInfo.nGAP;
+                            int prevSpeed = PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed;
+                            int prevDark = PRINT_INFO_CLASS.PrinterInfo.nDarkness;
 
-                            printDoc.Print();
+                            try
+                            {
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Width = (int)Math.Round(paperWMm);
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Height = (int)Math.Round(paperHMm);
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Width_Mm = paperWMm;
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Height_Mm = paperHMm;
+                                PRINT_INFO_CLASS.PrinterInfo.PaperType = paperType == "BLINE" ? PAPER_TYPE.BLINE : (paperType == "CONTINUOUS" ? PAPER_TYPE.CONTINEUS : PAPER_TYPE.GAP);
+                                PRINT_INFO_CLASS.PrinterInfo.bRibbon = useRibbon;
+                                PRINT_INFO_CLASS.PrinterInfo.offset_X = offX;
+                                PRINT_INFO_CLASS.PrinterInfo.offset_Y = offY;
+                                PRINT_INFO_CLASS.PrinterInfo.printer_DPI = targetDpi;
+                                PRINT_INFO_CLASS.PrinterInfo.nGAP = gapHeight;
+                                PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed = speed;
+                                PRINT_INFO_CLASS.PrinterInfo.nDarkness = darkness;
+
+                                byte[] tsplBytes = PrintManager.ConvertBitmapToTSPL_(labelBmp, tsplPageCopies, postCmds);
+                                sentTspl = printerSvc.SendLabelPrintBytes(printerName, tsplBytes, cachedPrinters, out _);
+                            }
+                            catch
+                            {
+                                sentTspl = false;
+                            }
+                            finally
+                            {
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Width = prevPaperWInt;
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Height = prevPaperHInt;
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Width_Mm = prevW;
+                                PRINT_INFO_CLASS.PrinterInfo.Paper_Height_Mm = prevH;
+                                PRINT_INFO_CLASS.PrinterInfo.PaperType = prevType;
+                                PRINT_INFO_CLASS.PrinterInfo.bRibbon = prevRibbon;
+                                PRINT_INFO_CLASS.PrinterInfo.offset_X = prevOffX;
+                                PRINT_INFO_CLASS.PrinterInfo.offset_Y = prevOffY;
+                                PRINT_INFO_CLASS.PrinterInfo.printer_DPI = prevDpi;
+                                PRINT_INFO_CLASS.PrinterInfo.nGAP = prevGap;
+                                PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed = prevSpeed;
+                                PRINT_INFO_CLASS.PrinterInfo.nDarkness = prevDark;
+                            }
+
+                            if (!sentTspl)
+                            {
+                                int fallbackCopies = pages.Count == 1 ? copies : 1;
+                                // Windows PrintDocument 폴백 (비-TSPL 드라이버 프린터용)
+                                using (var printDoc = new PrintDocument())
+                                {
+                                    printDoc.PrinterSettings.PrinterName = printerName;
+                                    printDoc.PrinterSettings.Copies = (short)Math.Max(1, Math.Min(short.MaxValue, fallbackCopies));
+                                    printDoc.PrintController = new StandardPrintController();
+
+                                    int widthHundredths = (int)Math.Round(paperWMm / 25.4 * 100);
+                                    int heightHundredths = (int)Math.Round(paperHMm / 25.4 * 100);
+                                    printDoc.DefaultPageSettings.PaperSize = new PaperSize("CustomLabel", widthHundredths, heightHundredths);
+                                    printDoc.DefaultPageSettings.Margins = new Margins(0, 0, 0, 0);
+
+                                    printDoc.PrintPage += (s, ev) =>
+                                    {
+                                        ev.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                                        ev.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+                                        ev.Graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                                        ev.Graphics.DrawImage(bmp, ev.MarginBounds);
+                                        ev.HasMorePages = false;
+                                    };
+
+                                    printDoc.Print();
+                                }
+                            }
                         }
                     }
                 }
             }
+        }
+
+        private static string BuildPdfPostPrintCommands(string postPrintAction, int postPrintOffset, double limitFeedMm)
+        {
+            var sb = new System.Text.StringBuilder();
+            if (postPrintOffset != 0) sb.Append($"OFFSET {postPrintOffset} mm\r\n");
+            if (limitFeedMm > 0) sb.Append(string.Format(System.Globalization.CultureInfo.InvariantCulture, "LIMITFEED {0:F1} mm\r\n", limitFeedMm));
+            switch (postPrintAction)
+            {
+                case "CUTTER":
+                    sb.Append("SET PEEL OFF\r\nSET TEAR OFF\r\nSET CUTTER 1\r\n");
+                    break;
+                case "TEAR":
+                    sb.Append("SET CUTTER OFF\r\nSET PEEL OFF\r\nSET TEAR ON\r\n");
+                    break;
+                case "PEEL":
+                    sb.Append("SET CUTTER OFF\r\nSET TEAR OFF\r\nSET PEEL ON\r\n");
+                    break;
+                case "NONE":
+                    sb.Append("SET CUTTER OFF\r\nSET TEAR OFF\r\nSET PEEL OFF\r\n");
+                    break;
+            }
+            return sb.Length > 0 ? sb.ToString() : null;
         }
 
         private List<int> ParsePageRanges(string text, int maxPage)

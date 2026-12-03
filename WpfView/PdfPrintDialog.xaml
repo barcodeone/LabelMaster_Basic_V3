@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
         Title="PDF 송장 / 문서 인쇄 - LabelMaster"
         Width="880" Height="680" MinWidth="800" MinHeight="620"
@@ -233,8 +234,8 @@
                                 </StackPanel>
                             </Grid>
 
-                            <!-- 동적 규격 프리셋 칩 목록 (코드비하인드에서 렌더링) -->
-                            <WrapPanel x:Name="PanelPresetChips" Margin="0,4,0,0">
+                            <!-- 동적 규격 프리셋 칩 목록 (드래그로 순서 변경 가능) -->
+                            <WrapPanel x:Name="PanelPresetChips" Margin="0,4,0,2">
                                 <!-- 기본 칩 템플릿 (초기 표시용) -->
                                 <Button Content="100x100" Click="OnPresetSizeClick" Tag="100,100" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
                                 <Button Content="100x150" Click="OnPresetSizeClick" Tag="100,150" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
@@ -243,6 +244,13 @@
                                 <Button Content="70x30" Click="OnPresetSizeClick" Tag="70,30" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
                                 <Button Content="50x30" Click="OnPresetSizeClick" Tag="50,30" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
                             </WrapPanel>
+                            <TextBlock Text="규격 칩을 드래그하여 순서를 변경할 수 있습니다." FontSize="10.5" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,6"/>
+
+                            <UniformGrid Columns="3">
+                                <Button Content="{Binding [BtnAdd], Source={x:Static svc:LocalizationService.Instance}}" Click="OnAddCurrentPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="0,0,3,0" Background="#EEF2FF" BorderBrush="#C7D2FE" Foreground="#3730A3" ToolTip="현재 입력된 너비/높이를 새 규격으로 추가합니다."/>
+                                <Button Content="{Binding [BtnSave], Source={x:Static svc:LocalizationService.Instance}}" Click="OnUpdateSelectedPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="2,0" Background="#ECFDF5" BorderBrush="#A7F3D0" Foreground="#065F46" ToolTip="선택한 규격을 현재 너비/높이로 수정 저장합니다."/>
+                                <Button Content="{Binding [BtnDelete], Source={x:Static svc:LocalizationService.Instance}}" Click="OnDeleteSelectedPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="3,0,0,0" Background="#FEF2F2" BorderBrush="#FECACA" Foreground="#B91C1C" ToolTip="선택한 규격을 목록에서 삭제합니다."/>
+                            </UniformGrid>
                         </StackPanel>
                     </Border>
 
@@ -289,11 +297,67 @@
                                 <TextBlock Text="인쇄 매수:" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                     <Button Content="-" Click="OnDecreaseCopiesClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
-                                    <TextBox x:Name="TxtCopies" Text="1" Width="44" Height="28" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0"/>
+                                    <TextBox x:Name="TxtCopies" Text="1" Width="56" Height="28" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0" TextChanged="OnCopiesTextChanged"/>
                                     <Button Content="+" Click="OnIncreaseCopiesClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
                                     <TextBlock Text="매" VerticalAlignment="Center" FontSize="12.5" Margin="6,0,0,0" Foreground="{StaticResource TextSubBrush}"/>
                                 </StackPanel>
                             </DockPanel>
+
+                            <!-- 상세 인쇄 설정 (TSPL 전역 동기화) -->
+                            <Expander Header="⚙ 상세 인쇄 설정 (리본 / 센서 / 오프셋 / DPI)" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#4F46E5" IsExpanded="False">
+                                <StackPanel Margin="0,8,0,2">
+                                    <DockPanel Margin="0,0,0,6">
+                                        <TextBlock Text="인쇄 방식:" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="CboPdfPrintMethod" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
+                                            <ComboBoxItem Content="감열식 (리본 없음)"/>
+                                            <ComboBoxItem Content="열전사 (리본 사용)"/>
+                                        </ComboBox>
+                                    </DockPanel>
+                                    <DockPanel Margin="0,0,0,6">
+                                        <TextBlock Text="센서 유형:" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="CboPdfPaperSensor" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
+                                            <ComboBoxItem Content="간격 용지 (GAP)" Tag="GAP"/>
+                                            <ComboBoxItem Content="블랙마크 (BLINE)" Tag="BLINE"/>
+                                            <ComboBoxItem Content="연속 용지 (CONTINUOUS)" Tag="CONTINUOUS"/>
+                                        </ComboBox>
+                                    </DockPanel>
+                                    <DockPanel Margin="0,0,0,6">
+                                        <TextBlock Text="인쇄 후 동작:" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="CboPdfPostPrintAction" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
+                                            <ComboBoxItem Content="기본값 (프린터 설정)" Tag="DEFAULT"/>
+                                            <ComboBoxItem Content="없음 (NONE)" Tag="NONE"/>
+                                            <ComboBoxItem Content="자동 절단 (CUTTER)" Tag="CUTTER"/>
+                                            <ComboBoxItem Content="뜯어내기 (TEAR)" Tag="TEAR"/>
+                                            <ComboBoxItem Content="박리 (PEEL)" Tag="PEEL"/>
+                                        </ComboBox>
+                                    </DockPanel>
+                                    <DockPanel Margin="0,0,0,6">
+                                        <TextBlock Text="해상도(DPI):" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <ComboBox x:Name="CboPdfPrinterDpi" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
+                                            <ComboBoxItem Content="자동 감지 (Auto)" Tag="0"/>
+                                            <ComboBoxItem Content="203 DPI" Tag="203"/>
+                                            <ComboBoxItem Content="300 DPI" Tag="300"/>
+                                        </ComboBox>
+                                    </DockPanel>
+                                    <Grid Margin="0,2,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="8"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <DockPanel Grid.Column="0">
+                                            <TextBlock Text="X 오프셋:" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="TxtPdfOffsetX" Text="0" Height="26" FontSize="11.5" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0,0,0" LostFocus="OnPdfOffsetLostFocus"/>
+                                        </DockPanel>
+                                        <DockPanel Grid.Column="2">
+                                            <TextBlock Text="Y 오프셋:" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                            <TextBox x:Name="TxtPdfOffsetY" Text="0" Height="26" FontSize="11.5" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0,0,0" LostFocus="OnPdfOffsetLostFocus"/>
+                                        </DockPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Expander>
                         </StackPanel>
                     </Border>
 

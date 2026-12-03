@@ -160,8 +160,19 @@
             <Separator Grid.Row="1" Background="#E2E8F0" Margin="0,0,0,14"/>
 
             <!-- 2. 본문 영역 -->
-            <ScrollViewer Grid.Row="2" MaxHeight="520" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer Grid.Row="2" MaxHeight="640" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="0,0,4,0">
+
+                    <!-- ============================================================== -->
+                    <!-- [0. 대상 프린터 선택 콤보박스 카드 (최상단 고정)]               -->
+                    <!-- ============================================================== -->
+                    <Border Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="10" Padding="12,9" Margin="0,0,0,12">
+                        <DockPanel>
+                            <TextBlock Text="🖨️ 출력 프린터" FontSize="12.5" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Button DockPanel.Dock="Right" Content="🔄" Click="OnRefreshPrintersClick" Style="{StaticResource DialogStepBtnStyle}" Width="32" Height="32" Margin="6,0,0,0" ToolTip="연결된 프린터 목록 새로고침"/>
+                            <ComboBox x:Name="CboTargetPrinter" Height="32" FontSize="12.5" FontWeight="SemiBold" VerticalContentAlignment="Center" SelectionChanged="OnTargetPrinterSelectionChanged"/>
+                        </DockPanel>
+                    </Border>
 
                     <!-- ============================================================== -->
                     <!-- [A. 엑셀 연동 인쇄 범위 선택] (엑셀 파일 로드 시에만 표시)       -->
@@ -366,6 +377,33 @@
                                 </DockPanel>
                             </Grid>
 
+                            <!-- 4-1. 수동 DPI & 가로/세로 오프셋 -->
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="해상도(DPI)" Width="80" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="CboPrinterDpi" Height="30" FontSize="12" VerticalContentAlignment="Center" SelectedIndex="0">
+                                    <ComboBoxItem Content="자동 감지 (Auto)" Tag="0"/>
+                                    <ComboBoxItem Content="203 DPI (8 dots/mm)" Tag="203"/>
+                                    <ComboBoxItem Content="300 DPI (12 dots/mm)" Tag="300"/>
+                                </ComboBox>
+                            </DockPanel>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <DockPanel Grid.Column="0" ToolTip="인쇄 위치 좌우 미세 보정 (+: 오른쪽, -: 왼쪽)">
+                                    <TextBlock Text="좌우 보정(X): " FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TxtOffsetX" Text="0" Height="28" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" InputMethod.IsInputMethodEnabled="False" LostFocus="OnOffsetInputLostFocus"/>
+                                </DockPanel>
+                                <DockPanel Grid.Column="2" ToolTip="인쇄 위치 상하 미세 보정 (+: 아래쪽, -: 위쪽)">
+                                    <TextBlock Text="상하 보정(Y): " FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TxtOffsetY" Text="0" Height="28" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" InputMethod.IsInputMethodEnabled="False" LostFocus="OnOffsetInputLostFocus"/>
+                                </DockPanel>
+                            </Grid>
+
                             <!-- 5. 빠른 급지 테스트 -->
                             <Button Click="OnQuickFeedClick" Style="{StaticResource DialogSecondaryBtnStyle}" Height="34" FontSize="12" ToolTip="라벨 용지 1장을 배출하여 센서 정렬을 점검합니다.">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -374,14 +412,6 @@
                                 </StackPanel>
                             </Button>
                         </StackPanel>
-                    </Border>
-
-                    <!-- 현재 대상 프린터 안내 뱃지 -->
-                    <Border Background="#F1F5F9" CornerRadius="6" Padding="10,6" Margin="0,0,0,10">
-                        <DockPanel>
-                            <TextBlock Text="연결 프린터:" FontSize="11.5" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="TxtTargetPrinterName" Text="Xprinter XP-D4604B" FontSize="11.5" FontWeight="Bold" Foreground="#1E293B" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                        </DockPanel>
                     </Border>
                 </StackPanel>
             </ScrollViewer>

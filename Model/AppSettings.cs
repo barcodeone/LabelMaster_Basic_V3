@@ -456,6 +456,7 @@ namespace BarcodePrint.Model
         public int ExcelPrintCopies { get; set; } = 1; // 엑셀 인쇄 매수
         public int PrinterOffsetX { get; set; } = 0; // 프린터 하드웨어 X 오프셋 (mm)
         public int PrinterOffsetY { get; set; } = 0; // 프린터 하드웨어 Y 오프셋 (mm)
+        public int PrinterDpi { get; set; } = 0; // 수동 프린터 해상도 (0: 자동 감지, 203: 203 DPI, 300: 300 DPI)
         public int TearOffOffset { get; set; } = 0; // 절취/배출 위치 보정 오프셋 (mm)
 
         // 인쇄 후 동작 설정 (NONE: 없음, CUTTER: 절단, TEAR: 뜯어내기, PEEL: 잘라내기/박리, DEFAULT: 현재프린터설정사용)
@@ -463,6 +464,11 @@ namespace BarcodePrint.Model
         public string PostPrintCutTrigger { get; set; } = "EVERY_PAGE"; // EVERY_PAGE: 모든 페이지 뒤, AFTER_COPIES: 동일한 사본 뒤, AFTER_JOB: 작업 뒤, CUSTOM_INTERVAL: 지정한 간격 뒤
         public int PostPrintCutInterval { get; set; } = 1; // 지정한 간격 매수
         public int PostPrintOffset { get; set; } = 0; // 인쇄 후 동작 오프셋 (mm)
+        public int GapIntension { get; set; } = 3; // 갭 센서 감도 (0~31)
+        public int BlineIntension { get; set; } = 3; // 블랙마크 센서 감도 (0~31)
+        public int ContinuousIntension { get; set; } = 3; // 연속용지 센서 감도 (0~31)
+        public double LimitFeedMm { get; set; } = 0.0; // 최대 인쇄 길이 (mm, 0=프린터 기본값)
+        public string LanguageCode { get; set; } = "ko"; // UI 언어 코드 (ko, en, ja, zh, es)
         // 사용자 정의 맞춤 라벨 규격 목록 (예: "70x40;90x60")
         public string CustomPaperSizes { get; set; } = "";
 
@@ -948,11 +954,17 @@ namespace BarcodePrint.Model
                             this.ExcelPrintCopies = loadedSettings.ExcelPrintCopies > 0 ? loadedSettings.ExcelPrintCopies : 1;
                             this.PrinterOffsetX = loadedSettings.PrinterOffsetX;
                             this.PrinterOffsetY = loadedSettings.PrinterOffsetY;
+                            this.PrinterDpi = (loadedSettings.PrinterDpi == 203 || loadedSettings.PrinterDpi == 300) ? loadedSettings.PrinterDpi : 0;
                             this.TearOffOffset = loadedSettings.TearOffOffset;
                             this.PostPrintAction = loadedSettings.PostPrintAction ?? "DEFAULT";
                             this.PostPrintCutTrigger = loadedSettings.PostPrintCutTrigger ?? "EVERY_PAGE";
                             this.PostPrintCutInterval = loadedSettings.PostPrintCutInterval > 0 ? loadedSettings.PostPrintCutInterval : 1;
                             this.PostPrintOffset = loadedSettings.PostPrintOffset;
+                            this.GapIntension = Math.Max(0, Math.Min(31, loadedSettings.GapIntension));
+                            this.BlineIntension = Math.Max(0, Math.Min(31, loadedSettings.BlineIntension));
+                            this.ContinuousIntension = Math.Max(0, Math.Min(31, loadedSettings.ContinuousIntension));
+                            this.LimitFeedMm = Math.Max(0.0, loadedSettings.LimitFeedMm);
+                            this.LanguageCode = string.IsNullOrEmpty(loadedSettings.LanguageCode) ? "ko" : loadedSettings.LanguageCode;
 
                             this.IsCol1Keep = loadedSettings.IsCol1Keep;
                             this.IsCol2Keep = loadedSettings.IsCol2Keep;

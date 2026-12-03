@@ -21,10 +21,13 @@
 
   <!-- 2. 대상 모듈 -->
   <Module file="$(InPath)\LabelMaster.exe">
-    <!-- WPF XAML 바인딩 대상 ViewModel 프로퍼티들은 리플렉션 안전 보장 -->
+    <!-- WPF XAML 바인딩 대상 ViewModel/Model/Service 프로퍼티들은 리플렉션 안전 보장 -->
     <SkipType name="BarcodePrint.ViewModel.MainViewModel" />
     <SkipType name="BarcodePrint.ViewModel.RelayCommand" />
     <SkipType name="BarcodePrint.WpfView.*" />
+    <SkipType name="BarcodePrint.Model.*" />
+    <SkipType name="BarcodePrint.Services.LocalizationService" />
+    <SkipType name="BarcodePrint.Services.CrashLogger" />
     
     <!-- 비즈니스 로직, 통신, 보안 및 알고리즘 모듈은 내부/비공개 멤버 전체 철저 난독화 -->
   </Module>

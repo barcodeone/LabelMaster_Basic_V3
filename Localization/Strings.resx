@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>라벨마스터</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>간편한 엑셀 대량 연동 &amp; 고속 라벨 인쇄 시스템</value></data>
+  <data name="BtnClose" xml:space="preserve"><value>닫기</value></data>
+  <data name="BtnSave" xml:space="preserve"><value>저장</value></data>
+  <data name="BtnCancel" xml:space="preserve"><value>취소</value></data>
+  <data name="BtnPrint" xml:space="preserve"><value>인쇄</value></data>
+  <data name="BtnAdd" xml:space="preserve"><value>+ 추가</value></data>
+  <data name="BtnDelete" xml:space="preserve"><value>삭제</value></data>
+  <data name="BtnApply" xml:space="preserve"><value>적용</value></data>
+  <data name="AboutCompanyHeader" xml:space="preserve"><value>🏢 업체 및 개발 정보</value></data>
+  <data name="AboutProgramVersion" xml:space="preserve"><value>프로그램 버전:</value></data>
+  <data name="AboutDeveloper" xml:space="preserve"><value>개발 / 공급사:</value></data>
+  <data name="AboutDeveloperName" xml:space="preserve"><value>이엔드림 주식회사</value></data>
+  <data name="AboutDownload" xml:space="preserve"><value>최신버전 다운로드:</value></data>
+  <data name="AboutLanguageHeader" xml:space="preserve"><value>🌐 언어 설정 (Language)</value></data>
+  <data name="AboutLanguageSelect" xml:space="preserve"><value>표시 언어:</value></data>
+  <data name="AboutLanguageNotice" xml:space="preserve"><value>선택한 언어는 즉시 저장되며 다국어 지원 화면에 바로 적용됩니다.</value></data>
+  <data name="AboutKeepSettingsHeader" xml:space="preserve"><value>💡 기존 설정 유지 안내</value></data>
+  <data name="AboutOpenInfoFolder" xml:space="preserve"><value>📁 설정(Info) 폴더 열기</value></data>
+  <data name="AboutDownloadPageBtn" xml:space="preserve"><value>⬇️ 최신버전 다운로드 페이지</value></data>
+  <data name="HomeNewLabel" xml:space="preserve"><value>새 라벨 만들기</value></data>
+  <data name="HomePdfPrint" xml:space="preserve"><value>PDF 빠른 인쇄</value></data>
+  <data name="HomePrinterMgmt" xml:space="preserve"><value>프린터 관리</value></data>
+  <data name="HomeRecentWorks" xml:space="preserve"><value>🕒 최근 작업 내역</value></data>
+  <data name="HomeQuickTemplates" xml:space="preserve"><value>인기 라벨 규격</value></data>
+  <data name="MaintAdvancedHeader" xml:space="preserve"><value>⚙️ 상세 설정 (최대 인쇄길이 · 센서감도 · Offset)</value></data>
+  <data name="MaintMaxPrintLength" xml:space="preserve"><value>최대 인쇄길이(mm):</value></data>
+  <data name="MaintSensorSensitivity" xml:space="preserve"><value>센서 감도 (0 ~ 31)</value></data>
+  <data name="MaintFeedOffset" xml:space="preserve"><value>용지 공급 오프셋:</value></data>
+  <data name="NavQuickMenu" xml:space="preserve"><value>빠른 메뉴</value></data>
+  <data name="NavHome" xml:space="preserve"><value>홈 (대시보드)</value></data>
+  <data name="NavOpenTemplate" xml:space="preserve"><value>서식 파일 열기</value></data>
+  <data name="NavPdfPrint" xml:space="preserve"><value>PDF 문서 인쇄</value></data>
+  <data name="NavAddonsStudio" xml:space="preserve"><value>추가 기능 스튜디오 (PRO)</value></data>
+  <data name="NavAddonSplitter" xml:space="preserve"><value>바코드 자동 분할</value></data>
+  <data name="NavAddonRibbon" xml:space="preserve"><value>화환·리본 출력</value></data>
+  <data name="NavAddonTouch" xml:space="preserve"><value>터치 원클릭 패드</value></data>
+  <data name="NavSettingsTools" xml:space="preserve"><value>환경 설정 및 도구</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>프로그램 정보</value></data>
+  <data name="HomePrinterSettingsBtn" xml:space="preserve"><value>프린터 설정</value></data>
+  <data name="HomeHeroBadge" xml:space="preserve"><value>자유 규격 마법사</value></data>
+  <data name="HomeHeroDesc" xml:space="preserve"><value>용지 크기(가로×세로 mm)와 여백, 종류를 직접 설정하여 새로운 빈 라벨을 디자인하고 인쇄합니다.</value></data>
+  <data name="HomeHeroStartBtn" xml:space="preserve"><value>➕ 시작하기 ➔</value></data>
+  <data name="HomeRecentSub" xml:space="preserve"><value>최근에 작업하던 라벨 크기와 내용을 불러와 바로 작업을 이어갑니다.</value></data>
+  <data name="HomeMyTemplatesBtn" xml:space="preserve"><value>내 템플릿 보관함</value></data>
+  <data name="PS_TabPrintTools" xml:space="preserve"><value>🖨️ 인쇄 설정 및 빠른 도구</value></data>
+  <data name="PS_TabDeviceSpecs" xml:space="preserve"><value>⚙️ 기기 관리 &amp; 상세 스펙</value></data>
+  <data name="PS_ApplyAdvBtn" xml:space="preserve"><value>💾 상세 설정 프린터 적용</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>파일</value></data>
+  <data name="MenuFileNewTab" xml:space="preserve"><value>새 문서 탭</value></data>
+  <data name="MenuFileOpenTemplate" xml:space="preserve"><value>템플릿 열기...</value></data>
+  <data name="MenuFileSave" xml:space="preserve"><value>저장</value></data>
+  <data name="MenuFileSaveAs" xml:space="preserve"><value>다른 이름으로 저장...</value></data>
+  <data name="MenuFileBackHome" xml:space="preserve"><value>대시보드로 돌아가기</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>수정</value></data>
+  <data name="MenuEditUndo" xml:space="preserve"><value>실행 취소</value></data>
+  <data name="MenuEditRedo" xml:space="preserve"><value>다시 실행</value></data>
+  <data name="MenuEditDuplicate" xml:space="preserve"><value>선택 요소 복제</value></data>
+  <data name="MenuEditDelete" xml:space="preserve"><value>선택 요소 삭제</value></data>
+  <data name="MenuView" xml:space="preserve"><value>보기</value></data>
+  <data name="MenuViewShowGrid" xml:space="preserve"><value>격자 눈금 표시</value></data>
+  <data name="MenuViewSnapGrid" xml:space="preserve"><value>격자 자동 맞춤 (스냅)</value></data>
+  <data name="MenuViewZoomIn" xml:space="preserve"><value>확대</value></data>
+  <data name="MenuViewZoomOut" xml:space="preserve"><value>축소</value></data>
+  <data name="MenuViewZoomReset" xml:space="preserve"><value>100% 원본 배율</value></data>
+  <data name="MenuViewCenter" xml:space="preserve"><value>편집 영역 중앙 맞춤</value></data>
+  <data name="MenuInsert" xml:space="preserve"><value>삽입</value></data>
+  <data name="MenuInsertText" xml:space="preserve"><value>텍스트</value></data>
+  <data name="MenuInsertBarcode" xml:space="preserve"><value>1D 바코드</value></data>
+  <data name="MenuInsertQr" xml:space="preserve"><value>2D QR코드</value></data>
+  <data name="MenuInsertTable" xml:space="preserve"><value>표 (Table)</value></data>
+  <data name="MenuInsertImage" xml:space="preserve"><value>이미지</value></data>
+  <data name="MenuInsertPdf" xml:space="preserve"><value>PDF</value></data>
+  <data name="MenuInsertDateTime" xml:space="preserve"><value>일시 (날짜/시간)</value></data>
+  <data name="MenuInsertSerial" xml:space="preserve"><value>연속 순번 (일련번호)</value></data>
+  <data name="MenuFormat" xml:space="preserve"><value>서식</value></data>
+  <data name="MenuFormatReset" xml:space="preserve"><value>위치 초기화</value></data>
+  <data name="MenuFormatRotate90" xml:space="preserve"><value>90° 회전</value></data>
+  <data name="MenuFormatFront" xml:space="preserve"><value>맨 앞으로 가져오기</value></data>
+  <data name="MenuFormatForward" xml:space="preserve"><value>한 단계 앞으로</value></data>
+  <data name="MenuFormatBackward" xml:space="preserve"><value>한 단계 뒤로</value></data>
+  <data name="MenuFormatBack" xml:space="preserve"><value>맨 뒤로 보내기</value></data>
+  <data name="MenuData" xml:space="preserve"><value>데이터</value></data>
+  <data name="MenuDataImportExcel" xml:space="preserve"><value>엑셀 파일 불러오기...</value></data>
+  <data name="MenuDataUnlinkExcel" xml:space="preserve"><value>엑셀 연동 해제</value></data>
+  <data name="MenuTools" xml:space="preserve"><value>도구</value></data>
+  <data name="MenuToolsPrinter" xml:space="preserve"><value>프린터 설정...</value></data>
+  <data name="MenuToolsPrint" xml:space="preserve"><value>라벨 인쇄...</value></data>
+  <data name="ExcelPrevRow" xml:space="preserve"><value>◀ 이전</value></data>
+  <data name="ExcelNextRow" xml:space="preserve"><value>다음 ▶</value></data>
+  <data name="ExcelJumpBtn" xml:space="preserve"><value>이동</value></data>
+</root>

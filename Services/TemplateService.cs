@@ -62,6 +62,56 @@ namespace BarcodePrint.Services
                     errorMessage = "저장할 템플릿 모델이 비어있습니다.";
                     return false;
                 }
+                if (filePath.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                {
+                    var pagesList = new System.Collections.Generic.List<object>();
+                    if (model.Pages != null && model.Pages.Count > 0)
+                    {
+                        foreach (var pg in model.Pages)
+                        {
+                            pagesList.Add(new { elements = pg ?? new System.Collections.Generic.List<TemplateElement>() });
+                        }
+                    }
+                    else
+                    {
+                        pagesList.Add(new { elements = model.Elements ?? new System.Collections.Generic.List<TemplateElement>() });
+                    }
+
+                    var crossPlatformObj = new
+                    {
+                        templateId = model.TemplateId,
+                        templateName = model.TemplateName,
+                        widthMm = model.WidthMm,
+                        heightMm = model.HeightMm,
+                        dpi = model.Dpi,
+                        paperType = model.PaperType,
+                        gapHeightMm = model.GapHeightMm,
+                        blineOffsetMm = model.BlineOffsetMm,
+                        rotation = model.Rotation,
+                        activePageIndex = 0,
+                        elements = model.Elements ?? new System.Collections.Generic.List<TemplateElement>(),
+                        pages = pagesList,
+                        excelFileName = model.ExcelFileName,
+                        excelFilePath = model.ExcelFilePath,
+                        labelColumns = model.LabelColumns,
+                        labelRows = model.LabelRows,
+                        pageMarginLeftMm = model.PageMarginLeftMm,
+                        pageMarginTopMm = model.PageMarginTopMm,
+                        pageMarginRightMm = model.PageMarginRightMm,
+                        pageMarginBottomMm = model.PageMarginBottomMm,
+                        columnGapMm = model.ColumnGapMm,
+                        rowGapMm = model.RowGapMm
+                    };
+                    var camelSettings = new JsonSerializerSettings
+                    {
+                        Formatting = Formatting.Indented,
+                        ContractResolver = new CamelCasePropertyNamesContractResolver()
+                    };
+                    string crossJson = JsonConvert.SerializeObject(crossPlatformObj, camelSettings);
+                    AppDataPathHelper.WriteAllTextAtomic(filePath, crossJson);
+                    return true;
+                }
+
                 string json = JsonConvert.SerializeObject(model, Formatting.Indented);
                 AppDataPathHelper.WriteAllTextAtomic(filePath, json);
                 return true;
@@ -91,13 +141,43 @@ namespace BarcodePrint.Services
                     return null;
                 }
 
-                // 1. 신규 LabelTemplateModel 역직렬화 시도
-                if (json.Contains("\"Elements\"") || json.Contains("\"WidthMm\""))
+                // 1. 신규 LabelTemplateModel 역직렬화 시도 (Windows PascalCase 및 Android/iOS/Mac camelCase 모두 지원)
+                if (json.IndexOf("\"Elements\"", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    json.IndexOf("\"WidthMm\"", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    json.IndexOf("\"Pages\"", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    var model = JsonConvert.DeserializeObject<LabelTemplateModel>(json);
-                    if (model != null && model.Elements != null)
+                    var jObj = JObject.Parse(json);
+                    var pagesToken = jObj["pages"] ?? jObj["Pages"];
+                    if (pagesToken is JArray pagesArr && pagesArr.Count > 0 && pagesArr[0] is JObject)
                     {
-                        return model;
+                        var convertedPages = new System.Collections.Generic.List<System.Collections.Generic.List<TemplateElement>>();
+                        foreach (var pgItem in pagesArr)
+                        {
+                            var elTok = pgItem["elements"] ?? pgItem["Elements"];
+                            var elList = elTok != null
+                                ? elTok.ToObject<System.Collections.Generic.List<TemplateElement>>()
+                                : new System.Collections.Generic.List<TemplateElement>();
+                            convertedPages.Add(elList ?? new System.Collections.Generic.List<TemplateElement>());
+                        }
+                        jObj.Remove("pages");
+                        jObj.Remove("Pages");
+                        var model = jObj.ToObject<LabelTemplateModel>();
+                        if (model != null)
+                        {
+                            model.Pages = convertedPages;
+                            int activeIdx = (int?)jObj["activePageIndex"] ?? (int?)jObj["ActivePageIndex"] ?? 0;
+                            if (activeIdx < 0 || activeIdx >= convertedPages.Count) activeIdx = 0;
+                            model.Elements = convertedPages[activeIdx];
+                            return model;
+                        }
+                    }
+                    else
+                    {
+                        var model = JsonConvert.DeserializeObject<LabelTemplateModel>(json);
+                        if (model != null && model.Elements != null)
+                        {
+                            return model;
+                        }
                     }
                 }
 

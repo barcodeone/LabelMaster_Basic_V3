@@ -135,6 +135,33 @@ namespace BarcodePrint.Model
             return result;
         }
 
+        /// <summary>
+        /// mm 단위 X/Y 오프셋을 실제 프린터 DPI 기반 소프트웨어 비트맵 이동으로 안전하게 적용합니다.
+        /// (TSPL REFERENCE 음수/범위 초과 시 백지 출력 및 * 8(203 DPI) 하드코딩 결함 방지)
+        /// </summary>
+        private static Bitmap ApplyOffsetToBitmap(Bitmap src, double offsetXMm, double offsetYMm, int dpi)
+        {
+            if (src == null || (Math.Abs(offsetXMm) < 0.001 && Math.Abs(offsetYMm) < 0.001))
+            {
+                return src;
+            }
+
+            int safeDpi = dpi >= 150 && dpi <= 1200 ? dpi : 203;
+            double dotsPerMm = safeDpi / 25.4;
+            int dx = (int)Math.Round(offsetXMm * dotsPerMm);
+            int dy = (int)Math.Round(offsetYMm * dotsPerMm);
+
+            Bitmap shifted = new Bitmap(src.Width, src.Height, PixelFormat.Format32bppArgb);
+            using (Graphics g = Graphics.FromImage(shifted))
+            {
+                g.Clear(Color.White);
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.None;
+                g.DrawImage(src, dx, dy, src.Width, src.Height);
+            }
+            return shifted;
+        }
+
         public static byte[] ConvertBitmapToTSPL_(Bitmap originBitmap, int copy = 1, string postPrintCommands = null)
         {
             List<byte> tsplCommandBytes = new List<byte>();
@@ -190,17 +217,8 @@ namespace BarcodePrint.Model
                 AddToByteList(tsplCommandBytes, ConvertToHexadecimal("SET RIBBON OFF\r\n"));
             }
 
-            // REFERENCE (하드웨어 원점 오프셋: 1mm = 8 dots)
-            int totalOffX = (offX + hiddenX) * 8;
-            int totalOffY = (offY + hiddenY) * 8;
-            if (totalOffX != 0 || totalOffY != 0)
-            {
-                AddToByteList(tsplCommandBytes, ConvertToHexadecimal($"REFERENCE {totalOffX},{totalOffY}\r\n"));
-            }
-            else
-            {
-                AddToByteList(tsplCommandBytes, ConvertToHexadecimal("REFERENCE 0,0\r\n"));
-            }
+            // REFERENCE는 항상 0,0으로 고정하고, X/Y 오프셋은 아래에서 실제 DPI 기반 소프트웨어 비트맵 이동으로 적용
+            AddToByteList(tsplCommandBytes, ConvertToHexadecimal("REFERENCE 0,0\r\n"));
 
             // 프린터의 Shift 값 초기화
             AddToByteList(tsplCommandBytes, ConvertToHexadecimal("SHIFT 0\r\n"));
@@ -216,10 +234,13 @@ namespace BarcodePrint.Model
             // 한글 및 다국어 인쇄 지원을 위한 코드페이지 설정
             AddToByteList(tsplCommandBytes, ConvertToHexadecimal("CODEPAGE 949\r\n"));
 
+            int targetDpi = PRINT_INFO_CLASS.PrinterInfo.printer_DPI > 0 ? (int)PRINT_INFO_CLASS.PrinterInfo.printer_DPI : 203;
+            Bitmap shiftedBitmap = null;
             try
             {
+                shiftedBitmap = ApplyOffsetToBitmap(originBitmap, offX + hiddenX, offY + hiddenY, targetDpi);
                 // 비트맵에서 직접 1-Bit TSPL 라스터 바이트 추출 (GDI+ 1bpp 변환 생략으로 특정 PC 렌더링/투명도 결함 원천 방지)
-                byte[] rasterData = ConvertBitmapToTsplRaster(originBitmap, out int widthInBytes, out int heightInPixels);
+                byte[] rasterData = ConvertBitmapToTsplRaster(shiftedBitmap, out int widthInBytes, out int heightInPixels);
 
                 AddToByteList(tsplCommandBytes, ConvertToHexadecimal($"BITMAP 0,0,{widthInBytes},{heightInPixels},0,"));
                 tsplCommandBytes.AddRange(rasterData);
@@ -232,6 +253,13 @@ namespace BarcodePrint.Model
             catch (Exception ex)
             {
                 throw new InvalidOperationException("Failed to convert bitmap to TSPL commands.", ex);
+            }
+            finally
+            {
+                if (shiftedBitmap != null && !ReferenceEquals(shiftedBitmap, originBitmap))
+                {
+                    shiftedBitmap.Dispose();
+                }
             }
 
             return tsplCommandBytes.ToArray();

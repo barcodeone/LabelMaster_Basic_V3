@@ -151,31 +151,42 @@ namespace BarcodePrint.WpfView
             }
 
             // 4. HWND를 미리 생성(EnsureHandle)하여 Show() 이전에 해당 모니터에 물리적 배치
-            var tgtHelper = new WindowInteropHelper(targetWindow);
-            IntPtr tgtHwnd = tgtHelper.EnsureHandle();
-
-            if (tgtHwnd != IntPtr.Zero)
+            //    (일부 구형 GPU / 원격데스크톱 / 특이 DPI 환경에서 EnsureHandle/SetWindowPos 실패 시에도 Show()가 진행되도록 보호)
+            try
             {
-                if (isMaximized)
+                var tgtHelper = new WindowInteropHelper(targetWindow);
+                IntPtr tgtHwnd = tgtHelper.EnsureHandle();
+
+                if (tgtHwnd != IntPtr.Zero)
                 {
-                    // 최대화일 경우 해당 모니터의 작업영역 전체로 먼저 물리 좌표 이동
-                    SetWindowPos(tgtHwnd, IntPtr.Zero, wa.Left, wa.Top, wa.Width, wa.Height, SWP_NOZORDER | SWP_FRAMECHANGED);
-                }
-                else if (hasRect && winRect.Width > 0 && winRect.Height > 0)
-                {
-                    SetWindowPos(tgtHwnd, IntPtr.Zero, winRect.Left, winRect.Top, winRect.Width, winRect.Height, SWP_NOZORDER | SWP_FRAMECHANGED);
-                }
-                else
-                {
-                    int wPhys = (int)(1260 * dpiScaleX);
-                    int hPhys = (int)(820 * dpiScaleY);
-                    int xPhys = wa.Left + Math.Max(0, (wa.Width - wPhys) / 2);
-                    int yPhys = wa.Top + Math.Max(0, (wa.Height - hPhys) / 2);
-                    SetWindowPos(tgtHwnd, IntPtr.Zero, xPhys, yPhys, wPhys, hPhys, SWP_NOZORDER | SWP_FRAMECHANGED);
+                    if (isMaximized)
+                    {
+                        SetWindowPos(tgtHwnd, IntPtr.Zero, wa.Left, wa.Top, wa.Width, wa.Height, SWP_NOZORDER | SWP_FRAMECHANGED);
+                    }
+                    else if (hasRect && winRect.Width > 0 && winRect.Height > 0)
+                    {
+                        SetWindowPos(tgtHwnd, IntPtr.Zero, winRect.Left, winRect.Top, winRect.Width, winRect.Height, SWP_NOZORDER | SWP_FRAMECHANGED);
+                    }
+                    else
+                    {
+                        int wPhys = (int)(1260 * dpiScaleX);
+                        int hPhys = (int)(820 * dpiScaleY);
+                        int xPhys = wa.Left + Math.Max(0, (wa.Width - wPhys) / 2);
+                        int yPhys = wa.Top + Math.Max(0, (wa.Height - hPhys) / 2);
+                        SetWindowPos(tgtHwnd, IntPtr.Zero, xPhys, yPhys, wPhys, hPhys, SWP_NOZORDER | SWP_FRAMECHANGED);
+                    }
                 }
             }
+            catch (Exception ex)
+            {
+                BarcodePrint.Services.CrashLogger.LogException("WindowLocationHelper.EnsureHandle", ex);
+            }
 
-            // 5. 창 표시 및 최대화 상태 적용
+            // 5. 창 표시 및 주 창(MainWindow) 전환
+            if (Application.Current != null)
+            {
+                Application.Current.MainWindow = targetWindow;
+            }
             targetWindow.Show();
 
             if (isMaximized)

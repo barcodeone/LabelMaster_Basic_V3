@@ -1212,6 +1212,103 @@ namespace BarcodePrint.ViewModel
             }
         }
 
+        public int GapIntension
+        {
+            get => _settings.GapIntension;
+            set
+            {
+                int clamped = Math.Max(0, Math.Min(31, value));
+                if (_settings.GapIntension != clamped)
+                {
+                    _settings.GapIntension = clamped;
+                    OnPropertyChanged();
+                    SaveSettingsSilently();
+                }
+            }
+        }
+
+        public int BlineIntension
+        {
+            get => _settings.BlineIntension;
+            set
+            {
+                int clamped = Math.Max(0, Math.Min(31, value));
+                if (_settings.BlineIntension != clamped)
+                {
+                    _settings.BlineIntension = clamped;
+                    OnPropertyChanged();
+                    SaveSettingsSilently();
+                }
+            }
+        }
+
+        public int ContinuousIntension
+        {
+            get => _settings.ContinuousIntension;
+            set
+            {
+                int clamped = Math.Max(0, Math.Min(31, value));
+                if (_settings.ContinuousIntension != clamped)
+                {
+                    _settings.ContinuousIntension = clamped;
+                    OnPropertyChanged();
+                    SaveSettingsSilently();
+                }
+            }
+        }
+
+        public double LimitFeedMm
+        {
+            get => _settings.LimitFeedMm;
+            set
+            {
+                double clamped = Math.Max(0.0, Math.Min(5000.0, value));
+                if (Math.Abs(_settings.LimitFeedMm - clamped) > 0.001)
+                {
+                    _settings.LimitFeedMm = clamped;
+                    OnPropertyChanged();
+                    SaveSettingsSilently();
+                }
+            }
+        }
+
+        public int PrinterDpi
+        {
+            get => _settings.PrinterDpi;
+            set
+            {
+                int normalized = (value == 203 || value == 300) ? value : 0;
+                if (_settings.PrinterDpi != normalized)
+                {
+                    _settings.PrinterDpi = normalized;
+                    _settings.Save();
+                }
+                if (normalized == 203 || normalized == 300)
+                {
+                    PRINT_INFO_CLASS.PrinterInfo.printer_DPI = normalized;
+                }
+                else
+                {
+                    PrinterService.SyncGlobalPrinterDpi(SelectedPrinterName);
+                }
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(PrinterDpiStr));
+                UpdatePreview();
+            }
+        }
+
+        public string PrinterDpiStr
+        {
+            get => PrinterDpi.ToString();
+            set
+            {
+                if (int.TryParse(value, out int v))
+                {
+                    PrinterDpi = v;
+                }
+            }
+        }
+
         public int TearOffOffset
         {
             get => _settings.TearOffOffset;
@@ -1332,9 +1429,32 @@ namespace BarcodePrint.ViewModel
             }
         }
 
+        private string _excelJumpRowText = "";
+        public string ExcelJumpRowText
+        {
+            get => _excelJumpRowText;
+            set => SetProperty(ref _excelJumpRowText, value);
+        }
+
         #endregion
 
         #region Properties - Printer & Page Settings
+
+        private void SyncActiveTabPaperSize()
+        {
+            if (_activeTab == null) return;
+            _activeTab.PaperWidth = _settings.PaperWidth;
+            _activeTab.PaperHeight = _settings.PaperHeight;
+            _activeTab.LabelRotationAngle = _settings.LabelRotationAngle;
+            _activeTab.SizeBadge = $"{EffectivePaperWidth}×{EffectivePaperHeight}";
+
+            // 파일명이 아닌 자동 생성 기본 제목("라벨 100×75 mm")인 경우 제목도 새 규격으로 자동 동기화
+            if (!string.IsNullOrEmpty(_activeTab.Title) &&
+                System.Text.RegularExpressions.Regex.IsMatch(_activeTab.Title, @"^라벨\s+\d+\s*[×xX]\s*\d+\s*mm$"))
+            {
+                _activeTab.Title = $"라벨 {EffectivePaperWidth}×{EffectivePaperHeight} mm";
+            }
+        }
 
         private string _paperWidthStr;
         public string PaperWidthStr
@@ -1351,6 +1471,7 @@ namespace BarcodePrint.ViewModel
                     {
                         _settings.PaperWidth = parsedVal;
                         OnPropertyChanged(nameof(PaperWidth));
+                        SyncActiveTabPaperSize();
                         _settings.Save();
                         UpdatePreview();
                     }
@@ -1374,6 +1495,7 @@ namespace BarcodePrint.ViewModel
                         int clampedH = Math.Min(AppSettings.MAX_PAPER_HEIGHT, parsedVal);
                         _settings.PaperHeight = clampedH;
                         OnPropertyChanged(nameof(PaperHeight));
+                        SyncActiveTabPaperSize();
                         _settings.Save();
                         UpdatePreview();
                     }
@@ -1392,6 +1514,7 @@ namespace BarcodePrint.ViewModel
                     _paperWidthStr = value.ToString();
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(PaperWidthStr));
+                    SyncActiveTabPaperSize();
                     _settings.Save();
                     UpdatePreview();
                 }
@@ -1410,6 +1533,7 @@ namespace BarcodePrint.ViewModel
                     _paperHeightStr = clampedH.ToString();
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(PaperHeightStr));
+                    SyncActiveTabPaperSize();
                     _settings.Save();
                     UpdatePreview();
                 }
@@ -2188,10 +2312,16 @@ namespace BarcodePrint.ViewModel
 
                 _settings = AppSettings.Default;
 
-                LoadAuthenticationSerials();
-                TrialLicenseManager.EvaluateLicense(false);
-                UpdateTrialLicenseState();
-                LoadHistoryRecords();
+                // [안정성 패치] LabelMaster v1.2+는 시리얼 검증을 사용하지 않으므로
+                // 레거시 AES 복호화(SerialCryptoManager.LoadSerials -> bcryptPrimitives.dll) 호출을 제거하여
+                // 일부 Windows 11 PC의 bcryptPrimitives.dll 0xc00000fd 스택 오버플로우 크래시 원천 차단
+                _authenticatedSerials = new List<string>();
+
+                try { TrialLicenseManager.EvaluateLicense(false); UpdateTrialLicenseState(); }
+                catch (Exception ex) { BarcodePrint.Services.CrashLogger.LogException("MainViewModel.TrialLicense", ex); }
+
+                try { LoadHistoryRecords(); }
+                catch (Exception ex) { BarcodePrint.Services.CrashLogger.LogException("MainViewModel.LoadHistoryRecords", ex); }
 
                 InitializeCommands();
 
@@ -2201,9 +2331,16 @@ namespace BarcodePrint.ViewModel
                     _selectedConnectionType = _settings.LastSelectedConnectionType;
                 }
 
-                RefreshPrinters();
+                // 일부 PC(프린터 스풀러 중지 / 손상된 드라이버)에서 동기 스캔 예외로 편집화면 진입이 중단되지 않도록 비동기+예외 격리
+                try { RefreshPrinters(true); }
+                catch (Exception ex) { BarcodePrint.Services.CrashLogger.LogException("MainViewModel.RefreshPrinters", ex); }
 
-                UpdatePreview();
+                try { UpdatePreview(); }
+                catch (Exception ex) { BarcodePrint.Services.CrashLogger.LogException("MainViewModel.UpdatePreview", ex); }
+            }
+            catch (Exception ex)
+            {
+                BarcodePrint.Services.CrashLogger.LogException("MainViewModel.Ctor", ex);
             }
             finally
             {

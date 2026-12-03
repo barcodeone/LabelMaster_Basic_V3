@@ -7,10 +7,40 @@ namespace BarcodePrint.WpfView
 {
     public partial class AboutWindow : Window
     {
+        private bool _isInitializingLanguage = false;
+
         public AboutWindow()
         {
             InitializeComponentSafely();
             LoadVersionInfo();
+            InitLanguageSelector();
+        }
+
+        private void InitLanguageSelector()
+        {
+            if (CmbLanguage == null) return;
+            _isInitializingLanguage = true;
+            try
+            {
+                string cur = BarcodePrint.Services.LocalizationService.Instance.CurrentLanguageCode;
+                CmbLanguage.SelectedValue = cur;
+            }
+            finally
+            {
+                _isInitializingLanguage = false;
+            }
+        }
+
+        private void OnLanguageSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (_isInitializingLanguage || CmbLanguage == null) return;
+            if (CmbLanguage.SelectedValue is string langCode && !string.IsNullOrEmpty(langCode))
+            {
+                BarcodePrint.Services.LocalizationService.Instance.SetLanguage(langCode);
+                var settings = BarcodePrint.Model.AppSettings.Default;
+                settings.LanguageCode = langCode;
+                settings.Save();
+            }
         }
 
         private void LoadVersionInfo()
@@ -39,13 +69,9 @@ namespace BarcodePrint.WpfView
                     TxtVersionBadge.Text = verStr;
                 }
 
-                string buildDate = System.IO.File.Exists(asm.Location)
-                    ? System.IO.File.GetLastWriteTime(asm.Location).ToString("yyyy.MM.dd")
-                    : DateTime.Now.ToString("yyyy.MM.dd");
-
                 if (TxtBuildVersionInfo != null)
                 {
-                    TxtBuildVersionInfo.Text = $"{verStr} (Build {buildDate})";
+                    TxtBuildVersionInfo.Text = verStr;
                 }
             }
             catch (Exception ex)
