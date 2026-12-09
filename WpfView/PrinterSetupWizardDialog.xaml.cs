@@ -74,7 +74,7 @@ namespace BarcodePrint.WpfView
 
             if (_onlinePrinters.Count > 0)
             {
-                TxtPrinterNotice.Text = $"ℹ️ 시스템에 설치된 라벨 프린터 {_onlinePrinters.Count}대 검색됨";
+                TxtPrinterNotice.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_4fa0cced"], _onlinePrinters.Count);
                 TxtPrinterNotice.Foreground = new SolidColorBrush(Color.FromRgb(100, 116, 139));
 
                 int targetIdx = -1;
@@ -105,7 +105,7 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                TxtPrinterNotice.Text = "⚠️ 설치된 라벨 프린터가 없습니다. 드라이버 설치 후 [🔄 새로고침]을 눌러주세요.";
+                TxtPrinterNotice.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_99719cc8"];
                 TxtPrinterNotice.Foreground = new SolidColorBrush(Color.FromRgb(239, 68, 68));
 
                 var emptyItem = new ComboBoxItem
@@ -117,8 +117,8 @@ namespace BarcodePrint.WpfView
                 CboPrinters.Items.Add(emptyItem);
                 CboPrinters.SelectedIndex = 0;
 
-                TxtSelectedPrinterPort.Text = "포트: -";
-                TxtSelectedPrinterStatus.Text = "상태: 🔴 프린터 없음";
+                TxtSelectedPrinterPort.Text = BarcodePrint.Services.LocalizationService.Instance["UI_f64912d2"];
+                TxtSelectedPrinterStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_f6bc098a"];
                 TxtSelectedPrinterStatus.Foreground = new SolidColorBrush(Color.FromRgb(239, 68, 68));
             }
         }
@@ -146,16 +146,16 @@ namespace BarcodePrint.WpfView
             {
                 string portDisplay = FormatCompactPort(item.PortName, item.ConnectionType);
                 string driverDisplay = !string.IsNullOrEmpty(item.DriverName) ? $" | 드라이버: {item.DriverName}" : "";
-                TxtSelectedPrinterPort.Text = $"포트: {portDisplay}{driverDisplay}";
-                TxtSelectedPrinterStatus.Text = "상태: 선택됨 (아래 [연결테스트]로 동작 여부를 확인할 수 있습니다)";
+                TxtSelectedPrinterPort.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_120cbce1"], portDisplay, driverDisplay);
+                TxtSelectedPrinterStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_f92d6ad7"];
                 TxtSelectedPrinterStatus.Foreground = new SolidColorBrush(Color.FromRgb(37, 99, 235));
-                TxtPrinterNotice.Text = $"✅ 현재 선택: [{item.Name}] ({item.ConnectionType}: {portDisplay})";
+                TxtPrinterNotice.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e57f5fb0"], item.Name, item.ConnectionType, portDisplay);
                 TxtPrinterNotice.Foreground = new SolidColorBrush(Color.FromRgb(37, 99, 235));
             }
             else
             {
-                TxtSelectedPrinterPort.Text = "포트: -";
-                TxtSelectedPrinterStatus.Text = "상태: 확인 불가";
+                TxtSelectedPrinterPort.Text = BarcodePrint.Services.LocalizationService.Instance["UI_f64912d2"];
+                TxtSelectedPrinterStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_46137898"];
                 TxtSelectedPrinterStatus.Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184));
             }
         }
@@ -168,7 +168,7 @@ namespace BarcodePrint.WpfView
             string selected = GetSelectedPrinterName();
             if (string.IsNullOrEmpty(selected))
             {
-                MessageBox.Show("연결할 프린터를 먼저 선택해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_84a3febf"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -176,7 +176,7 @@ namespace BarcodePrint.WpfView
             settings.LastSelectedPrinterName = selected;
             settings.Save();
 
-            MessageBox.Show($"[{selected}] 프린터로 연결 설정되었습니다!\n\n창을 닫지 않고 바로 아래의 [📄 연결테스트] 또는 [🎯 용지센싱]을 실행해보세요.", "프린터 연결 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_bff7686a"], selected), BarcodePrint.Services.LocalizationService.Instance["Loc_6d04fc39"], MessageBoxButton.OK, MessageBoxImage.Information);
 
             OnPrinterSelectionChanged(null, null);
         }
@@ -249,7 +249,7 @@ namespace BarcodePrint.WpfView
             printerName = GetSelectedPrinterName();
             if (string.IsNullOrEmpty(printerName))
             {
-                MessageBox.Show("프린터를 먼저 선택해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_5083d2a1"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return false;
             }
 
@@ -286,16 +286,16 @@ namespace BarcodePrint.WpfView
                 bool ok = SendDirectTsplCommand("FORMFEED\r\n", out string err);
                 if (ok)
                 {
-                    MessageBox.Show($"[{printerName}] 프린터로 연결 테스트(라벨 1장 급지) 명령이 성공적으로 전송되었습니다.", "연결테스트 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_24ecab42"], printerName), BarcodePrint.Services.LocalizationService.Instance["Loc_36175d05"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    MessageBox.Show($"연결테스트 명령 전송 실패: {err}\n\n프린터 전원 및 USB 연결 상태를 확인하세요.", "오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_6de3104c"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"연결테스트 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_23f2e619"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -310,16 +310,16 @@ namespace BarcodePrint.WpfView
                 bool ok = SendDirectTsplCommand(cmd, out string err);
                 if (ok)
                 {
-                    MessageBox.Show($"[{printerName}] 프린터로 용지센싱(자동 측정 및 보정) 명령이 전송되었습니다.\n용지 1~2장을 급지하며 센서 측정을 완료합니다.", "용지센싱 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2510955a"], printerName), BarcodePrint.Services.LocalizationService.Instance["Loc_e49c128f"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    MessageBox.Show($"용지센싱 명령 전송 실패: {err}\n\n프린터 전원 및 케이블 연결 상태를 확인하세요.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3f4f8610"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"용지센싱 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_dfe8cfa3"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -327,7 +327,7 @@ namespace BarcodePrint.WpfView
         {
             if (!EnsurePrinterForAction("셀프 테스트", out string printerName)) return;
 
-            var res = MessageBox.Show($"[{printerName}] 프린터로 자체 하드웨어 진단(SELFTEST) 라벨을 인쇄하시겠습니까?", "셀프 테스트 인쇄", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var res = MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2f21f8b8"], printerName), BarcodePrint.Services.LocalizationService.Instance["Loc_d8493a55"], MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (res != MessageBoxResult.Yes) return;
 
             try
@@ -335,16 +335,16 @@ namespace BarcodePrint.WpfView
                 bool ok = SendDirectTsplCommand("SELFTEST\r\n", out string err);
                 if (ok)
                 {
-                    MessageBox.Show("셀프 테스트 인쇄 명령이 전송되었습니다.", "셀프 테스트", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_d080b269"], BarcodePrint.Services.LocalizationService.Instance["Loc_4ed1c7b4"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    MessageBox.Show($"명령 전송 실패: {err}\n\n프린터 전원 및 케이블 연결 상태를 확인하세요.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b5d55fb1"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"셀프 테스트 명령 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_ba9d7434"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -385,12 +385,12 @@ namespace BarcodePrint.WpfView
                 }
 
                 System.Windows.Input.Mouse.OverrideCursor = prevCursor;
-                MessageBox.Show(sb.ToString(), "프린터 상세 정보 (TSPL)", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(sb.ToString(), BarcodePrint.Services.LocalizationService.Instance["Loc_00566ab4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
                 System.Windows.Input.Mouse.OverrideCursor = prevCursor;
-                MessageBox.Show($"프린터 정보 조회 실패: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7110f177"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -403,7 +403,7 @@ namespace BarcodePrint.WpfView
             string selected = GetSelectedPrinterName();
             if (string.IsNullOrEmpty(selected))
             {
-                MessageBox.Show("연결할 프린터를 선택해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_28c960db"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

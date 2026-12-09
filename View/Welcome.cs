@@ -42,7 +42,7 @@ namespace BarcodePrint.View
                 }
                 else
                 {
-                    MessageBox.Show("로그인에 실패하였습니다.");
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_133815d2"]);
                 }
             }
         }

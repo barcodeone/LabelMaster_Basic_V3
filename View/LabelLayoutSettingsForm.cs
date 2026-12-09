@@ -692,7 +692,7 @@ namespace BarcodePrint.View
 
 
 
-            this.Text = "비주얼 라벨 레이아웃 에디터";
+            this.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_6d3bdc5f"];
 
 
 
@@ -2015,7 +2015,7 @@ namespace BarcodePrint.View
 
 
 
-                if (MessageBox.Show("모든 설정을 기본값으로 초기화하시겠습니까?", "초기화", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
+                if (MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_40646958"], BarcodePrint.Services.LocalizationService.Instance["Loc_2d7cf974"], MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes)
 
 
 
@@ -2145,7 +2145,7 @@ namespace BarcodePrint.View
                     using (SaveFileDialog sfd = new SaveFileDialog())
                     {
                         sfd.Filter = "Label Layout (*.lml)|*.lml|JSON Files (*.json)|*.json";
-                        sfd.Title = "레이아웃 설정 내보내기";
+                        sfd.Title = BarcodePrint.Services.LocalizationService.Instance["Loc_7220990c"];
                         sfd.FileName = $"Layout_{PRINT_INFO_CLASS.PrinterInfo.SelectedPaperType ?? "Custom"}_{DateTime.Now:yyyyMMdd_HHmm}.lml";
                         sfd.InitialDirectory = System.Windows.Forms.Application.StartupPath;
 
@@ -2176,14 +2176,14 @@ namespace BarcodePrint.View
 
                             if (BarcodePrint.Model.LayoutData.SaveToFile(layout, sfd.FileName))
                             {
-                                MessageBox.Show("레이아웃 설정이 성공적으로 내보내졌습니다.", "알림", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_f4d94266"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButtons.OK, MessageBoxIcon.Information);
                             }
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"내보내기 오류: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2161a495"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             };
             bottomPanel.Controls.Add(btnExportLayout);
@@ -2204,7 +2204,7 @@ namespace BarcodePrint.View
                     using (OpenFileDialog ofd = new OpenFileDialog())
                     {
                         ofd.Filter = "Label Layout (*.lml)|*.lml|JSON Files (*.json)|*.json";
-                        ofd.Title = "레이아웃 설정 가져오기";
+                        ofd.Title = BarcodePrint.Services.LocalizationService.Instance["Loc_e669c35d"];
                         ofd.InitialDirectory = System.Windows.Forms.Application.StartupPath;
 
                         if (ofd.ShowDialog() == DialogResult.OK)
@@ -2277,14 +2277,14 @@ namespace BarcodePrint.View
                                 UpdatePropertyControls(0);
                                 pbPreview.Invalidate();
 
-                                MessageBox.Show("레이아웃 설정을 성공적으로 가져왔습니다.", "알림", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_50b2d806"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButtons.OK, MessageBoxIcon.Information);
                             }
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"가져오기 오류: {ex.Message}", "오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_30f3519b"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             };
             bottomPanel.Controls.Add(btnImportLayout);
@@ -2502,7 +2502,7 @@ namespace BarcodePrint.View
 
 
 
-            lblItemTitle.Text = $"편집 중: {itemName}";
+            lblItemTitle.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a0a456de"], itemName);
 
 
 

@@ -69,19 +69,20 @@ namespace BarcodePrint.Model.Addons
         {
             get
             {
+                var loc = BarcodePrint.Services.LocalizationService.Instance;
                 switch (Status)
                 {
                     case AddonLicenseStatus.Purchased:
-                        return "🟢 정식 라이선스 (무제한 사용 가능)";
+                        return loc["LicenseFull"];
                     case AddonLicenseStatus.TrialActive:
-                        return $"🎁 무료 체험 D-{RemainingTrialDays} · 오늘 남은 티켓: {RemainingTicketsToday}/{DAILY_FREE_TICKETS}회";
+                        return string.Format(loc["LicenseTrialFmt"], RemainingTrialDays, RemainingTicketsToday, DAILY_FREE_TICKETS);
                     case AddonLicenseStatus.DailyTicketExhausted:
-                        return $"⏳ 오늘 무료 티켓(3/3회) 소진 · 내일 자정 충전 (또는 영구 구매 시 즉시 무제한)";
+                        return loc["LicenseExhausted"];
                     case AddonLicenseStatus.ClockTampered:
-                        return "🔒 시스템 시간 변경이 감지되어 체험이 일시 중지되었습니다.";
+                        return loc["LicenseClockTampered"];
                     case AddonLicenseStatus.TrialExpired:
                     default:
-                        return "🔒 7일 무료 체험 기간이 종료되었습니다. 단품 구매 후 계속 사용하세요.";
+                        return loc["LicenseExpired"];
                 }
             }
         }

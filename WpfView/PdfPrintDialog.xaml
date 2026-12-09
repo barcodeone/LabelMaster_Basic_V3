@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
-        Title="PDF 송장 / 문서 인쇄 - LabelMaster"
+        Title="{Binding [UI_053cc0dd], Source={x:Static svc:LocalizationService.Instance}}"
         Width="880" Height="680" MinWidth="800" MinHeight="620"
         WindowStartupLocation="CenterOwner"
         FontFamily="Malgun Gothic"
@@ -35,7 +35,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E2E8F0"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter TargetName="border" Property="BorderBrush" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -96,17 +96,19 @@
                     </Border>
                     <StackPanel VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="PDF 송장 / 문서 빠른 인쇄" FontWeight="ExtraBold" FontSize="17" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding [UI_c031d153], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="ExtraBold" FontSize="17" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             <Border x:Name="BadgePageCount" Background="#DCFCE7" BorderBrush="#86EFAC" BorderThickness="1" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
-                                <TextBlock x:Name="TxtTotalPagesBadge" Text="총 1페이지" FontSize="11.5" FontWeight="Bold" Foreground="#15803D"/>
+                                <TextBlock x:Name="TxtTotalPagesBadge" Text="{Binding [UI_0753fe08], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="Bold" Foreground="#15803D"/>
                             </Border>
                         </StackPanel>
-                        <TextBlock x:Name="TxtPdfFileName" Text="파일명: sample.pdf" FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="TxtPdfFileName" Text="{Binding [UI_1843f3d0], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,2,0,0"/>
                     </StackPanel>
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="📁 다른 PDF 열기" Click="OnOpenOtherPdfClick" Style="{StaticResource MiniStepBtnStyle}" Height="32" Padding="12,0" FontSize="12.5"/>
+                    <Button Content="{Binding [PdfOpenBtnShort], Source={x:Static svc:LocalizationService.Instance}}" ToolTip="{Binding [UI_4ab7b1b8], Source={x:Static svc:LocalizationService.Instance}}" Click="OnOpenOtherPdfClick" Style="{StaticResource MiniStepBtnStyle}" Height="32" Padding="10,0" FontSize="12" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="CboPrinters" Width="185" Height="32" FontSize="12" VerticalContentAlignment="Center" Margin="0,0,8,0" ToolTip="{Binding [UI_356242cf], Source={x:Static svc:LocalizationService.Instance}}"/>
+                    <Button Content="{Binding [UI_ec72a3eb], Source={x:Static svc:LocalizationService.Instance}}" Click="OnDirectPrintClick" Style="{StaticResource ModernActionBtnStyle}" Background="#2563EB" Height="32" Padding="14,0" FontSize="12.5"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -139,13 +141,16 @@
                     <!-- Top Preview Tools -->
                     <DockPanel Grid.Row="0" Margin="0,0,0,10">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="🔍 페이지 미리보기" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextMainBrush}"/>
-                            <TextBlock x:Name="TxtPageResolution" Text="(203 DPI 최적화)" FontSize="11" Foreground="{StaticResource TextSubBrush}" Margin="6,2,0,0"/>
+                            <TextBlock Text="{Binding [UI_8a8cc9ab], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtPageResolution" Text="{Binding [UI_930e785c], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{StaticResource TextSubBrush}" Margin="6,1,0,0" VerticalAlignment="Center"/>
+                            <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="5" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="TxtPreviewPaperBadge" Text="100 × 100 mm" FontSize="11" FontWeight="Bold" Foreground="#1D4ED8"/>
+                            </Border>
                         </StackPanel>
 
                         <!-- Rotation Controls -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <TextBlock Text="회전:" FontSize="12" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding [UI_038ab911], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                             <Button x:Name="BtnRotate0" Content="0°" Click="OnRotateClick" Tag="0" Style="{StaticResource MiniStepBtnStyle}" Width="34" Height="26" Margin="0,0,3,0"/>
                             <Button x:Name="BtnRotate90" Content="90°" Click="OnRotateClick" Tag="90" Style="{StaticResource MiniStepBtnStyle}" Width="34" Height="26" Margin="0,0,3,0"/>
                             <Button x:Name="BtnRotate180" Content="180°" Click="OnRotateClick" Tag="180" Style="{StaticResource MiniStepBtnStyle}" Width="38" Height="26" Margin="0,0,3,0"/>
@@ -162,7 +167,7 @@
                             <!-- Loading / Fallback Indicator -->
                             <StackPanel x:Name="PanelLoading" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
                                 <TextBlock Text="⏳" FontSize="26" HorizontalAlignment="Center"/>
-                                <TextBlock Text="페이지 렌더링 중..." FontSize="12.5" Foreground="{StaticResource TextSubBrush}" Margin="0,6,0,0"/>
+                                <TextBlock Text="{Binding [UI_74973ea1], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" Foreground="{StaticResource TextSubBrush}" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -176,15 +181,15 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
 
-                            <Button x:Name="BtnPrevPage" Grid.Column="0" Content="◀ 이전 페이지" Click="OnPrevPageClick" Style="{StaticResource MiniStepBtnStyle}" Width="100" Height="30" FontSize="12.5"/>
+                            <Button x:Name="BtnPrevPage" Grid.Column="0" Content="{Binding [UI_5819501f], Source={x:Static svc:LocalizationService.Instance}}" Click="OnPrevPageClick" Style="{StaticResource MiniStepBtnStyle}" MinWidth="108" Padding="10,0" Height="30" FontSize="12"/>
 
                             <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="14,4">
-                                    <TextBlock x:Name="TxtPageIndicator" Text="1 / 1 페이지" FontWeight="Bold" FontSize="13" Foreground="#1E40AF"/>
+                                    <TextBlock x:Name="TxtPageIndicator" Text="{Binding [UI_3f3bce1e], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13" Foreground="#1E40AF"/>
                                 </Border>
                             </StackPanel>
 
-                            <Button x:Name="BtnNextPage" Grid.Column="2" Content="다음 페이지 ▶" Click="OnNextPageClick" Style="{StaticResource MiniStepBtnStyle}" Width="100" Height="30" FontSize="12.5"/>
+                            <Button x:Name="BtnNextPage" Grid.Column="2" Content="{Binding [UI_9983e561], Source={x:Static svc:LocalizationService.Instance}}" Click="OnNextPageClick" Style="{StaticResource MiniStepBtnStyle}" MinWidth="108" Padding="10,0" Height="30" FontSize="12"/>
                         </Grid>
                     </Border>
                 </Grid>
@@ -199,15 +204,12 @@
                     <!-- Card 1: 라벨 용지 규격 (W x H) -->
                     <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,12">
                         <StackPanel>
-                            <DockPanel Margin="0,0,0,10">
-                                <TextBlock Text="🏷️ 라벨 용지 규격 (mm)" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button Content="+ 현재규격 등록" Click="OnAddCurrentPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="23" Padding="6,0" FontSize="11" Margin="0,0,4,0" ToolTip="현재 입력된 너비/높이를 자주 쓰는 규격에 즉시 추가합니다."/>
-                                    <Button Content="⚙️ 규격 관리" Click="OnManagePresetsClick" Style="{StaticResource MiniStepBtnStyle}" Height="23" Padding="6,0" FontSize="11" ToolTip="자주 쓰는 규격 목록 수정 및 삭제"/>
-                                </StackPanel>
+                            <DockPanel Margin="0,0,0,10" LastChildFill="False">
+                                <TextBlock DockPanel.Dock="Left" Text="{Binding [UI_32c2217f], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                <Button DockPanel.Dock="Right" Content="{Binding [UI_7cc6b844], Source={x:Static svc:LocalizationService.Instance}}" Click="OnManagePresetsClick" Style="{StaticResource MiniStepBtnStyle}" Height="24" Padding="9,0" FontSize="10.5" ToolTip="{Binding [UI_3812d515], Source={x:Static svc:LocalizationService.Instance}}"/>
                             </DockPanel>
 
-                            <Grid Margin="0,0,0,6">
+                            <Grid Margin="0,0,0,8">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="*"/>
@@ -215,41 +217,51 @@
 
                                 <!-- 너비 (Width) -->
                                 <StackPanel Grid.Column="0" Margin="0,0,6,0">
-                                    <TextBlock Text="용지 너비 (W):" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,3"/>
-                                    <DockPanel>
-                                        <Button Content="-" Click="OnDecreaseWidthClick" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="28"/>
-                                        <TextBox x:Name="TxtPaperWidth" Text="100" TextChanged="OnPaperDimensionChanged" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="3,0"/>
-                                        <Button Content="+" Click="OnIncreaseWidthClick" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="28"/>
-                                    </DockPanel>
+                                    <TextBlock Text="{Binding [UI_5bfe042e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,4"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Content="-" Click="OnDecreaseWidthClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
+                                        <TextBox Grid.Column="1" x:Name="TxtPaperWidth" Text="100" TextChanged="OnPaperDimensionChanged" Height="28" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0"/>
+                                        <Button Grid.Column="2" Content="+" Click="OnIncreaseWidthClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
+                                    </Grid>
                                 </StackPanel>
 
                                 <!-- 높이 (Height) -->
                                 <StackPanel Grid.Column="1" Margin="6,0,0,0">
-                                    <TextBlock Text="용지 높이 (H):" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,3"/>
-                                    <DockPanel>
-                                        <Button Content="-" Click="OnDecreaseHeightClick" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="28"/>
-                                        <TextBox x:Name="TxtPaperHeight" Text="100" TextChanged="OnPaperDimensionChanged" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="3,0"/>
-                                        <Button Content="+" Click="OnIncreaseHeightClick" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="28"/>
-                                    </DockPanel>
+                                    <TextBlock Text="{Binding [UI_e545bc19], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,4"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="0" Content="-" Click="OnDecreaseHeightClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
+                                        <TextBox Grid.Column="1" x:Name="TxtPaperHeight" Text="100" TextChanged="OnPaperDimensionChanged" Height="28" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0"/>
+                                        <Button Grid.Column="2" Content="+" Click="OnIncreaseHeightClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
+                                    </Grid>
                                 </StackPanel>
                             </Grid>
 
                             <!-- 동적 규격 프리셋 칩 목록 (드래그로 순서 변경 가능) -->
-                            <WrapPanel x:Name="PanelPresetChips" Margin="0,4,0,2">
+                            <WrapPanel x:Name="PanelPresetChips" Margin="0,2,0,2">
                                 <!-- 기본 칩 템플릿 (초기 표시용) -->
-                                <Button Content="100x100" Click="OnPresetSizeClick" Tag="100,100" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
-                                <Button Content="100x150" Click="OnPresetSizeClick" Tag="100,150" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
-                                <Button Content="80x50" Click="OnPresetSizeClick" Tag="80,50" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
-                                <Button Content="70x100" Click="OnPresetSizeClick" Tag="70,100" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
-                                <Button Content="70x30" Click="OnPresetSizeClick" Tag="70,30" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
-                                <Button Content="50x30" Click="OnPresetSizeClick" Tag="50,30" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="11" Margin="0,0,4,4"/>
+                                <Button Content="100x100" Click="OnPresetSizeClick" Tag="100,100" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="9,0" FontSize="11" Margin="0,0,5,5"/>
+                                <Button Content="100x150" Click="OnPresetSizeClick" Tag="100,150" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="9,0" FontSize="11" Margin="0,0,5,5"/>
+                                <Button Content="80x50" Click="OnPresetSizeClick" Tag="80,50" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="9,0" FontSize="11" Margin="0,0,5,5"/>
+                                <Button Content="70x100" Click="OnPresetSizeClick" Tag="70,100" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="9,0" FontSize="11" Margin="0,0,5,5"/>
+                                <Button Content="70x30" Click="OnPresetSizeClick" Tag="70,30" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="9,0" FontSize="11" Margin="0,0,5,5"/>
+                                <Button Content="50x30" Click="OnPresetSizeClick" Tag="50,30" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="9,0" FontSize="11" Margin="0,0,5,5"/>
                             </WrapPanel>
-                            <TextBlock Text="규격 칩을 드래그하여 순서를 변경할 수 있습니다." FontSize="10.5" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,6"/>
+                            <TextBlock Text="{Binding [UI_961e107f], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="{StaticResource TextSubBrush}" Margin="0,0,0,6"/>
 
                             <UniformGrid Columns="3">
-                                <Button Content="{Binding [BtnAdd], Source={x:Static svc:LocalizationService.Instance}}" Click="OnAddCurrentPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="0,0,3,0" Background="#EEF2FF" BorderBrush="#C7D2FE" Foreground="#3730A3" ToolTip="현재 입력된 너비/높이를 새 규격으로 추가합니다."/>
-                                <Button Content="{Binding [BtnSave], Source={x:Static svc:LocalizationService.Instance}}" Click="OnUpdateSelectedPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="2,0" Background="#ECFDF5" BorderBrush="#A7F3D0" Foreground="#065F46" ToolTip="선택한 규격을 현재 너비/높이로 수정 저장합니다."/>
-                                <Button Content="{Binding [BtnDelete], Source={x:Static svc:LocalizationService.Instance}}" Click="OnDeleteSelectedPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="3,0,0,0" Background="#FEF2F2" BorderBrush="#FECACA" Foreground="#B91C1C" ToolTip="선택한 규격을 목록에서 삭제합니다."/>
+                                <Button Content="{Binding [BtnAdd], Source={x:Static svc:LocalizationService.Instance}}" Click="OnAddCurrentPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="0,0,3,0" Background="#EEF2FF" BorderBrush="#C7D2FE" Foreground="#3730A3" ToolTip="{Binding [UI_959ad2dc], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                <Button Content="{Binding [BtnSave], Source={x:Static svc:LocalizationService.Instance}}" Click="OnUpdateSelectedPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="2,0" Background="#ECFDF5" BorderBrush="#A7F3D0" Foreground="#10B981" FontWeight="Bold" ToolTip="{Binding [UI_db8d1e1d], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                <Button Content="{Binding [BtnDelete], Source={x:Static svc:LocalizationService.Instance}}" Click="OnDeleteSelectedPresetClick" Style="{StaticResource MiniStepBtnStyle}" Height="26" FontSize="11.5" Margin="3,0,0,0" Background="#FEF2F2" BorderBrush="#FECACA" Foreground="#B91C1C" ToolTip="{Binding [UI_9b048c97], Source={x:Static svc:LocalizationService.Instance}}"/>
                             </UniformGrid>
                         </StackPanel>
                     </Border>
@@ -257,84 +269,84 @@
                     <!-- Card 2: 인쇄 범위 및 매수 -->
                     <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,12">
                         <StackPanel>
-                            <TextBlock Text="📑 인쇄 범위 및 매수" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextMainBrush}" Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding [UI_b3a97448], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextMainBrush}" Margin="0,0,0,10"/>
 
-                            <RadioButton x:Name="RbAllPages" Content="전체 페이지 모두 인쇄" IsChecked="True" GroupName="PdfRange" FontSize="12.5" Margin="0,0,0,6" Checked="OnPrintRangeRadioChanged"/>
-                            <RadioButton x:Name="RbCurrentPage" Content="현재 페이지만 인쇄" GroupName="PdfRange" FontSize="12.5" Margin="0,0,0,6" Checked="OnPrintRangeRadioChanged"/>
-                            <RadioButton x:Name="RbCustomPages" Content="페이지 구간 직접 지정" GroupName="PdfRange" FontSize="12.5" Margin="0,0,0,4" Checked="OnPrintRangeRadioChanged"/>
+                            <RadioButton x:Name="RbAllPages" Content="{Binding [UI_133b5fda], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="True" GroupName="PdfRange" FontSize="12.5" Margin="0,0,0,6" Checked="OnPrintRangeRadioChanged"/>
+                            <RadioButton x:Name="RbCurrentPage" Content="{Binding [UI_4188f256], Source={x:Static svc:LocalizationService.Instance}}" GroupName="PdfRange" FontSize="12.5" Margin="0,0,0,6" Checked="OnPrintRangeRadioChanged"/>
+                            <RadioButton x:Name="RbCustomPages" Content="{Binding [UI_e95423b3], Source={x:Static svc:LocalizationService.Instance}}" GroupName="PdfRange" FontSize="12.5" Margin="0,0,0,4" Checked="OnPrintRangeRadioChanged"/>
 
-                            <!-- 구간 직접 지정 옵션 패널 -->
-                            <Border x:Name="BorderCustomRange" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="20,2,0,8">
+                            <!-- 구간 직접 지정 옵션 패널 (직접 지정 선택 시에만 표시) -->
+                            <Border x:Name="BorderCustomRange" Visibility="Collapsed" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="20,2,0,8">
                                 <StackPanel>
                                     <!-- 1) 시작 ~ 끝 페이지 스핀 컨트롤 -->
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="시작:" FontSize="12" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{Binding [UI_1b18b57a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                         <Button Content="-" Click="OnDecreaseStartPageClick" Style="{StaticResource MiniStepBtnStyle}" Width="22" Height="26"/>
                                         <TextBox x:Name="TxtStartPage" Text="1" Width="36" Height="26" FontSize="12" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="2,0" TextChanged="OnStartEndPageChanged"/>
                                         <Button Content="+" Click="OnIncreaseStartPageClick" Style="{StaticResource MiniStepBtnStyle}" Width="22" Height="26"/>
                                         
                                         <TextBlock Text="~" FontWeight="Bold" FontSize="14" Margin="8,0" VerticalAlignment="Center" Foreground="{StaticResource TextSubBrush}"/>
 
-                                        <TextBlock Text="종료:" FontSize="12" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{Binding [UI_26dd46b4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,4,0"/>
                                         <Button Content="-" Click="OnDecreaseEndPageClick" Style="{StaticResource MiniStepBtnStyle}" Width="22" Height="26"/>
                                         <TextBox x:Name="TxtEndPage" Text="1" Width="36" Height="26" FontSize="12" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="2,0" TextChanged="OnStartEndPageChanged"/>
                                         <Button Content="+" Click="OnIncreaseEndPageClick" Style="{StaticResource MiniStepBtnStyle}" Width="22" Height="26"/>
 
-                                        <TextBlock x:Name="TxtRangeSummary" Text="(총 1페이지)" FontSize="11" Foreground="#2563EB" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtRangeSummary" Text="{Binding [UI_fb5ea3ee], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#2563EB" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                     </StackPanel>
 
                                     <!-- 2) 직접 다중 구간 입력란 (예: 1~3, 5) -->
                                     <DockPanel Margin="0,6,0,0">
-                                        <TextBlock Text="직접 입력:" FontSize="11" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                        <TextBox x:Name="TxtCustomRange" Text="1-1" Height="26" FontSize="12" VerticalContentAlignment="Center" Padding="4,0" ToolTip="예: 1-3, 5 또는 1~3, 5" TextChanged="OnCustomRangeTextChanged"/>
+                                        <TextBlock Text="{Binding [UI_8af9f84e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBox x:Name="TxtCustomRange" Text="1-1" Height="26" FontSize="12" VerticalContentAlignment="Center" Padding="4,0" ToolTip="{Binding [UI_bbdc6cf9], Source={x:Static svc:LocalizationService.Instance}}" TextChanged="OnCustomRangeTextChanged"/>
                                     </DockPanel>
-                                    <TextBlock Text="※ 물결(~) 또는 하이픈(-)으로 구간 지정, 콤마(,)로 여러 페이지 구분" FontSize="10.5" Foreground="#94A3B8" Margin="0,3,0,0"/>
+                                    <TextBlock Text="{Binding [UI_e9917c81], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#94A3B8" Margin="0,3,0,0"/>
                                 </StackPanel>
                             </Border>
 
                             <!-- 인쇄 매수 -->
                             <DockPanel Margin="0,6,0,0">
-                                <TextBlock Text="인쇄 매수:" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}"/>
+                                <TextBlock Text="{Binding [UI_a28b694c], Source={x:Static svc:LocalizationService.Instance}}" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                     <Button Content="-" Click="OnDecreaseCopiesClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
                                     <TextBox x:Name="TxtCopies" Text="1" Width="56" Height="28" FontSize="13" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0" TextChanged="OnCopiesTextChanged"/>
                                     <Button Content="+" Click="OnIncreaseCopiesClick" Style="{StaticResource MiniStepBtnStyle}" Width="26" Height="28"/>
-                                    <TextBlock Text="매" VerticalAlignment="Center" FontSize="12.5" Margin="6,0,0,0" Foreground="{StaticResource TextSubBrush}"/>
+                                    <TextBlock Text="{Binding [UI_b8accf25], Source={x:Static svc:LocalizationService.Instance}}" VerticalAlignment="Center" FontSize="12.5" Margin="6,0,0,0" Foreground="{StaticResource TextSubBrush}"/>
                                 </StackPanel>
                             </DockPanel>
 
                             <!-- 상세 인쇄 설정 (TSPL 전역 동기화) -->
-                            <Expander Header="⚙ 상세 인쇄 설정 (리본 / 센서 / 오프셋 / DPI)" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#4F46E5" IsExpanded="False">
+                            <Expander Header="{Binding [UI_3ef0027b], Source={x:Static svc:LocalizationService.Instance}}" Margin="0,10,0,0" FontSize="12" FontWeight="SemiBold" Foreground="#4F46E5" IsExpanded="False">
                                 <StackPanel Margin="0,8,0,2">
                                     <DockPanel Margin="0,0,0,6">
-                                        <TextBlock Text="인쇄 방식:" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_01d7b026], Source={x:Static svc:LocalizationService.Instance}}" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                         <ComboBox x:Name="CboPdfPrintMethod" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
-                                            <ComboBoxItem Content="감열식 (리본 없음)"/>
-                                            <ComboBoxItem Content="열전사 (리본 사용)"/>
+                                            <ComboBoxItem Content="{Binding [UI_f8bec2ca], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                            <ComboBoxItem Content="{Binding [UI_ca7fcf6f], Source={x:Static svc:LocalizationService.Instance}}"/>
                                         </ComboBox>
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,6">
-                                        <TextBlock Text="센서 유형:" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_390cc421], Source={x:Static svc:LocalizationService.Instance}}" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                         <ComboBox x:Name="CboPdfPaperSensor" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
-                                            <ComboBoxItem Content="간격 용지 (GAP)" Tag="GAP"/>
-                                            <ComboBoxItem Content="블랙마크 (BLINE)" Tag="BLINE"/>
-                                            <ComboBoxItem Content="연속 용지 (CONTINUOUS)" Tag="CONTINUOUS"/>
+                                            <ComboBoxItem Content="{Binding [UI_714d305c], Source={x:Static svc:LocalizationService.Instance}}" Tag="GAP"/>
+                                            <ComboBoxItem Content="{Binding [UI_7c97ae7e], Source={x:Static svc:LocalizationService.Instance}}" Tag="BLINE"/>
+                                            <ComboBoxItem Content="{Binding [UI_9ebd99f4], Source={x:Static svc:LocalizationService.Instance}}" Tag="CONTINUOUS"/>
                                         </ComboBox>
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,6">
-                                        <TextBlock Text="인쇄 후 동작:" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_fd36327d], Source={x:Static svc:LocalizationService.Instance}}" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                         <ComboBox x:Name="CboPdfPostPrintAction" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
-                                            <ComboBoxItem Content="기본값 (프린터 설정)" Tag="DEFAULT"/>
-                                            <ComboBoxItem Content="없음 (NONE)" Tag="NONE"/>
-                                            <ComboBoxItem Content="자동 절단 (CUTTER)" Tag="CUTTER"/>
-                                            <ComboBoxItem Content="뜯어내기 (TEAR)" Tag="TEAR"/>
-                                            <ComboBoxItem Content="박리 (PEEL)" Tag="PEEL"/>
+                                            <ComboBoxItem Content="{Binding [UI_2d09df61], Source={x:Static svc:LocalizationService.Instance}}" Tag="DEFAULT"/>
+                                            <ComboBoxItem Content="{Binding [UI_83dcba97], Source={x:Static svc:LocalizationService.Instance}}" Tag="NONE"/>
+                                            <ComboBoxItem Content="{Binding [UI_3f0c0ec6], Source={x:Static svc:LocalizationService.Instance}}" Tag="CUTTER"/>
+                                            <ComboBoxItem Content="{Binding [UI_e9787a68], Source={x:Static svc:LocalizationService.Instance}}" Tag="TEAR"/>
+                                            <ComboBoxItem Content="{Binding [UI_36dc56ca], Source={x:Static svc:LocalizationService.Instance}}" Tag="PEEL"/>
                                         </ComboBox>
                                     </DockPanel>
                                     <DockPanel Margin="0,0,0,6">
-                                        <TextBlock Text="해상도(DPI):" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_340e5460], Source={x:Static svc:LocalizationService.Instance}}" Width="82" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                         <ComboBox x:Name="CboPdfPrinterDpi" Height="26" FontSize="11.5" SelectedIndex="0" SelectionChanged="OnPdfPrintOptionChanged">
-                                            <ComboBoxItem Content="자동 감지 (Auto)" Tag="0"/>
+                                            <ComboBoxItem Content="{Binding [UI_09813a40], Source={x:Static svc:LocalizationService.Instance}}" Tag="0"/>
                                             <ComboBoxItem Content="203 DPI" Tag="203"/>
                                             <ComboBoxItem Content="300 DPI" Tag="300"/>
                                         </ComboBox>
@@ -346,12 +358,12 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <DockPanel Grid.Column="0">
-                                            <TextBlock Text="X 오프셋:" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding [UI_75e630cc], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                             <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                             <TextBox x:Name="TxtPdfOffsetX" Text="0" Height="26" FontSize="11.5" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0,0,0" LostFocus="OnPdfOffsetLostFocus"/>
                                         </DockPanel>
                                         <DockPanel Grid.Column="2">
-                                            <TextBlock Text="Y 오프셋:" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding [UI_b19cc9df], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                             <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                             <TextBox x:Name="TxtPdfOffsetY" Text="0" Height="26" FontSize="11.5" FontWeight="Bold" TextAlignment="Center" VerticalContentAlignment="Center" Margin="4,0,0,0" LostFocus="OnPdfOffsetLostFocus"/>
                                         </DockPanel>
@@ -361,24 +373,13 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Card 3: 프린터 대상 선택 -->
-                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,14">
-                        <StackPanel>
-                            <TextBlock Text="🖨️ 출력 대상 프린터" FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource TextMainBrush}" Margin="0,0,0,8"/>
-                            <ComboBox x:Name="CboPrinters" Height="32" FontSize="12.5" VerticalContentAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Card 4: Action Buttons (안드로이드 스타일) -->
+                    <!-- Card 3: 보조 액션 버튼 -->
                     <StackPanel>
-                        <!-- 1. 프린터로 바로 인쇄 (Direct Print) -->
-                        <Button Content="🖨️ 프린터로 바로 인쇄" Click="OnDirectPrintClick" Style="{StaticResource ModernActionBtnStyle}" Background="#2563EB" Margin="0,0,0,8"/>
+                        <!-- 1. 현재 페이지를 캔버스로 가져오기 -->
+                        <Button Content="{Binding [UI_8bc49f41], Source={x:Static svc:LocalizationService.Instance}}" Click="OnImportToCanvasClick" Style="{StaticResource ModernActionBtnStyle}" Background="#0D9488" Margin="0,0,0,8"/>
 
-                        <!-- 2. 현재 페이지를 캔버스로 가져오기 -->
-                        <Button Content="📋 현재 페이지를 라벨 캔버스에 추가" Click="OnImportToCanvasClick" Style="{StaticResource ModernActionBtnStyle}" Background="#0D9488" Margin="0,0,0,8"/>
-
-                        <!-- 3. 닫기 -->
-                        <Button Content="닫기" Click="OnCloseClick" Style="{StaticResource MiniStepBtnStyle}" Height="34" FontSize="13"/>
+                        <!-- 2. 닫기 -->
+                        <Button Content="{Binding [UI_218e2ae6], Source={x:Static svc:LocalizationService.Instance}}" Click="OnCloseClick" Style="{StaticResource MiniStepBtnStyle}" Height="34" FontSize="13"/>
                     </StackPanel>
 
                 </StackPanel>
@@ -388,7 +389,7 @@
         <!-- 2. Bottom Status Bar -->
         <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20,0">
             <DockPanel VerticalAlignment="Center">
-                <TextBlock x:Name="TxtBottomStatus" Text="준비 완료: 인쇄할 범위를 선택하고 [프린터로 바로 인쇄] 또는 [캔버스에 추가]를 클릭하세요." FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtBottomStatus" Text="{Binding [UI_344f4f0e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                 <TextBlock Text="Xprinter PDF High-Speed Engine" HorizontalAlignment="Right" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center"/>
             </DockPanel>
         </Border>

@@ -19,11 +19,17 @@ using Windows.Services.Store;
 namespace BarcodePrint.Services
 {
     /// <summary>
-    /// 빌드별 추가 기능 스튜디오(바코드 분할기·화환 리본·원클릭 터치 패드) 노출 제어 스위치
+    /// 빌드별 애드온(바코드 분할기·화환 리본·원클릭 터치 패드) 노출 및 테스트 제한 해제 스위치
     /// </summary>
     public static class AppFeatureFlags
     {
-        public const bool EnableAddonStudios = false;
+        public const bool EnableAddonStudios = true;
+
+        /// <summary>
+        /// 테스트 기간 동안 애드온 체험 기간 만료 및 일일 횟수 제한을 해제합니다.
+        /// Microsoft Store 정식 배포 시 false로 전환하세요.
+        /// </summary>
+        public const bool BypassAddonLicenseForTesting = true;
     }
 
     /// <summary>
@@ -131,7 +137,8 @@ namespace BarcodePrint.Services
         {
             lock (_syncRoot)
             {
-                if (_simulationMode == LicenseSimulationMode.ForcePurchased)
+                if (_simulationMode == LicenseSimulationMode.ForcePurchased ||
+                    (AppFeatureFlags.BypassAddonLicenseForTesting && _simulationMode == LicenseSimulationMode.None))
                 {
                     updatedState = BuildStateLocked(module, startTrialIfNew: true);
                     return true;
@@ -185,6 +192,12 @@ namespace BarcodePrint.Services
             if (_simulationMode != LicenseSimulationMode.None)
             {
                 return BuildSimulatedState(module, _simulationMode, priceText, storeAvailable);
+            }
+
+            // 테스트 기간 중 만료/횟수 제한 해제
+            if (AppFeatureFlags.BypassAddonLicenseForTesting)
+            {
+                return BuildSimulatedState(module, LicenseSimulationMode.ForcePurchased, priceText, storeAvailable);
             }
 
             var rec = GetOrCreateRecordLocked(module);

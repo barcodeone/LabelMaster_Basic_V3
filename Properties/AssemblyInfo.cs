@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // 어셈블리에 대한 일반 정보는 다음 특성 집합을 통해 
 // 제어됩니다. 어셈블리와 관련된 정보를 수정하려면
 // 이러한 특성 값을 변경하세요.
-[assembly: AssemblyTitle("라벨마스터")]
-[assembly: AssemblyDescription("바코드 & 라벨 인쇄 시스템 - TSPL 스튜디오 에디션")]
+[assembly: AssemblyTitle("LabelMaster")]
+[assembly: AssemblyDescription("Barcode & Label Printing System - TSPL Studio Edition")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("이엔드림 주식회사")]
-[assembly: AssemblyProduct("라벨마스터")]
-[assembly: AssemblyCopyright("Copyright © 2026 이엔드림 주식회사 (Endream Inc). All rights reserved.")]
+[assembly: AssemblyCompany("ENDREAM Inc.")]
+[assembly: AssemblyProduct("LabelMaster")]
+[assembly: AssemblyCopyright("Copyright © 2026 ENDREAM Inc. All rights reserved.")]
 [assembly: AssemblyTrademark("LabelMaster")]
 [assembly: AssemblyCulture("")]
 
@@ -31,7 +31,7 @@ using System.Runtime.InteropServices;
 //
 // 모든 값을 지정하거나 아래와 같이 '*'를 사용하여 빌드 번호 및 수정 번호를
 // 기본값으로 할 수 있습니다.
-// [assembly: AssemblyVersion("1.2.6.0")]
-[assembly: AssemblyVersion("1.2.6.0")]
-[assembly: AssemblyFileVersion("1.2.6.0")]
-[assembly: AssemblyInformationalVersion("1.2.6")]
+// [assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyInformationalVersion("2.0.0")]

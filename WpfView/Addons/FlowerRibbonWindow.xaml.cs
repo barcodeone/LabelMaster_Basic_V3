@@ -40,7 +40,7 @@ namespace BarcodePrint.WpfView.Addons
             var defaults = new RibbonProjectModel();
             ApplyProjectToUi(defaults);
             BuildPhraseChips();
-            TxtRibbonPrintStatus.Text = "↺ 현재 리본 설정이 기본값으로 초기화되었습니다.";
+            TxtRibbonPrintStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_cf819f98"];
             TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(5, 150, 105));
         }
 
@@ -73,7 +73,7 @@ namespace BarcodePrint.WpfView.Addons
             ApplyProjectToUi(defaults);
             BuildPhraseChips();
 
-            TxtRibbonPrintStatus.Text = "↺ 리본 스튜디오의 모든 설정과 저장 목록이 초기화되었습니다.";
+            TxtRibbonPrintStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_af575c93"];
             TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(185, 28, 28));
         }
         private readonly IStoreLicenseService _licenseService = StoreLicenseService.Instance;
@@ -130,7 +130,8 @@ namespace BarcodePrint.WpfView.Addons
             {
                 TxtWidthMm.Text = m.RibbonWidthMm.ToString("0.#");
                 TxtLengthMm.Text = Math.Min(1700, m.RibbonLengthMm).ToString("0.#");
-                TxtTopMarginMm.Text = m.TopMarginMm.ToString("0.#");
+                TxtLeftTopMarginMm.Text = m.GetEffectiveTopMargin(false).ToString("0.#");
+                TxtRightTopMarginMm.Text = m.GetEffectiveTopMargin(true).ToString("0.#");
                 TxtBottomMarginMm.Text = m.BottomMarginMm.ToString("0.#");
                 TxtRightPhrase.Text = m.RightPhrase ?? "祝發展";
                 TxtLeftMain.Text = m.LeftSenderMain ?? "";
@@ -174,7 +175,7 @@ namespace BarcodePrint.WpfView.Addons
             {
                 var items = new List<RibbonTemplatePreset>
                 {
-                    new RibbonTemplatePreset { Id = "", Name = "📋 리본 템플릿 선택..." }
+                    new RibbonTemplatePreset { Id = "", Name = BarcodePrint.Services.LocalizationService.Instance["RibbonSelectTemplate"] }
                 };
                 items.AddRange(_savedTemplates);
                 CboRibbonTemplates.ItemsSource = items;
@@ -193,7 +194,7 @@ namespace BarcodePrint.WpfView.Addons
             if (CboRibbonTemplates.SelectedItem is RibbonTemplatePreset tpl && !string.IsNullOrEmpty(tpl.Id) && tpl.Project != null)
             {
                 ApplyProjectToUi(tpl.Project);
-                TxtRibbonPrintStatus.Text = $"📋 '{tpl.Name}' 템플릿을 불러왔습니다.";
+                TxtRibbonPrintStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2dd627d5"], tpl.Name);
                 TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(219, 39, 119));
             }
         }
@@ -252,6 +253,8 @@ namespace BarcodePrint.WpfView.Addons
                 RibbonWidthMm = _model.RibbonWidthMm,
                 RibbonLengthMm = _model.RibbonLengthMm,
                 TopMarginMm = _model.TopMarginMm,
+                LeftTopMarginMm = _model.GetEffectiveTopMargin(false),
+                RightTopMarginMm = _model.GetEffectiveTopMargin(true),
                 BottomMarginMm = _model.BottomMarginMm,
                 SideMarginMm = _model.SideMarginMm,
                 RightPhrase = _model.RightPhrase,
@@ -290,7 +293,7 @@ namespace BarcodePrint.WpfView.Addons
 
             RibbonPresetStore.SaveTemplates(_savedTemplates);
             RefreshRibbonTemplatesCombo(targetId);
-            TxtRibbonPrintStatus.Text = $"💾 '{enteredName}' 리본 템플릿이 저장되었습니다.";
+            TxtRibbonPrintStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_53cfb820"], enteredName);
             TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(5, 150, 105));
         }
 
@@ -298,17 +301,17 @@ namespace BarcodePrint.WpfView.Addons
         {
             if (CboRibbonTemplates.SelectedItem is RibbonTemplatePreset tpl && !string.IsNullOrEmpty(tpl.Id))
             {
-                if (MessageBox.Show($"'{tpl.Name}' 리본 템플릿을 삭제하시겠습니까?", "템플릿 삭제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                if (MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_164daa1e"], tpl.Name), BarcodePrint.Services.LocalizationService.Instance["Loc_cd437a9d"], MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                     return;
                 _savedTemplates.RemoveAll(x => x.Id == tpl.Id);
                 RibbonPresetStore.SaveTemplates(_savedTemplates);
                 RefreshRibbonTemplatesCombo();
-                TxtRibbonPrintStatus.Text = $"🗑 '{tpl.Name}' 템플릿이 삭제되었습니다.";
+                TxtRibbonPrintStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_995b5be0"], tpl.Name);
                 TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(185, 28, 28));
             }
             else
             {
-                MessageBox.Show("삭제할 템플릿을 먼저 목록에서 선택해 주세요.", "안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e9fe4e0a"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -389,25 +392,76 @@ namespace BarcodePrint.WpfView.Addons
             return _licenseService.GetModuleState(AddonModuleType.FlowerRibbon).CanExecuteAction;
         }
 
-        private void LoadPrinters()
+        private bool _isLoadingPrinters = false;
+
+        private async void LoadPrinters()
         {
-            var printers = AddonPrintHelper.GetAvailablePrinters();
-            CboPrinters.ItemsSource = printers;
-            string pref = AddonPrintHelper.ResolvePreferredPrinter(printers);
-            if (!string.IsNullOrEmpty(pref)) CboPrinters.SelectedItem = pref;
+            _isLoadingPrinters = true;
+            try
+            {
+                var printers = await Task.Run(() => AddonPrintHelper.GetAvailablePrinters());
+                CboPrinters.ItemsSource = printers;
+                string pref = AddonPrintHelper.ResolvePreferredPrinter(printers);
+                if (!string.IsNullOrEmpty(pref)) CboPrinters.SelectedItem = pref;
+            }
+            catch { }
+            finally
+            {
+                _isLoadingPrinters = false;
+            }
         }
 
         private void OnPrinterSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (!_isReady) return;
+            if (!_isReady || _isLoadingPrinters) return;
             AddonPrintHelper.SavePreferredPrinter(CboPrinters.SelectedItem?.ToString());
+        }
+
+        private List<string> GetFavoriteFontsList()
+        {
+            string raw = BarcodePrint.Model.AppSettings.Default.RibbonFavoriteFonts;
+            var list = string.IsNullOrWhiteSpace(raw)
+                ? new List<string>()
+                : raw.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                     .Select(f => f.Trim())
+                     .Where(f => !string.IsNullOrEmpty(f))
+                     .Distinct()
+                     .ToList();
+
+            if (list.Count == 0)
+            {
+                list.AddRange(RibbonFontManagerDialog.DefaultRibbonFonts);
+            }
+            return list;
         }
 
         private void LoadFonts()
         {
-            string[] fonts = { "궁서", "궁서체", "맑은 고딕", "바탕", "돋움", "HY견명조" };
+            var fonts = GetFavoriteFontsList();
             CboFontFamily.ItemsSource = fonts;
             CboFontFamily.SelectedIndex = 0;
+        }
+
+        private void OnManageFontsClick(object sender, RoutedEventArgs e)
+        {
+            string prevFont = CboFontFamily.SelectedItem?.ToString();
+            var dlg = new RibbonFontManagerDialog(GetFavoriteFontsList());
+            var ownerWin = Window.GetWindow(CboFontFamily) ?? Application.Current?.MainWindow;
+            if (ownerWin != null && ownerWin.IsLoaded)
+            {
+                dlg.Owner = ownerWin;
+            }
+            if (dlg.ShowDialog() == true && dlg.ResultFonts != null && dlg.ResultFonts.Count > 0)
+            {
+                BarcodePrint.Model.AppSettings.Default.RibbonFavoriteFonts = string.Join(";", dlg.ResultFonts);
+                BarcodePrint.Model.AppSettings.Default.Save();
+
+                CboFontFamily.ItemsSource = dlg.ResultFonts;
+                if (!string.IsNullOrEmpty(prevFont) && dlg.ResultFonts.Contains(prevFont))
+                    CboFontFamily.SelectedItem = prevFont;
+                else
+                    CboFontFamily.SelectedIndex = 0;
+            }
         }
 
         private void BuildPhraseChips()
@@ -418,7 +472,7 @@ namespace BarcodePrint.WpfView.Addons
             {
                 var items = new List<RibbonPhrasePreset>
                 {
-                    new RibbonPhrasePreset { Id = "", DisplayLabel = "📌 자주 쓰는 경조사어 선택...", PhraseText = "", MeaningHint = "" }
+                    new RibbonPhrasePreset { Id = "", DisplayLabel = BarcodePrint.Services.LocalizationService.Instance["RibbonSelectPhrase"], PhraseText = "", MeaningHint = "" }
                 };
                 items.AddRange(_customPhrases);
                 items.AddRange(RibbonPhrasePreset.BuiltInPhrases);
@@ -476,7 +530,7 @@ namespace BarcodePrint.WpfView.Addons
             string text = TxtRightPhrase.Text?.Trim();
             if (string.IsNullOrEmpty(text))
             {
-                MessageBox.Show("저장할 경조사어 문구를 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_2cea9fe9"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             var item = new RibbonPhrasePreset
@@ -513,7 +567,7 @@ namespace BarcodePrint.WpfView.Addons
             var target = _customPhrases.FirstOrDefault(x => x.Id == _editingPhraseId);
             if (target == null) return;
 
-            if (MessageBox.Show($"'{target.PhraseText}' 문구를 삭제하시겠습니까?", "문구 삭제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            if (MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c15eda1c"], target.PhraseText), BarcodePrint.Services.LocalizationService.Instance["Loc_73768d45"], MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                 return;
 
             _customPhrases.RemoveAll(x => x.Id == target.Id);
@@ -576,7 +630,7 @@ namespace BarcodePrint.WpfView.Addons
                 };
                 delBtn.Click += (s, e) =>
                 {
-                    if (MessageBox.Show($"'{sp.MainText}' 항목을 삭제하시겠습니까?", "문구 삭제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                    if (MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_24414eb1"], sp.MainText), BarcodePrint.Services.LocalizationService.Instance["Loc_73768d45"], MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                         return;
                     _customSenders.RemoveAll(x => x.Id == sp.Id);
                     if (_editingSenderId == sp.Id)
@@ -599,7 +653,7 @@ namespace BarcodePrint.WpfView.Addons
             string main = TxtLeftMain.Text?.Trim();
             if (string.IsNullOrEmpty(main))
             {
-                MessageBox.Show("저장할 보내는 분 문구를 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_1076fc0f"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             var item = new RibbonSenderPreset
@@ -834,16 +888,31 @@ namespace BarcodePrint.WpfView.Addons
         {
             if (double.TryParse(TxtWidthMm.Text, out double w)) _model.RibbonWidthMm = Math.Max(20, Math.Min(120, w));
             if (double.TryParse(TxtLengthMm.Text, out double l)) _model.RibbonLengthMm = Math.Max(200, Math.Min(1700, l));
-            if (double.TryParse(TxtTopMarginMm.Text, out double t)) _model.TopMarginMm = Math.Max(0, t);
+            double leftTop = _model.GetEffectiveTopMargin(false);
+            double rightTop = _model.GetEffectiveTopMargin(true);
+            if (double.TryParse(TxtLeftTopMarginMm.Text, out double lt))
+            {
+                leftTop = Math.Max(0, lt);
+                rightTop = leftTop;
+                if (TxtRightTopMarginMm != null && TxtRightTopMarginMm.Text != TxtLeftTopMarginMm.Text)
+                {
+                    TxtRightTopMarginMm.Text = TxtLeftTopMarginMm.Text;
+                }
+            }
             if (double.TryParse(TxtBottomMarginMm.Text, out double b)) _model.BottomMarginMm = Math.Max(0, b);
 
             double maxMarginSum = _model.RibbonLengthMm * 0.75;
-            if (_model.TopMarginMm + _model.BottomMarginMm > maxMarginSum && (_model.TopMarginMm + _model.BottomMarginMm) > 0)
+            double maxTop = Math.Max(leftTop, rightTop);
+            if (maxTop + _model.BottomMarginMm > maxMarginSum && (maxTop + _model.BottomMarginMm) > 0)
             {
-                double ratio = maxMarginSum / (_model.TopMarginMm + _model.BottomMarginMm);
-                _model.TopMarginMm = Math.Round(_model.TopMarginMm * ratio, 1);
+                double ratio = maxMarginSum / (maxTop + _model.BottomMarginMm);
+                leftTop = Math.Round(leftTop * ratio, 1);
+                rightTop = Math.Round(rightTop * ratio, 1);
                 _model.BottomMarginMm = Math.Round(_model.BottomMarginMm * ratio, 1);
             }
+            _model.LeftTopMarginMm = leftTop;
+            _model.RightTopMarginMm = rightTop;
+            _model.TopMarginMm = leftTop;
 
             _model.RightPhrase = TxtRightPhrase.Text;
             _model.LeftSenderMain = TxtLeftMain.Text;
@@ -851,7 +920,7 @@ namespace BarcodePrint.WpfView.Addons
             _model.UseTwoColumnSender = ChkTwoColumnSender.IsChecked == true;
             UpdateLeftSubColumnVisibility(_model.UseTwoColumnSender);
 
-            _model.FontFamilyName = CboFontFamily.SelectedItem?.ToString() ?? "궁서";
+            _model.FontFamilyName = CboFontFamily.SelectedItem?.ToString() ?? BarcodePrint.Services.LocalizationService.Instance.DefaultRibbonFontName;
             _model.IsBold = ChkBold.IsChecked == true;
             ApplyStyleControlsToModel();
             _model.UseThermalRibbon = ChkThermalRibbon.IsChecked == true;
@@ -866,7 +935,8 @@ namespace BarcodePrint.WpfView.Addons
 
         private void RenderPreviews()
         {
-            const double previewScale = 1.6;
+            // 짧은 리본(예: 200mm)도 흐릿하지 않도록 길이에 맞춰 고해상도 미리보기 배율 동적 계산
+            double previewScale = Math.Max(2.2, Math.Min(6.0, 1400.0 / Math.Max(100.0, _model.RibbonLengthMm)));
             using (var leftBmp = RibbonRenderEngine.RenderSingleRibbon(_model, false, previewScale, true))
             using (var rightBmp = RibbonRenderEngine.RenderSingleRibbon(_model, true, previewScale, true))
             {
@@ -884,7 +954,7 @@ namespace BarcodePrint.WpfView.Addons
             string printer = CboPrinters.SelectedItem?.ToString();
             if (string.IsNullOrWhiteSpace(printer))
             {
-                MessageBox.Show("상단에서 프린터를 선택해 주세요.", "프린터 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e7138cfd"], BarcodePrint.Services.LocalizationService.Instance["TouchMsgSelectPrinterTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -896,7 +966,7 @@ namespace BarcodePrint.WpfView.Addons
             double dpmm = dpi / 25.4;
 
             IsEnabled = false;
-            TxtRibbonPrintStatus.Text = "⏳ 화환 리본 인쇄 데이터를 프린터로 전송 중...";
+            TxtRibbonPrintStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_cbc77b13"];
             TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(217, 119, 6));
             try
             {
@@ -939,15 +1009,15 @@ namespace BarcodePrint.WpfView.Addons
                 {
                     _licenseService.TryConsumeTicket(AddonModuleType.FlowerRibbon, out _);
                     RefreshLicenseBanner();
-                    TxtRibbonPrintStatus.Text = $"✅ [{DateTime.Now:HH:mm:ss}] 화환 리본 출력 전송 완료!";
+                    TxtRibbonPrintStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_32f1dac6"], DateTime.Now);
                     TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(5, 150, 105));
-                    MessageBox.Show("화환 리본 출력이 프린터로 전송되었습니다.", "출력 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_cf8a979e"], BarcodePrint.Services.LocalizationService.Instance["Loc_d9868d85"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    TxtRibbonPrintStatus.Text = $"❌ 출력 실패: {err}";
+                    TxtRibbonPrintStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_91f7aedd"], err);
                     TxtRibbonPrintStatus.Foreground = new SolidColorBrush(Color.FromRgb(220, 38, 38));
-                    MessageBox.Show($"출력 실패: {err}", "인쇄 오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_97edc4d7"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_e876303f"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             finally

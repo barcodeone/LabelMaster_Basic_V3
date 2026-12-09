@@ -829,7 +829,7 @@ namespace BarcodePrint.Model.Addons.Splitter
 
                     if (!string.IsNullOrWhiteSpace(titleText))
                     {
-                        using (var tf = new Font("맑은 고딕", Math.Max(10f, outH * 0.095f), FontStyle.Bold, GraphicsUnit.Pixel))
+                        using (var tf = new Font(BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontName, Math.Max(10f, outH * 0.095f), FontStyle.Bold, GraphicsUnit.Pixel))
                         using (var sf = new StringFormat { Alignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
                         {
                             var rect = new RectangleF(padX, currentTop, outW - padX * 2, tf.Height * 1.4f);
@@ -857,7 +857,7 @@ namespace BarcodePrint.Model.Addons.Splitter
 
                     if (!string.IsNullOrWhiteSpace(subtitleText))
                     {
-                        using (var subF = new Font("맑은 고딕", Math.Max(9f, outH * 0.075f), FontStyle.Regular, GraphicsUnit.Pixel))
+                        using (var subF = new Font(BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontName, Math.Max(9f, outH * 0.075f), FontStyle.Regular, GraphicsUnit.Pixel))
                         using (var sf = new StringFormat { Alignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
                         {
                             var rect = new RectangleF(padX, outH - subF.Height - outH * 0.05f, outW - padX * 2, subF.Height * 1.2f);

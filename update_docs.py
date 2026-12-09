@@ -71,5 +71,25 @@ def update_docs():
             f.write(c)
         print("[+] 엑셀파일_사용_가이드.txt 갱신 완료")
 
+    # 5. User_Manual_EN.html
+    en_html_path = os.path.join(base_dir, "User_Manual_EN.html")
+    if os.path.exists(en_html_path):
+        with open(en_html_path, "r", encoding="utf-8") as f:
+            c = f.read()
+        c = re.sub(r'<span class="badge">v[0-9.]+</span>', f'<span class="badge">v{version}</span>', c)
+        with open(en_html_path, "w", encoding="utf-8") as f:
+            f.write(c)
+        print(f"[+] User_Manual_EN.html 갱신 완료 (v{version})")
+
+    # 6. README_EN.txt
+    en_readme_path = os.path.join(base_dir, "README_EN.txt")
+    if os.path.exists(en_readme_path):
+        with open(en_readme_path, "r", encoding="utf-8") as f:
+            c = f.read()
+        c = re.sub(r'Version:\s*v[0-9.]+', f'Version: v{version}', c)
+        with open(en_readme_path, "w", encoding="utf-8") as f:
+            f.write(c)
+        print(f"[+] README_EN.txt 갱신 완료 (v{version})")
+
 if __name__ == "__main__":
     update_docs()

@@ -21,7 +21,7 @@ namespace BarcodePrint.View
         private ProgressBar progressBar;
         public PrintStatusForm()
         {
-            this.Text = "인쇄 준비중 (0%)";
+            this.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_b0a1a9a5"];
             this.Size = new Size(300, 140);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.None; // 둥근 모서리를 위한 설정
@@ -110,7 +110,7 @@ namespace BarcodePrint.View
                 {
                     if (!this.IsDisposed && !this.Disposing)
                     {
-                        lblStatus.Text = $"인쇄준비중 ({percentage}%) ";
+                        lblStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b0ee86e1"], percentage);
                         progressBar.Value = percentage;
                     }
                 }
@@ -174,7 +174,7 @@ namespace BarcodePrint.View
                 {
                     if (!this.IsDisposed && !this.Disposing)
                     {
-                        lblStatus.Text = $"전송 완료: {sentCount} / {totalCount} 페이지\n실제 출력: {actualCount} / {totalCount} 페이지";
+                        lblStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_07bad201"], sentCount, totalCount, actualCount, totalCount);
                         int percentage = totalCount > 0 ? (actualCount * 100) / totalCount : 0;
                         if (percentage < 0) percentage = 0;
                         if (percentage > 100) percentage = 100;
@@ -207,7 +207,7 @@ namespace BarcodePrint.View
                 {
                     if (!this.IsDisposed && !this.Disposing)
                     {
-                        lblStatus.Text = $"오류: {errorPage}번째 인쇄 도중 멈춤";
+                        lblStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_6e0f4916"], errorPage);
                         lblStatus.ForeColor = Color.Red;
                         progressBar.Value = 100;
                         progressBar.ForeColor = Color.Red;
@@ -239,7 +239,7 @@ namespace BarcodePrint.View
                 {
                     if (!this.IsDisposed && !this.Disposing)
                     {
-                        lblStatus.Text = "인쇄가 완료되었습니다.";
+                        lblStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_83633849"];
                         lblStatus.ForeColor = Color.DarkGreen;
                         progressBar.Value = 100;
                         progressBar.ForeColor = Color.DarkGreen;

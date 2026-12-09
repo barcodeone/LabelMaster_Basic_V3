@@ -1,0 +1,135 @@
+<Window x:Class="BarcodePrint.WpfView.BluetoothDiscoveryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
+        Title="{Binding [BtDiscTitle], Source={x:Static svc:LocalizationService.Instance}}"
+        Width="720" Height="520" MinWidth="600" MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        FontFamily="{Binding DefaultUiFontFamily, Source={x:Static svc:LocalizationService.Instance}}"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
+
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Header Card -->
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <TextBlock Text="📡" FontSize="15" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="{Binding [BtDiscTitle], Source={x:Static svc:LocalizationService.Instance}}" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                </StackPanel>
+                <TextBlock Text="{Binding [BtDiscHint], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="#475569" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Row 1: Column Header -->
+        <Border Grid.Row="1" Background="#E2E8F0" BorderBrush="#CBD5E1" BorderThickness="1,1,1,0" CornerRadius="8,8,0,0" Padding="10,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="32"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="82"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="" FontSize="11" FontWeight="Bold"/>
+                <TextBlock Grid.Column="1" Text="{Binding [BtDiscColName], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="#334155" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="2" Text="{Binding [BtDiscColMac], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="#334155" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="3" Text="{Binding [BtDiscColStatus], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="#334155" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                <TextBlock Grid.Column="4" Text="{Binding [BtDiscColPort], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="#334155" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                <TextBlock Grid.Column="5" Text="" FontSize="11" FontWeight="Bold"/>
+            </Grid>
+        </Border>
+
+        <!-- Row 2: Device List -->
+        <ListBox Grid.Row="2"
+                 ItemsSource="{Binding Devices}"
+                 SelectedItem="{Binding SelectedDevice}"
+                 Background="#FFFFFF"
+                 BorderBrush="#CBD5E1"
+                 BorderThickness="1"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 HorizontalContentAlignment="Stretch"
+                 MouseDoubleClick="OnDeviceListDoubleClick">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="4,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="32"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="82"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding DeviceIcon}" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                        <TextBlock Grid.Column="2" Text="{Binding MacDisplay}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" FontFamily="Consolas"/>
+                        <Border Grid.Column="3" Background="{Binding AccentBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding AccentBorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="10" Padding="6,2" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding StatusText}" FontSize="10.5" FontWeight="SemiBold" Foreground="{Binding AccentTextBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                        </Border>
+                        <TextBlock Grid.Column="4" Text="{Binding PortDisplay}" FontSize="11.5" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <Button Grid.Column="5"
+                                Content="{Binding [BtDiscRowPairBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                                Command="{Binding DataContext.PairCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                CommandParameter="{Binding}"
+                                Height="26" Padding="8,0" FontSize="11" FontWeight="Bold"
+                                Background="#2563EB" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Row 3: Progress + Status -->
+        <StackPanel Grid.Row="3" Margin="0,8,0,10">
+            <ProgressBar IsIndeterminate="True" Height="3" Background="#E2E8F0" Foreground="#2563EB" BorderThickness="0" Margin="0,0,0,6"
+                         Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}"/>
+            <TextBlock Text="{Binding StatusText}" FontSize="11.5" FontWeight="SemiBold" Foreground="#334155" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Row 4: Footer Controls -->
+        <DockPanel Grid.Row="4" LastChildFill="False">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox Content="{Binding [BtDiscShowAll], Source={x:Static svc:LocalizationService.Instance}}"
+                          IsChecked="{Binding ShowAllDevices}"
+                          FontSize="11.5" Foreground="#334155" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Text="{Binding [BtDiscPinLabel], Source={x:Static svc:LocalizationService.Instance}}"
+                           FontSize="11.5" Foreground="#475569" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox Width="70" Height="28" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                         Text="{Binding PinText, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="{Binding [BtDiscScanBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                        Command="{Binding ScanCommand}"
+                        Height="32" Padding="14,0" FontSize="11.5" FontWeight="SemiBold"
+                        Background="#FFFFFF" Foreground="#1E293B" BorderBrush="#CBD5E1" BorderThickness="1"
+                        Cursor="Hand" Margin="0,0,6,0"/>
+                <Button Content="{Binding [BtDiscPairBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                        Command="{Binding PairCommand}"
+                        Height="32" Padding="14,0" FontSize="11.5" FontWeight="Bold"
+                        Background="#2563EB" Foreground="White" BorderThickness="0"
+                        Cursor="Hand" Margin="0,0,6,0"/>
+                <Button Content="{Binding [BtDiscCloseBtn], Source={x:Static svc:LocalizationService.Instance}}"
+                        Command="{Binding CloseCommand}"
+                        IsCancel="True"
+                        Height="32" Padding="14,0" FontSize="11.5" FontWeight="SemiBold"
+                        Background="#E2E8F0" Foreground="#334155" BorderThickness="0"
+                        Cursor="Hand"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

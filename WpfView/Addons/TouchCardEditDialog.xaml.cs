@@ -21,6 +21,7 @@ namespace BarcodePrint.WpfView.Addons
         {
             public string DisplayName { get; set; }
             public string FilePath { get; set; }
+            public override string ToString() => DisplayName ?? "";
         }
 
         private const string DefaultPrinterOptionLabel = "(상단 기본 프린터 사용)";
@@ -29,6 +30,7 @@ namespace BarcodePrint.WpfView.Addons
         public bool IsDeleteRequested { get; private set; }
         private readonly Dictionary<string, TouchPrinterProfile> _printerProfiles;
         private readonly string _fallbackPrinterName;
+        private readonly TouchPadData _boardOptions;
         private string _selectedColorHex;
         private string _linkedLbmPath = "";
         private readonly DispatcherTimer _previewDebounceTimer;
@@ -57,11 +59,13 @@ namespace BarcodePrint.WpfView.Addons
             IEnumerable<string> categories = null,
             string defaultCategory = null,
             Dictionary<string, TouchPrinterProfile> printerProfiles = null,
-            string fallbackPrinterName = null)
+            string fallbackPrinterName = null,
+            TouchPadData boardOptions = null)
         {
             InitializeComponent();
             _printerProfiles = printerProfiles ?? new Dictionary<string, TouchPrinterProfile>(StringComparer.OrdinalIgnoreCase);
             _fallbackPrinterName = fallbackPrinterName ?? "";
+            _boardOptions = boardOptions;
 
             _previewDebounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
             _previewDebounceTimer.Tick += (s, e) =>
@@ -88,6 +92,7 @@ namespace BarcodePrint.WpfView.Addons
                     PrintBody = existing.PrintBody,
                     PrintFooter = existing.PrintFooter,
                     BarcodeValue = existing.BarcodeValue,
+                    BarcodeFormatType = existing.BarcodeFormatType,
                     LinkedLbmPath = existing.LinkedLbmPath,
                     TargetPrinterName = existing.TargetPrinterName
                 }
@@ -103,40 +108,50 @@ namespace BarcodePrint.WpfView.Addons
                 {
                     if (!string.IsNullOrWhiteSpace(c) && c != "전체" && !catList.Contains(c.Trim()))
                     {
-                        catList.Add(c.Trim());
+                        string dispCat = TouchPadBoardStore.TranslateDefaultText(c.Trim());
+                        if (!catList.Contains(dispCat))
+                        {
+                            catList.Add(dispCat);
+                        }
                     }
                 }
             }
-            if (!string.IsNullOrWhiteSpace(Card.Category) && !catList.Contains(Card.Category))
+            string currentCat = TouchPadBoardStore.TranslateDefaultText(Card.Category);
+            if (!string.IsNullOrWhiteSpace(currentCat) && !catList.Contains(currentCat))
             {
-                catList.Add(Card.Category);
+                catList.Add(currentCat);
             }
             if (catList.Count == 0)
             {
-                catList.AddRange(new[] { "카페·식품", "물류·포장", "매장·안내", "일반" });
+                var locCat = BarcodePrint.Services.LocalizationService.Instance;
+                catList.AddRange(new[] { locCat["TouchCatCafe"], locCat["TouchCatLogistics"], locCat["TouchCatStore"], locCat["TouchCatGeneral"] });
             }
 
             CboCategory.ItemsSource = catList;
-            CboCategory.Text = Card.Category;
+            CboCategory.Text = currentCat;
 
             if (existing != null)
             {
                 BtnDeleteCard.Visibility = Visibility.Visible;
             }
 
-            TxtCardTitle.Text = Card.CardTitle;
+            TxtCardTitle.Text = TouchPadBoardStore.TranslateDefaultText(Card.CardTitle);
             TxtPaperW.Text = Card.PaperWidthMm.ToString("0.#");
             TxtPaperH.Text = Card.PaperHeightMm.ToString("0.#");
             TxtCopies.Text = Card.DefaultCopies.ToString();
-            TxtPrintHeader.Text = Card.PrintHeader;
-            TxtPrintBody.Text = Card.PrintBody;
-            TxtPrintFooter.Text = Card.PrintFooter;
+            TxtPrintHeader.Text = TouchPadBoardStore.TranslateDefaultText(Card.PrintHeader);
+            TxtPrintBody.Text = TouchPadBoardStore.TranslateDefaultText(Card.PrintBody);
+            TxtPrintFooter.Text = TouchPadBoardStore.TranslateDefaultText(Card.PrintFooter);
             TxtBarcodeValue.Text = Card.BarcodeValue;
+            InitCodeTypeUi();
+            if (ExpBarcodeSection != null)
+            {
+                ExpBarcodeSection.IsExpanded = !string.IsNullOrWhiteSpace(Card.BarcodeValue);
+            }
             _linkedLbmPath = Card.LinkedLbmPath ?? "";
             _selectedColorHex = string.IsNullOrWhiteSpace(Card.CardColorHex) ? Palette[0] : Card.CardColorHex;
 
             BuildColorSwatches();
-            LoadCardPrinters();
             RefreshSavedTemplatesCombo();
             UpdateLinkedLbmUi();
 
@@ -163,49 +178,15 @@ namespace BarcodePrint.WpfView.Addons
             UpdateLivePreview();
         }
 
-        private void LoadCardPrinters()
-        {
-            var list = new List<string> { DefaultPrinterOptionLabel };
-            try
-            {
-                var available = BarcodePrint.Model.Addons.AddonPrintHelper.GetAvailablePrinters();
-                foreach (var p in available)
-                {
-                    if (!string.IsNullOrWhiteSpace(p) && !list.Contains(p)) list.Add(p);
-                }
-            }
-            catch { }
-
-            if (!string.IsNullOrWhiteSpace(Card.TargetPrinterName) && !list.Contains(Card.TargetPrinterName))
-            {
-                list.Add(Card.TargetPrinterName);
-            }
-
-            CboCardPrinter.ItemsSource = list;
-            if (!string.IsNullOrWhiteSpace(Card.TargetPrinterName) && list.Contains(Card.TargetPrinterName))
-            {
-                CboCardPrinter.SelectedItem = Card.TargetPrinterName;
-            }
-            else
-            {
-                CboCardPrinter.SelectedIndex = 0;
-            }
-        }
-
         private void OnEditCardPrinterProfileClick(object sender, RoutedEventArgs e)
         {
-            string selected = CboCardPrinter.SelectedItem as string;
-            string printerName = (!string.IsNullOrWhiteSpace(selected) && selected != DefaultPrinterOptionLabel)
-                ? selected
-                : _fallbackPrinterName;
-
-            if (string.IsNullOrWhiteSpace(printerName))
+            if (string.IsNullOrWhiteSpace(_fallbackPrinterName))
             {
-                MessageBox.Show("설정할 프린터를 먼저 선택해 주세요.", "프린터 필요", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_81cc3343"], BarcodePrint.Services.LocalizationService.Instance["TouchMsgSelectPrinterTitle"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            ShowPrinterProfileDialog(printerName, _printerProfiles, this);
+            ShowPrinterProfileDialog(_fallbackPrinterName, _printerProfiles, this);
         }
 
         public static bool ShowPrinterProfileDialog(string printerName, Dictionary<string, TouchPrinterProfile> profiles, Window owner)
@@ -216,16 +197,17 @@ namespace BarcodePrint.WpfView.Addons
                 profile = new TouchPrinterProfile { PrinterName = printerName };
             }
 
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             var dlg = new Window
             {
-                Title = $"⚙️ 프린터별 인쇄 설정 - {printerName}",
-                Width = 420,
-                Height = 365,
+                Title = string.Format(loc["TouchPrinterProfileTitleFmt"], printerName),
+                Width = 460,
+                Height = 375,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 Owner = owner,
                 ResizeMode = ResizeMode.NoResize,
                 Background = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                FontFamily = owner?.FontFamily ?? new FontFamily("맑은 고딕")
+                FontFamily = owner?.FontFamily ?? BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontFamily
             };
 
             var root = new Grid { Margin = new Thickness(18, 16, 18, 16) };
@@ -249,7 +231,7 @@ namespace BarcodePrint.WpfView.Addons
             ComboBox AddComboRow(string label, string[] items, int selectedIdx)
             {
                 var dp = new DockPanel { Margin = new Thickness(0, 0, 0, 8) };
-                dp.Children.Add(new TextBlock { Text = label, Width = 110, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), VerticalAlignment = VerticalAlignment.Center });
+                dp.Children.Add(new TextBlock { Text = label, Width = 132, FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 6, 0) });
                 var cb = new ComboBox { Height = 30, VerticalContentAlignment = VerticalAlignment.Center };
                 foreach (var it in items) cb.Items.Add(it);
                 cb.SelectedIndex = Math.Max(0, Math.Min(items.Length - 1, selectedIdx));
@@ -258,22 +240,22 @@ namespace BarcodePrint.WpfView.Addons
                 return cb;
             }
 
-            var cbDpi = AddComboRow("해상도 (DPI)", new[] { "자동 감지 (Auto)", "203 DPI (8 dots/mm)", "300 DPI (12 dots/mm)" },
+            var cbDpi = AddComboRow(loc["TouchPrinterDpiLabel"], new[] { loc["TouchPrinterDpiAuto"], "203 DPI (8 dots/mm)", "300 DPI (12 dots/mm)" },
                 profile.Dpi == 203 ? 1 : (profile.Dpi == 300 ? 2 : 0));
-            var cbSensor = AddComboRow("용지 유형", new[] { "간격 용지 (라벨 스티커)", "연속 용지 (영수증/리본)" },
+            var cbSensor = AddComboRow(loc["TouchPrinterPaperTypeLabel"], new[] { loc["TouchPrinterPaperGap"], loc["TouchPrinterPaperContinuous"] },
                 profile.IsContinuous ? 1 : 0);
-            var cbMethod = AddComboRow("인쇄 방식", new[] { "프린터 기본값 사용", "감열식 (Direct Thermal)", "열전사 (Thermal Transfer / 먹지)" },
+            var cbMethod = AddComboRow(loc["TouchPrinterMethodLabel"], new[] { loc["TouchPrinterUseDefault"], loc["TouchPrinterMethodDirect"], loc["TouchPrinterMethodTransfer"] },
                 profile.UseThermalRibbon == null ? 0 : (profile.UseThermalRibbon == false ? 1 : 2));
-            var cbCutter = AddComboRow("자동 커팅", new[] { "프린터 기본값 사용", "커팅 사용", "커팅 미사용" },
+            var cbCutter = AddComboRow(loc["TouchPrinterCutterLabel"], new[] { loc["TouchPrinterUseDefault"], loc["TouchPrinterCutterOn"], loc["TouchPrinterCutterOff"] },
                 profile.UseCutter == null ? 0 : (profile.UseCutter == true ? 1 : 2));
 
             var offGrid = new Grid { Margin = new Thickness(0, 4, 0, 4) };
-            offGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(110) });
+            offGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(138) });
             offGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             offGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
             offGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            offGrid.Children.Add(new TextBlock { Text = "위치 보정(mm)", FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), VerticalAlignment = VerticalAlignment.Center });
+            offGrid.Children.Add(new TextBlock { Text = loc["TouchPrinterOffsetLabel"], FontSize = 12, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
 
             var xPanel = new DockPanel();
             Grid.SetColumn(xPanel, 1);
@@ -294,9 +276,9 @@ namespace BarcodePrint.WpfView.Addons
 
             var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 12, 0, 0) };
             Grid.SetRow(btnRow, 2);
-            var cancelBtn = new Button { Content = "취소", Width = 76, Height = 32, Margin = new Thickness(0, 0, 8, 0) };
+            var cancelBtn = new Button { Content = loc["BtnCancel"], MinWidth = 84, Padding = new Thickness(12, 0, 12, 0), Height = 32, Margin = new Thickness(0, 0, 8, 0) };
             cancelBtn.Click += (s, e) => { dlg.DialogResult = false; dlg.Close(); };
-            var saveBtn = new Button { Content = "설정 저장", Width = 96, Height = 32, IsDefault = true, Background = new SolidColorBrush(Color.FromRgb(5, 150, 105)), Foreground = Brushes.White, FontWeight = FontWeights.Bold, BorderThickness = new Thickness(0) };
+            var saveBtn = new Button { Content = loc["TouchPrinterSaveBtn"], MinWidth = 104, Padding = new Thickness(14, 0, 14, 0), Height = 32, IsDefault = true, Background = new SolidColorBrush(Color.FromRgb(5, 150, 105)), Foreground = Brushes.White, FontWeight = FontWeights.Bold, BorderThickness = new Thickness(0) };
             saveBtn.Click += (s, e) =>
             {
                 profile.PrinterName = printerName;
@@ -359,7 +341,7 @@ namespace BarcodePrint.WpfView.Addons
 
                 var options = new List<SavedTemplateOption>
                 {
-                    new SavedTemplateOption { DisplayName = "(저장된 라벨 서식 선택...)", FilePath = "" }
+                    new SavedTemplateOption { DisplayName = BarcodePrint.Services.LocalizationService.Instance["TouchSelectSavedLbm"], FilePath = "" }
                 };
 
                 foreach (var fi in files.OrderByDescending(x => x.LastWriteTimeUtc).Take(40))
@@ -471,7 +453,7 @@ namespace BarcodePrint.WpfView.Addons
             {
                 if (string.IsNullOrWhiteSpace(tbSsid.Text))
                 {
-                    MessageBox.Show("와이파이 이름(SSID)을 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_84aa9624"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
                 dlg.DialogResult = true;
@@ -548,8 +530,8 @@ namespace BarcodePrint.WpfView.Addons
             }
             else
             {
-                TxtLinkedLbmTitle.Text = "연결된 라벨 서식이 없습니다.";
-                TxtLinkedLbmPathSummary.Text = "위에서 저장된 서식을 선택하거나 아래 버튼으로 기본 편집화면에서 디자인하세요.";
+                TxtLinkedLbmTitle.Text = BarcodePrint.Services.LocalizationService.Instance["TouchNoLinkedLbmTitle"];
+                TxtLinkedLbmPathSummary.Text = BarcodePrint.Services.LocalizationService.Instance["TouchNoLinkedLbmDesc"];
             }
         }
 
@@ -604,7 +586,7 @@ namespace BarcodePrint.WpfView.Addons
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"편집화면을 여는 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e70904e6"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -637,6 +619,102 @@ namespace BarcodePrint.WpfView.Addons
             }
         }
 
+        private void InitCodeTypeUi()
+        {
+            string val = Card.BarcodeValue ?? "";
+            if (val.StartsWith("WIFI:", StringComparison.OrdinalIgnoreCase))
+            {
+                ParseWifiQrString(val, out string ssid, out string password, out bool hasPassword);
+                if (TxtWifiSsid != null) TxtWifiSsid.Text = ssid;
+                if (TxtWifiPassword != null) TxtWifiPassword.Text = password;
+                if (ChkWifiHasPassword != null) ChkWifiHasPassword.IsChecked = hasPassword;
+                if (RbCodeTypeWifi != null) RbCodeTypeWifi.IsChecked = true;
+            }
+            else if (string.Equals(Card.BarcodeFormatType, "QR", StringComparison.OrdinalIgnoreCase) ||
+                     (string.IsNullOrWhiteSpace(Card.BarcodeFormatType) && (val.Length > 24 || val.Contains(":") || val.Contains("http"))))
+            {
+                if (RbCodeTypeQr != null) RbCodeTypeQr.IsChecked = true;
+            }
+            else
+            {
+                if (RbCodeTypeBarcode != null) RbCodeTypeBarcode.IsChecked = true;
+            }
+            UpdateCodeTypePanelVisibility();
+        }
+
+        private static void ParseWifiQrString(string raw, out string ssid, out string password, out bool hasPassword)
+        {
+            ssid = "";
+            password = "";
+            hasPassword = false;
+            if (string.IsNullOrWhiteSpace(raw)) return;
+
+            string body = raw.Length >= 5 ? raw.Substring(5) : "";
+            var parts = body.Split(';');
+            string authType = "";
+            foreach (var part in parts)
+            {
+                if (part.StartsWith("S:", StringComparison.OrdinalIgnoreCase))
+                    ssid = part.Substring(2);
+                else if (part.StartsWith("P:", StringComparison.OrdinalIgnoreCase))
+                    password = part.Substring(2);
+                else if (part.StartsWith("T:", StringComparison.OrdinalIgnoreCase))
+                    authType = part.Substring(2);
+            }
+            hasPassword = !string.Equals(authType, "nopass", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(password);
+        }
+
+        private void UpdateCodeTypePanelVisibility()
+        {
+            bool isWifi = RbCodeTypeWifi != null && RbCodeTypeWifi.IsChecked == true;
+            bool isQr = RbCodeTypeQr != null && RbCodeTypeQr.IsChecked == true;
+
+            if (PanelStandardCode != null) PanelStandardCode.Visibility = isWifi ? Visibility.Collapsed : Visibility.Visible;
+            if (PanelWifiCode != null) PanelWifiCode.Visibility = isWifi ? Visibility.Visible : Visibility.Collapsed;
+            if (PanelWifiPassword != null) PanelWifiPassword.Visibility = (ChkWifiHasPassword != null && ChkWifiHasPassword.IsChecked == true) ? Visibility.Visible : Visibility.Collapsed;
+            if (TxtStandardCodeHint != null)
+            {
+                var locHint = BarcodePrint.Services.LocalizationService.Instance;
+                TxtStandardCodeHint.Text = isQr
+                    ? locHint["TouchQrHint"]
+                    : locHint["TouchBarcodeHint"];
+            }
+        }
+
+        private void OnCodeTypeChanged(object sender, RoutedEventArgs e)
+        {
+            UpdateCodeTypePanelVisibility();
+            if (_isReady) OnFieldChanged(sender, null);
+        }
+
+        private void OnWifiPasswordCheckChanged(object sender, RoutedEventArgs e)
+        {
+            UpdateCodeTypePanelVisibility();
+            if (_isReady) OnFieldChanged(sender, null);
+        }
+
+        private string GetEffectiveBarcodeValue()
+        {
+            if (RbCodeTypeWifi != null && RbCodeTypeWifi.IsChecked == true)
+            {
+                string ssid = (TxtWifiSsid?.Text ?? "").Trim();
+                if (string.IsNullOrEmpty(ssid)) return "";
+                bool needPw = ChkWifiHasPassword != null && ChkWifiHasPassword.IsChecked == true;
+                string pw = needPw ? (TxtWifiPassword?.Text ?? "") : "";
+                return (!needPw || string.IsNullOrEmpty(pw))
+                    ? $"WIFI:T:nopass;S:{ssid};;"
+                    : $"WIFI:T:WPA;S:{ssid};P:{pw};;";
+            }
+            return TxtBarcodeValue?.Text ?? "";
+        }
+
+        private string GetEffectiveBarcodeFormatType()
+        {
+            if (RbCodeTypeWifi != null && RbCodeTypeWifi.IsChecked == true) return "QR";
+            if (RbCodeTypeQr != null && RbCodeTypeQr.IsChecked == true) return "QR";
+            return "BARCODE";
+        }
+
         private void UpdateLivePreview()
         {
             bool isTemplateMode = RbModeTemplate.IsChecked == true;
@@ -648,7 +726,8 @@ namespace BarcodePrint.WpfView.Addons
                 PrintHeader = isTemplateMode ? "" : TxtPrintHeader.Text,
                 PrintBody = isTemplateMode ? "" : TxtPrintBody.Text,
                 PrintFooter = isTemplateMode ? "" : TxtPrintFooter.Text,
-                BarcodeValue = isTemplateMode ? "" : TxtBarcodeValue.Text,
+                BarcodeValue = isTemplateMode ? "" : GetEffectiveBarcodeValue(),
+                BarcodeFormatType = isTemplateMode ? "" : GetEffectiveBarcodeFormatType(),
                 LinkedLbmPath = isTemplateMode ? _linkedLbmPath : ""
             };
 
@@ -659,7 +738,7 @@ namespace BarcodePrint.WpfView.Addons
 
             try
             {
-                using (var bmp = TouchCardRenderEngine.RenderCardToBitmap(previewItem, 1, 203))
+                using (var bmp = TouchCardRenderEngine.RenderCardToBitmap(previewItem, 1, 203, _boardOptions))
                 {
                     if (bmp == null) return;
                     using (var ms = new MemoryStream())
@@ -725,8 +804,24 @@ namespace BarcodePrint.WpfView.Addons
 
         private void OnInsertMacroClick(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn && btn.Tag is string macro)
+            if (BtnExpiryMacroPopup != null) BtnExpiryMacroPopup.IsChecked = false;
+            if (sender is FrameworkElement fe && fe.Tag is string macro)
             {
+                string lang = (BarcodePrint.Services.LocalizationService.Instance.CurrentLanguageCode ?? "ko").ToLowerInvariant();
+                if (!lang.StartsWith("ko"))
+                {
+                    switch (macro)
+                    {
+                        case "{{오늘}}": macro = "{{TODAY}}"; break;
+                        case "{{현재시간}}": macro = "{{TIME}}"; break;
+                        case "{{일련번호}}": macro = "{{COUNT}}"; break;
+                        case "{{요일}}": macro = "{{WEEKDAY}}"; break;
+                        case "{{+1일}}": macro = "{{+1D}}"; break;
+                        case "{{+3일}}": macro = "{{+3D}}"; break;
+                        case "{{+7일}}": macro = "{{+7D}}"; break;
+                        case "{{+1개월}}": macro = "{{+1M}}"; break;
+                    }
+                }
                 var target = _lastFocusedTextBox ?? TxtPrintBody;
                 int idx = target.CaretIndex;
                 target.Text = (target.Text ?? "").Insert(idx, macro);
@@ -764,14 +859,14 @@ namespace BarcodePrint.WpfView.Addons
         {
             if (string.IsNullOrWhiteSpace(TxtCardTitle.Text))
             {
-                MessageBox.Show("메뉴(버튼) 이름을 입력해 주세요.", "확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_8baec352"], BarcodePrint.Services.LocalizationService.Instance["BtnOk"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             bool isTemplateMode = RbModeTemplate.IsChecked == true;
             if (isTemplateMode && (string.IsNullOrWhiteSpace(_linkedLbmPath) || !File.Exists(_linkedLbmPath)))
             {
-                MessageBox.Show("연결할 라벨 서식(.lbm)을 선택하거나 [편집화면에서 새로 디자인]을 눌러 서식을 먼저 만들어 주세요.", "서식 선택 필요", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_d72cc21b"], BarcodePrint.Services.LocalizationService.Instance["Loc_7655d5e1"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -787,10 +882,7 @@ namespace BarcodePrint.WpfView.Addons
             Card.PaperWidthMm = double.TryParse(TxtPaperW.Text, out double w) && w >= 15 ? w : 50;
             Card.PaperHeightMm = double.TryParse(TxtPaperH.Text, out double h) && h >= 10 ? h : 30;
             Card.DefaultCopies = int.TryParse(TxtCopies.Text, out int c) && c >= 1 ? c : 1;
-            string selPrinter = CboCardPrinter.SelectedItem as string;
-            Card.TargetPrinterName = (!string.IsNullOrWhiteSpace(selPrinter) && selPrinter != DefaultPrinterOptionLabel)
-                ? selPrinter
-                : "";
+            Card.TargetPrinterName = "";
 
             if (isTemplateMode)
             {
@@ -802,7 +894,8 @@ namespace BarcodePrint.WpfView.Addons
                 Card.PrintHeader = TxtPrintHeader.Text;
                 Card.PrintBody = TxtPrintBody.Text;
                 Card.PrintFooter = TxtPrintFooter.Text;
-                Card.BarcodeValue = TxtBarcodeValue.Text;
+                Card.BarcodeValue = GetEffectiveBarcodeValue();
+                Card.BarcodeFormatType = GetEffectiveBarcodeFormatType();
             }
 
             IsDeleteRequested = false;

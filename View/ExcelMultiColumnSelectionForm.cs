@@ -169,7 +169,7 @@ namespace BarcodePrint.View
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(140, 70);
             this.btnOK.TabIndex = 1;
-            this.btnOK.Text = "확인";
+            this.btnOK.Text = BarcodePrint.Services.LocalizationService.Instance["BtnOk"];
             this.btnOK.UseVisualStyleBackColor = false;
             this.btnOK.Click += new System.EventHandler(this.BtnOK_Click);
             // 
@@ -183,7 +183,7 @@ namespace BarcodePrint.View
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(140, 70);
             this.btnCancel.TabIndex = 2;
-            this.btnCancel.Text = "취소";
+            this.btnCancel.Text = BarcodePrint.Services.LocalizationService.Instance["BtnCancel"];
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.BtnCancel_Click);
             // 
@@ -194,7 +194,7 @@ namespace BarcodePrint.View
             this.labelPreview.Name = "labelPreview";
             this.labelPreview.Size = new System.Drawing.Size(600, 25);
             this.labelPreview.TabIndex = 3;
-            this.labelPreview.Text = "첫 번째 행 미리보기:";
+            this.labelPreview.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_2b2fab61"];
             // 
             // textBoxPreview
             // 
@@ -223,7 +223,7 @@ namespace BarcodePrint.View
             this.labelTitle.Name = "labelTitle";
             this.labelTitle.Size = new System.Drawing.Size(400, 40);
             this.labelTitle.TabIndex = 5;
-            this.labelTitle.Text = "컬럼 설정";
+            this.labelTitle.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_ef5ea17c"];
             this.labelTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // customCloseButton
@@ -403,7 +403,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"컬럼 정보를 불러오는 중 오류가 발생했습니다: {ex.Message}", "오류", 
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_cea1abe9"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], 
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -630,7 +630,7 @@ namespace BarcodePrint.View
                 
                 if (selectedSettings.Count == 0)
                 {
-                    textBoxPreview.Text = "사용할 컬럼을 선택해주세요.";
+                    textBoxPreview.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_87438e62"];
                     return;
                 }
                 
@@ -675,7 +675,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                textBoxPreview.Text = $"미리보기 업데이트 중 오류: {ex.Message}";
+                textBoxPreview.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_0424120c"], ex.Message);
                 System.Diagnostics.Debug.WriteLine($"미리보기 업데이트 오류: {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"스택 트레이스: {ex.StackTrace}");
             }
@@ -687,7 +687,7 @@ namespace BarcodePrint.View
             
             if (selectedSettings.Count == 0)
             {
-                MessageBox.Show("최소 하나의 컬럼을 선택해주세요.", "알림", 
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_471e7051"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], 
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }

@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:svc="clr-namespace:BarcodePrint.Services"
         mc:Ignorable="d"
-        Title="프로그램 정보 - 라벨마스터 (LabelMaster)"
+        Title="{Binding [UI_4db67583], Source={x:Static svc:LocalizationService.Instance}}"
         Width="640" Height="620" MinWidth="580" MinHeight="540"
         WindowStartupLocation="CenterOwner"
         FontFamily="Malgun Gothic"
-        Background="#F8FAFC"
+        Background="{Binding WindowBgBrush, Source={x:Static svc:ThemeService.Instance}}"
         ResizeMode="NoResize">
 
     <Window.Resources>
@@ -58,7 +58,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter TargetName="border" Property="BorderBrush" Value="#94A3B8"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -100,7 +100,7 @@
                 </StackPanel>
 
                 <Border Grid.Column="2" Background="#ECFDF5" BorderBrush="#A7F3D0" BorderThickness="1" CornerRadius="6" Padding="8,4" VerticalAlignment="Center">
-                    <TextBlock x:Name="TxtVersionBadge" Text="v1.2.6" FontSize="11.5" FontWeight="Bold" Foreground="#059669"/>
+                    <TextBlock x:Name="TxtVersionBadge" Text="v2.0.0" FontSize="11.5" FontWeight="Bold" Foreground="#059669"/>
                 </Border>
             </Grid>
         </Border>
@@ -149,7 +149,7 @@
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="프로그램 문의:" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [UI_74f5b610], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
                             <TextBlock Grid.Column="1" FontSize="12">
                                 <Hyperlink NavigateUri="mailto:endreaminc@gmail.com" RequestNavigate="OnHyperlinkRequestNavigate">
                                     endreaminc@gmail.com
@@ -162,10 +162,10 @@
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="지원 프린터:" FontWeight="Bold" Foreground="#64748B" FontSize="12" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [UI_44bea7f4], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12" VerticalAlignment="Top" Margin="0,1,0,0"/>
                             <StackPanel Grid.Column="1">
-                                <TextBlock Text="TSPL 라벨 프린터 전 기종 (DT237BT, XP-370, XP-375 등 일부 모델은 일부 기능이 제한될 수 있습니다)" Foreground="#15803D" FontSize="12" FontWeight="Bold" TextWrapping="Wrap"/>
-                                <TextBlock Text="※ TSPL(TSPL-EZ) 명령어 표준을 지원하는 모든 라벨 프린터에서 인쇄 가능합니다." Foreground="#64748B" FontSize="11" Margin="0,2,0,0"/>
+                                <TextBlock Text="{Binding [UI_8bec0c2f], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#15803D" FontSize="12" FontWeight="Bold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding [UI_7c637e78], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#64748B" FontSize="11" Margin="0,2,0,0"/>
                             </StackPanel>
                         </Grid>
                     </StackPanel>
@@ -175,17 +175,17 @@
                 <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
                     <StackPanel>
                         <DockPanel Margin="0,0,0,8">
-                            <TextBlock Text="📜 라이선스 및 이용 정책" FontWeight="Bold" FontSize="13.5" Foreground="#0F766E" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding [UI_c54b923b], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#0F766E" VerticalAlignment="Center"/>
                             <Border Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="4" Padding="8,3" HorizontalAlignment="Right">
-                                <TextBlock Text="🛡️ 표준 라이선스" FontWeight="Bold" FontSize="11.5" Foreground="#334155"/>
+                                <TextBlock Text="{Binding [UI_1d1e8d36], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="11.5" Foreground="#334155"/>
                             </Border>
                         </DockPanel>
 
                         <!-- 이용 정책 안내 박스 -->
                         <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,10">
                             <StackPanel>
-                                <TextBlock Text="ℹ️ 라벨마스터 이용 및 정책 안내" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,4"/>
-                                <TextBlock Text="본 소프트웨어는 당사 서비스 정책에 따라 제공되며 엑셀 대량 인쇄, 바코드 생성, PDF 송장 인쇄 등 다양한 기능을 지원합니다. 단, 운영 정책 및 향후 업데이트 방향에 따라 일부 기능 또는 전체 서비스가 유료 라이선스로 전환되거나 서비스 내용이 변경될 수 있습니다." 
+                                <TextBlock Text="{Binding [UI_a3379457], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,4"/>
+                                <TextBlock Text="{Binding [UI_4b95750c], Source={x:Static svc:LocalizationService.Instance}}" 
                                            FontSize="11.5" Foreground="#475569" TextWrapping="Wrap" LineHeight="17"/>
                             </StackPanel>
                         </Border>
@@ -195,8 +195,8 @@
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="라이선스 형태:" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
-                            <TextBlock Grid.Column="1" Text="표준 라이선스 (Standard Edition)" FontWeight="SemiBold" Foreground="#1E293B" FontSize="12"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [UI_aa58ddb7], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
+                            <TextBlock Grid.Column="1" Text="{Binding [UI_ffa8d3a9], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="SemiBold" Foreground="#1E293B" FontSize="12"/>
                         </Grid>
 
                         <Grid Margin="0,2">
@@ -204,64 +204,26 @@
                                 <ColumnDefinition Width="135"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="엑셀 데이터 연동:" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
-                            <TextBlock Grid.Column="1" Text="대용량 엑셀 로드 및 연속 인쇄 지원" FontWeight="SemiBold" Foreground="#1E293B" FontSize="12"/>
+                            <TextBlock Grid.Column="0" Text="{Binding [UI_8ca7cc08], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12"/>
+                            <TextBlock Grid.Column="1" Text="{Binding [UI_4f857477], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="SemiBold" Foreground="#1E293B" FontSize="12"/>
                         </Grid>
 
                         <!-- 불법 복제 및 코드 수정 금지 주의 문구 박스 -->
                         <Border Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,10,0,0">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,4">
-                                    <TextBlock Text="⚠️ 지식재산권 보호 및 불법 변조 금지 경고" FontWeight="Bold" FontSize="12" Foreground="#991B1B"/>
+                                    <TextBlock Text="{Binding [UI_c58e957e], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="12" Foreground="#991B1B"/>
                                 </DockPanel>
-                                <TextBlock Text="• 본 소프트웨어의 저작권 및 모든 지식재산권은 '이엔드림 주식회사'에 귀속되며, 대한민국 저작권법 및 관련 국제 법률의 엄격한 보호를 받습니다." 
+                                <TextBlock Text="{Binding [UI_4ee4c890], Source={x:Static svc:LocalizationService.Instance}}" 
                                            FontSize="11" Foreground="#B91C1C" TextWrapping="Wrap" LineHeight="16" Margin="0,0,0,3"/>
-                                <TextBlock Text="• 당사의 사전 서면 동의 없는 소스 코드의 역컴파일(Decompile), 리버스 엔지니어링, 임의 코드 수정, 바이너리 조작, 크랙 배포 및 무단 상업적 재판매 행위를 엄격히 금지합니다." 
+                                <TextBlock Text="{Binding [UI_b74e7606], Source={x:Static svc:LocalizationService.Instance}}" 
                                            FontSize="11" Foreground="#B91C1C" TextWrapping="Wrap" LineHeight="16" Margin="0,0,0,3"/>
-                                <TextBlock Text="• 불법 복제, 무단 수정 및 배포 행위 적발 시 경고 없이 관련 법령에 따라 민·형사상 법적 조치와 손해배상 청구가 진행됩니다." 
+                                <TextBlock Text="{Binding [UI_504b0d7f], Source={x:Static svc:LocalizationService.Instance}}" 
                                            FontSize="11" Foreground="#991B1B" FontWeight="SemiBold" TextWrapping="Wrap" LineHeight="16"/>
                             </StackPanel>
                         </Border>
 
-                        <TextBlock Text="Copyright © 2026 이엔드림 주식회사. All rights reserved." FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,10,0,0"/>
-                    </StackPanel>
-                </Border>
-
-                <!-- Card 3: 언어 설정 (5개국어 지원) -->
-                <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
-                    <StackPanel>
-                        <TextBlock Text="{Binding [AboutLanguageHeader], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#1E3A8A" Margin="0,0,0,8"/>
-                        <Grid Margin="0,2,0,4">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="135"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{Binding [AboutLanguageSelect], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" Foreground="#64748B" FontSize="12" VerticalAlignment="Center"/>
-                            <ComboBox x:Name="CmbLanguage" Grid.Column="1" Width="190" Height="28" HorizontalAlignment="Left" SelectedValuePath="Tag" SelectionChanged="OnLanguageSelectionChanged" VerticalContentAlignment="Center" FontSize="12">
-                                <ComboBoxItem Content="한국어 (Korean)" Tag="ko"/>
-                                <ComboBoxItem Content="English" Tag="en"/>
-                                <ComboBoxItem Content="日本語 (Japanese)" Tag="ja"/>
-                                <ComboBoxItem Content="中文 (Chinese)" Tag="zh"/>
-                                <ComboBoxItem Content="Español (Spanish)" Tag="es"/>
-                            </ComboBox>
-                        </Grid>
-                        <TextBlock Text="{Binding [AboutLanguageNotice], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" TextWrapping="Wrap"/>
-                    </StackPanel>
-                </Border>
-
-                <!-- Card 4: 기존 설정 유지 & 버전 업데이트 안내 -->
-                <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14" Margin="0,0,0,10">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                            <TextBlock Text="{Binding [AboutKeepSettingsHeader], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="12.5" Foreground="#475569"/>
-                        </StackPanel>
-                        <TextBlock Text="새 버전으로 업데이트 시 이전 폴더의 'Info\app_settings.json' 파일을 복사하시면 기존 라벨 서식과 프린터 설정이 그대로 유지됩니다." 
-                                   FontSize="11.5" Foreground="#64748B" TextWrapping="Wrap" Margin="0,0,0,8" LineHeight="16"/>
-
-                        <!-- Open Info Folder Button -->
-                        <Button Content="{Binding [AboutOpenInfoFolder], Source={x:Static svc:LocalizationService.Instance}}" Click="OnOpenInfoFolderClick" 
-                                Style="{StaticResource SecondaryButtonStyle}" Height="30" Padding="10,0" FontSize="11.5"
-                                HorizontalAlignment="Left" Background="White"/>
+                        <TextBlock Text="{Binding [UI_18c19e40], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#94A3B8" FontWeight="SemiBold" Margin="0,10,0,0"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

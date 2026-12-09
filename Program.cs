@@ -124,13 +124,18 @@ namespace BarcodePrint.View
                 // 일부 PC(구형 GPU 드라이버 / 원격데스크톱 / 다중 모니터)의 WPF Direct3D9 무음 크래시(0xc0000005) 원천 차단
                 System.Windows.Media.RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
 
-                var app = new System.Windows.Application();
+                var app = new System.Windows.Application
+                {
+                    ShutdownMode = ShutdownMode.OnMainWindowClose
+                };
+                BarcodePrint.Services.ThemeService.Instance.Initialize(app);
                 EnforceLeftAlignedMenuPopup();
                 app.Exit += (s, e) =>
                 {
                     BarcodePrint.Model.PrinterOnlineDetector.IsAppExiting = true;
                     BarcodePrint.Model.UsbPrinterHelper.IsAppExiting = true;
                     BarcodePrint.Model.PrinterOnlineDetector.WaitForWmiCompletion(600);
+                    Environment.Exit(0);
                 };
                 AppDomain.CurrentDomain.ProcessExit += (s, e) =>
                 {
@@ -155,10 +160,17 @@ namespace BarcodePrint.View
                     e.SetObserved(); // 백그라운드 Task 미처리 예외로 인한 강제 종료 방지
                 };
 
+                // 0. 언어·테마·배율 설정 사전 적용 (스플래시 로딩 화면에도 즉시 반영)
+                var preSettings = BarcodePrint.Model.AppSettings.Default;
+                BarcodePrint.Services.LocalizationService.Instance.SetLanguage(preSettings.LanguageCode);
+                BarcodePrint.Services.UiScaleService.Instance.SetScale(preSettings.UiScale);
+                BarcodePrint.Services.ThemeService.Instance.SetThemeMode(preSettings.ThemeMode);
+
                 // 1. 스플래시 로딩 윈도우 생성 및 표시
+                var splashSw = System.Diagnostics.Stopwatch.StartNew();
                 var splash = new SplashScreenWindow();
                 splash.Show();
-                splash.UpdateProgress(15, "시스템 구성 요소 및 폰트 엔진 초기화 중...");
+                splash.UpdateProgress(15, BarcodePrint.Services.LocalizationService.Instance["SplashInit1"]);
 
                 StartWindow startWindow = null;
 
@@ -166,12 +178,18 @@ namespace BarcodePrint.View
                 {
                     try
                     {
-                        // 백그라운드에서 환경설정 싱글톤 사전 로드 (UI 스레드 디스크 I/O 제로화)
-                        var loadedSettings = BarcodePrint.Model.AppSettings.Default;
-                        BarcodePrint.Services.LocalizationService.Instance.SetLanguage(loadedSettings.LanguageCode);
-                        splash.UpdateProgress(60, "홈 대시보드 및 시스템 컴포넌트 로드 중...");
+                        splash.UpdateProgress(60, BarcodePrint.Services.LocalizationService.Instance["SplashInit2"]);
 
-                        // 메인 UI 스레드에서 StartWindow 생성 및 즉시 표시 (인위적 Thread.Sleep 지연 완전 제거)
+                        // 3초 전환 애니메이션이 자연스럽게 완료될 때까지 대기
+                        int elapsed = (int)splashSw.ElapsedMilliseconds;
+                        if (elapsed < 2850)
+                        {
+                            System.Threading.Thread.Sleep(2850 - elapsed);
+                        }
+                        splash.UpdateProgress(100, BarcodePrint.Services.LocalizationService.Instance["SplashReady"]);
+                        System.Threading.Thread.Sleep(150);
+
+                        // 메인 UI 스레드에서 StartWindow 생성 및 즉시 표시
                         app.Dispatcher.Invoke(() =>
                         {
                             startWindow = new StartWindow();
@@ -195,6 +213,7 @@ namespace BarcodePrint.View
                 });
 
                 app.Run();
+                Environment.Exit(0);
             }
             catch (Exception ex)
             {

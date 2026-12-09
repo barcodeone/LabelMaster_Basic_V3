@@ -28,7 +28,7 @@ namespace BarcodePrint.Model.Addons.Splitter
         public string TemplateText { get; set; } = "";
         public TextOverlayMode Mode { get; set; } = TextOverlayMode.None;
         public bool IncludeItemIndex { get; set; } = false;
-        public string FontFamilyName { get; set; } = "맑은 고딕";
+        public string FontFamilyName { get; set; } = BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontName;
         public double FontSize { get; set; } = 12.0;
         public TextOverlayPosition Position { get; set; } = TextOverlayPosition.BottomCenter;
         public double OffsetXMm { get; set; } = 0.0;
@@ -261,8 +261,10 @@ namespace BarcodePrint.Model.Addons.Splitter
             get
             {
                 if (!string.IsNullOrWhiteSpace(CustomTitle)) return CustomTitle;
-                if (SourcePageIndex < 0) return $"생성 #{GlobalIndex + 1}";
-                return $"P{SourcePageIndex + 1} · {RowIndex + 1}행 {ColIndex + 1}열";
+                if (SourcePageIndex < 0) return $"#{GlobalIndex + 1}";
+                return string.Format(
+                    BarcodePrint.Services.LocalizationService.Instance["SplitCellPosFmt"],
+                    SourcePageIndex + 1, RowIndex + 1, ColIndex + 1);
             }
         }
     }
@@ -286,19 +288,34 @@ namespace BarcodePrint.Model.Addons.Splitter
         private static string PresetsFilePath =>
             Path.Combine(AppDataPathHelper.WritableInfoDirectory, "splitter_grid_presets.json");
 
-        public static List<UserGridPreset> DefaultPresets => new List<UserGridPreset>
+        public static List<UserGridPreset> DefaultPresets
         {
-            new UserGridPreset { Id = "p65", Name = "65칸 (5×13 · 소형)", Cols = 5, Rows = 13, PaperWidthMm = 38.1, PaperHeightMm = 21.2, TopMargin = 0.030, BottomMargin = 0.030, LeftMargin = 0.020, RightMargin = 0.020, IsDefault = true },
-            new UserGridPreset { Id = "p44", Name = "44칸 (4×11 · 아마존 FBA)", Cols = 4, Rows = 11, PaperWidthMm = 48.5, PaperHeightMm = 25.4, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
-            new UserGridPreset { Id = "p40", Name = "40칸 (4×10 · 쿠팡/유통)", Cols = 4, Rows = 10, PaperWidthMm = 40.0, PaperHeightMm = 20.0, TopMargin = 0.045, BottomMargin = 0.055, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
-            new UserGridPreset { Id = "p30", Name = "30칸 (3×10 · 아마존 FBA)", Cols = 3, Rows = 10, PaperWidthMm = 63.5, PaperHeightMm = 25.4, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
-            new UserGridPreset { Id = "p27", Name = "27칸 (3×9 · 쿠팡/글로벌)", Cols = 3, Rows = 9, PaperWidthMm = 63.5, PaperHeightMm = 29.6, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
-            new UserGridPreset { Id = "p24_4x6", Name = "24칸 (4×6 · 월마트/물류)", Cols = 4, Rows = 6, PaperWidthMm = 60.0, PaperHeightMm = 40.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
-            new UserGridPreset { Id = "p24_3x8", Name = "24칸 (3×8 · 쿠팡/이베이)", Cols = 3, Rows = 8, PaperWidthMm = 70.0, PaperHeightMm = 37.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
-            new UserGridPreset { Id = "p21", Name = "21칸 (3×7 · 글로벌 표준)", Cols = 3, Rows = 7, PaperWidthMm = 63.5, PaperHeightMm = 38.1, TopMargin = 0.022, BottomMargin = 0.022, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
-            new UserGridPreset { Id = "p20", Name = "20칸 (4×5 · 중형)", Cols = 4, Rows = 5, PaperWidthMm = 50.0, PaperHeightMm = 30.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
-            new UserGridPreset { Id = "p18", Name = "18칸 (3×6 · 쿠팡 18칸)", Cols = 3, Rows = 6, PaperWidthMm = 50.0, PaperHeightMm = 30.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true }
-        };
+            get
+            {
+                var loc = BarcodePrint.Services.LocalizationService.Instance;
+                string u = loc["SplitPresetUnit"];
+                string sSmall = loc["SplitTagSmall"];
+                string sMed = loc["SplitTagMedium"];
+                string sGlobalStd = loc["SplitTagGlobalStd"];
+                string sLogi = loc["SplitTagLogistics"];
+                string sDist = loc["SplitTagDist"];
+                string sGlobal = loc["SplitTagGlobal"];
+
+                return new List<UserGridPreset>
+                {
+                    new UserGridPreset { Id = "p65", Name = $"65{u} (5×13 · {sSmall})", Cols = 5, Rows = 13, PaperWidthMm = 38.1, PaperHeightMm = 21.2, TopMargin = 0.030, BottomMargin = 0.030, LeftMargin = 0.020, RightMargin = 0.020, IsDefault = true },
+                    new UserGridPreset { Id = "p44", Name = $"44{u} (4×11 · Amazon FBA)", Cols = 4, Rows = 11, PaperWidthMm = 48.5, PaperHeightMm = 25.4, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
+                    new UserGridPreset { Id = "p40", Name = $"40{u} (4×10 · Coupang/{sDist})", Cols = 4, Rows = 10, PaperWidthMm = 40.0, PaperHeightMm = 20.0, TopMargin = 0.045, BottomMargin = 0.055, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
+                    new UserGridPreset { Id = "p30", Name = $"30{u} (3×10 · Amazon FBA)", Cols = 3, Rows = 10, PaperWidthMm = 63.5, PaperHeightMm = 25.4, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
+                    new UserGridPreset { Id = "p27", Name = $"27{u} (3×9 · Coupang/{sGlobal})", Cols = 3, Rows = 9, PaperWidthMm = 63.5, PaperHeightMm = 29.6, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
+                    new UserGridPreset { Id = "p24_4x6", Name = $"24{u} (4×6 · Walmart/{sLogi})", Cols = 4, Rows = 6, PaperWidthMm = 60.0, PaperHeightMm = 40.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
+                    new UserGridPreset { Id = "p24_3x8", Name = $"24{u} (3×8 · Coupang/eBay)", Cols = 3, Rows = 8, PaperWidthMm = 70.0, PaperHeightMm = 37.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
+                    new UserGridPreset { Id = "p21", Name = $"21{u} (3×7 · {sGlobalStd})", Cols = 3, Rows = 7, PaperWidthMm = 63.5, PaperHeightMm = 38.1, TopMargin = 0.022, BottomMargin = 0.022, LeftMargin = 0.025, RightMargin = 0.025, IsDefault = true },
+                    new UserGridPreset { Id = "p20", Name = $"20{u} (4×5 · {sMed})", Cols = 4, Rows = 5, PaperWidthMm = 50.0, PaperHeightMm = 30.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true },
+                    new UserGridPreset { Id = "p18", Name = $"18{u} (3×6 · Coupang 18)", Cols = 3, Rows = 6, PaperWidthMm = 50.0, PaperHeightMm = 30.0, TopMargin = 0.035, BottomMargin = 0.035, LeftMargin = 0.030, RightMargin = 0.030, IsDefault = true }
+                };
+            }
+        }
 
         public static List<UserGridPreset> LoadPresets()
         {

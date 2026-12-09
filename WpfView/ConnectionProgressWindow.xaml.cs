@@ -13,7 +13,7 @@ namespace BarcodePrint.WpfView
         public ConnectionProgressWindow(string printerName, Window owner = null)
         {
             InitializeComponent();
-            TxtPrinterName.Text = string.IsNullOrEmpty(printerName) ? "프린터 연결 중..." : $"[{printerName}] 연결 중";
+            TxtPrinterName.Text = string.IsNullOrEmpty(printerName) ? BarcodePrint.Services.LocalizationService.Instance["UI_517511be"] : string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2718fb7b"], printerName);
             
             if (owner != null)
             {

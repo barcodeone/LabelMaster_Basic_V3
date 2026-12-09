@@ -55,7 +55,7 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show("시작할 라벨 규격을 목록에서 선택하세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_ec63f3c3"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -89,7 +89,7 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show("수정할 규격을 목록에서 선택하세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e573e14b"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

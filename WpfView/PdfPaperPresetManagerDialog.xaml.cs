@@ -102,7 +102,7 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show("수정할 규격 항목을 먼저 목록에서 선택해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_a28761ef"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -112,11 +112,11 @@ namespace BarcodePrint.WpfView
             {
                 if (_presets.Count <= 1)
                 {
-                    MessageBox.Show("최소 1개 이상의 용지 규격이 유지되어야 합니다.", "삭제 불가", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_2bfe8013"], BarcodePrint.Services.LocalizationService.Instance["Loc_0481cfe6"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
-                if (MessageBox.Show($"'{item.Name}' 규격을 정말 삭제하시겠습니까?", "삭제 확인", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                if (MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_137ec97d"], item.Name), BarcodePrint.Services.LocalizationService.Instance["Loc_f34c0dec"], MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
                 {
                     int idx = _presets.IndexOf(item);
                     _presets.Remove(item);
@@ -128,13 +128,13 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show("삭제할 규격 항목을 목록에서 선택해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_8af03ef1"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
         private void OnResetDefaultsClick(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("자주 쓰는 규격 목록을 시스템 기본값으로 초기화하시겠습니까?", "기본값 복원", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_bcec5695"], BarcodePrint.Services.LocalizationService.Instance["UI_e8b10a8c"], MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 _presets.Clear();
                 foreach (var item in AppSettings.GetDefaultPdfPaperPresets())
@@ -153,14 +153,14 @@ namespace BarcodePrint.WpfView
 
             if (!double.TryParse(TxtInputWidth.Text.Trim(), out width) || width <= 5 || width > 500)
             {
-                MessageBox.Show("너비는 5mm ~ 500mm 사이의 유효한 숫자를 입력해주세요.", "입력 오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_deaba096"], BarcodePrint.Services.LocalizationService.Instance["Loc_b32945f4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtInputWidth.Focus();
                 return false;
             }
 
             if (!double.TryParse(TxtInputHeight.Text.Trim(), out height) || height <= 5 || height > 500)
             {
-                MessageBox.Show("높이는 5mm ~ 500mm 사이의 유효한 숫자를 입력해주세요.", "입력 오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_9ff8ab2e"], BarcodePrint.Services.LocalizationService.Instance["Loc_b32945f4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtInputHeight.Focus();
                 return false;
             }

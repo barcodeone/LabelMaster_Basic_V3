@@ -29,12 +29,12 @@ namespace BarcodePrint.View
                 }
                 else
                 {
-                    richTextBox_License.Text = "라이선스 파일을 찾을 수 없습니다.";
+                    richTextBox_License.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_774fe686"];
                 }
             }
             catch (Exception ex)
             {
-                richTextBox_License.Text = $"라이선스 파일을 읽는 중 오류가 발생했습니다: {ex.Message}";
+                richTextBox_License.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c110ef2e"], ex.Message);
             }
         }
     }

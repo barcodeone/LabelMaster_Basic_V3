@@ -468,7 +468,10 @@ namespace BarcodePrint.Model
         public int BlineIntension { get; set; } = 3; // 블랙마크 센서 감도 (0~31)
         public int ContinuousIntension { get; set; } = 3; // 연속용지 센서 감도 (0~31)
         public double LimitFeedMm { get; set; } = 0.0; // 최대 인쇄 길이 (mm, 0=프린터 기본값)
-        public string LanguageCode { get; set; } = "ko"; // UI 언어 코드 (ko, en, ja, zh, es)
+        public string LanguageCode { get; set; } = "ko"; // UI 언어 코드 (ko, en, ja, zh, es, vi, pt, id, de, fr, ru)
+        public double UiScale { get; set; } = 1.0; // 화면 UI 배율 (0.8 ~ 1.5, 모니터 해상도 대응)
+        public string ThemeMode { get; set; } = "Light"; // UI 테마 (Light / Dark)
+        public string RibbonFavoriteFonts { get; set; } = "궁서;궁서체;맑은 고딕;바탕;돋움;HY견명조"; // 화환 리본 자주 쓰는 폰트 목록 (세미콜론 구분)
         // 사용자 정의 맞춤 라벨 규격 목록 (예: "70x40;90x60")
         public string CustomPaperSizes { get; set; } = "";
 
@@ -965,6 +968,10 @@ namespace BarcodePrint.Model
                             this.ContinuousIntension = Math.Max(0, Math.Min(31, loadedSettings.ContinuousIntension));
                             this.LimitFeedMm = Math.Max(0.0, loadedSettings.LimitFeedMm);
                             this.LanguageCode = string.IsNullOrEmpty(loadedSettings.LanguageCode) ? "ko" : loadedSettings.LanguageCode;
+                            this.UiScale = (loadedSettings.UiScale >= 0.8 && loadedSettings.UiScale <= 1.5) ? loadedSettings.UiScale : 1.0;
+                            this.ThemeMode = string.Equals(loadedSettings.ThemeMode, "Dark", StringComparison.OrdinalIgnoreCase) ? "Dark" : "Light";
+                            if (!string.IsNullOrWhiteSpace(loadedSettings.RibbonFavoriteFonts))
+                                this.RibbonFavoriteFonts = loadedSettings.RibbonFavoriteFonts;
 
                             this.IsCol1Keep = loadedSettings.IsCol1Keep;
                             this.IsCol2Keep = loadedSettings.IsCol2Keep;

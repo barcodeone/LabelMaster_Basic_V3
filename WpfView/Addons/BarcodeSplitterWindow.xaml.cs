@@ -92,7 +92,7 @@ namespace BarcodePrint.WpfView.Addons
             GridPreviewCtrl.CellSelected += (s, cell) =>
             {
                 if (TxtSelectedCellStatus != null)
-                    TxtSelectedCellStatus.Text = $"· 선택 칸: {cell.row + 1}행 {cell.col + 1}열 (더블클릭 시 낱장 미리보기)";
+                    TxtSelectedCellStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["SplitSelectedCellFmt"], cell.row + 1, cell.col + 1);
                 UpdateSingleCellPreview();
             };
             GridPreviewCtrl.CellDoubleClicked += (s, cell) =>
@@ -101,6 +101,8 @@ namespace BarcodePrint.WpfView.Addons
             };
 
             ItemsExtracted.ItemsSource = _resultItems;
+            if (TxtGenTitle != null) TxtGenTitle.Text = BarcodePrint.Services.LocalizationService.Instance["UI_d350cc82"];
+            if (TxtGenSub != null) TxtGenSub.Text = BarcodePrint.Services.LocalizationService.Instance["UI_a44c6912"];
             _isInitializingUi = false;
             RefreshLicenseBanner();
             UpdateGenPreview();
@@ -172,18 +174,60 @@ namespace BarcodePrint.WpfView.Addons
             return _licenseService.GetModuleState(AddonModuleType.BarcodeSplitter).CanExecuteAction;
         }
 
-        private void LoadPrinters()
+        private bool _isLoadingPrinters = false;
+
+        private async void LoadPrinters()
         {
-            var printers = AddonPrintHelper.GetAvailablePrinters();
-            CboPrinters.ItemsSource = printers;
-            string pref = AddonPrintHelper.ResolvePreferredPrinter(printers);
-            if (!string.IsNullOrEmpty(pref)) CboPrinters.SelectedItem = pref;
+            _isLoadingPrinters = true;
+            try
+            {
+                var printers = await Task.Run(() => AddonPrintHelper.GetAvailablePrinters());
+                CboPrinters.ItemsSource = printers;
+                string pref = AddonPrintHelper.ResolvePreferredPrinter(printers);
+                if (!string.IsNullOrEmpty(pref)) CboPrinters.SelectedItem = pref;
+            }
+            catch { }
+            finally
+            {
+                _isLoadingPrinters = false;
+            }
         }
 
         private void OnPrinterSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_isInitializingUi) return;
+            if (_isInitializingUi || _isLoadingPrinters) return;
             AddonPrintHelper.SavePreferredPrinter(CboPrinters.SelectedItem?.ToString());
+        }
+
+        private void OnPrinterComboDropDownOpened(object sender, EventArgs e)
+        {
+            if (!(sender is ComboBox combo)) return;
+            var popup = (combo.Template?.FindName("Popup", combo) ?? combo.Template?.FindName("PART_Popup", combo))
+                as System.Windows.Controls.Primitives.Popup;
+            if (popup == null) return;
+
+            if (popup.Child is FrameworkElement fe)
+            {
+                fe.MaxWidth = 340;
+            }
+
+            popup.Placement = System.Windows.Controls.Primitives.PlacementMode.Custom;
+            popup.CustomPopupPlacementCallback = (popupSize, targetSize, offset) =>
+            {
+                double x = targetSize.Width - popupSize.Width;
+                if (x > 0) x = 0;
+                return new[]
+                {
+                    new System.Windows.Controls.Primitives.CustomPopupPlacement(
+                        new System.Windows.Point(x, targetSize.Height),
+                        System.Windows.Controls.Primitives.PopupPrimaryAxis.Horizontal)
+                };
+            };
+
+            // 이미 열린 상태에서도 즉시 위치 재계산
+            double curOffset = popup.HorizontalOffset;
+            popup.HorizontalOffset = curOffset + 0.1;
+            popup.HorizontalOffset = curOffset;
         }
 
         private void LoadPresetCombo()
@@ -262,16 +306,7 @@ namespace BarcodePrint.WpfView.Addons
             }
         }
 
-        private void OnOpenSinglePdfClick(object sender, RoutedEventArgs e)
-        {
-            var dlg = new OpenFileDialog { Filter = "PDF 문서 (*.pdf)|*.pdf", Multiselect = false };
-            if (dlg.ShowDialog() == true)
-            {
-                OpenPdfFiles(new[] { dlg.FileName });
-            }
-        }
-
-        private void OnOpenBatchPdfClick(object sender, RoutedEventArgs e)
+        private void OnOpenPdfClick(object sender, RoutedEventArgs e)
         {
             var dlg = new OpenFileDialog { Filter = "PDF 문서 (*.pdf)|*.pdf", Multiselect = true };
             if (dlg.ShowDialog() == true && dlg.FileNames.Length > 0)
@@ -300,7 +335,7 @@ namespace BarcodePrint.WpfView.Addons
 
             if (_totalPagesAllDocs <= 0)
             {
-                MessageBox.Show("열 수 있는 PDF 페이지가 없습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_f8e38de9"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -334,9 +369,9 @@ namespace BarcodePrint.WpfView.Addons
             var (path, localIdx) = ResolveGlobalPage(_currentPageGlobalIndex);
 
             _currentPageBitmap?.Dispose();
-            _currentPageBitmap = PdfRenderHelper.RenderFullPageForSplit(path, localIdx, 1600);
+            _currentPageBitmap = PdfRenderHelper.RenderFullPageForSplit(path, localIdx, 2480);
             GridPreviewCtrl.SetPageBitmap(_currentPageBitmap);
-            TxtPdfPageStatus.Text = $"{_currentPageGlobalIndex + 1} / {_totalPagesAllDocs} 페이지";
+            TxtPdfPageStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["SplitPageFmt"], _currentPageGlobalIndex + 1, _totalPagesAllDocs);
 
             UpdateWizardAnalysisOverlays();
             UpdateSingleCellPreview();
@@ -353,7 +388,7 @@ namespace BarcodePrint.WpfView.Addons
             ClippingWarningBanner.Visibility = clip.IsClipped ? Visibility.Visible : Visibility.Collapsed;
             if (clip.IsClipped)
             {
-                TxtClippingWarning.Text = $"⚠️ 구분선이 바코드/글자에 {clip.CuttingLinesCount}곳 걸렸습니다 (감지된 행: {clip.DetectedRows}행). [✨ AI 자동 감지·정렬]을 눌러보세요.";
+                TxtClippingWarning.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_72dc2818"], clip.CuttingLinesCount, clip.DetectedRows);
             }
         }
 
@@ -375,7 +410,7 @@ namespace BarcodePrint.WpfView.Addons
                 trimmed,
                 _config.OutputPaperWidthMm,
                 _config.OutputPaperHeightMm,
-                203,
+                400,
                 _config.BarcodeZoomScale,
                 _config.LabelContentOffsetX,
                 _config.LabelContentOffsetY,
@@ -393,6 +428,15 @@ namespace BarcodePrint.WpfView.Addons
             StageWizardGrid.Visibility = stage == 2 ? Visibility.Visible : Visibility.Collapsed;
             StageResultsGrid.Visibility = stage == 3 ? Visibility.Visible : Visibility.Collapsed;
             StageGeneratorGrid.Visibility = stage == 4 ? Visibility.Visible : Visibility.Collapsed;
+            if (BarcodePrint.Services.ThemeService.Instance.IsDarkTheme)
+            {
+                DependencyObject targetStage = stage == 1 ? (DependencyObject)StageHomeGrid
+                    : stage == 2 ? StageWizardGrid
+                    : stage == 3 ? StageResultsGrid
+                    : StageGeneratorGrid;
+                Dispatcher.BeginInvoke((Action)(() => BarcodePrint.Services.ThemeService.Instance.RefreshElementTheme(targetStage)),
+                    System.Windows.Threading.DispatcherPriority.Loaded);
+            }
             BtnBackHome.Visibility = stage > 1 ? Visibility.Visible : Visibility.Collapsed;
             if (BtnOpenGenerator != null)
             {
@@ -461,19 +505,19 @@ namespace BarcodePrint.WpfView.Addons
             CboGridPresets.ItemsSource = null;
             CboGridPresets.ItemsSource = _presets;
             CboGridPresets.SelectedItem = item;
-            MessageBox.Show($"'{name}' 규격이 저장되었습니다.", "프리셋 저장", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_489abfec"], name), BarcodePrint.Services.LocalizationService.Instance["Loc_dbe0a5e5"], MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void OnDeleteCustomGridPresetClick(object sender, RoutedEventArgs e)
         {
             if (_presets.Count <= 1)
             {
-                MessageBox.Show("최소 1개 이상의 프리셋이 유지되어야 합니다.", "삭제 불가", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_a10551be"], BarcodePrint.Services.LocalizationService.Instance["Loc_0481cfe6"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             if (CboGridPresets.SelectedItem is UserGridPreset target)
             {
-                if (MessageBox.Show($"'{target.Name}' 프리셋을 삭제하시겠습니까?", "삭제 확인", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                if (MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_56c3c658"], target.Name), BarcodePrint.Services.LocalizationService.Instance["Loc_f34c0dec"], MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                     return;
                 _presets.Remove(target);
                 UserGridPreset.SavePresets(_presets);
@@ -615,7 +659,7 @@ namespace BarcodePrint.WpfView.Addons
             {
                 DateTime exp = DateTime.Now.AddMonths(months);
                 ChkOverlayEnabled.IsChecked = true;
-                TxtOverlayText.Text = $"유통기한: {exp:yyyy-MM-dd}";
+                TxtOverlayText.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_60731c97"], exp);
                 _config.TextOverlay.IsEnabled = true;
                 _config.TextOverlay.Mode = TextOverlayMode.ExpiryDate;
                 _config.TextOverlay.TemplateText = TxtOverlayText.Text;
@@ -693,7 +737,7 @@ namespace BarcodePrint.WpfView.Addons
             var overlay = _config.TextOverlay;
 
             BtnProceedToResults.IsEnabled = false;
-            BtnProceedToResults.Content = "⏳ 바코드 분할 및 여백 트리밍 중...";
+            BtnProceedToResults.Content = BarcodePrint.Services.LocalizationService.Instance["Loc_ceabf283"];
 
             try
             {
@@ -712,7 +756,7 @@ namespace BarcodePrint.WpfView.Addons
                             int curPageNum = processedPages;
                             Dispatcher.BeginInvoke(new Action(() =>
                             {
-                                BtnProceedToResults.Content = $"⏳ {curPageNum} / {totalPages} 페이지 분할 중...";
+                                BtnProceedToResults.Content = string.Format(BarcodePrint.Services.LocalizationService.Instance["SplitProceedingFmt"], curPageNum, totalPages);
                             }));
                             using (Bitmap pageBmp = PdfRenderHelper.RenderFullPageForSplit(pdfPath, p, 1400))
                             {
@@ -772,7 +816,7 @@ namespace BarcodePrint.WpfView.Addons
             finally
             {
                 BtnProceedToResults.IsEnabled = true;
-                BtnProceedToResults.Content = "✂️ 바코드 분할 실행 및 인쇄 설정으로 ➔";
+                BtnProceedToResults.Content = BarcodePrint.Services.LocalizationService.Instance["UI_62a3883e"];
             }
         }
 
@@ -780,7 +824,7 @@ namespace BarcodePrint.WpfView.Addons
         {
             int total = _resultItems.Count;
             int selected = _resultItems.Count(x => x.IsSelected);
-            TxtResultsSummary.Text = $"총 {total}개의 바코드가 분리되었습니다 (현재 {selected}개 선택)";
+            TxtResultsSummary.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["SplitResultSummaryFmt"], total, selected);
         }
 
         private void OnResultCardMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -840,14 +884,14 @@ namespace BarcodePrint.WpfView.Addons
             var targets = ResolveTargetItems();
             if (targets.Count == 0)
             {
-                MessageBox.Show("출력할 라벨이 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_6a0dda9a"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             string printer = CboPrinters.SelectedItem?.ToString();
             if (string.IsNullOrWhiteSpace(printer))
             {
-                MessageBox.Show("상단에서 출력할 프린터를 선택해 주세요.", "프린터 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_9cd53d09"], BarcodePrint.Services.LocalizationService.Instance["TouchMsgSelectPrinterTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -857,7 +901,7 @@ namespace BarcodePrint.WpfView.Addons
             int dpi = AddonPrintHelper.GetTargetPrinterDpi(printer);
 
             IsEnabled = false;
-            TxtPrintProgress.Text = $"⏳ 총 {targets.Count}개 라벨 인쇄 전송 중...";
+            TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_0b4154de"], targets.Count);
 
             try
             {
@@ -873,7 +917,7 @@ namespace BarcodePrint.WpfView.Addons
                             int curIdx = i + 1;
                             Dispatcher.BeginInvoke(new Action(() =>
                             {
-                                TxtPrintProgress.Text = $"⏳ {curIdx} / {total} 라벨 인쇄 전송 중...";
+                                TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b6e18b12"], curIdx, total);
                             }));
                             var item = targets[i];
                             string cacheKey = $"{item.SourcePdfPath}|{item.SourcePageIndex}";
@@ -909,12 +953,12 @@ namespace BarcodePrint.WpfView.Addons
                 {
                     _licenseService.TryConsumeTicket(AddonModuleType.BarcodeSplitter, out _);
                     RefreshLicenseBanner();
-                    TxtPrintProgress.Text = $"✅ 총 {targets.Count}개 × {copies}매 출력 완료!";
+                    TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8f068c85"], targets.Count, copies);
                 }
                 else
                 {
-                    TxtPrintProgress.Text = $"❌ 출력 실패: {err}";
-                    MessageBox.Show(err, "인쇄 오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_91f7aedd"], err);
+                    MessageBox.Show(err, BarcodePrint.Services.LocalizationService.Instance["Loc_e876303f"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             finally
@@ -928,7 +972,7 @@ namespace BarcodePrint.WpfView.Addons
             var targets = ResolveTargetItems();
             if (targets.Count == 0)
             {
-                MessageBox.Show("저장할 라벨이 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_f4c1c911"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -942,7 +986,7 @@ namespace BarcodePrint.WpfView.Addons
             if (!EnsureCanExecuteOrShowPurchase()) return;
 
             IsEnabled = false;
-            TxtPrintProgress.Text = $"⏳ 총 {targets.Count}페이지 PDF 생성 중...";
+            TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["SplitPdfGeneratingFmt"], targets.Count);
             try
             {
                 string outFile = sfd.FileName;
@@ -967,7 +1011,7 @@ namespace BarcodePrint.WpfView.Addons
                             int curIdx = i + 1;
                             Dispatcher.BeginInvoke(new Action(() =>
                             {
-                                TxtPrintProgress.Text = $"⏳ {curIdx} / {pdfTotal} PDF 페이지 생성 중...";
+                                TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_19d4f04e"], curIdx, pdfTotal);
                             }));
                             var item = targets[i];
                             string key = $"{item.SourcePdfPath}|{item.SourcePageIndex}";
@@ -996,13 +1040,13 @@ namespace BarcodePrint.WpfView.Addons
 
                 _licenseService.TryConsumeTicket(AddonModuleType.BarcodeSplitter, out _);
                 RefreshLicenseBanner();
-                TxtPrintProgress.Text = $"📄 저장 완료: {Path.GetFileName(outFile)}";
-                MessageBox.Show($"총 {savedCount}페이지 다중 PDF로 저장되었습니다.", "저장 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_d69f65da"], Path.GetFileName(outFile));
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["SplitPdfSavedFmt"], savedCount), BarcodePrint.Services.LocalizationService.Instance["BtnSave"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                TxtPrintProgress.Text = $"❌ PDF 저장 실패: {ex.Message}";
-                MessageBox.Show($"PDF 저장 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                TxtPrintProgress.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_ab6ae165"], ex.Message);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_05990fc4"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1075,7 +1119,7 @@ namespace BarcodePrint.WpfView.Addons
             if (string.IsNullOrEmpty(code))
             {
                 ImgGenPreview.Source = null;
-                TxtGenPreviewError.Text = "바코드 번호를 입력해 주세요.";
+                TxtGenPreviewError.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_aa43af90"];
                 TxtGenPreviewError.Visibility = Visibility.Visible;
                 return;
             }
@@ -1091,7 +1135,7 @@ namespace BarcodePrint.WpfView.Addons
             if (fmt == BarcodeFormat.EAN_13 && (!System.Text.RegularExpressions.Regex.IsMatch(code, @"^\d{12,13}$")))
             {
                 ImgGenPreview.Source = null;
-                TxtGenPreviewError.Text = "EAN-13 규격은 숫자 12~13자리를 입력해야 합니다.";
+                TxtGenPreviewError.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_dc462836"];
                 TxtGenPreviewError.Visibility = Visibility.Visible;
                 return;
             }
@@ -1109,7 +1153,7 @@ namespace BarcodePrint.WpfView.Addons
             catch (Exception ex)
             {
                 ImgGenPreview.Source = null;
-                TxtGenPreviewError.Text = $"미리보기 오류: {ex.Message}";
+                TxtGenPreviewError.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_27d3a3f8"], ex.Message);
                 TxtGenPreviewError.Visibility = Visibility.Visible;
             }
         }
@@ -1119,14 +1163,14 @@ namespace BarcodePrint.WpfView.Addons
             string code = TxtGenCode.Text?.Trim();
             if (string.IsNullOrEmpty(code))
             {
-                MessageBox.Show("바코드 번호를 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_aa43af90"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             string printer = CboPrinters.SelectedItem?.ToString();
             if (string.IsNullOrWhiteSpace(printer))
             {
-                MessageBox.Show("상단에서 프린터를 선택해 주세요.", "프린터 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e7138cfd"], BarcodePrint.Services.LocalizationService.Instance["TouchMsgSelectPrinterTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -1153,17 +1197,17 @@ namespace BarcodePrint.WpfView.Addons
                     {
                         _licenseService.TryConsumeTicket(AddonModuleType.BarcodeSplitter, out _);
                         RefreshLicenseBanner();
-                        MessageBox.Show($"단독 바코드 라벨 {copies}매 출력이 전송되었습니다.", "출력 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7231988a"], copies), BarcodePrint.Services.LocalizationService.Instance["Loc_d9868d85"], MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                     else
                     {
-                        MessageBox.Show($"출력 실패: {err}", "인쇄 오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_97edc4d7"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_e876303f"], MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"바코드 생성/인쇄 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_37dd4fea"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

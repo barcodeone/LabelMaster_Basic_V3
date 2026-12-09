@@ -138,6 +138,7 @@ def get_current_version(base_dir):
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     is_windows_only = "--windows-only" in sys.argv or "--win" in sys.argv
+    versioned_only = "--versioned-only" in sys.argv
     version = get_current_version(base_dir)
 
     service = authenticate_gdrive(base_dir)
@@ -154,12 +155,19 @@ def main():
         {
             "path": os.path.join(base_dir, "bin", f"LabelMaster_v{version}.zip"),
             "name": f"LabelMaster_Windows_v{version}.zip"
-        },
-        {
-            "path": os.path.join(base_dir, "bin", "LabelMaster.zip"),
-            "name": "LabelMaster_Windows_Latest.zip"
         }
     ]
+    if not versioned_only:
+        targets.append({
+            "path": os.path.join(base_dir, "bin", "LabelMaster.zip"),
+            "name": "LabelMaster_Windows_Latest.zip"
+        })
+    setup_ver_path = os.path.join(base_dir, "bin", f"LabelMaster_Setup_v{version}.exe")
+    if os.path.exists(setup_ver_path):
+        targets.append({
+            "path": setup_ver_path,
+            "name": f"LabelMaster_Setup_v{version}.exe"
+        })
 
     repo_root = os.path.dirname(base_dir)
 

@@ -1,0 +1,44 @@
+================================================================================
+LabelMaster - Excel Batch Printing File Guide
+================================================================================
+
+1. Supported File Formats
+--------------------------------------------------------------------------------
+[OK] .xlsx  (Excel 2007 and later) - RECOMMENDED
+     Save as "Excel Workbook (*.xlsx)" in Microsoft Excel.
+
+[OK] .xls   (Excel 97-2003)
+     Legacy Excel compatibility format.
+
+[OK] .csv   (Comma-Separated Values)
+     Plain text tabular data without formatting.
+
+Unsupported Formats: .xlsm (macro-enabled), .xlsb, .xltx, .xlt
+-> Solution: Re-save the file as .xlsx in Excel.
+
+2. Recommended Excel Table Structure
+--------------------------------------------------------------------------------
+| Barcode   | Product Name     | Spec   | Price | Origin | Note    | Qty |
+|-----------|------------------|--------|-------|--------|---------|-----|
+| 880123456 | Sample Coffee    | 500g   | 12000 | Korea  | Fresh   | 1   |
+| 880654321 | Organic GreenTea | 250g   | 18500 | Japan  | Organic | 2   |
+
+- Row 1 MUST contain column headers.
+- Row 2 and below contain your label data rows.
+- Enter numbers only in price columns (currency formatting can be toggled in the
+  LabelMaster element inspector).
+
+3. How to Load an Excel File
+--------------------------------------------------------------------------------
+Method 1: Click [Load Excel] in the right panel and select your .xlsx file.
+Method 2: Drag and drop your .xlsx file directly onto the LabelMaster window.
+
+4. Troubleshooting
+--------------------------------------------------------------------------------
+- File locked: Close the file in Microsoft Excel and try again.
+- Password-protected file: Remove workbook password protection before importing.
+- No rows visible: Ensure headers are in Row 1 on the first worksheet.
+
+================================================================================
+Developer: ENDREAM Inc. (endreaminc@gmail.com)
+================================================================================

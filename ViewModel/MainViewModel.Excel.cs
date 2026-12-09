@@ -15,23 +15,23 @@ namespace BarcodePrint.ViewModel
         {
             if (Records == null || Records.Count == 0)
             {
-                _dialogService.ShowMessage("엑셀로 저장할 인쇄 기록이 없습니다.", "알림", MessageBoxImage.Information);
+                _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_750d6665"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxImage.Information);
                 return;
             }
 
-            string defaultName = $"온팔로우_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx";
+            string defaultName = $"LabelMaster_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx";
             if (_dialogService.ShowSaveFileDialog("Excel 워크시트 (*.xlsx)|*.xlsx", ".xlsx", defaultName, out string filePath))
             {
                 bool success = _excelService.ExportToExcel(Records, _settings, filePath, out string err);
                 if (success)
                 {
-                    StatusMessage = $"엑셀 파일 저장 완료: {filePath}";
-                    _dialogService.ShowMessage("엑셀 파일이 성공적으로 저장되었습니다.", "완료", MessageBoxImage.Information);
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_755cde50"], filePath);
+                    _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_d69c51aa"], BarcodePrint.Services.LocalizationService.Instance["Loc_4f8e308f"], MessageBoxImage.Information);
                 }
                 else
                 {
-                    StatusMessage = $"엑셀 파일 저장 실패: {err}";
-                    _dialogService.ShowError($"엑셀 저장 실패: {err}", "오류");
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_cd9a8030"], err);
+                    _dialogService.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_aac45a94"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
                 }
             }
         }
@@ -49,7 +49,7 @@ namespace BarcodePrint.ViewModel
 
             if (!File.Exists(filePath))
             {
-                _dialogService.ShowError($"지정된 엑셀 파일을 찾을 수 없습니다:\n{filePath}", "파일 없음");
+                _dialogService.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_48070091"], filePath), BarcodePrint.Services.LocalizationService.Instance["Loc_9bf2846f"]);
                 return;
             }
 
@@ -100,13 +100,13 @@ namespace BarcodePrint.ViewModel
                 NotifyAllColumnsEffectiveTextChanged();
                 UpdatePreview();
 
-                StatusMessage = $"엑셀 로드 완료: {LoadedExcelFileName} (총 {Records.Count}행, {LoadedExcelHeaders.Count}개 열)";
-                _dialogService.ShowMessage($"엑셀 파일에서 총 {Records.Count}건의 데이터와 {LoadedExcelHeaders.Count}개 열을 성공적으로 불러왔습니다.\n각 요소를 클릭한 후 우측 '데이터 소스'에서 원하는 엑셀 열을 각각 연결해 주세요.", "엑셀 로드 완료", MessageBoxImage.Information);
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1aca34be"], LoadedExcelFileName, Records.Count, LoadedExcelHeaders.Count);
+                _dialogService.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2feedd5c"], Records.Count, LoadedExcelHeaders.Count), BarcodePrint.Services.LocalizationService.Instance["Loc_f3ee49ec"], MessageBoxImage.Information);
             }
             else
             {
-                StatusMessage = $"엑셀 로드 실패: {err}";
-                _dialogService.ShowError($"엑셀 파일 열기 실패: {err}", "오류");
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c4ac0735"], err);
+                _dialogService.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_92b0bf5c"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 
@@ -162,12 +162,12 @@ namespace BarcodePrint.ViewModel
                 string backupDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "backup");
                 if (!Directory.Exists(backupDir)) Directory.CreateDirectory(backupDir);
 
-                if (_dialogService.ShowOpenFileDialog("온팔로우 백업 파일 (*.bak)|*.bak|텍스트 백업 파일 (*.txt)|*.txt|모든 파일 (*.*)|*.*", ".bak", out string filePath))
+                if (_dialogService.ShowOpenFileDialog("LabelMaster Backup (*.bak)|*.bak|Text Backup (*.txt)|*.txt|All Files (*.*)|*.*", ".bak", out string filePath))
                 {
                     var recoveredList = _excelService.ImportBackup(filePath, out string err);
                     if (recoveredList == null || recoveredList.Count == 0)
                     {
-                        _dialogService.ShowWarning(err ?? "선택한 백업 파일에서 유효한 데이터를 찾을 수 없습니다.", "복구 실패");
+                        _dialogService.ShowWarning(err ?? BarcodePrint.Services.LocalizationService.Instance["Loc_2d7cd13a"], BarcodePrint.Services.LocalizationService.Instance["Loc_3f4532c8"]);
                         return;
                     }
 
@@ -183,15 +183,15 @@ namespace BarcodePrint.ViewModel
 
                     SaveHistoryRecords();
 
-                    StatusMessage = $"백업 복구 완료: {Path.GetFileName(filePath)} ({Records.Count}건)";
-                    _dialogService.ShowMessage($"백업 파일({Path.GetFileName(filePath)})에서 총 {Records.Count}건의 데이터가 성공적으로 복구되었습니다.", 
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_46dac41a"], Path.GetFileName(filePath), Records.Count);
+                    _dialogService.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_226748d0"], Path.GetFileName(filePath), Records.Count), 
                                                "백업 복구 완료", MessageBoxImage.Information);
                 }
             }
             catch (Exception ex)
             {
-                StatusMessage = $"백업 복구 실패: {ex.Message}";
-                _dialogService.ShowError($"백업 복구 중 오류가 발생했습니다:\n{ex.Message}", "오류");
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1d55d103"], ex.Message);
+                _dialogService.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3d9f64dd"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 
@@ -320,7 +320,7 @@ namespace BarcodePrint.ViewModel
 
             if (targets.Count == 0)
             {
-                _dialogService.ShowMessage("복사하여 추가할 기록 행을 체크박스로 선택하거나 클릭해 주세요.", "알림", MessageBoxImage.Information);
+                _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_bab949b5"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxImage.Information);
                 return;
             }
 
@@ -384,7 +384,7 @@ namespace BarcodePrint.ViewModel
                 SelectedRecord = lastAddedItem;
             }
 
-            StatusMessage = $"📋 선택한 행 데이터가 원본 행 바로 아래에 총 {totalAdded}건 복사 추가되었습니다. (수량: {repeatCount}개씩)";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_6b314b75"], totalAdded, repeatCount);
         }
 
         public void ExecuteDuplicateSingleRecord(object parameter)
@@ -432,7 +432,7 @@ namespace BarcodePrint.ViewModel
 
             SaveHistoryRecords();
             SelectedRecord = newRec;
-            StatusMessage = $"📋 [No.{target.Index}] 행 데이터가 바로 아래에 1개 복사 추가되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_4814acb6"], target.Index);
         }
 
         public void ExecuteDeleteSelectedRecord(object parameter = null)
@@ -477,7 +477,7 @@ namespace BarcodePrint.ViewModel
 
             if (targets.Count == 0)
             {
-                _dialogService.ShowMessage("삭제할 기록 행을 먼저 선택하거나 체크해 주세요.", "알림", MessageBoxImage.Information);
+                _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_65ca82e0"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxImage.Information);
                 return;
             }
 
@@ -485,7 +485,7 @@ namespace BarcodePrint.ViewModel
                 ? $"[No.{targets[0].Index}] 기록 데이터를 삭제하시겠습니까?"
                 : $"선택한 {targets.Count}개의 기록 데이터를 모두 삭제하시겠습니까?";
 
-            if (!_dialogService.ShowQuestion(confirmMsg, "기록 삭제 확인"))
+            if (!_dialogService.ShowQuestion(confirmMsg, BarcodePrint.Services.LocalizationService.Instance["Loc_63843da2"]))
             {
                 return;
             }
@@ -513,11 +513,11 @@ namespace BarcodePrint.ViewModel
         {
             if (Records == null || Records.Count == 0)
             {
-                _dialogService.ShowMessage("초기화할 기록이 없습니다.", "알림", MessageBoxImage.Information);
+                _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_33021208"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxImage.Information);
                 return;
             }
 
-            if (_dialogService.ShowQuestion("DataGrid의 모든 인쇄 및 입력 기록을 삭제하시겠습니까?\n(저장된 이력 파일도 함께 초기화됩니다)", "기록 전체 초기화"))
+            if (_dialogService.ShowQuestion(BarcodePrint.Services.LocalizationService.Instance["Loc_84a1b00b"], BarcodePrint.Services.LocalizationService.Instance["Loc_ed64aa6f"]))
             {
                 Records.Clear();
                 _recordCounter = 0;
@@ -525,7 +525,7 @@ namespace BarcodePrint.ViewModel
                 CurrentPreviewIndex = 0;
                 SelectedRecord = null;
                 SaveHistoryRecords();
-                StatusMessage = "모든 기록이 초기화되었습니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_37061219"];
                 UpdatePreview();
             }
         }

@@ -23,19 +23,61 @@ def main():
     else:
         print("[ERROR] LabelMaster.exe not found in Release or Obfuscated!")
 
-    # 3. 필수 문서 및 샘플 엑셀 파일 복사
-    files_to_copy = [
-        "샘플_상품라벨_출력목록.xlsx",
-        "사용자_매뉴얼.html",
-        "README_사용자안내.txt",
-        "엑셀파일_사용_가이드.txt",
-        "LICENSES.txt"
-    ]
-    for filename in files_to_copy:
+    # 2-1. 다국어 위성 리소스 어셈블리 (11개 언어 폴더) 복사
+    lang_codes = ["ko", "en", "ja", "zh", "de", "es", "fr", "id", "pt", "ru", "vi"]
+    rel_dir = os.path.join(base_dir, "bin", "Release")
+    dbg_dir = os.path.join(base_dir, "bin", "Debug")
+    copied_langs = 0
+    for lang in lang_codes:
+        res_src = os.path.join(rel_dir, lang, "LabelMaster.resources.dll")
+        if not os.path.exists(res_src):
+            res_src = os.path.join(dbg_dir, lang, "LabelMaster.resources.dll")
+        if os.path.exists(res_src):
+            lang_dst_dir = os.path.join(deploy_dir, lang)
+            os.makedirs(lang_dst_dir, exist_ok=True)
+            shutil.copy2(res_src, os.path.join(lang_dst_dir, "LabelMaster.resources.dll"))
+            copied_langs += 1
+        else:
+            print(f"[WARN] Missing satellite resource: {lang}/LabelMaster.resources.dll")
+    print(f"[OK] Copied {copied_langs}/{len(lang_codes)} language satellite resource DLLs")
+
+    # 3. 필수 문서 및 샘플 엑셀 파일 복사 (다국어 Docs/ko, Docs/en 분리 + 루트 LICENSES.txt)
+    root_files = ["LICENSES.txt"]
+    for filename in root_files:
         src = os.path.join(base_dir, filename)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(deploy_dir, filename))
             print(f"[OK] Copied file: {filename}")
+
+    docs_ko_dir = os.path.join(deploy_dir, "Docs", "ko")
+    docs_en_dir = os.path.join(deploy_dir, "Docs", "en")
+    os.makedirs(docs_ko_dir, exist_ok=True)
+    os.makedirs(docs_en_dir, exist_ok=True)
+
+    ko_docs = [
+        "샘플_상품라벨_출력목록.xlsx",
+        "사용자_매뉴얼.html",
+        "README_사용자안내.txt",
+        "엑셀파일_사용_가이드.txt",
+    ]
+    en_docs = [
+        "Sample_Product_Labels.xlsx",
+        "User_Manual_EN.html",
+        "README_EN.txt",
+        "Excel_Guide_EN.txt",
+    ]
+    for filename in ko_docs:
+        src = os.path.join(base_dir, filename)
+        if os.path.exists(src):
+            shutil.copy2(src, os.path.join(docs_ko_dir, filename))
+            print(f"[OK] Copied Docs/ko/{filename}")
+        else:
+            print(f"[WARN] File not found: {filename}")
+    for filename in en_docs:
+        src = os.path.join(base_dir, filename)
+        if os.path.exists(src):
+            shutil.copy2(src, os.path.join(docs_en_dir, filename))
+            print(f"[OK] Copied Docs/en/{filename}")
         else:
             print(f"[WARN] File not found: {filename}")
 

@@ -40,7 +40,7 @@ namespace BarcodePrint.View
             this.labelInfo = new Label();
             
             // 폼 설정
-            this.Text = "바코드 컬럼 선택";
+            this.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_7c5f46bd"];
             this.Size = new Size(400, 200);
             this.StartPosition = FormStartPosition.CenterParent;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -49,7 +49,7 @@ namespace BarcodePrint.View
             this.ShowInTaskbar = false; // 작업 표시줄에 표시하지 않음
             
             // 라벨 설정
-            this.labelInfo.Text = "바코드로 사용할 컬럼을 선택하세요:";
+            this.labelInfo.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_d3ae9586"];
             this.labelInfo.Location = new Point(20, 20);
             this.labelInfo.Size = new Size(350, 25);
             this.labelInfo.Font = new Font("맑은 고딕", 10F);
@@ -61,14 +61,14 @@ namespace BarcodePrint.View
             this.comboBoxColumns.DropDownStyle = ComboBoxStyle.DropDownList;
             
             // 확인 버튼 설정
-            this.btnOK.Text = "확인";
+            this.btnOK.Text = BarcodePrint.Services.LocalizationService.Instance["BtnOk"];
             this.btnOK.Location = new Point(200, 120);
             this.btnOK.Size = new Size(80, 30);
             this.btnOK.Font = new Font("맑은 고딕", 9F);
             this.btnOK.Click += BtnOK_Click;
             
             // 취소 버튼 설정
-            this.btnCancel.Text = "취소";
+            this.btnCancel.Text = BarcodePrint.Services.LocalizationService.Instance["BtnCancel"];
             this.btnCancel.Location = new Point(290, 120);
             this.btnCancel.Size = new Size(80, 30);
             this.btnCancel.Font = new Font("맑은 고딕", 9F);
@@ -112,7 +112,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"컬럼 정보를 불러오는 중 오류가 발생했습니다: {ex.Message}", "오류", 
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_cea1abe9"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], 
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -132,7 +132,7 @@ namespace BarcodePrint.View
             }
             else
             {
-                MessageBox.Show("컬럼을 선택해주세요.", "알림", 
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_1f87d755"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], 
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }

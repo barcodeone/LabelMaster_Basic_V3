@@ -1,11 +1,12 @@
 <Window x:Class="BarcodePrint.WpfView.Addons.TouchCardEditDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="터치 메뉴 카드 설정"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
+        Title="{Binding [UI_9fb87cd6], Source={x:Static svc:LocalizationService.Instance}}"
         Width="860" Height="660"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        FontFamily="Pretendard, 맑은 고딕, Malgun Gothic, Segoe UI, sans-serif"
+        FontFamily="{Binding DefaultUiFontFamily, Source={x:Static svc:LocalizationService.Instance}}"
         Background="#F8FAFC">
     <Window.Resources>
         <Style x:Key="ModeTabRadioStyle" TargetType="RadioButton">
@@ -76,7 +77,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="bdr" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="bdr" Property="Opacity" Value="0.45"/>
@@ -103,7 +104,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#EFF6FF"/>
+                                <Setter TargetName="bdr" Property="Background" Value="{Binding AccentHoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter TargetName="bdr" Property="BorderBrush" Value="#3B82F6"/>
                                 <Setter Property="Foreground" Value="#1D4ED8"/>
                             </Trigger>
@@ -177,7 +178,7 @@
             <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
             <StackPanel>
                 <!-- 1. 메뉴 카드 버튼 정보 -->
-                <TextBlock Text="1. 터치 버튼 기본 정보" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                <TextBlock Text="{Binding [UI_1d2af097], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
 
                 <Grid Margin="0,0,0,8">
                     <Grid.ColumnDefinitions>
@@ -188,32 +189,26 @@
                         <ColumnDefinition Width="62"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="메뉴(버튼) 이름 *" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                        <TextBlock Text="{Binding [UI_ead0bea6], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                         <TextBox x:Name="TxtCardTitle" Height="30" Padding="6,4" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Text="카테고리" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                        <TextBlock Text="{Binding [UI_35e64504], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                         <ComboBox x:Name="CboCategory" Height="30" IsEditable="True" VerticalContentAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Grid.Column="4">
-                        <TextBlock Text="기본 매수" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                        <TextBlock Text="{Binding [UI_9563f394], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                         <TextBox x:Name="TxtCopies" Height="30" Padding="4,4" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
                     </StackPanel>
                 </Grid>
 
-                <TextBlock Text="버튼 배경 색상" FontSize="11" Foreground="#64748B" Margin="0,0,0,3"/>
-                <WrapPanel x:Name="ColorSwatchPanel" Margin="0,0,0,6"/>
-
-                <DockPanel Margin="0,0,0,8">
-                    <TextBlock Text="🖨️ 출력 프린터" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <Button x:Name="BtnCardPrinterProfile" DockPanel.Dock="Right" Content="⚙️ 프린터별 설정" Style="{StaticResource ActionSoftBtn}" Height="28" Padding="9,0" FontSize="11" Margin="6,0,0,0" Click="OnEditCardPrinterProfileClick" ToolTip="선택한 프린터의 개별 DPI·방식·커팅·오프셋 설정을 저장합니다."/>
-                    <ComboBox x:Name="CboCardPrinter" Height="28" FontSize="11.5" VerticalContentAlignment="Center" ToolTip="기본 프린터 또는 이 카드 전용 출력 프린터를 선택합니다."/>
-                </DockPanel>
+                <TextBlock Text="{Binding [UI_321fe93e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,3"/>
+                <WrapPanel x:Name="ColorSwatchPanel" Margin="0,0,0,8"/>
 
                 <Separator Background="#E2E8F0" Margin="0,0,0,8"/>
 
                 <!-- 2. 인쇄 방식 선택 (서식 연결 vs 간편 텍스트) -->
-                <TextBlock Text="2. 라벨 인쇄 방식 선택" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                <TextBlock Text="{Binding [UI_f0001f8a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
 
                 <Grid Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
@@ -221,29 +216,29 @@
                         <ColumnDefinition Width="8"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <RadioButton x:Name="RbModeTemplate" Grid.Column="0" GroupName="TouchCardMode" Content="🎨 라벨 서식(.lbm) 연결 (권장)" Style="{StaticResource ModeTabRadioStyle}" Checked="OnModeChanged"/>
-                    <RadioButton x:Name="RbModeQuickText" Grid.Column="2" GroupName="TouchCardMode" Content="⚡ 간편 텍스트 직접 입력" Style="{StaticResource ModeTabRadioStyle}" Checked="OnModeChanged"/>
+                    <RadioButton x:Name="RbModeTemplate" Grid.Column="0" GroupName="TouchCardMode" Content="{Binding [UI_eece4018], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource ModeTabRadioStyle}" Checked="OnModeChanged"/>
+                    <RadioButton x:Name="RbModeQuickText" Grid.Column="2" GroupName="TouchCardMode" Content="{Binding [UI_95031857], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource ModeTabRadioStyle}" Checked="OnModeChanged"/>
                 </Grid>
 
                 <!-- [모드 A] 라벨 서식(.lbm) 연결 패널 -->
                 <Border x:Name="PanelTemplateMode" Background="White" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="10" Padding="14,12">
                     <StackPanel>
-                        <TextBlock Text="기본 편집화면에서 만든 라벨 서식(.lbm)을 버튼에 연결하면 이미지·바코드·표·도형·글꼴 그대로 원클릭 인쇄됩니다." FontSize="11.5" Foreground="#475569" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        <TextBlock Text="{Binding [UI_7ff12f85], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="#475569" TextWrapping="Wrap" Margin="0,0,0,10"/>
 
                         <!-- 저장된 서식 선택 드롭다운 -->
-                        <TextBlock Text="저장된 서식(.lbm) 빠른 선택" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBlock Text="{Binding [UI_79c40c5e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,3"/>
                         <DockPanel Margin="0,0,0,10">
-                            <Button Content="📂 찾아보기" DockPanel.Dock="Right" Style="{StaticResource ActionSoftBtn}" Height="32" Padding="10,0" Margin="6,0,0,0" Click="OnBrowseLbmClick"/>
+                            <Button Content="{Binding [UI_c906e9aa], Source={x:Static svc:LocalizationService.Instance}}" DockPanel.Dock="Right" Style="{StaticResource ActionSoftBtn}" Height="32" Padding="10,0" Margin="6,0,0,0" Click="OnBrowseLbmClick"/>
                             <ComboBox x:Name="CboSavedTemplates" Height="32" DisplayMemberPath="DisplayName" SelectedValuePath="FilePath" VerticalContentAlignment="Center" SelectionChanged="OnSavedTemplateSelectionChanged"/>
                         </DockPanel>
 
                         <!-- 연결된 서식 상태 카드 -->
                         <Border x:Name="BorderLinkedLbmInfo" Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,0,12">
                             <DockPanel>
-                                <Button x:Name="BtnClearLbm" Content="연결 해제" DockPanel.Dock="Right" Style="{StaticResource ActionSoftBtn}" Height="24" Padding="8,0" FontSize="10.5" Click="OnClearLbmClick" Visibility="Collapsed"/>
+                                <Button x:Name="BtnClearLbm" Content="{Binding [UI_c1a319ae], Source={x:Static svc:LocalizationService.Instance}}" DockPanel.Dock="Right" Style="{StaticResource ActionSoftBtn}" Height="24" Padding="8,0" FontSize="10.5" Click="OnClearLbmClick" Visibility="Collapsed"/>
                                 <StackPanel>
-                                    <TextBlock x:Name="TxtLinkedLbmTitle" Text="연결된 서식이 없습니다." FontSize="12" FontWeight="Bold" Foreground="#1E40AF" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock x:Name="TxtLinkedLbmPathSummary" Text="위에서 저장된 서식을 선택하거나 아래 버튼으로 기본 편집화면에서 디자인하세요." FontSize="10.5" Foreground="#475569" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                                    <TextBlock x:Name="TxtLinkedLbmTitle" Text="{Binding [UI_797d3db6], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="Bold" Foreground="#1E40AF" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="TxtLinkedLbmPathSummary" Text="{Binding [UI_70842f93], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#475569" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -254,19 +249,19 @@
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="BtnEditLinkedInEditor" Grid.Column="0" Content="🛠️ 연결된 서식 편집하기" Style="{StaticResource ActionPrimaryBtn}" Height="38" Visibility="Collapsed" Click="OnEditLinkedInEditorClick" ToolTip="현재 연결된 .lbm 서식을 기본 편집화면에서 열어 수정합니다."/>
-                            <Button x:Name="BtnDesignNewInEditor" Grid.Column="0" Content="✏️ 기본 편집화면에서 새로 디자인" Style="{StaticResource ActionPrimaryBtn}" Height="38" Click="OnDesignNewInEditorClick" ToolTip="기본 편집화면을 열어 완전히 새로운 라벨을 디자인하고 이 버튼에 연결합니다."/>
-                            <Button x:Name="BtnDesignNewSecondary" Grid.Column="1" Content="+ 새 서식" Style="{StaticResource ActionSoftBtn}" Height="38" Padding="12,0" Margin="8,0,0,0" Visibility="Collapsed" Click="OnDesignNewInEditorClick" ToolTip="기존 연결 대신 완전히 새로운 라벨 서식을 새로 디자인합니다."/>
+                            <Button x:Name="BtnEditLinkedInEditor" Grid.Column="0" Content="{Binding [UI_fab89668], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource ActionPrimaryBtn}" Height="38" Visibility="Collapsed" Click="OnEditLinkedInEditorClick" ToolTip="{Binding [UI_a3641c6c], Source={x:Static svc:LocalizationService.Instance}}"/>
+                            <Button x:Name="BtnDesignNewInEditor" Grid.Column="0" Content="{Binding [UI_76211189], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource ActionPrimaryBtn}" Height="38" Click="OnDesignNewInEditorClick" ToolTip="{Binding [UI_7450bbf9], Source={x:Static svc:LocalizationService.Instance}}"/>
+                            <Button x:Name="BtnDesignNewSecondary" Grid.Column="1" Content="{Binding [UI_5604cd62], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource ActionSoftBtn}" Height="38" Padding="12,0" Margin="8,0,0,0" Visibility="Collapsed" Click="OnDesignNewInEditorClick" ToolTip="{Binding [UI_2f33e2cd], Source={x:Static svc:LocalizationService.Instance}}"/>
                         </Grid>
 
-                        <TextBlock Text="💡 편집화면에서 {{오늘}}, {{+3일}}, {{일련번호}} 문구를 넣어두면 터치 출력 시 자동으로 오늘 날짜/순번으로 치환됩니다." FontSize="10.5" Foreground="#059669" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                        <TextBlock Text="{Binding [UI_ed39fbb1], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#059669" TextWrapping="Wrap" Margin="0,12,0,0"/>
                     </StackPanel>
                 </Border>
 
                 <!-- [모드 B] 간편 텍스트 빠른 입력 패널 -->
                 <StackPanel x:Name="PanelQuickTextMode" Visibility="Collapsed">
                     <DockPanel Margin="0,0,0,3">
-                        <TextBlock Text="용지 규격 (mm)" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding [UI_434e2540], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Content="40×30" Tag="40,30" Style="{StaticResource ChipBtnStyle}" Margin="3,0,0,0" Click="OnPaperPresetClick"/>
                             <Button Content="50×30" Tag="50,30" Style="{StaticResource ChipBtnStyle}" Margin="3,0,0,0" Click="OnPaperPresetClick"/>
@@ -282,25 +277,58 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <DockPanel Grid.Column="0">
-                            <TextBlock Text="가로(mm) " FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding [UI_449a164d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
                             <TextBox x:Name="TxtPaperW" Height="26" Padding="6,2" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
                         </DockPanel>
                         <DockPanel Grid.Column="2">
-                            <TextBlock Text="세로(mm) " FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding [UI_57c9afae], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
                             <TextBox x:Name="TxtPaperH" Height="26" Padding="6,2" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
                         </DockPanel>
                     </Grid>
 
-                    <WrapPanel Margin="0,0,0,5">
-                        <Button Content="+ {{오늘}}" Tag="{}{{{오늘}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{현재시간}}" Tag="{}{{{현재시간}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{요일}}" Tag="{}{{{요일}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{+1일}}" Tag="{}{{{+1일}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{+3일}}" Tag="{}{{{+3일}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{+7일}}" Tag="{}{{{+7일}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{+1개월}}" Tag="{}{{{+1개월}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                        <Button Content="+ {{일련번호}}" Tag="{}{{{일련번호}}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,4,4" Click="OnInsertMacroClick"/>
-                    </WrapPanel>
+                    <StackPanel Margin="0,2,0,6">
+                        <TextBlock Text="{Binding [UI_c3813ff3], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,4"/>
+                        <WrapPanel>
+                            <Button Content="{Binding [UI_49ac0a56], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{오늘}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,5,0" Click="OnInsertMacroClick" ToolTip="{Binding [UI_d339eadd], Source={x:Static svc:LocalizationService.Instance}}"/>
+                            <Button Content="{Binding [UI_4985bf20], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{현재시간}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,5,0" Click="OnInsertMacroClick" ToolTip="{Binding [UI_f9bfdb15], Source={x:Static svc:LocalizationService.Instance}}"/>
+                            <Button Content="{Binding [UI_e4eabc0d], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{일련번호}}" Style="{StaticResource ChipBtnStyle}" Margin="0,0,5,0" Click="OnInsertMacroClick" ToolTip="{Binding [UI_cab04841], Source={x:Static svc:LocalizationService.Instance}}"/>
+                            <Grid>
+                                <ToggleButton x:Name="BtnExpiryMacroPopup" Content="{Binding [UI_bc89de85], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="#1D4ED8" Cursor="Hand" ToolTip="{Binding [UI_ee479972], Source={x:Static svc:LocalizationService.Instance}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="bdr" Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="13" Padding="9,4">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="bdr" Property="Background" Value="{Binding AccentPressedBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                </Trigger>
+                                                <Trigger Property="IsChecked" Value="True">
+                                                    <Setter TargetName="bdr" Property="Background" Value="{Binding AccentPressedBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <Setter TargetName="bdr" Property="BorderBrush" Value="#60A5FA"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <Popup PlacementTarget="{Binding ElementName=BtnExpiryMacroPopup}" Placement="Bottom" IsOpen="{Binding IsChecked, ElementName=BtnExpiryMacroPopup, Mode=TwoWay}" StaysOpen="False" AllowsTransparency="True">
+                                    <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="4" Margin="0,3,0,0">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.12"/>
+                                        </Border.Effect>
+                                        <StackPanel Width="140">
+                                            <Button Content="{Binding [UI_01611c6d], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{+1일}}" Style="{StaticResource ActionSoftBtn}" Height="28" HorizontalContentAlignment="Left" Padding="8,0" BorderThickness="0" Click="OnInsertMacroClick"/>
+                                            <Button Content="{Binding [UI_c179cdc2], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{+3일}}" Style="{StaticResource ActionSoftBtn}" Height="28" HorizontalContentAlignment="Left" Padding="8,0" BorderThickness="0" Click="OnInsertMacroClick"/>
+                                            <Button Content="{Binding [UI_7e2930bd], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{+7일}}" Style="{StaticResource ActionSoftBtn}" Height="28" HorizontalContentAlignment="Left" Padding="8,0" BorderThickness="0" Click="OnInsertMacroClick"/>
+                                            <Button Content="{Binding [UI_b7c04970], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{+1개월}}" Style="{StaticResource ActionSoftBtn}" Height="28" HorizontalContentAlignment="Left" Padding="8,0" BorderThickness="0" Click="OnInsertMacroClick"/>
+                                            <Separator Background="#E2E8F0" Margin="4,2"/>
+                                            <Button Content="{Binding [UI_260f7a8f], Source={x:Static svc:LocalizationService.Instance}}" Tag="{}{{요일}}" Style="{StaticResource ActionSoftBtn}" Height="28" HorizontalContentAlignment="Left" Padding="8,0" BorderThickness="0" Click="OnInsertMacroClick"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </WrapPanel>
+                    </StackPanel>
 
                     <Grid Margin="0,0,0,5">
                         <Grid.ColumnDefinitions>
@@ -309,23 +337,49 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="상단 제목 (굵은 헤더)" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_0bd8cfcd], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,2"/>
                             <TextBox x:Name="TxtPrintHeader" Height="26" Padding="6,2" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="하단 보조 문구 (푸터)" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_e17aac7d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,2"/>
                             <TextBox x:Name="TxtPrintFooter" Height="26" Padding="6,2" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
                         </StackPanel>
                     </Grid>
 
-                    <TextBlock Text="중앙 본문 (여러 줄 입력 가능)" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,2"/>
+                    <TextBlock Text="{Binding [UI_cc21bc53], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#64748B" Margin="0,0,0,2"/>
                     <TextBox x:Name="TxtPrintBody" Height="56" Padding="6,4" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6" TextChanged="OnFieldChanged"/>
 
-                    <DockPanel Margin="0,0,0,3">
-                        <Button DockPanel.Dock="Right" Content="📶 Wi-Fi QR 생성" Style="{StaticResource ChipBtnStyle}" Padding="8,2" FontSize="10.5" Click="OnBuildWifiQrClick" ToolTip="와이파이 이름(SSID)과 비밀번호를 입력해 Wi-Fi 접속용 QR 데이터를 자동 생성합니다."/>
-                        <TextBlock Text="바코드 / QR 데이터 (선택 · WIFI: 로 시작하면 자동 QR)" FontSize="10.5" Foreground="#64748B" VerticalAlignment="Center"/>
-                    </DockPanel>
-                    <TextBox x:Name="TxtBarcodeValue" Height="28" Padding="6,2" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
+                    <Expander x:Name="ExpBarcodeSection" Header="{Binding [UI_496959a8], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="#475569" Margin="0,2,0,0" IsExpanded="False">
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="7" Padding="10,8" Margin="0,5,0,0">
+                            <StackPanel>
+                                <!-- 유형 선택: 바코드 / QR 코드 / Wi-Fi QR -->
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <RadioButton x:Name="RbCodeTypeBarcode" GroupName="TouchCodeType" Content="{Binding [UI_cd93fef8], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="True" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,14,0" Checked="OnCodeTypeChanged"/>
+                                    <RadioButton x:Name="RbCodeTypeQr" GroupName="TouchCodeType" Content="{Binding [UI_31fd8c37], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,14,0" Checked="OnCodeTypeChanged"/>
+                                    <RadioButton x:Name="RbCodeTypeWifi" GroupName="TouchCodeType" Content="📶 Wi-Fi QR" FontSize="11.5" FontWeight="SemiBold" Foreground="#1D4ED8" Checked="OnCodeTypeChanged"/>
+                                </StackPanel>
+
+                                <!-- 일반 바코드 / QR 입력 영역 -->
+                                <StackPanel x:Name="PanelStandardCode">
+                                    <TextBlock x:Name="TxtStandardCodeHint" Text="{Binding [UI_cff9531e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Normal" Foreground="#64748B" Margin="0,0,0,3"/>
+                                    <TextBox x:Name="TxtBarcodeValue" Height="28" Padding="6,2" FontWeight="Normal" VerticalContentAlignment="Center" TextChanged="OnFieldChanged"/>
+                                </StackPanel>
+
+                                <!-- Wi-Fi QR 간편 입력 영역 -->
+                                <StackPanel x:Name="PanelWifiCode" Visibility="Collapsed">
+                                    <TextBlock Text="{Binding [UI_9de5bef2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Normal" Foreground="#64748B" Margin="0,0,0,3"/>
+                                    <TextBox x:Name="TxtWifiSsid" Height="28" Padding="6,2" FontWeight="Normal" VerticalContentAlignment="Center" Margin="0,0,0,6" TextChanged="OnFieldChanged" ToolTip="{Binding [UI_430ac115], Source={x:Static svc:LocalizationService.Instance}}"/>
+
+                                    <CheckBox x:Name="ChkWifiHasPassword" Content="{Binding [UI_8c18f8ec], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5" Checked="OnWifiPasswordCheckChanged" Unchecked="OnWifiPasswordCheckChanged"/>
+
+                                    <StackPanel x:Name="PanelWifiPassword" Visibility="Collapsed">
+                                        <TextBlock Text="{Binding [UI_45e92752], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Normal" Foreground="#64748B" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="TxtWifiPassword" Height="28" Padding="6,2" FontWeight="Normal" VerticalContentAlignment="Center" TextChanged="OnFieldChanged" ToolTip="{Binding [UI_270b2d2f], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Expander>
                 </StackPanel>
             </StackPanel>
             </ScrollViewer>
@@ -340,7 +394,7 @@
                     </Grid.RowDefinitions>
 
                     <DockPanel Grid.Row="0" Margin="0,0,0,10">
-                        <TextBlock Text="🏷️ 실시간 인쇄 미리보기" FontSize="13.5" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="{Binding [UI_f89797c6], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Bold" Foreground="White"/>
                         <TextBlock x:Name="TxtPreviewSpec" Text="50 × 30 mm" FontSize="12" FontWeight="Bold" Foreground="#34D399" HorizontalAlignment="Right"/>
                     </DockPanel>
 
@@ -348,16 +402,16 @@
                         <Image x:Name="ImgCardPreview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                     </Border>
 
-                    <TextBlock Grid.Row="2" Text="동적 변수({{오늘}}, {{일련번호}} 등)가 실제 출력 형태 그대로 치환되어 표시됩니다." FontSize="11" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                    <TextBlock Grid.Row="2" Text="{Binding [UI_99f0a70a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#94A3B8" TextWrapping="Wrap" Margin="0,10,0,0"/>
                 </Grid>
             </Border>
         </Grid>
 
         <DockPanel Grid.Row="1" Margin="0,12,0,0">
-            <Button x:Name="BtnDeleteCard" Content="🗑 이 메뉴 삭제" Width="118" Height="34" Style="{StaticResource DangerSoftBtn}" HorizontalAlignment="Left" Visibility="Collapsed" Click="OnDeleteCardClick"/>
+            <Button x:Name="BtnDeleteCard" Content="{Binding [UI_cba16188], Source={x:Static svc:LocalizationService.Instance}}" Width="118" Height="34" Style="{StaticResource DangerSoftBtn}" HorizontalAlignment="Left" Visibility="Collapsed" Click="OnDeleteCardClick"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="취소" Width="82" Height="34" Style="{StaticResource ActionSoftBtn}" Margin="0,0,8,0" Click="OnCancelClick"/>
-                <Button Content="저장하기" Width="108" Height="34" Style="{StaticResource SavePrimaryBtn}" Click="OnSaveClick"/>
+                <Button Content="{Binding [UI_d9de218e], Source={x:Static svc:LocalizationService.Instance}}" Width="82" Height="34" Style="{StaticResource ActionSoftBtn}" Margin="0,0,8,0" Click="OnCancelClick"/>
+                <Button Content="{Binding [UI_a265cda0], Source={x:Static svc:LocalizationService.Instance}}" Width="108" Height="34" Style="{StaticResource SavePrimaryBtn}" Click="OnSaveClick"/>
             </StackPanel>
         </DockPanel>
     </Grid>

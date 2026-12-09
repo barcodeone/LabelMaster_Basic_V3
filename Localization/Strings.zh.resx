@@ -1,5 +1,52 @@
-<?xml version="1.0" encoding="utf-8"?>
-<root>
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -12,95 +59,4010 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="AppTitle" xml:space="preserve"><value>LabelMaster</value></data>
-  <data name="AppSubtitle" xml:space="preserve"><value>便捷 Excel 批量联动 &amp; 高速标签打印系统</value></data>
-  <data name="BtnClose" xml:space="preserve"><value>关闭</value></data>
-  <data name="BtnSave" xml:space="preserve"><value>保存</value></data>
-  <data name="BtnCancel" xml:space="preserve"><value>取消</value></data>
-  <data name="BtnPrint" xml:space="preserve"><value>打印</value></data>
-  <data name="BtnAdd" xml:space="preserve"><value>+ 添加</value></data>
-  <data name="BtnDelete" xml:space="preserve"><value>删除</value></data>
-  <data name="BtnApply" xml:space="preserve"><value>应用</value></data>
-  <data name="AboutCompanyHeader" xml:space="preserve"><value>🏢 公司与开发信息</value></data>
-  <data name="AboutProgramVersion" xml:space="preserve"><value>软件版本:</value></data>
-  <data name="AboutDeveloper" xml:space="preserve"><value>开发 / 供应商:</value></data>
-  <data name="AboutDeveloperName" xml:space="preserve"><value>Endream Inc.</value></data>
-  <data name="AboutDownload" xml:space="preserve"><value>最新版本下载:</value></data>
-  <data name="AboutLanguageHeader" xml:space="preserve"><value>🌐 语言设置 (Language)</value></data>
-  <data name="AboutLanguageSelect" xml:space="preserve"><value>显示语言:</value></data>
-  <data name="AboutLanguageNotice" xml:space="preserve"><value>所选语言会立即保存并应用到支持的界面。</value></data>
-  <data name="AboutKeepSettingsHeader" xml:space="preserve"><value>💡 保留旧设置说明</value></data>
-  <data name="AboutOpenInfoFolder" xml:space="preserve"><value>📁 打开设置(Info)文件夹</value></data>
-  <data name="AboutDownloadPageBtn" xml:space="preserve"><value>⬇️ 最新版本下载页面</value></data>
-  <data name="HomeNewLabel" xml:space="preserve"><value>新建标签</value></data>
-  <data name="HomePdfPrint" xml:space="preserve"><value>PDF 快速打印</value></data>
-  <data name="HomePrinterMgmt" xml:space="preserve"><value>打印机管理</value></data>
-  <data name="HomeRecentWorks" xml:space="preserve"><value>🕒 最近记录</value></data>
-  <data name="HomeQuickTemplates" xml:space="preserve"><value>常用标签规格</value></data>
-  <data name="MaintAdvancedHeader" xml:space="preserve"><value>⚙️ 详细设置 (最大打印长度 · 传感器灵敏度 · Offset)</value></data>
-  <data name="MaintMaxPrintLength" xml:space="preserve"><value>最大打印长度(mm):</value></data>
-  <data name="MaintSensorSensitivity" xml:space="preserve"><value>传感器灵敏度 (0 ~ 31)</value></data>
-  <data name="MaintFeedOffset" xml:space="preserve"><value>走纸偏移:</value></data>
-  <data name="NavQuickMenu" xml:space="preserve"><value>快捷菜单</value></data>
-  <data name="NavHome" xml:space="preserve"><value>首页</value></data>
-  <data name="NavOpenTemplate" xml:space="preserve"><value>打开模板</value></data>
-  <data name="NavPdfPrint" xml:space="preserve"><value>PDF 文档打印</value></data>
-  <data name="NavAddonsStudio" xml:space="preserve"><value>扩展功能工作室 (PRO)</value></data>
-  <data name="NavAddonSplitter" xml:space="preserve"><value>条码自动分割</value></data>
-  <data name="NavAddonRibbon" xml:space="preserve"><value>花篮丝带打印</value></data>
-  <data name="NavAddonTouch" xml:space="preserve"><value>一键触摸板</value></data>
-  <data name="NavSettingsTools" xml:space="preserve"><value>设置与工具</value></data>
-  <data name="NavAbout" xml:space="preserve"><value>关于软件</value></data>
-  <data name="HomePrinterSettingsBtn" xml:space="preserve"><value>打印机设置</value></data>
-  <data name="HomeHeroBadge" xml:space="preserve"><value>自由尺寸向导</value></data>
-  <data name="HomeHeroDesc" xml:space="preserve"><value>自定义纸张尺寸(mm)、边距和介质类型，设计并打印新标签。</value></data>
-  <data name="HomeHeroStartBtn" xml:space="preserve"><value>➕ 开始 ➔</value></data>
-  <data name="HomeRecentSub" xml:space="preserve"><value>加载最近编辑的标签尺寸与内容继续工作。</value></data>
-  <data name="HomeMyTemplatesBtn" xml:space="preserve"><value>我的模板库</value></data>
-  <data name="PS_TabPrintTools" xml:space="preserve"><value>🖨️ 打印设置与工具</value></data>
-  <data name="PS_TabDeviceSpecs" xml:space="preserve"><value>⚙️ 设备管理与硬件参数</value></data>
-  <data name="PS_ApplyAdvBtn" xml:space="preserve"><value>💾 应用详细设置</value></data>
-  <data name="MenuFile" xml:space="preserve"><value>文件</value></data>
-  <data name="MenuFileNewTab" xml:space="preserve"><value>新建标签页</value></data>
-  <data name="MenuFileOpenTemplate" xml:space="preserve"><value>打开模板...</value></data>
-  <data name="MenuFileSave" xml:space="preserve"><value>保存</value></data>
-  <data name="MenuFileSaveAs" xml:space="preserve"><value>另存为...</value></data>
-  <data name="MenuFileBackHome" xml:space="preserve"><value>返回主页</value></data>
-  <data name="MenuEdit" xml:space="preserve"><value>编辑</value></data>
-  <data name="MenuEditUndo" xml:space="preserve"><value>撤销</value></data>
-  <data name="MenuEditRedo" xml:space="preserve"><value>重做</value></data>
-  <data name="MenuEditDuplicate" xml:space="preserve"><value>复制选中项</value></data>
-  <data name="MenuEditDelete" xml:space="preserve"><value>删除选中项</value></data>
-  <data name="MenuView" xml:space="preserve"><value>视图</value></data>
-  <data name="MenuViewShowGrid" xml:space="preserve"><value>显示网格</value></data>
-  <data name="MenuViewSnapGrid" xml:space="preserve"><value>对齐网格</value></data>
-  <data name="MenuViewZoomIn" xml:space="preserve"><value>放大</value></data>
-  <data name="MenuViewZoomOut" xml:space="preserve"><value>缩小</value></data>
-  <data name="MenuViewZoomReset" xml:space="preserve"><value>100% 原始大小</value></data>
-  <data name="MenuViewCenter" xml:space="preserve"><value>居中画布</value></data>
-  <data name="MenuInsert" xml:space="preserve"><value>插入</value></data>
-  <data name="MenuInsertText" xml:space="preserve"><value>文本</value></data>
-  <data name="MenuInsertBarcode" xml:space="preserve"><value>1D 条形码</value></data>
-  <data name="MenuInsertQr" xml:space="preserve"><value>2D 二维码</value></data>
-  <data name="MenuInsertTable" xml:space="preserve"><value>表格</value></data>
-  <data name="MenuInsertImage" xml:space="preserve"><value>图片</value></data>
-  <data name="MenuInsertPdf" xml:space="preserve"><value>PDF</value></data>
-  <data name="MenuInsertDateTime" xml:space="preserve"><value>日期 / 时间</value></data>
-  <data name="MenuInsertSerial" xml:space="preserve"><value>连续编号</value></data>
-  <data name="MenuFormat" xml:space="preserve"><value>格式</value></data>
-  <data name="MenuFormatReset" xml:space="preserve"><value>重置布局</value></data>
-  <data name="MenuFormatRotate90" xml:space="preserve"><value>旋转 90°</value></data>
-  <data name="MenuFormatFront" xml:space="preserve"><value>置于顶层</value></data>
-  <data name="MenuFormatForward" xml:space="preserve"><value>上移一层</value></data>
-  <data name="MenuFormatBackward" xml:space="preserve"><value>下移一层</value></data>
-  <data name="MenuFormatBack" xml:space="preserve"><value>置于底层</value></data>
-  <data name="MenuData" xml:space="preserve"><value>数据</value></data>
-  <data name="MenuDataImportExcel" xml:space="preserve"><value>导入 Excel...</value></data>
-  <data name="MenuDataUnlinkExcel" xml:space="preserve"><value>取消 Excel 联动</value></data>
-  <data name="MenuTools" xml:space="preserve"><value>工具</value></data>
-  <data name="MenuToolsPrinter" xml:space="preserve"><value>打印机设置...</value></data>
-  <data name="MenuToolsPrint" xml:space="preserve"><value>打印标签...</value></data>
-  <data name="ExcelPrevRow" xml:space="preserve"><value>◀ 上一条</value></data>
-  <data name="ExcelNextRow" xml:space="preserve"><value>下一条 ▶</value></data>
-  <data name="ExcelJumpBtn" xml:space="preserve"><value>跳转</value></data>
+  <data name="MenuViewZoomReset" xml:space="preserve">
+    <value>100% 原始大小</value>
+  </data>
+  <data name="UI_8d8ce103" xml:space="preserve">
+    <value>🖨️ 当前打印机的单独设置（DPI、切割、偏移）</value>
+  </data>
+  <data name="TouchCatGeneral" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="TableTabCells" xml:space="preserve">
+    <value>📝 编辑单元格</value>
+  </data>
+  <data name="HomePdfPrint" xml:space="preserve">
+    <value>PDF 快速打印</value>
+  </data>
+  <data name="TouchCardSheetsSuffixFmt" xml:space="preserve">
+    <value> · {0}张</value>
+  </data>
+  <data name="SplashReady" xml:space="preserve">
+    <value>LabelMaster Studio 准备就绪！</value>
+  </data>
+  <data name="UI_639479bf" xml:space="preserve">
+    <value>🔤 字体和文本样式</value>
+  </data>
+  <data name="TableTabStyle" xml:space="preserve">
+    <value>⚙️ 表格样式</value>
+  </data>
+  <data name="UI_92940adf" xml:space="preserve">
+    <value>打印机行为测试和硬件信息 (TSPL)：</value>
+  </data>
+  <data name="UI_cd5e55bc" xml:space="preserve">
+    <value>◀ 第一次</value>
+  </data>
+  <data name="UI_ab8c7add" xml:space="preserve">
+    <value>🔄 序号 001</value>
+  </data>
+  <data name="UI_680349c2" xml:space="preserve">
+    <value>在系统安装的字体中，从花环功能区添加常用字体或管理其顺序和删除。</value>
+  </data>
+  <data name="SplashInit2" xml:space="preserve">
+    <value>正在加载主页仪表板...</value>
+  </data>
+  <data name="SplashInit1" xml:space="preserve">
+    <value>正在初始化系统组件和字体引擎...</value>
+  </data>
+  <data name="UI_5819501f" xml:space="preserve">
+    <value>◀ 上一页</value>
+  </data>
+  <data name="ProgramSettingsScaleNote" xml:space="preserve">
+    <value>• 更改后立即实时应用于所有窗口。（不影响实际标签打印尺寸）</value>
+  </data>
+  <data name="ProgramSettingsScaleDesc" xml:space="preserve">
+    <value>根据显示器分辨率调整界面文字和按钮大小。(80% ~ 150%)</value>
+  </data>
+  <data name="TouchSample6Body" xml:space="preserve">
+    <value>贴纸破损或拆封后
+恕不退换。</value>
+  </data>
+  <data name="UI_76a3f666" xml:space="preserve">
+    <value>取消单元格与 Excel 的链接。</value>
+  </data>
+  <data name="TouchSample5Body" xml:space="preserve">
+    <value>将分多个包裹发出。
+检验号: {{일련번호}}</value>
+  </data>
+  <data name="UI_ea43dce1" xml:space="preserve">
+    <value>直接输入要打印在标签上的文字或数据（输入：换行）</value>
+  </data>
+  <data name="PrintSetupAdvCollapse" xml:space="preserve">
+    <value>收起高级打印选项</value>
+  </data>
+  <data name="TouchSample2Body" xml:space="preserve">
+    <value>冰美式咖啡 (ICE)
+制作时间: {{현재시간}}</value>
+  </data>
+  <data name="TouchSample7Body" xml:space="preserve">
+    <value>质检日期: {{오늘}}
+序列号: #{{일련번호}}</value>
+  </data>
+  <data name="TouchSample4Body" xml:space="preserve">
+    <value>内含玻璃/精密物品
+请勿抛掷或踩踏！</value>
+  </data>
+  <data name="UI_69a984a1" xml:space="preserve">
+    <value>删除选定的功能区模板</value>
+  </data>
+  <data name="TouchSample1Body" xml:space="preserve">
+    <value>制作日期: {{오늘}} {{현재시간}}
+保质期至: {{+3일}}</value>
+  </data>
+  <data name="TouchSample3Body" xml:space="preserve">
+    <value>分装日期: {{오늘}}
+到期日期: {{+7일}}</value>
+  </data>
+  <data name="MenuInsertImage" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="UI_464471ec" xml:space="preserve">
+    <value>打印整页</value>
+  </data>
+  <data name="NavSettingsTools" xml:space="preserve">
+    <value>设置与工具</value>
+  </data>
+  <data name="TouchSample8Body" xml:space="preserve">
+    <value>店内免费 Wi-Fi
+请扫描二维码</value>
+  </data>
+  <data name="UI_ed37ed64" xml:space="preserve">
+    <value>3 列 × 1 行</value>
+  </data>
+  <data name="MenuInsertTable" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="ProgramSettingsSubHeader" xml:space="preserve">
+    <value>管理高分辨率显示器缩放等程序环境设置。</value>
+  </data>
+  <data name="UI_ed39fbb1" xml:space="preserve">
+    <value>💡 如果您在编辑屏幕上输入短语{{today}}、{{+3 days}}和{{serial number}}，触摸时它们将自动替换为今天的日期/序列号。</value>
+  </data>
+  <data name="UI_f4f88323" xml:space="preserve">
+    <value>◀ 左功能区（发送者）</value>
+  </data>
+  <data name="BtnResetDefault100" xml:space="preserve">
+    <value>默认 (100%)</value>
+  </data>
+  <data name="WizMultiLabelFmt" xml:space="preserve">
+    <value>{0}列 × {1}行 ({2}×{3}mm)</value>
+  </data>
+  <data name="UI_390cc421" xml:space="preserve">
+    <value>传感器类型：</value>
+  </data>
+  <data name="SplitPdfGeneratingFmt" xml:space="preserve">
+    <value>⏳ 正在生成 {0} 页 PDF...</value>
+  </data>
+  <data name="UI_e4eabc0d" xml:space="preserve">
+    <value>🔢 自动转数</value>
+  </data>
+  <data name="UI_cd581859" xml:space="preserve">
+    <value>▲ 向上移动</value>
+  </data>
+  <data name="UI_a62eb217" xml:space="preserve">
+    <value>第 8 排</value>
+  </data>
+  <data name="UI_83dcba97" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="UI_0c04cefa" xml:space="preserve">
+    <value>最近没有活动</value>
+  </data>
+  <data name="UI_3744b875" xml:space="preserve">
+    <value>花圈/吊唁丝带工作室</value>
+  </data>
+  <data name="UI_929caa8b" xml:space="preserve">
+    <value>放大倍率（%）</value>
+  </data>
+  <data name="UI_e4d6a8f4" xml:space="preserve">
+    <value>⚙️ 打印首选项</value>
+  </data>
+  <data name="UI_9734158f" xml:space="preserve">
+    <value>[正文] 产品名称</value>
+  </data>
+  <data name="UI_fd015bf4" xml:space="preserve">
+    <value>✨ 包含的功能和优点</value>
+  </data>
+  <data name="ShapeHexagon" xml:space="preserve">
+    <value>六边形</value>
+  </data>
+  <data name="ShapeArrowR" xml:space="preserve">
+    <value>右箭头</value>
+  </data>
+  <data name="ShapeArrowL" xml:space="preserve">
+    <value>左箭头</value>
+  </data>
+  <data name="UI_b5aab0b9" xml:space="preserve">
+    <value>色带宽度</value>
+  </data>
+  <data name="UI_9280c157" xml:space="preserve">
+    <value>⚠️分割线是切割条码或文字。拖动【AI自动对齐】或右侧红线进行调整。</value>
+  </data>
+  <data name="UI_5d5b47e0" xml:space="preserve">
+    <value>2 列 × 2 行</value>
+  </data>
+  <data name="UI_cfa6e6d0" xml:space="preserve">
+    <value>↺ 恢复默认值</value>
+  </data>
+  <data name="UI_8509081c" xml:space="preserve">
+    <value>🛠️ 高级实用工具</value>
+  </data>
+  <data name="UI_74973ea1" xml:space="preserve">
+    <value>渲染页面...</value>
+  </data>
+  <data name="UI_31fd8c37" xml:space="preserve">
+    <value>二维码</value>
+  </data>
+  <data name="UI_fea9ea59" xml:space="preserve">
+    <value>⭐ 应用最后的映射</value>
+  </data>
+  <data name="MenuTools" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="UI_23b45598" xml:space="preserve">
+    <value>关闭选项卡</value>
+  </data>
+  <data name="UI_321fe93e" xml:space="preserve">
+    <value>按钮背景颜色</value>
+  </data>
+  <data name="UI_3d30ce0d" xml:space="preserve">
+    <value>📂没有保存的文档</value>
+  </data>
+  <data name="UI_c9ebc740" xml:space="preserve">
+    <value>清除搜索词</value>
+  </data>
+  <data name="UI_ac1fca1d" xml:space="preserve">
+    <value>×5张</value>
+  </data>
+  <data name="ShapeCircle" xml:space="preserve">
+    <value>圆/椭圆</value>
+  </data>
+  <data name="UI_ffd40a29" xml:space="preserve">
+    <value>🔍 自动搜索网络打印机</value>
+  </data>
+  <data name="NavProgramSettings" xml:space="preserve">
+    <value>程序设置</value>
+  </data>
+  <data name="UI_92573264" xml:space="preserve">
+    <value>• 选择打印机后，按[⚡ 连接打印机] 按钮立即连接，无需关闭窗口。</value>
+  </data>
+  <data name="ToolbarTableEvenCols" xml:space="preserve">
+    <value>↔ 均分列宽</value>
+  </data>
+  <data name="ToolbarTableEvenRows" xml:space="preserve">
+    <value>↕ 均分行高</value>
+  </data>
+  <data name="PrintDarknessStdFmt" xml:space="preserve">
+    <value>{0}级 (标准)</value>
+  </data>
+  <data name="UI_ea800dff" xml:space="preserve">
+    <value>规格名称：</value>
+  </data>
+  <data name="UI_a620d9aa" xml:space="preserve">
+    <value>EAN-13（13 位数字）</value>
+  </data>
+  <data name="UI_c09b3048" xml:space="preserve">
+    <value>完全没用过</value>
+  </data>
+  <data name="UI_6d6c84b3" xml:space="preserve">
+    <value>后缀（后）</value>
+  </data>
+  <data name="UI_b5a74a31" xml:space="preserve">
+    <value>🔄更改文件</value>
+  </data>
+  <data name="UI_83d47369" xml:space="preserve">
+    <value>卷</value>
+  </data>
+  <data name="UI_6d6eb0c7" xml:space="preserve">
+    <value>起始线：</value>
+  </data>
+  <data name="UI_cd494f06" xml:space="preserve">
+    <value>反</value>
+  </data>
+  <data name="UI_212ef36a" xml:space="preserve">
+    <value>输出打印机：</value>
+  </data>
+  <data name="UI_1b95d061" xml:space="preserve">
+    <value>输出数量：</value>
+  </data>
+  <data name="UI_31c8b2fe" xml:space="preserve">
+    <value>💡 实时检查并应用打印机通信端口和速度/密度等硬件规格。</value>
+  </data>
+  <data name="UI_f4b21832" xml:space="preserve">
+    <value>添加 1 列</value>
+  </data>
+  <data name="UI_0706bbb4" xml:space="preserve">
+    <value>间隙：</value>
+  </data>
+  <data name="UI_2f9ed305" xml:space="preserve">
+    <value>🗑️删除选择</value>
+  </data>
+  <data name="UI_0c33dd96" xml:space="preserve">
+    <value>🔄 恢复默认设置</value>
+  </data>
+  <data name="UI_fec8189a" xml:space="preserve">
+    <value>无需碳带</value>
+  </data>
+  <data name="UI_3795794b" xml:space="preserve">
+    <value>中心文字</value>
+  </data>
+  <data name="UI_89f01695" xml:space="preserve">
+    <value>↺ 重置分隔线</value>
+  </data>
+  <data name="UI_cd93fef8" xml:space="preserve">
+    <value>条形码</value>
+  </data>
+  <data name="RuntimeMainWindowSubtitle" xml:space="preserve">
+    <value>便捷 Excel 联动标签打印系统</value>
+  </data>
+  <data name="UI_ed08f7aa" xml:space="preserve">
+    <value>更改要映射到第 2 列的 Excel 列。</value>
+  </data>
+  <data name="MenuInsertBarcode" xml:space="preserve">
+    <value>1D 条形码</value>
+  </data>
+  <data name="NavAddonTouch" xml:space="preserve">
+    <value>一键触摸板</value>
+  </data>
+  <data name="UI_89edffd7" xml:space="preserve">
+    <value>选择形状类型</value>
+  </data>
+  <data name="PresetLogisticsSquare" xml:space="preserve">
+    <value>物流箱 · 正方形</value>
+  </data>
+  <data name="UI_977136ff" xml:space="preserve">
+    <value>水平翻转（180°）</value>
+  </data>
+  <data name="UI_dbd0689e" xml:space="preserve">
+    <value>📅 设置日期、时间和数字格式...</value>
+  </data>
+  <data name="UI_cd6166b8" xml:space="preserve">
+    <value>🖨️自测</value>
+  </data>
+  <data name="UI_5243f49e" xml:space="preserve">
+    <value>+2 年</value>
+  </data>
+  <data name="UI_218e2ae6" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="UI_e2a81489" xml:space="preserve">
+    <value>保存文档1</value>
+  </data>
+  <data name="UI_6d663540" xml:space="preserve">
+    <value>内容位置Y (mm)</value>
+  </data>
+  <data name="UI_be4889f7" xml:space="preserve">
+    <value>二维码</value>
+  </data>
+  <data name="UI_89fdf825" xml:space="preserve">
+    <value>LabelMaster - LabelMaster (v2.0.0)</value>
+  </data>
+  <data name="MenuFileSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="UI_fd36327d" xml:space="preserve">
+    <value>打印后的行为：</value>
+  </data>
+  <data name="EdTableHeader1" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="EdTableHeader2" xml:space="preserve">
+    <value>内容</value>
+  </data>
+  <data name="UI_687c1fcd" xml:space="preserve">
+    <value>购买：</value>
+  </data>
+  <data name="UI_b5d3e310" xml:space="preserve">
+    <value>✔️导入数据</value>
+  </data>
+  <data name="UI_a69108fb" xml:space="preserve">
+    <value>独立附加组件</value>
+  </data>
+  <data name="UI_fd392bdc" xml:space="preserve">
+    <value>取消连接并关闭窗口 (ESC)</value>
+  </data>
+  <data name="UI_b375cb5b" xml:space="preserve">
+    <value>将当前短语保存到常用祝贺词列表</value>
+  </data>
+  <data name="UI_13fb0297" xml:space="preserve">
+    <value>打开标签打印设置窗口以选择打印机并进行打印。 （Ctrl+P）</value>
+  </data>
+  <data name="UI_c179cdc2" xml:space="preserve">
+    <value>3天后（+3天）</value>
+  </data>
+  <data name="UI_01deb258" xml:space="preserve">
+    <value>从组合框中选择要为标签的每个项目（项目 1 至 8）打印的 Excel 列。</value>
+  </data>
+  <data name="UI_6d55d0ca" xml:space="preserve">
+    <value>改变字体</value>
+  </data>
+  <data name="UI_cff9531e" xml:space="preserve">
+    <value>输入条形码编号（留空则不显示）</value>
+  </data>
+  <data name="WizOrientLandscapeFmt" xml:space="preserve">
+    <value>• 尺寸: 宽 {0}mm × 高 {1}mm (已旋转)</value>
+  </data>
+  <data name="UI_07332611" xml:space="preserve">
+    <value>💡 连接提示：</value>
+  </data>
+  <data name="UI_ac26bbe9" xml:space="preserve">
+    <value>单张打印数量设置</value>
+  </data>
+  <data name="MenuViewSnapGrid" xml:space="preserve">
+    <value>对齐网格</value>
+  </data>
+  <data name="UI_54ce37ee" xml:space="preserve">
+    <value>90°（顺时针90°）</value>
+  </data>
+  <data name="UI_ac21868e" xml:space="preserve">
+    <value>用于在表格格式模式下固定特定行的高度（0自动等于）</value>
+  </data>
+  <data name="UI_5d47aa6e" xml:space="preserve">
+    <value>纸张感应</value>
+  </data>
+  <data name="UI_13d5b695" xml:space="preserve">
+    <value>💡 尺寸可以以小数点形式输入，范围为 10 至 300 毫米。</value>
+  </data>
+  <data name="UI_13d631b6" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="UI_aac67de3" xml:space="preserve">
+    <value>选择要打印的日期/时间的显示格式。</value>
+  </data>
+  <data name="UI_aac1037d" xml:space="preserve">
+    <value>打印位置左右微调（+：右，-：左）</value>
+  </data>
+  <data name="UI_3d4220e6" xml:space="preserve">
+    <value>大胆</value>
+  </data>
+  <data name="UI_882c46c8" xml:space="preserve">
+    <value>删除选定的用户短语</value>
+  </data>
+  <data name="TouchSample3Footer" xml:space="preserve">
+    <value>冷冻保存 (-18℃以下)</value>
+  </data>
+  <data name="UI_4e64af90" xml:space="preserve">
+    <value>💡 关闭窗口时，格式更改会立即反映在标签中。</value>
+  </data>
+  <data name="UI_d34abbc9" xml:space="preserve">
+    <value>第 7 排</value>
+  </data>
+  <data name="UI_ffc83b9d" xml:space="preserve">
+    <value>分隔线</value>
+  </data>
+  <data name="UI_fd8fdda7" xml:space="preserve">
+    <value>📐一次性更改所有卡纸规格...</value>
+  </data>
+  <data name="MenuFileBackHome" xml:space="preserve">
+    <value>返回主页</value>
+  </data>
+  <data name="TouchAddCatTitle" xml:space="preserve">
+    <value>添加新分类</value>
+  </data>
+  <data name="UI_6d1c132d" xml:space="preserve">
+    <value>表格内水平/垂直线的粗细（px）</value>
+  </data>
+  <data name="UI_9233bbf8" xml:space="preserve">
+    <value>选中后，每打印份数，该数字就会自动增加。</value>
+  </data>
+  <data name="UI_7512d09c" xml:space="preserve">
+    <value>🖨️目前1例</value>
+  </data>
+  <data name="UI_b34a8cdd" xml:space="preserve">
+    <value>下一个标签（下一行）</value>
+  </data>
+  <data name="UI_e034d70b" xml:space="preserve">
+    <value>对齐选区底部</value>
+  </data>
+  <data name="UI_d6de9b1d" xml:space="preserve">
+    <value>表格外边框厚度（px）</value>
+  </data>
+  <data name="UI_0753fe08" xml:space="preserve">
+    <value>共 1 页</value>
+  </data>
+  <data name="UI_4e6dc2ed" xml:space="preserve">
+    <value>₩19,900（永久收藏）</value>
+  </data>
+  <data name="UI_01d7b026" xml:space="preserve">
+    <value>打印方法：</value>
+  </data>
+  <data name="UI_320cef71" xml:space="preserve">
+    <value>📦 A4条码自动分割器</value>
+  </data>
+  <data name="ExcelPrevRow" xml:space="preserve">
+    <value>◀ 上一条</value>
+  </data>
+  <data name="UI_95d6d69e" xml:space="preserve">
+    <value>项目标题</value>
+  </data>
+  <data name="UI_aaa0eebd" xml:space="preserve">
+    <value>将内部线粗细增加 0.5px</value>
+  </data>
+  <data name="UI_c2aa7301" xml:space="preserve">
+    <value>选中后，下次加载 Excel 文件时会自动查找并指定上次使用的列映射。</value>
+  </data>
+  <data name="UI_d339eadd" xml:space="preserve">
+    <value>打印时，它会自动转换为今天的日期（例如 2026-12-08）。</value>
+  </data>
+  <data name="SplitTagSmall" xml:space="preserve">
+    <value>小型</value>
+  </data>
+  <data name="UI_2e191f22" xml:space="preserve">
+    <value>切换此单元格为粗体</value>
+  </data>
+  <data name="UI_6be254a6" xml:space="preserve">
+    <value>🛠️ 基本检查和工具</value>
+  </data>
+  <data name="UI_4e4696a4" xml:space="preserve">
+    <value>选项/副标题（底部）</value>
+  </data>
+  <data name="LicenseClockTampered" xml:space="preserve">
+    <value>🔒 检测到系统时间更改，试用已暂停。</value>
+  </data>
+  <data name="UI_9a093dd2" xml:space="preserve">
+    <value>黑色：</value>
+  </data>
+  <data name="TouchAddCategory" xml:space="preserve">
+    <value>+ 分类</value>
+  </data>
+  <data name="UI_ffa8d3a9" xml:space="preserve">
+    <value>标准许可证（标准版）</value>
+  </data>
+  <data name="UI_8fe40815" xml:space="preserve">
+    <value>将内线粗细减少 0.5px</value>
+  </data>
+  <data name="UI_4e7b39bf" xml:space="preserve">
+    <value>📁 最近保存的文档</value>
+  </data>
+  <data name="UI_cd8fabbb" xml:space="preserve">
+    <value>↺ 重置位置</value>
+  </data>
+  <data name="EditorStatusRotationChangedFmt" xml:space="preserve">
+    <value>标签纸打印方向已更改为 {0}°（打印时应用）。</value>
+  </data>
+  <data name="UI_4e7adfc0" xml:space="preserve">
+    <value>切刀</value>
+  </data>
+  <data name="UI_b334b082" xml:space="preserve">
+    <value>如果未选中，即使在打印后标签内容仍将保留。如果勾选，打印一次后输入窗口会自动清空，方便您快速输入新内容。</value>
+  </data>
+  <data name="UI_f0001f8a" xml:space="preserve">
+    <value>2. 选择标签打印方式</value>
+  </data>
+  <data name="UI_6d7ef3bd" xml:space="preserve">
+    <value>水平输出位置修正（mm）</value>
+  </data>
+  <data name="UI_e2b05c3a" xml:space="preserve">
+    <value>恢复默认规格↺</value>
+  </data>
+  <data name="ConfirmSaveTitle" xml:space="preserve">
+    <value>保存确认</value>
+  </data>
+  <data name="UI_c2a77dd2" xml:space="preserve">
+    <value>📂打开A4条码PDF</value>
+  </data>
+  <data name="UI_83be186b" xml:space="preserve">
+    <value>🏷️ 条形码和格式选项</value>
+  </data>
+  <data name="ShapeHeart" xml:space="preserve">
+    <value>心形</value>
+  </data>
+  <data name="UI_d3568f33" xml:space="preserve">
+    <value>◀ 上一页</value>
+  </data>
+  <data name="UI_d350cc82" xml:space="preserve">
+    <value>优质标签样品产品</value>
+  </data>
+  <data name="ShapeCloud" xml:space="preserve">
+    <value>云形</value>
+  </data>
+  <data name="ShapeCross" xml:space="preserve">
+    <value>十字</value>
+  </data>
+  <data name="UI_5a8c541a" xml:space="preserve">
+    <value>✏️编辑</value>
+  </data>
+  <data name="UI_bb045e63" xml:space="preserve">
+    <value>快速选择：</value>
+  </data>
+  <data name="BtnAdd" xml:space="preserve">
+    <value>+ 添加</value>
+  </data>
+  <data name="UI_0f4ba966" xml:space="preserve">
+    <value>📐 形状/线条格式</value>
+  </data>
+  <data name="UI_70f97efc" xml:space="preserve">
+    <value>✔ 选择此打印机</value>
+  </data>
+  <data name="UI_07891224" xml:space="preserve">
+    <value>禁用第3列中的Excel联动并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_2da8fab5" xml:space="preserve">
+    <value>取消选择</value>
+  </data>
+  <data name="UI_92224af7" xml:space="preserve">
+    <value>输入纸张尺寸并使用您当前的打印首选项打印一张测试标签。</value>
+  </data>
+  <data name="UI_e2eef001" xml:space="preserve">
+    <value>⚡ 触控注册</value>
+  </data>
+  <data name="TouchPrinterOffsetLabel" xml:space="preserve">
+    <value>位置偏移(mm)</value>
+  </data>
+  <data name="UI_4db67583" xml:space="preserve">
+    <value>计划信息 - LabelMaster</value>
+  </data>
+  <data name="UI_d95193cc" xml:space="preserve">
+    <value>添加当前日期/时间戳</value>
+  </data>
+  <data name="UI_c2dbd277" xml:space="preserve">
+    <value>扩展高级打印选项（速度/密度/传感器/偏移）</value>
+  </data>
+  <data name="UI_d6b576db" xml:space="preserve">
+    <value>输入要打印的标签的水平和垂直尺寸（毫米）。</value>
+  </data>
+  <data name="NavOpenTemplate" xml:space="preserve">
+    <value>打开模板</value>
+  </data>
+  <data name="UI_c8b36044" xml:space="preserve">
+    <value>顶部中心</value>
+  </data>
+  <data name="UI_c8b4533e" xml:space="preserve">
+    <value>1. 上传A4 PDF → 2. 选择标准或AI自动检测→ 3. 确认分页标签并用热转印/热敏打印机连续批量打印</value>
+  </data>
+  <data name="AboutProgramVersion" xml:space="preserve">
+    <value>软件版本:</value>
+  </data>
+  <data name="UI_1de1d624" xml:space="preserve">
+    <value>热</value>
+  </data>
+  <data name="UI_007d1036" xml:space="preserve">
+    <value>管理常用的功能区字体</value>
+  </data>
+  <data name="UI_1de0b216" xml:space="preserve">
+    <value>搜索连接到您的 PC 的标签打印机并连接您要用于打印的设备。</value>
+  </data>
+  <data name="UI_ee7f7e36" xml:space="preserve">
+    <value>🔄 刷新</value>
+  </data>
+  <data name="UI_880f0146" xml:space="preserve">
+    <value>水平（默认 0°）</value>
+  </data>
+  <data name="LineNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="LineWavy" xml:space="preserve">
+    <value>波浪线</value>
+  </data>
+  <data name="TouchSample3Header" xml:space="preserve">
+    <value>分装·保存标签</value>
+  </data>
+  <data name="UI_1c2557be" xml:space="preserve">
+    <value>链接到 Excel（无法直接修改）</value>
+  </data>
+  <data name="ConfirmSaveMsgFmt" xml:space="preserve">
+    <value>'{0}' 有未保存的更改。
+是否保存更改？</value>
+  </data>
+  <data name="UI_e0020273" xml:space="preserve">
+    <value>添加新的空白页</value>
+  </data>
+  <data name="UI_ee479972" xml:space="preserve">
+    <value>选择并插入日期，例如明天、+3 天、+7 天、+1 个月等。</value>
+  </data>
+  <data name="UI_2464fbc5" xml:space="preserve">
+    <value>选中后，打印或预览时标签会自动更新为当前时间。</value>
+  </data>
+  <data name="UI_5ca7537e" xml:space="preserve">
+    <value>×10张</value>
+  </data>
+  <data name="EdHeaderShape" xml:space="preserve">
+    <value>形状 ({0})</value>
+  </data>
+  <data name="UI_591353a8" xml:space="preserve">
+    <value>第一章 输出测试</value>
+  </data>
+  <data name="UI_38f01782" xml:space="preserve">
+    <value>输入要移动到的行号</value>
+  </data>
+  <data name="TouchSerialLabel" xml:space="preserve">
+    <value>序号</value>
+  </data>
+  <data name="UI_7b1b5dd3" xml:space="preserve">
+    <value>🔄 恢复购买历史记录</value>
+  </data>
+  <data name="EdHeaderTable" xml:space="preserve">
+    <value>📊 表格</value>
+  </data>
+  <data name="EdHeaderImage" xml:space="preserve">
+    <value>🖼️ 图片</value>
+  </data>
+  <data name="UI_59016cf7" xml:space="preserve">
+    <value>※ 点击标准后立即申请/[✕]删除</value>
+  </data>
+  <data name="UI_333b8acd" xml:space="preserve">
+    <value>📏 选择分割线（7种）</value>
+  </data>
+  <data name="UI_ce533a47" xml:space="preserve">
+    <value>↺ 重置</value>
+  </data>
+  <data name="UI_247ff679" xml:space="preserve">
+    <value>💡 A4 分割 3 步工作流程</value>
+  </data>
+  <data name="UI_d406fc9f" xml:space="preserve">
+    <value>⮶ 发送到后面</value>
+  </data>
+  <data name="UI_48a80613" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="UI_53390b2b" xml:space="preserve">
+    <value>再次运行（Ctrl+Y）</value>
+  </data>
+  <data name="UI_e0666645" xml:space="preserve">
+    <value>使用最广泛的标准纸</value>
+  </data>
+  <data name="UI_3341933e" xml:space="preserve">
+    <value>日期时间</value>
+  </data>
+  <data name="UI_5cc2e947" xml:space="preserve">
+    <value>纵向（0°旋转）</value>
+  </data>
+  <data name="UI_6d875cb3" xml:space="preserve">
+    <value>✔ 设置完成（关闭）</value>
+  </data>
+  <data name="UI_7b02c13b" xml:space="preserve">
+    <value>🔍 蓝牙驱动搜索</value>
+  </data>
+  <data name="UI_1dd15582" xml:space="preserve">
+    <value>❌ 取消</value>
+  </data>
+  <data name="TouchMsgSelectPrinterTitle" xml:space="preserve">
+    <value>需要选择打印机</value>
+  </data>
+  <data name="UI_ee0c567c" xml:space="preserve">
+    <value>2 列 × 1 行</value>
+  </data>
+  <data name="UI_b898173e" xml:space="preserve">
+    <value>毫米（0 = 打印机默认值）</value>
+  </data>
+  <data name="UI_6d9ccc60" xml:space="preserve">
+    <value>长坪下降5%</value>
+  </data>
+  <data name="MenuFileSaveAs" xml:space="preserve">
+    <value>另存为...</value>
+  </data>
+  <data name="TouchMsgSelectPrinterFirst" xml:space="preserve">
+    <value>请先在顶部选择打印机。</value>
+  </data>
+  <data name="UI_f03cf090" xml:space="preserve">
+    <value>在条形码下方显示值（文本）</value>
+  </data>
+  <data name="UI_3e5cf370" xml:space="preserve">
+    <value>✏️ 修改选定的规格</value>
+  </data>
+  <data name="UI_f99566f0" xml:space="preserve">
+    <value>这是标准标签方向。文本显示正确并从上到下显示。</value>
+  </data>
+  <data name="PresetProductStd" xml:space="preserve">
+    <value>标准商品条码 (通用)</value>
+  </data>
+  <data name="UI_5e76ed3b" xml:space="preserve">
+    <value>韩国Xprinter</value>
+  </data>
+  <data name="UI_4117dcd0" xml:space="preserve">
+    <value>如果您从 Microsoft Store 永久购买此独立功能，则可以立即、无限次、无限期限地使用它。</value>
+  </data>
+  <data name="UI_5ce7fffe" xml:space="preserve">
+    <value>ℹ️打印打印机信息</value>
+  </data>
+  <data name="EditorStatusPageAddedFmt" xml:space="preserve">
+    <value>已添加新页面 ({0}P)。</value>
+  </data>
+  <data name="UI_5956b7ab" xml:space="preserve">
+    <value>第三排</value>
+  </data>
+  <data name="UI_38b869de" xml:space="preserve">
+    <value>💾 保存</value>
+  </data>
+  <data name="UI_417cb07b" xml:space="preserve">
+    <value>⚡ 连接并检查</value>
+  </data>
+  <data name="UI_0ed79ce2" xml:space="preserve">
+    <value>起始页：</value>
+  </data>
+  <data name="UI_0f846258" xml:space="preserve">
+    <value>今天我们将重置序列号计数器，从001重新开始。</value>
+  </data>
+  <data name="UI_afc6f991" xml:space="preserve">
+    <value>指定时间间隔后</value>
+  </data>
+  <data name="TouchSample4Footer" xml:space="preserve">
+    <value>发货日期: {{오늘}}</value>
+  </data>
+  <data name="UI_de93bb9d" xml:space="preserve">
+    <value>自动切割</value>
+  </data>
+  <data name="UI_b84b0e98" xml:space="preserve">
+    <value>输入测试打印纸张尺寸</value>
+  </data>
+  <data name="UI_26dd46b4" xml:space="preserve">
+    <value>结束：</value>
+  </data>
+  <data name="ShapeSpeech" xml:space="preserve">
+    <value>对话框</value>
+  </data>
+  <data name="UI_d419e5be" xml:space="preserve">
+    <value>居中对齐</value>
+  </data>
+  <data name="UI_59494628" xml:space="preserve">
+    <value>※ 默认打印设置适用于速度、浓度、传感器、色带和打印后任务。</value>
+  </data>
+  <data name="UI_818aa099" xml:space="preserve">
+    <value>勾选后，使用的是热转印色带。如果不进行检查，则使用直热法。</value>
+  </data>
+  <data name="UI_09813a40" xml:space="preserve">
+    <value>自动检测（自动）</value>
+  </data>
+  <data name="UI_daa6dee2" xml:space="preserve">
+    <value>默认标准方向</value>
+  </data>
+  <data name="UI_e9c57fa9" xml:space="preserve">
+    <value>▼ 向下移动</value>
+  </data>
+  <data name="UI_148962a3" xml:space="preserve">
+    <value>行距</value>
+  </data>
+  <data name="UI_7b6c604e" xml:space="preserve">
+    <value>长宽（字符宽度比例%，默认100%）</value>
+  </data>
+  <data name="UI_91fd02b8" xml:space="preserve">
+    <value>黑标纸</value>
+  </data>
+  <data name="UI_417976b5" xml:space="preserve">
+    <value>删除选定的分段预设</value>
+  </data>
+  <data name="UI_cbcf3aa5" xml:space="preserve">
+    <value>结束页：</value>
+  </data>
+  <data name="UI_6fde9d26" xml:space="preserve">
+    <value>✏️更改列标题名称</value>
+  </data>
+  <data name="UI_47f7bd79" xml:space="preserve">
+    <value>数据源</value>
+  </data>
+  <data name="UI_ccb96a7c" xml:space="preserve">
+    <value>1mm网格自动调整</value>
+  </data>
+  <data name="UI_782a95c9" xml:space="preserve">
+    <value>将当前屏幕的功能区规格、边距、大小、长度和间距重置为默认值（保留保存的模板）。</value>
+  </data>
+  <data name="UI_cccf0bcd" xml:space="preserve">
+    <value>打印机分辨率：</value>
+  </data>
+  <data name="UI_564503cf" xml:space="preserve">
+    <value>只输出右侧（祝贺词）</value>
+  </data>
+  <data name="PrinterBadgeNoDevice" xml:space="preserve">
+    <value>🔴 离线 (未找到设备)</value>
+  </data>
+  <data name="UI_623ee5f5" xml:space="preserve">
+    <value>💰 金额格式（自动应用 3 位逗号和 ₩）</value>
+  </data>
+  <data name="UI_53660fd1" xml:space="preserve">
+    <value>开始标签打印</value>
+  </data>
+  <data name="UI_4ba53e83" xml:space="preserve">
+    <value>将所有项目重置为[未使用]。</value>
+  </data>
+  <data name="UI_4ba4ffde" xml:space="preserve">
+    <value>将轮廓厚度减少 0.5px</value>
+  </data>
+  <data name="UI_b3921601" xml:space="preserve">
+    <value>将新的触摸菜单卡添加到当前类别。</value>
+  </data>
+  <data name="BtnSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="UI_6799c337" xml:space="preserve">
+    <value>通过装入（送入）一张标签纸来测试打印机连接和通信状态。</value>
+  </data>
+  <data name="UI_62020025" xml:space="preserve">
+    <value>垂直翻转（270°）</value>
+  </data>
+  <data name="UI_b60811eb" xml:space="preserve">
+    <value>新文档选项卡</value>
+  </data>
+  <data name="UI_b82ad397" xml:space="preserve">
+    <value>将此单元格右对齐</value>
+  </data>
+  <data name="UI_097c6046" xml:space="preserve">
+    <value>使用逗号 (,) 或连字符 (-) 指定页面。示例：1、3、5-8</value>
+  </data>
+  <data name="UI_930e785c" xml:space="preserve">
+    <value>（203 DPI 优化）</value>
+  </data>
+  <data name="UI_331ca691" xml:space="preserve">
+    <value>长度增加 5%</value>
+  </data>
+  <data name="UI_812b4091" xml:space="preserve">
+    <value>完成✔</value>
+  </data>
+  <data name="UI_6c7e545b" xml:space="preserve">
+    <value>打印打印机自身的硬件状态诊断</value>
+  </data>
+  <data name="UI_afb049ef" xml:space="preserve">
+    <value>选择元素坐标/尺寸（毫米）</value>
+  </data>
+  <data name="UI_4bd1cfad" xml:space="preserve">
+    <value>底部中心</value>
+  </data>
+  <data name="UI_b81eb79f" xml:space="preserve">
+    <value>🖨️输出打印机</value>
+  </data>
+  <data name="UI_81530416" xml:space="preserve">
+    <value>代码 128（标准）</value>
+  </data>
+  <data name="UI_5393f049" xml:space="preserve">
+    <value>供应：</value>
+  </data>
+  <data name="UI_62320ede" xml:space="preserve">
+    <value>详细设置·备份·恢复·重置</value>
+  </data>
+  <data name="NavAddonsStudio" xml:space="preserve">
+    <value>扩展插件</value>
+  </data>
+  <data name="UI_e08215b4" xml:space="preserve">
+    <value>文具Y（毫米）</value>
+  </data>
+  <data name="UI_c7a63f94" xml:space="preserve">
+    <value>立即检查与所选打印机的连接状态并查看硬件信息。</value>
+  </data>
+  <data name="UI_a265cda0" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="UI_c7a8d85c" xml:space="preserve">
+    <value>进纸偏移：</value>
+  </data>
+  <data name="UI_56624600" xml:space="preserve">
+    <value>🗑️删除选择</value>
+  </data>
+  <data name="UI_dad727d7" xml:space="preserve">
+    <value>宽度（毫米）</value>
+  </data>
+  <data name="EdSampleText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="UI_8bffc91c" xml:space="preserve">
+    <value>设置项目格式并设置条形码</value>
+  </data>
+  <data name="UI_a781e287" xml:space="preserve">
+    <value>通过匹配 Excel 列可以进行批量打印</value>
+  </data>
+  <data name="UI_dad1ceb4" xml:space="preserve">
+    <value>宽度（毫米）</value>
+  </data>
+  <data name="WizRatioPortraitFmt" xml:space="preserve">
+    <value>纵向标签 (1:{0})</value>
+  </data>
+  <data name="PrinterOfflineBadge" xml:space="preserve">
+    <value>🔴 离线 (无响应 / 未开机)</value>
+  </data>
+  <data name="UI_81259255" xml:space="preserve">
+    <value>特定部分打印（起始页到结束页）</value>
+  </data>
+  <data name="UI_9875f992" xml:space="preserve">
+    <value>• 自动检测并排除空白（空白页） • 自动删除边缘周围不必要的空白 • 条形码/产品名称中轴智能居中对齐</value>
+  </data>
+  <data name="UI_6266c076" xml:space="preserve">
+    <value>保存选定的打印机设置并关闭窗口。</value>
+  </data>
+  <data name="UI_4bc8aec8" xml:space="preserve">
+    <value>列（水平列数）</value>
+  </data>
+  <data name="UI_dfe38f12" xml:space="preserve">
+    <value>文件名.pdf</value>
+  </data>
+  <data name="UI_93013702" xml:space="preserve">
+    <value>确认当前选择的打印机作为用于打印的默认打印机。</value>
+  </data>
+  <data name="UI_91e23928" xml:space="preserve">
+    <value>行间距（行与行之间的倍数，默认1.0倍）</value>
+  </data>
+  <data name="UI_8bec0c2f" xml:space="preserve">
+    <value>所有TSPL标签打印机型号（部分型号如DT237BT、XP-370、XP-375等可能功能有限）</value>
+  </data>
+  <data name="EdPosNone" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="UI_e131e270" xml:space="preserve">
+    <value>TSPL GAP/BLINE纸张传感器自动检测测量</value>
+  </data>
+  <data name="UI_4bdf1344" xml:space="preserve">
+    <value>打开标签标准预设列表</value>
+  </data>
+  <data name="UI_3e6ba58c" xml:space="preserve">
+    <value>元素和文本对齐</value>
+  </data>
+  <data name="ShapeTriangle" xml:space="preserve">
+    <value>三角形</value>
+  </data>
+  <data name="UI_b87d27df" xml:space="preserve">
+    <value>显示偏移：</value>
+  </data>
+  <data name="UI_91d9ae50" xml:space="preserve">
+    <value>选择标签标准（尺寸）</value>
+  </data>
+  <data name="UI_a2002c6d" xml:space="preserve">
+    <value>将当前发件人保存到您的常规列表中</value>
+  </data>
+  <data name="UI_037c4167" xml:space="preserve">
+    <value>去</value>
+  </data>
+  <data name="UI_a2023191" xml:space="preserve">
+    <value>查询实时固件、分辨率、串口等详细信息</value>
+  </data>
+  <data name="UI_5604cd62" xml:space="preserve">
+    <value>+ 新格式</value>
+  </data>
+  <data name="UI_4188f256" xml:space="preserve">
+    <value>仅打印当前页</value>
+  </data>
+  <data name="UI_cba16188" xml:space="preserve">
+    <value>🗑 删除此菜单</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="UI_9850afee" xml:space="preserve">
+    <value>当您保存表单时，它将显示在此处。</value>
+  </data>
+  <data name="TableCellEditTitle" xml:space="preserve">
+    <value>✏️ 单元格数据</value>
+  </data>
+  <data name="UI_b649b3b7" xml:space="preserve">
+    <value>线条粗细</value>
+  </data>
+  <data name="UI_e9dc3744" xml:space="preserve">
+    <value>🔄重置打印机</value>
+  </data>
+  <data name="UI_1ad3849b" xml:space="preserve">
+    <value>🧩多行/列数组输出</value>
+  </data>
+  <data name="UI_f9109d69" xml:space="preserve">
+    <value>添加新的二维码</value>
+  </data>
+  <data name="UI_6248a911" xml:space="preserve">
+    <value>🔄 顺序映射</value>
+  </data>
+  <data name="UI_e9e289c6" xml:space="preserve">
+    <value>间隙纸（GAP/标签贴纸）</value>
+  </data>
+  <data name="UI_e17aac7d" xml:space="preserve">
+    <value>底部辅助文本（页脚）</value>
+  </data>
+  <data name="UI_aff2b35d" xml:space="preserve">
+    <value>0°（默认向前）</value>
+  </data>
+  <data name="UI_1afaf4c9" xml:space="preserve">
+    <value>保存文档2</value>
+  </data>
+  <data name="TableInnerLine" xml:space="preserve">
+    <value>内边框</value>
+  </data>
+  <data name="UI_e8b10a8c" xml:space="preserve">
+    <value>恢复默认设置</value>
+  </data>
+  <data name="UI_6c50955d" xml:space="preserve">
+    <value>Y坐标（毫米）</value>
+  </data>
+  <data name="UI_e1159c56" xml:space="preserve">
+    <value>右（祝贺和慰问）色带上边距（毫米）</value>
+  </data>
+  <data name="UI_74f5b610" xml:space="preserve">
+    <value>节目查询：</value>
+  </data>
+  <data name="UI_933d3f08" xml:space="preserve">
+    <value>仅限支持 TSPL 的打印机</value>
+  </data>
+  <data name="UI_933ef58d" xml:space="preserve">
+    <value>📑 选择工作表（选项卡）：</value>
+  </data>
+  <data name="UI_9ccd61d9" xml:space="preserve">
+    <value>🛒 从 Microsoft Store 永久购买</value>
+  </data>
+  <data name="UI_0309a18e" xml:space="preserve">
+    <value>正在检查打印机...</value>
+  </data>
+  <data name="PrintSetupAdvExpand" xml:space="preserve">
+    <value>展开高级打印选项 (速度/浓度/传感器/偏移)</value>
+  </data>
+  <data name="UI_3fdd1575" xml:space="preserve">
+    <value>垂直间距均等分布</value>
+  </data>
+  <data name="MenuFormatReset" xml:space="preserve">
+    <value>重置布局</value>
+  </data>
+  <data name="UI_1556bdda" xml:space="preserve">
+    <value>没有打开任何文档</value>
+  </data>
+  <data name="MenuFormatFront" xml:space="preserve">
+    <value>置于顶层</value>
+  </data>
+  <data name="UI_9b9e2cfa" xml:space="preserve">
+    <value>上一行</value>
+  </data>
+  <data name="UI_21dd8e83" xml:space="preserve">
+    <value>打印后操作：</value>
+  </data>
+  <data name="TouchAddCatPrompt" xml:space="preserve">
+    <value>请输入要添加的分类名称:</value>
+  </data>
+  <data name="TouchPrinterMethodDirect" xml:space="preserve">
+    <value>热敏打印 (Direct Thermal)</value>
+  </data>
+  <data name="RuntimeElementsFmt" xml:space="preserve">
+    <value>{0} 个元素</value>
+  </data>
+  <data name="UI_19de1b26" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="UI_fdd12112" xml:space="preserve">
+    <value>🚀 批量打印所有Excel文件</value>
+  </data>
+  <data name="UI_21f42be9" xml:space="preserve">
+    <value>左（发送器）色带上边距（毫米）</value>
+  </data>
+  <data name="PrintDarknessLevelFmt" xml:space="preserve">
+    <value>{0}级</value>
+  </data>
+  <data name="TouchSample4Header" xml:space="preserve">
+    <value>⚠️ 易碎物品 ⚠️</value>
+  </data>
+  <data name="TouchPrinterMethodTransfer" xml:space="preserve">
+    <value>热转印 (Thermal Transfer / 碳带)</value>
+  </data>
+  <data name="UI_e1632c6d" xml:space="preserve">
+    <value>打印打印机内部状态和硬件固件/规格信息（自检）。</value>
+  </data>
+  <data name="UI_f8bec2ca" xml:space="preserve">
+    <value>直热式（无碳带）</value>
+  </data>
+  <data name="UI_56928700" xml:space="preserve">
+    <value>返回 Labelmaster 主页（仪表板）。</value>
+  </data>
+  <data name="DensityPrefix" xml:space="preserve">
+    <value>浓度</value>
+  </data>
+  <data name="UI_7af31318" xml:space="preserve">
+    <value>数字前的字母（例如 SN-）</value>
+  </data>
+  <data name="UI_eb705402" xml:space="preserve">
+    <value>规格变更</value>
+  </data>
+  <data name="UI_cdc5c228" xml:space="preserve">
+    <value>📊 Excel数据打印范围</value>
+  </data>
+  <data name="UI_031f2823" xml:space="preserve">
+    <value>填充形状内部</value>
+  </data>
+  <data name="UI_d711cc99" xml:space="preserve">
+    <value>位置微调（X/Y）</value>
+  </data>
+  <data name="UI_2a718f5e" xml:space="preserve">
+    <value>标签纸标准管理</value>
+  </data>
+  <data name="UI_97ce7851" xml:space="preserve">
+    <value>一体式卷纸，无间隙</value>
+  </data>
+  <data name="AboutDownload" xml:space="preserve">
+    <value>最新版本下载:</value>
+  </data>
+  <data name="TouchMsgResetSerialTitle" xml:space="preserve">
+    <value>重置序列号</value>
+  </data>
+  <data name="UI_6faf40b8" xml:space="preserve">
+    <value>接下来打开➔</value>
+  </data>
+  <data name="UI_8bc49f41" xml:space="preserve">
+    <value>📋 将当前页面添加到标签画布</value>
+  </data>
+  <data name="UI_ca7fcf6f" xml:space="preserve">
+    <value>热转印（使用碳带）</value>
+  </data>
+  <data name="MenuDataUnlinkExcel" xml:space="preserve">
+    <value>取消 Excel 联动</value>
+  </data>
+  <data name="RibbonSelectTemplate" xml:space="preserve">
+    <value>📋 选择丝带模板...</value>
+  </data>
+  <data name="UI_2000c418" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="UI_7c637e78" xml:space="preserve">
+    <value>※ 所有支持 TSPL (TSPL-EZ) 命令标准的标签打印机均可打印。</value>
+  </data>
+  <data name="MenuEditRedo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="MenuEditUndo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="UI_eb2ecad6" xml:space="preserve">
+    <value>🖨️直热式标签打印机连续打印</value>
+  </data>
+  <data name="UI_340e5460" xml:space="preserve">
+    <value>分辨率（DPI）：</value>
+  </data>
+  <data name="UI_fde160b4" xml:space="preserve">
+    <value>· 选择列：1行1列（双击时单页预览）</value>
+  </data>
+  <data name="WizOrientPortraitFmt" xml:space="preserve">
+    <value>• 尺寸: 宽 {0}mm × 高 {1}mm</value>
+  </data>
+  <data name="UI_e8d6b327" xml:space="preserve">
+    <value>保存并关闭</value>
+  </data>
+  <data name="UI_f451bdd5" xml:space="preserve">
+    <value>直接指定具体页面</value>
+  </data>
+  <data name="UI_982e00cb" xml:space="preserve">
+    <value>⭐ 专门制作花店花圈和吊唁丝带的工作室 - Labelmaster PRO</value>
+  </data>
+  <data name="UI_97ab9d56" xml:space="preserve">
+    <value>热敏式（需要热敏纸）</value>
+  </data>
+  <data name="ShapeRoundedRect" xml:space="preserve">
+    <value>圆角矩形</value>
+  </data>
+  <data name="UI_9b5a00c4" xml:space="preserve">
+    <value>更改要映射到第 5 列的 Excel 列。</value>
+  </data>
+  <data name="UI_fdbc7ba6" xml:space="preserve">
+    <value>以前的工作</value>
+  </data>
+  <data name="UI_f2faeac2" xml:space="preserve">
+    <value>元素对齐</value>
+  </data>
+  <data name="UI_205cb2a4" xml:space="preserve">
+    <value>禁用第5列的Excel联动并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_85c44443" xml:space="preserve">
+    <value>禁用第7栏的Excel联动并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_37d3f70b" xml:space="preserve">
+    <value>印刷方式</value>
+  </data>
+  <data name="NavQuickMenu" xml:space="preserve">
+    <value>快捷菜单</value>
+  </data>
+  <data name="EdHeaderDefault" xml:space="preserve">
+    <value>已选元素</value>
+  </data>
+  <data name="UI_15873ff1" xml:space="preserve">
+    <value>只打印当前行</value>
+  </data>
+  <data name="UI_e43b2603" xml:space="preserve">
+    <value>自动测量和补偿标签纸间隙（Gap）或黑标（Bline）传感器。</value>
+  </data>
+  <data name="MenuDataImportExcel" xml:space="preserve">
+    <value>导入 Excel...</value>
+  </data>
+  <data name="UI_cdec3ca4" xml:space="preserve">
+    <value>高度（高毫米）：</value>
+  </data>
+  <data name="UI_e4156df1" xml:space="preserve">
+    <value>传感器/间隔：</value>
+  </data>
+  <data name="UI_ca4e2542" xml:space="preserve">
+    <value>将当前功能区标准、文本和字体设置保存为模板</value>
+  </data>
+  <data name="UI_6aaacfd7" xml:space="preserve">
+    <value>连续纸</value>
+  </data>
+  <data name="UI_a28b694c" xml:space="preserve">
+    <value>印刷数量：</value>
+  </data>
+  <data name="UI_e44e02c3" xml:space="preserve">
+    <value>快速打开直接保存或导入的正式标签模板（*.lbm）。</value>
+  </data>
+  <data name="MaintAdvancedHeader" xml:space="preserve">
+    <value>⚙️ 详细设置 (最大打印长度 · 传感器灵敏度 · Offset)</value>
+  </data>
+  <data name="UI_5778ab6b" xml:space="preserve">
+    <value>通信测试将发送到输入的 IP 地址。</value>
+  </data>
+  <data name="UI_58e7f2ee" xml:space="preserve">
+    <value>正在尝试连接到打印机并检查状态...</value>
+  </data>
+  <data name="UI_571f2ab4" xml:space="preserve">
+    <value>少 1 列</value>
+  </data>
+  <data name="UI_f2e13b83" xml:space="preserve">
+    <value>第 6 排</value>
+  </data>
+  <data name="UI_9b8d1bc7" xml:space="preserve">
+    <value>将选定的系统字体添加到收藏夹列表</value>
+  </data>
+  <data name="UI_a3638752" xml:space="preserve">
+    <value>转到仪表板（主页）</value>
+  </data>
+  <data name="UI_a3641c6c" xml:space="preserve">
+    <value>在主编辑屏幕中打开并修改当前连接的.lbm 格式。</value>
+  </data>
+  <data name="UI_ad289ad3" xml:space="preserve">
+    <value>打印当前页</value>
+  </data>
+  <data name="UI_dc1a5773" xml:space="preserve">
+    <value>一次性付款即可终身拥有（无订阅费）</value>
+  </data>
+  <data name="UI_344f4f0e" xml:space="preserve">
+    <value>就绪：选择要打印的范围，然后单击[直接打印到打印机]或[添加到画布]。</value>
+  </data>
+  <data name="UI_79586f41" xml:space="preserve">
+    <value>保存并应用</value>
+  </data>
+  <data name="UI_b5212efd" xml:space="preserve">
+    <value>更改四种标签规格在主屏幕上的放置顺序或直接设置尺寸。</value>
+  </data>
+  <data name="UI_7954e84c" xml:space="preserve">
+    <value>打印密度：</value>
+  </data>
+  <data name="MenuFileOpenTemplate" xml:space="preserve">
+    <value>打开模板...</value>
+  </data>
+  <data name="UI_fda16a37" xml:space="preserve">
+    <value>添加新文本项</value>
+  </data>
+  <data name="UI_36dc56ca" xml:space="preserve">
+    <value>剥离（PEEL）</value>
+  </data>
+  <data name="PrinterHwQueryingFmt" xml:space="preserve">
+    <value>⏳ [{0}] 正在实时读取打印机硬件信息...</value>
+  </data>
+  <data name="UI_797d3db6" xml:space="preserve">
+    <value>没有相关表格。</value>
+  </data>
+  <data name="UI_4551bed1" xml:space="preserve">
+    <value>实时自动申请</value>
+  </data>
+  <data name="UI_7c97ae7e" xml:space="preserve">
+    <value>黑标 (BLINE)</value>
+  </data>
+  <data name="UI_ad1f6bd0" xml:space="preserve">
+    <value>连接打印机</value>
+  </data>
+  <data name="UI_0aeb8cee" xml:space="preserve">
+    <value>1列×1行（复位）</value>
+  </data>
+  <data name="UI_42f5c2ce" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="UI_c872584d" xml:space="preserve">
+    <value>用途及说明</value>
+  </data>
+  <data name="UI_b4a9f701" xml:space="preserve">
+    <value>🔗Excel 集成</value>
+  </data>
+  <data name="UI_038ab911" xml:space="preserve">
+    <value>旋转：</value>
+  </data>
+  <data name="UI_0b1b4d88" xml:space="preserve">
+    <value>⚙️编辑模式</value>
+  </data>
+  <data name="UI_58d85d1b" xml:space="preserve">
+    <value>※ 这是系统中安装的标签打印机的列表。</value>
+  </data>
+  <data name="UI_2993ce7a" xml:space="preserve">
+    <value>文本对齐</value>
+  </data>
+  <data name="UI_abfea5ab" xml:space="preserve">
+    <value>📑 多页打印覆盖</value>
+  </data>
+  <data name="UI_42e7475f" xml:space="preserve">
+    <value>📶 指定端口：</value>
+  </data>
+  <data name="UI_6aeab0ab" xml:space="preserve">
+    <value>左对齐所选内容</value>
+  </data>
+  <data name="UI_a3379457" xml:space="preserve">
+    <value>ℹ️Label Master 使用及政策信息</value>
+  </data>
+  <data name="UI_a901e59b" xml:space="preserve">
+    <value>继续您正在编辑的标签工作。</value>
+  </data>
+  <data name="RuntimePrinterOffline" xml:space="preserve">
+    <value>打印机离线</value>
+  </data>
+  <data name="UI_1d1e8d36" xml:space="preserve">
+    <value>🛡️标准许可证</value>
+  </data>
+  <data name="WizStep3Title" xml:space="preserve">
+    <value>选择打印方向</value>
+  </data>
+  <data name="PrinterBadgeReady" xml:space="preserve">
+    <value>🟢 正常就绪 (Ready)</value>
+  </data>
+  <data name="UI_71c67160" xml:space="preserve">
+    <value>打印数量</value>
+  </data>
+  <data name="UI_ec0ed599" xml:space="preserve">
+    <value>您可以创建新的标签文档或加载现有的已保存文档。</value>
+  </data>
+  <data name="LineDashDot" xml:space="preserve">
+    <value>点划线</value>
+  </data>
+  <data name="TableCellPadding" xml:space="preserve">
+    <value>边距(mm)</value>
+  </data>
+  <data name="NavAddonRibbon" xml:space="preserve">
+    <value>花篮丝带打印</value>
+  </data>
+  <data name="UI_0613491f" xml:space="preserve">
+    <value>×2张</value>
+  </data>
+  <data name="UI_d1ba37e3" xml:space="preserve">
+    <value>每个标签增加或减少的单位</value>
+  </data>
+  <data name="UI_1d39e226" xml:space="preserve">
+    <value>• 尺寸：宽100mm×高100mm</value>
+  </data>
+  <data name="UI_84733393" xml:space="preserve">
+    <value>通过一键触摸板菜单按钮立即注册当前设计的标签。</value>
+  </data>
+  <data name="UI_1d2af097" xml:space="preserve">
+    <value>1.触摸按键基本信息</value>
+  </data>
+  <data name="UI_ad4a4f54" xml:space="preserve">
+    <value>标签大师 v2.0.0</value>
+  </data>
+  <data name="UI_9b6856a4" xml:space="preserve">
+    <value>实时标签率预览</value>
+  </data>
+  <data name="UI_14ca54db" xml:space="preserve">
+    <value>连续打印左+右对</value>
+  </data>
+  <data name="UI_3bd990f3" xml:space="preserve">
+    <value>行距缩小0.1倍</value>
+  </data>
+  <data name="UI_c3f34022" xml:space="preserve">
+    <value>标签纸规格变更</value>
+  </data>
+  <data name="UI_55c8ae8b" xml:space="preserve">
+    <value>🎯 目标元素：</value>
+  </data>
+  <data name="WizRatioSquare" xml:space="preserve">
+    <value>1:1 正方形标签</value>
+  </data>
+  <data name="UI_b25fc105" xml:space="preserve">
+    <value>行（垂直列数）</value>
+  </data>
+  <data name="TouchSample5Header" xml:space="preserve">
+    <value>📦 合包确认</value>
+  </data>
+  <data name="UI_6163a14c" xml:space="preserve">
+    <value>🔤管理常用的功能区字体</value>
+  </data>
+  <data name="EdHeaderBarcode" xml:space="preserve">
+    <value>🏷️ 一维码 ({0})</value>
+  </data>
+  <data name="UI_8c439c3a" xml:space="preserve">
+    <value>这是从 Excel 文件读取的实时数据。</value>
+  </data>
+  <data name="UI_d228cd78" xml:space="preserve">
+    <value>在 1 秒内自动安全地扫描同一路由器（子网）内的 Xprinter。</value>
+  </data>
+  <data name="UI_1fb519cc" xml:space="preserve">
+    <value>快照</value>
+  </data>
+  <data name="UI_d1b3abe8" xml:space="preserve">
+    <value>用 0 填充的位数（例如 4 -&gt; 0001）</value>
+  </data>
+  <data name="UI_2d09df61" xml:space="preserve">
+    <value>默认（打印机设置）</value>
+  </data>
+  <data name="TouchRenameCatPromptFmt" xml:space="preserve">
+    <value>请输入 '{0}' 的新名称:</value>
+  </data>
+  <data name="UI_2a8ee2b2" xml:space="preserve">
+    <value>当前打印机默认值</value>
+  </data>
+  <data name="UI_2a8d6e12" xml:space="preserve">
+    <value>更改要映射到第 1 列的 Excel 列。</value>
+  </data>
+  <data name="UI_ad478637" xml:space="preserve">
+    <value>✔️关闭</value>
+  </data>
+  <data name="HomeHeroBadge" xml:space="preserve">
+    <value>自由尺寸向导</value>
+  </data>
+  <data name="UI_c62e8517" xml:space="preserve">
+    <value>前缀（前面）</value>
+  </data>
+  <data name="EditorPaperRotationTextFmt" xml:space="preserve">
+    <value>🔄 纸张旋转 {0}°</value>
+  </data>
+  <data name="TouchPrinterPaperGap" xml:space="preserve">
+    <value>间隙纸 (标签贴纸)</value>
+  </data>
+  <data name="UI_96d135f4" xml:space="preserve">
+    <value>水平和垂直旋转90°</value>
+  </data>
+  <data name="UI_61793fa4" xml:space="preserve">
+    <value>填充形状的内部。</value>
+  </data>
+  <data name="UI_7201ce6b" xml:space="preserve">
+    <value>产品名称（上）</value>
+  </data>
+  <data name="SplitTagGlobal" xml:space="preserve">
+    <value>全球</value>
+  </data>
+  <data name="UI_8c0fac6d" xml:space="preserve">
+    <value>📋 在标签上打印商品标题</value>
+  </data>
+  <data name="UI_3a298834" xml:space="preserve">
+    <value>临时表格</value>
+  </data>
+  <data name="UI_2d0c2a8b" xml:space="preserve">
+    <value>最近的任务2</value>
+  </data>
+  <data name="UI_9b048c97" xml:space="preserve">
+    <value>从列表中删除选定的标准。</value>
+  </data>
+  <data name="PresetBoxMedium" xml:space="preserve">
+    <value>纸箱 · 中型出库标签</value>
+  </data>
+  <data name="UI_3a3e900e" xml:space="preserve">
+    <value>标签打印设置 - LabelMaster</value>
+  </data>
+  <data name="UI_72044798" xml:space="preserve">
+    <value>✏️内容·数据</value>
+  </data>
+  <data name="UI_bd870203" xml:space="preserve">
+    <value>列/行间距：</value>
+  </data>
+  <data name="BtnSaveAndClose" xml:space="preserve">
+    <value>保存并关闭</value>
+  </data>
+  <data name="UI_c3d87030" xml:space="preserve">
+    <value>重置表格中所有单元格的单独格式，并将它们统一为顶部工具栏上的默认字体/格式。</value>
+  </data>
+  <data name="UI_b586bd51" xml:space="preserve">
+    <value>第 1 行</value>
+  </data>
+  <data name="UI_c8059912" xml:space="preserve">
+    <value>尺寸（磅）</value>
+  </data>
+  <data name="EditorNewDocTabPrefix" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="UI_c8033e78" xml:space="preserve">
+    <value>✨ 默认应用自动优化</value>
+  </data>
+  <data name="UI_1fd71e8d" xml:space="preserve">
+    <value>黑色反光标志</value>
+  </data>
+  <data name="UI_c803c6b5" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="UI_ad961741" xml:space="preserve">
+    <value>更改主屏幕的标准名称和水平/垂直打印尺寸。</value>
+  </data>
+  <data name="UI_20921483" xml:space="preserve">
+    <value>🔒Excel</value>
+  </data>
+  <data name="RuntimeCheckingConnection" xml:space="preserve">
+    <value>🟡 正在检查连接...</value>
+  </data>
+  <data name="UI_e3b38411" xml:space="preserve">
+    <value>上下打印位置精细修正（+：底部，-：顶部）</value>
+  </data>
+  <data name="UI_270b2d2f" xml:space="preserve">
+    <value>WiFi接入密码</value>
+  </data>
+  <data name="TsplNoticePrefix" xml:space="preserve">
+    <value>※ 重要提示:</value>
+  </data>
+  <data name="UI_c65022bf" xml:space="preserve">
+    <value>支持Coupang Rocket Growth（40/24/18位）、亚马逊FBA（44/30/27位）、eBay、沃尔玛等自动A4纸张分割。</value>
+  </data>
+  <data name="UI_270cab35" xml:space="preserve">
+    <value>管理常用标签纸规格</value>
+  </data>
+  <data name="UI_1082c634" xml:space="preserve">
+    <value>洪吉东 (ENDREAM Co., Ltd. 首席执行官)</value>
+  </data>
+  <data name="TouchMsgResetSerialConfirm" xml:space="preserve">
+    <value>确定将今日序列号计数器重置为从 001 开始吗？</value>
+  </data>
+  <data name="UI_99246f4d" xml:space="preserve">
+    <value>保存文档3</value>
+  </data>
+  <data name="UI_c3c261d4" xml:space="preserve">
+    <value>• 如果标签输出位置不正确，请执行[纸张检测]。</value>
+  </data>
+  <data name="RuntimeLabelPrefix" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="UI_6afa874e" xml:space="preserve">
+    <value>行距增加0.1倍</value>
+  </data>
+  <data name="UI_4c78074d" xml:space="preserve">
+    <value>清空列表</value>
+  </data>
+  <data name="WizStep2Title" xml:space="preserve">
+    <value>选择纸张类型</value>
+  </data>
+  <data name="UI_24fe3934" xml:space="preserve">
+    <value>按原样重新应用之前导入的 Excel 列名称/索引映射信息。</value>
+  </data>
+  <data name="UI_eab71403" xml:space="preserve">
+    <value>创建新标签向导 - LabelMaster</value>
+  </data>
+  <data name="SplitTagMedium" xml:space="preserve">
+    <value>中型</value>
+  </data>
+  <data name="UI_4d2082e0" xml:space="preserve">
+    <value>垂直（旋转90°）</value>
+  </data>
+  <data name="TouchMsgRestoreDefaultsTitle" xml:space="preserve">
+    <value>恢复默认示例</value>
+  </data>
+  <data name="EdHeaderQr" xml:space="preserve">
+    <value>📱 二维码 ({0})</value>
+  </data>
+  <data name="UI_351cbf05" xml:space="preserve">
+    <value>• 传输传感器（间隙检测）自动检测标签起始点，误差为100%。</value>
+  </data>
+  <data name="UI_8c6af2d2" xml:space="preserve">
+    <value>连续纸（CONTINUOUS/收据等）</value>
+  </data>
+  <data name="MenuFormatForward" xml:space="preserve">
+    <value>上移一层</value>
+  </data>
+  <data name="BtnDelete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="UI_2d4365b0" xml:space="preserve">
+    <value>0 是自动宽度</value>
+  </data>
+  <data name="UI_ec2b28d9" xml:space="preserve">
+    <value>第8栏禁用Excel联动，切换到直接输入模式。</value>
+  </data>
+  <data name="UI_eaa70a33" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="WizStep1Title" xml:space="preserve">
+    <value>选择标签尺寸</value>
+  </data>
+  <data name="UI_f4911fea" xml:space="preserve">
+    <value>直接输入左色带尺寸（%）（无限制）</value>
+  </data>
+  <data name="UI_d27f0680" xml:space="preserve">
+    <value>直接输入条形码/QR 标签并立即打印，无需 PDF。</value>
+  </data>
+  <data name="UI_63e952c1" xml:space="preserve">
+    <value>恢复 8 个默认示例菜单卡。</value>
+  </data>
+  <data name="UI_fb0a3bd5" xml:space="preserve">
+    <value>背景</value>
+  </data>
+  <data name="UI_2cd8dae0" xml:space="preserve">
+    <value>打印指定部分</value>
+  </data>
+  <data name="TouchPrinterDpiAuto" xml:space="preserve">
+    <value>自动检测 (Auto)</value>
+  </data>
+  <data name="UI_8c18f8ec" xml:space="preserve">
+    <value>需要密码</value>
+  </data>
+  <data name="UI_ec72a3eb" xml:space="preserve">
+    <value>🖨️直接打印到您的打印机</value>
+  </data>
+  <data name="WizStep4Title" xml:space="preserve">
+    <value>打印方式与碳带</value>
+  </data>
+  <data name="UI_0e386c42" xml:space="preserve">
+    <value>第四排</value>
+  </data>
+  <data name="PresetPriceStock" xml:space="preserve">
+    <value>价签 · 仓库库存</value>
+  </data>
+  <data name="RibbonDefaultSender" xml:space="preserve">
+    <value>示例有限公司</value>
+  </data>
+  <data name="MenuInsertText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="UI_27186f36" xml:space="preserve">
+    <value>管理常用标签规格和更改订单</value>
+  </data>
+  <data name="UI_ad86cfae" xml:space="preserve">
+    <value>如果您选择一个常用的祝贺词，它将立即应用它及其含义（汉字解释）。</value>
+  </data>
+  <data name="UI_00ef54a0" xml:space="preserve">
+    <value>上一个标签（前一行）</value>
+  </data>
+  <data name="UI_39f9384a" xml:space="preserve">
+    <value>指定部分</value>
+  </data>
+  <data name="UI_e545bc19" xml:space="preserve">
+    <value>纸张高度（H）：</value>
+  </data>
+  <data name="MenuEditDelete" xml:space="preserve">
+    <value>删除选中项</value>
+  </data>
+  <data name="UI_5c2d1fe3" xml:space="preserve">
+    <value>左/右边距：</value>
+  </data>
+  <data name="UI_8c233945" xml:space="preserve">
+    <value>⚙️ 打印机配置和硬件实用程序 - LabelMaster</value>
+  </data>
+  <data name="UI_d1d0de88" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="PresetBoxNotice" xml:space="preserve">
+    <value>纸箱 · 出库提示标签</value>
+  </data>
+  <data name="MenuFileNewTab" xml:space="preserve">
+    <value>新建标签页</value>
+  </data>
+  <data name="UI_41aaa0e8" xml:space="preserve">
+    <value>90度旋转送料</value>
+  </data>
+  <data name="UI_a38f0948" xml:space="preserve">
+    <value>⚙️设置▾</value>
+  </data>
+  <data name="UI_ef3fe8c8" xml:space="preserve">
+    <value>每行/每行</value>
+  </data>
+  <data name="UI_0e157725" xml:space="preserve">
+    <value>打印时自动更新为当前日期/时间</value>
+  </data>
+  <data name="UI_35720110" xml:space="preserve">
+    <value>形状</value>
+  </data>
+  <data name="UI_c68d41b8" xml:space="preserve">
+    <value>镜子（左/右反转）</value>
+  </data>
+  <data name="UI_5c3177c3" xml:space="preserve">
+    <value>斜体</value>
+  </data>
+  <data name="UI_11081d3d" xml:space="preserve">
+    <value>Excel数据链接（搜索行时实时反映）</value>
+  </data>
+  <data name="UI_8f93bf39" xml:space="preserve">
+    <value>工作背后</value>
+  </data>
+  <data name="UI_356242cf" xml:space="preserve">
+    <value>🖨️输出目标打印机</value>
+  </data>
+  <data name="UI_8f96323c" xml:space="preserve">
+    <value>270°（逆时针90°）</value>
+  </data>
+  <data name="ProgramSettingsWindowTitle" xml:space="preserve">
+    <value>程序设置 - LabelMaster</value>
+  </data>
+  <data name="UI_40078a6a" xml:space="preserve">
+    <value>分段打印（起始行~结束行）</value>
+  </data>
+  <data name="UI_7eb2ba14" xml:space="preserve">
+    <value>宫殿</value>
+  </data>
+  <data name="UI_7eb764c7" xml:space="preserve">
+    <value>⚡ IP通讯检查</value>
+  </data>
+  <data name="TouchSample6Footer" xml:space="preserve">
+    <value>检验完成 {{오늘}}</value>
+  </data>
+  <data name="UI_661f16c6" xml:space="preserve">
+    <value>选择表格轮廓边框线样式</value>
+  </data>
+  <data name="TouchCardCopySuffix" xml:space="preserve">
+    <value>(副本)</value>
+  </data>
+  <data name="EdHeaderText" xml:space="preserve">
+    <value>📝 文本格式</value>
+  </data>
+  <data name="EdHeaderLine" xml:space="preserve">
+    <value>分隔线 ({0})</value>
+  </data>
+  <data name="UI_ead0bea6" xml:space="preserve">
+    <value>菜单（按钮）名称 *</value>
+  </data>
+  <data name="UI_9c7f8a58" xml:space="preserve">
+    <value>将线条粗细减少 1px</value>
+  </data>
+  <data name="MenuViewZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="UI_277eb50c" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="UI_9c594f67" xml:space="preserve">
+    <value>◀ 之前的步骤</value>
+  </data>
+  <data name="UI_401c46ab" xml:space="preserve">
+    <value>选择打印时增加 (▲) 或减少 (▼) 数字</value>
+  </data>
+  <data name="WizStep3Desc" xml:space="preserve">
+    <value>请选择标签的默认旋转角度和出纸方向。</value>
+  </data>
+  <data name="UI_9dc94b75" xml:space="preserve">
+    <value>👑 购买专业版</value>
+  </data>
+  <data name="WizStep2Desc" xml:space="preserve">
+    <value>请选择打印机纸张的传感器检测方式。</value>
+  </data>
+  <data name="WizStep1Desc" xml:space="preserve">
+    <value>请输入要打印的标签宽度和高度(mm)。</value>
+  </data>
+  <data name="WizStep4Desc" xml:space="preserve">
+    <value>请选择热敏打印(无碳带)或热转印(使用碳带)。</value>
+  </data>
+  <data name="UI_41f5842f" xml:space="preserve">
+    <value>🎨 设置项目格式并设置条形码</value>
+  </data>
+  <data name="UI_b7c04970" xml:space="preserve">
+    <value>1个月后（+1个月）</value>
+  </data>
+  <data name="UI_9ebd99f4" xml:space="preserve">
+    <value>连续</value>
+  </data>
+  <data name="UI_7df186fe" xml:space="preserve">
+    <value>100%原比例</value>
+  </data>
+  <data name="UI_304c4270" xml:space="preserve">
+    <value>打印完整数据</value>
+  </data>
+  <data name="UI_40614caf" xml:space="preserve">
+    <value>🏷️打印为条形码/二维码</value>
+  </data>
+  <data name="TouchCatCafe" xml:space="preserve">
+    <value>咖啡·食品</value>
+  </data>
+  <data name="UI_33a5d136" xml:space="preserve">
+    <value>📁 Excel</value>
+  </data>
+  <data name="UI_0dd96d7e" xml:space="preserve">
+    <value>拖动移动顺序，点击编辑，ESC结束编辑</value>
+  </data>
+  <data name="UI_41eef5cd" xml:space="preserve">
+    <value>热转印不吃</value>
+  </data>
+  <data name="UI_0e5767dc" xml:space="preserve">
+    <value>⚡ 一键式触摸打印垫 - Labelmaster PRO</value>
+  </data>
+  <data name="UI_f89797c6" xml:space="preserve">
+    <value>🏷️实时打印预览</value>
+  </data>
+  <data name="UI_32f28f43" xml:space="preserve">
+    <value>• 典型应用：电子元件贴纸、资产管理标签、化学/户外防水标签</value>
+  </data>
+  <data name="UI_654a2f70" xml:space="preserve">
+    <value>将您的 A4 条形码 PDF 文件拖放到此处</value>
+  </data>
+  <data name="WizSingleLabel" xml:space="preserve">
+    <value>1列 × 1行 · 单张标签</value>
+  </data>
+  <data name="UI_e882e8a6" xml:space="preserve">
+    <value>输出部分</value>
+  </data>
+  <data name="LicenseExhausted" xml:space="preserve">
+    <value>⏳ 今日免费次数(3/3)已用完 · 明日重置 (购买立享无限制)</value>
+  </data>
+  <data name="ShapeOctagon" xml:space="preserve">
+    <value>八边形</value>
+  </data>
+  <data name="UI_f6c052e0" xml:space="preserve">
+    <value>右丝带（祝贺和慰问）▶</value>
+  </data>
+  <data name="UI_41d7e611" xml:space="preserve">
+    <value>+6 个月</value>
+  </data>
+  <data name="UI_32c2217f" xml:space="preserve">
+    <value>🏷️标签纸规格（mm）</value>
+  </data>
+  <data name="UI_9c4a9b50" xml:space="preserve">
+    <value>字体大小</value>
+  </data>
+  <data name="EdHeaderDateTime" xml:space="preserve">
+    <value>🕒 日期时间</value>
+  </data>
+  <data name="ProgramSettingsScaleTitle" xml:space="preserve">
+    <value>🖥️ 屏幕缩放设置</value>
+  </data>
+  <data name="UI_0ddd625e" xml:space="preserve">
+    <value>请输入该列的新标题名称：</value>
+  </data>
+  <data name="LicenseExpired" xml:space="preserve">
+    <value>🔒 7天免费试用已结束，请购买后继续使用。</value>
+  </data>
+  <data name="UI_a1b9fdcb" xml:space="preserve">
+    <value>1:1方形标签</value>
+  </data>
+  <data name="UI_a1b9b69c" xml:space="preserve">
+    <value>批量打印所有Excel数据</value>
+  </data>
+  <data name="TouchSample1Footer" xml:space="preserve">
+    <value>冷藏保存 (0~10℃)</value>
+  </data>
+  <data name="UI_ae57a40d" xml:space="preserve">
+    <value>1、碳带规格及边距（mm）</value>
+  </data>
+  <data name="UI_93cc1eda" xml:space="preserve">
+    <value>📊 Excel数据联动</value>
+  </data>
+  <data name="TouchSample6Title" xml:space="preserve">
+    <value>拆封后不退不换</value>
+  </data>
+  <data name="UI_c969ccbc" xml:space="preserve">
+    <value>对齐所选内容的顶部</value>
+  </data>
+  <data name="UI_9983e561" xml:space="preserve">
+    <value>下一页 ▶</value>
+  </data>
+  <data name="UI_41e8b60c" xml:space="preserve">
+    <value>检查打印机连接状态并打开设置窗口</value>
+  </data>
+  <data name="UI_c5d94e34" xml:space="preserve">
+    <value>保存完成</value>
+  </data>
+  <data name="UI_94740a71" xml:space="preserve">
+    <value>右上角</value>
+  </data>
+  <data name="BannerSponsorSlot" xml:space="preserve">
+    <value>赞助商横幅</value>
+  </data>
+  <data name="AboutDeveloper" xml:space="preserve">
+    <value>开发 / 供应商:</value>
+  </data>
+  <data name="UI_c4c0ac1a" xml:space="preserve">
+    <value>垂直居中选择</value>
+  </data>
+  <data name="UI_498643e2" xml:space="preserve">
+    <value>高度校正（Y）：</value>
+  </data>
+  <data name="UI_f6a8906b" xml:space="preserve">
+    <value>从收藏夹列表中删除选定的字体</value>
+  </data>
+  <data name="UI_4985bf20" xml:space="preserve">
+    <value>⏰ 当前时间</value>
+  </data>
+  <data name="UI_941ffd8b" xml:space="preserve">
+    <value>这是标准卷状标签，贴纸标签之间有 2~3mm 的透明间隙。</value>
+  </data>
+  <data name="UI_49885f97" xml:space="preserve">
+    <value>⚡ 在触摸一键板上注册为菜单</value>
+  </data>
+  <data name="TouchSample6Header" xml:space="preserve">
+    <value>SEAL · 封条标签</value>
+  </data>
+  <data name="UI_32b4b668" xml:space="preserve">
+    <value>大胆</value>
+  </data>
+  <data name="BtnCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="UI_75e630cc" xml:space="preserve">
+    <value>X 偏移：</value>
+  </data>
+  <data name="UI_c906e9aa" xml:space="preserve">
+    <value>📂 浏览</value>
+  </data>
+  <data name="UI_81c353f1" xml:space="preserve">
+    <value>1.选择A4分割尺寸</value>
+  </data>
+  <data name="EdDefaultHeader" xml:space="preserve">
+    <value>🏷️ 标签打印 &amp; Excel 联动</value>
+  </data>
+  <data name="UI_8eb37cef" xml:space="preserve">
+    <value>黑标（BLINE/背面黑线）</value>
+  </data>
+  <data name="UI_bbf530bf" xml:space="preserve">
+    <value>X坐标（毫米）</value>
+  </data>
+  <data name="UI_fb5ea3ee" xml:space="preserve">
+    <value>(共1页)</value>
+  </data>
+  <data name="UI_73743fab" xml:space="preserve">
+    <value>选择全部</value>
+  </data>
+  <data name="UI_8f3bc021" xml:space="preserve">
+    <value>❌ 取消链接</value>
+  </data>
+  <data name="SplitTagDist" xml:space="preserve">
+    <value>零售</value>
+  </data>
+  <data name="UI_8f3ca67a" xml:space="preserve">
+    <value>📑 Excel 数据导入和列映射</value>
+  </data>
+  <data name="UI_07dafd7d" xml:space="preserve">
+    <value>近期任务 3</value>
+  </data>
+  <data name="PrinterBadgeUsbOffline" xml:space="preserve">
+    <value>🔴 离线 (USB未连接 / 未开机)</value>
+  </data>
+  <data name="TouchSample5Title" xml:space="preserve">
+    <value>合并包装 / 分批发货</value>
+  </data>
+  <data name="UI_9de5bef2" xml:space="preserve">
+    <value>WiFi 名称 (SSID)</value>
+  </data>
+  <data name="UI_c74c66f9" xml:space="preserve">
+    <value>🗑️删除元素</value>
+  </data>
+  <data name="UI_f8027cba" xml:space="preserve">
+    <value>使用打印机打印：</value>
+  </data>
+  <data name="MenuFormat" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="UI_40899418" xml:space="preserve">
+    <value>高度（毫米）</value>
+  </data>
+  <data name="UI_9c0eb4c2" xml:space="preserve">
+    <value>打印后自动重置（擦除）内容</value>
+  </data>
+  <data name="UI_e8139458" xml:space="preserve">
+    <value>饲料：</value>
+  </data>
+  <data name="LicenseFull" xml:space="preserve">
+    <value>🟢 正式授权 (无限制使用)</value>
+  </data>
+  <data name="ProgramSettingsThemeLight" xml:space="preserve">
+    <value>☀️ 浅色模式</value>
+  </data>
+  <data name="UI_0268b41c" xml:space="preserve">
+    <value>网格</value>
+  </data>
+  <data name="ProgramSettingsThemeTitle" xml:space="preserve">
+    <value>🎨 界面主题</value>
+  </data>
+  <data name="ShapeDiamond" xml:space="preserve">
+    <value>菱形</value>
+  </data>
+  <data name="TouchSample2Title" xml:space="preserve">
+    <value>冰美式咖啡 (自取)</value>
+  </data>
+  <data name="UI_024b23b9" xml:space="preserve">
+    <value>总长度</value>
+  </data>
+  <data name="UI_f39fdaa5" xml:space="preserve">
+    <value>🗑️删除</value>
+  </data>
+  <data name="UI_024e8d1f" xml:space="preserve">
+    <value>规格管理和订单⚙️</value>
+  </data>
+  <data name="UI_34ca22e1" xml:space="preserve">
+    <value>保存（Ctrl+S）</value>
+  </data>
+  <data name="UI_bbbfb3e5" xml:space="preserve">
+    <value>打印数量</value>
+  </data>
+  <data name="UI_0824e311" xml:space="preserve">
+    <value>🌐打印机IP：</value>
+  </data>
+  <data name="UI_959ad2dc" xml:space="preserve">
+    <value>添加当前输入的宽度/高度作为新标准。</value>
+  </data>
+  <data name="UI_c2506ebd" xml:space="preserve">
+    <value>第一行</value>
+  </data>
+  <data name="UI_c929e806" xml:space="preserve">
+    <value>差距：</value>
+  </data>
+  <data name="BannerAdInquiry" xml:space="preserve">
+    <value>广告合作咨询</value>
+  </data>
+  <data name="UI_07bc1846" xml:space="preserve">
+    <value>序号</value>
+  </data>
+  <data name="UI_ef88099d" xml:space="preserve">
+    <value>左</value>
+  </data>
+  <data name="UI_e7ddd4db" xml:space="preserve">
+    <value>附加文字/有效期/序列号</value>
+  </data>
+  <data name="WizRatioLandscapeFmt" xml:space="preserve">
+    <value>横向标签 ({0}:1)</value>
+  </data>
+  <data name="TouchNoLinkedLbmDesc" xml:space="preserve">
+    <value>请在上方选择已保存模板，或点击下方按钮在主编辑器中设计。</value>
+  </data>
+  <data name="UI_e5805049" xml:space="preserve">
+    <value>选择或双击您想要使用的标签标准，编辑屏幕将立即打开。</value>
+  </data>
+  <data name="TouchSample7Title" xml:space="preserve">
+    <value>质检合格贴纸</value>
+  </data>
+  <data name="UI_92f06f64" xml:space="preserve">
+    <value>左上角</value>
+  </data>
+  <data name="ProgramSettingsHeader" xml:space="preserve">
+    <value>🔧 程序设置</value>
+  </data>
+  <data name="MenuViewShowGrid" xml:space="preserve">
+    <value>显示网格</value>
+  </data>
+  <data name="UI_2fc1542f" xml:space="preserve">
+    <value>右</value>
+  </data>
+  <data name="MenuFormatRotate90" xml:space="preserve">
+    <value>旋转 90°</value>
+  </data>
+  <data name="UI_78fc95cc" xml:space="preserve">
+    <value>将项目设置为[未使用]</value>
+  </data>
+  <data name="UI_652136cc" xml:space="preserve">
+    <value>↺ 恢复默认</value>
+  </data>
+  <data name="UI_2fc80af9" xml:space="preserve">
+    <value>自动间隔测量</value>
+  </data>
+  <data name="UI_20ea46b3" xml:space="preserve">
+    <value>阴影反转</value>
+  </data>
+  <data name="EditorStatusElementAddedFmt" xml:space="preserve">
+    <value>已向标签添加新的 {0} 元素。</value>
+  </data>
+  <data name="UI_10e45364" xml:space="preserve">
+    <value>实时查看当前所选打印机的硬件规格信息。</value>
+  </data>
+  <data name="UI_bbdc6cf9" xml:space="preserve">
+    <value>示例：1-3, 5 或 1-3, 5</value>
+  </data>
+  <data name="TouchSample4Title" xml:space="preserve">
+    <value>小心轻放 / 易碎品</value>
+  </data>
+  <data name="BtnOk" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="UI_e7d65cc1" xml:space="preserve">
+    <value>📝管理手动输入项目（第1至8列）</value>
+  </data>
+  <data name="UI_c79a465e" xml:space="preserve">
+    <value>标签打印时旋转 90 度。在窄幅打印机上打印宽幅时使用。</value>
+  </data>
+  <data name="UI_6b7d160e" xml:space="preserve">
+    <value>打印机硬件设置（打印密度、速度、纸张规格、传感器测量）</value>
+  </data>
+  <data name="UI_c4facab2" xml:space="preserve">
+    <value>表格</value>
+  </data>
+  <data name="UI_09ced4d7" xml:space="preserve">
+    <value>💾 保存自定义规格</value>
+  </data>
+  <data name="UI_0cd4ff50" xml:space="preserve">
+    <value>您可以匹配 Excel 文件中的列或直接输入固定文本。</value>
+  </data>
+  <data name="UI_d650c0c1" xml:space="preserve">
+    <value>永久印刷</value>
+  </data>
+  <data name="UI_8f7a2105" xml:space="preserve">
+    <value>3. 字体和输出选项</value>
+  </data>
+  <data name="TouchSample1Title" xml:space="preserve">
+    <value>当日制作 · 保质期 +3天</value>
+  </data>
+  <data name="TouchCatStore" xml:space="preserve">
+    <value>门店·指引</value>
+  </data>
+  <data name="UI_c78dcc9d" xml:space="preserve">
+    <value>📦 商场A4条码自动分割工作室-Labelmaster PRO</value>
+  </data>
+  <data name="UI_735b22be" xml:space="preserve">
+    <value>编辑选定的用户短语</value>
+  </data>
+  <data name="MenuViewZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="UI_2fa9b67d" xml:space="preserve">
+    <value>状态：🟢正常在线（就绪）</value>
+  </data>
+  <data name="UI_23626e07" xml:space="preserve">
+    <value>起始编号</value>
+  </data>
+  <data name="UI_762f584b" xml:space="preserve">
+    <value>1. 左功能区（发送者）</value>
+  </data>
+  <data name="EdAutoGridCellFmt" xml:space="preserve">
+    <value>第{0}行 第{1}列 (自动排列)</value>
+  </data>
+  <data name="UI_75c0c83f" xml:space="preserve">
+    <value>导入 Excel 文件 (*.xlsx) 并将列映射到所选元素。</value>
+  </data>
+  <data name="UI_734bf807" xml:space="preserve">
+    <value>直接输入合适的碳带尺寸（%）（无限制）</value>
+  </data>
+  <data name="MenuInsertQr" xml:space="preserve">
+    <value>2D 二维码</value>
+  </data>
+  <data name="TouchSample3Title" xml:space="preserve">
+    <value>保质期 +7天 (冷冻)</value>
+  </data>
+  <data name="TouchPrinterSaveBtn" xml:space="preserve">
+    <value>保存设置</value>
+  </data>
+  <data name="UI_2ffc9df8" xml:space="preserve">
+    <value>共 0 条链接</value>
+  </data>
+  <data name="UI_10cd955e" xml:space="preserve">
+    <value>标签空间数量（个）</value>
+  </data>
+  <data name="UI_76211189" xml:space="preserve">
+    <value>✏️ 基本编辑屏幕的新设计</value>
+  </data>
+  <data name="UI_43123e4f" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="NavAddonSplitter" xml:space="preserve">
+    <value>条码自动分割</value>
+  </data>
+  <data name="UI_eece4018" xml:space="preserve">
+    <value>🎨 链接标签格式（.lbm）（推荐）</value>
+  </data>
+  <data name="TouchSample1Header" xml:space="preserve">
+    <value>新鲜当日制作</value>
+  </data>
+  <data name="UI_308b0e86" xml:space="preserve">
+    <value>🔍 预览数据行导航</value>
+  </data>
+  <data name="UI_0a6695f6" xml:space="preserve">
+    <value>📤 导出触摸板设置 (.lmpad)</value>
+  </data>
+  <data name="UI_eee6fa80" xml:space="preserve">
+    <value>▲ 向上</value>
+  </data>
+  <data name="UI_f1efbc33" xml:space="preserve">
+    <value>送货/物流</value>
+  </data>
+  <data name="UI_168db1f6" xml:space="preserve">
+    <value>第二排</value>
+  </data>
+  <data name="UI_fa401523" xml:space="preserve">
+    <value>搜索并连接打印机</value>
+  </data>
+  <data name="UI_e9917c81" xml:space="preserve">
+    <value>※ 用波浪号（~）或连字符（-）指定章节，多个页面用逗号（,）分隔。</value>
+  </data>
+  <data name="UI_fa43def2" xml:space="preserve">
+    <value>✨ AI自动检测及分拣</value>
+  </data>
+  <data name="UI_3f3bce1e" xml:space="preserve">
+    <value>1 / 1 页</value>
+  </data>
+  <data name="UI_4325514b" xml:space="preserve">
+    <value>附加指南和购买 - Label Master</value>
+  </data>
+  <data name="UI_adc92584" xml:space="preserve">
+    <value>🏷️纸张设置</value>
+  </data>
+  <data name="TouchSample2Footer" xml:space="preserve">
+    <value>请慢用！</value>
+  </data>
+  <data name="UI_430ac115" xml:space="preserve">
+    <value>存储客户将连接到的 Wi-Fi 名称</value>
+  </data>
+  <data name="UI_a434330c" xml:space="preserve">
+    <value>将所有打印机设置完全重置为出厂默认设置。 （初始打印机）</value>
+  </data>
+  <data name="UI_496959a8" xml:space="preserve">
+    <value>📊 添加条形码/QR 码（可选）</value>
+  </data>
+  <data name="UI_31187673" xml:space="preserve">
+    <value>最近的任务 4</value>
+  </data>
+  <data name="UI_49670686" xml:space="preserve">
+    <value>选择➔</value>
+  </data>
+  <data name="UI_3119c81d" xml:space="preserve">
+    <value>⮵ 带到前面</value>
+  </data>
+  <data name="UI_34d45756" xml:space="preserve">
+    <value>直接输入宽度×高度（mm）或按▾按钮选择流行标准。</value>
+  </data>
+  <data name="UI_a6e54482" xml:space="preserve">
+    <value>间隙（间隙）</value>
+  </data>
+  <data name="TouchAllCategory" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="ShapeArrowBoth" xml:space="preserve">
+    <value>双向箭头</value>
+  </data>
+  <data name="UI_f72a2d0c" xml:space="preserve">
+    <value>空间</value>
+  </data>
+  <data name="SplitPdfSavedFmt" xml:space="preserve">
+    <value>已保存为 {0} 页 PDF。</value>
+  </data>
+  <data name="PresetShipping4x6" xml:space="preserve">
+    <value>快递面单标准 (4×6)</value>
+  </data>
+  <data name="UI_3100d5fc" xml:space="preserve">
+    <value>#韩国第一的递送/标签打印机#驱动程序安装和客户支持</value>
+  </data>
+  <data name="UI_84bcdfb0" xml:space="preserve">
+    <value>ℹ️查找打印机硬件信息</value>
+  </data>
+  <data name="UI_658348f0" xml:space="preserve">
+    <value>在第6栏禁用Excel联动并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_166fd334" xml:space="preserve">
+    <value>打印头通过直接向热敏纸施加热量来进行打印，热敏纸无需色带（墨纸）即可对热产生反应。</value>
+  </data>
+  <data name="UI_61bfb7d8" xml:space="preserve">
+    <value>测试1张标签的送入（feed）及通讯连接状态</value>
+  </data>
+  <data name="UI_e99ed86b" xml:space="preserve">
+    <value>第一行</value>
+  </data>
+  <data name="UI_59fc2144" xml:space="preserve">
+    <value>🏷️ 创建独立条形码</value>
+  </data>
+  <data name="UI_45ec7442" xml:space="preserve">
+    <value>🖨️搜索打印机并选择目的地</value>
+  </data>
+  <data name="UI_a43e4518" xml:space="preserve">
+    <value>宽度（毫米）</value>
+  </data>
+  <data name="UI_9af82363" xml:space="preserve">
+    <value>➕ 添加菜单</value>
+  </data>
+  <data name="UI_cf742819" xml:space="preserve">
+    <value>点击卡片立即打印 · 右键或 ✎ 编辑</value>
+  </data>
+  <data name="MenuInsertDateTime" xml:space="preserve">
+    <value>日期 / 时间</value>
+  </data>
+  <data name="UI_cf70a06f" xml:space="preserve">
+    <value>打开保存在 PC 上的模板文件 (*.lbm)</value>
+  </data>
+  <data name="UI_0cc7caed" xml:space="preserve">
+    <value>▼ 向下</value>
+  </data>
+  <data name="UI_5adb6792" xml:space="preserve">
+    <value>▲ 增加（+）</value>
+  </data>
+  <data name="UI_db110088" xml:space="preserve">
+    <value>Excel 会自动将第 1 至 8 列按顺序映射到第 1 至 8 项。</value>
+  </data>
+  <data name="UI_61a85f71" xml:space="preserve">
+    <value>将跟踪间距增加 0.05 em</value>
+  </data>
+  <data name="TouchAddToCatFmt" xml:space="preserve">
+    <value>添加到 '{0}'</value>
+  </data>
+  <data name="UI_e7cb373d" xml:space="preserve">
+    <value>标签GAP纸</value>
+  </data>
+  <data name="UI_45d1a26f" xml:space="preserve">
+    <value>🖨️ 打印标签</value>
+  </data>
+  <data name="UI_288f6eb3" xml:space="preserve">
+    <value>保存文档4</value>
+  </data>
+  <data name="UI_f724bc12" xml:space="preserve">
+    <value>更改要映射到第 6 列的 Excel 列。</value>
+  </data>
+  <data name="UI_f725e128" xml:space="preserve">
+    <value>连接详细信息和硬件诊断</value>
+  </data>
+  <data name="UI_aded9916" xml:space="preserve">
+    <value>🔍阅读信息</value>
+  </data>
+  <data name="UI_ddf79dc7" xml:space="preserve">
+    <value>隶属关系/头衔 2 行平行</value>
+  </data>
+  <data name="TouchToastSerialReset" xml:space="preserve">
+    <value>🔄 今日序列号已重置为 001。</value>
+  </data>
+  <data name="UI_4445eeab" xml:space="preserve">
+    <value>导入 Excel 文件 (*.xlsx)</value>
+  </data>
+  <data name="PresetBarcodeSmallH" xml:space="preserve">
+    <value>小型横向条码</value>
+  </data>
+  <data name="UI_b19cc9df" xml:space="preserve">
+    <value>Y 轴偏移：</value>
+  </data>
+  <data name="UI_0a1ab0aa" xml:space="preserve">
+    <value>我们正在准备工作室...</value>
+  </data>
+  <data name="UI_83680fdf" xml:space="preserve">
+    <value>✕ 解除</value>
+  </data>
+  <data name="UI_43621c19" xml:space="preserve">
+    <value>🔒 7天免费试用期已结束。</value>
+  </data>
+  <data name="UI_2316d2f2" xml:space="preserve">
+    <value>💡 可以通过拖动左侧A4预览中的红色虚线来微调单元格边界。</value>
+  </data>
+  <data name="UI_500fc28d" xml:space="preserve">
+    <value>保存的模板</value>
+  </data>
+  <data name="UI_45e334cd" xml:space="preserve">
+    <value>映射列：0 / 最多 8</value>
+  </data>
+  <data name="UI_95031857" xml:space="preserve">
+    <value>⚡ 简单的文字直接输入</value>
+  </data>
+  <data name="UI_20c83ce0" xml:space="preserve">
+    <value>🖨️ 立即创建并打印</value>
+  </data>
+  <data name="UI_434e2540" xml:space="preserve">
+    <value>纸张规格（毫米）</value>
+  </data>
+  <data name="UI_b3f45216" xml:space="preserve">
+    <value>后续步骤 ▶</value>
+  </data>
+  <data name="UI_c1d1448a" xml:space="preserve">
+    <value>左对齐</value>
+  </data>
+  <data name="UI_61ac2893" xml:space="preserve">
+    <value>加载 Excel 时记住并自动应用最后的映射信息</value>
+  </data>
+  <data name="UI_3f11eb1c" xml:space="preserve">
+    <value>切（剥皮）</value>
+  </data>
+  <data name="UI_45e92752" xml:space="preserve">
+    <value>无线网络密码</value>
+  </data>
+  <data name="UI_aa58ddb7" xml:space="preserve">
+    <value>许可证类型：</value>
+  </data>
+  <data name="EdTableItem" xml:space="preserve">
+    <value>品名</value>
+  </data>
+  <data name="UI_a6be20bd" xml:space="preserve">
+    <value>继续：</value>
+  </data>
+  <data name="MenuFormatBackward" xml:space="preserve">
+    <value>下移一层</value>
+  </data>
+  <data name="UI_50799f78" xml:space="preserve">
+    <value>💾 保存并应用</value>
+  </data>
+  <data name="UI_3f0c0ec6" xml:space="preserve">
+    <value>自动切割（CUTTER）</value>
+  </data>
+  <data name="UI_fcd71e2e" xml:space="preserve">
+    <value>布林（黑色）</value>
+  </data>
+  <data name="UI_43734c75" xml:space="preserve">
+    <value>打开文档➔</value>
+  </data>
+  <data name="UI_b4176a13" xml:space="preserve">
+    <value>选择常用的标签标准</value>
+  </data>
+  <data name="UI_b417bca2" xml:space="preserve">
+    <value>转到指定行</value>
+  </data>
+  <data name="UI_0a015fe8" xml:space="preserve">
+    <value>• 主要用于电影票、门票、特殊标签等。</value>
+  </data>
+  <data name="UI_9573741c" xml:space="preserve">
+    <value>🎯纸张感应</value>
+  </data>
+  <data name="UI_4424c26c" xml:space="preserve">
+    <value>将 Excel 列更改为映射到第 4 列。</value>
+  </data>
+  <data name="UI_053cc0dd" xml:space="preserve">
+    <value>打印 PDF 发票/文档 - LabelMaster</value>
+  </data>
+  <data name="UI_c0ef3d2d" xml:space="preserve">
+    <value>结束行：</value>
+  </data>
+  <data name="UI_955f4bd0" xml:space="preserve">
+    <value>🏷️条码标准设置</value>
+  </data>
+  <data name="UI_84d77aab" xml:space="preserve">
+    <value>ℹ️信息查询</value>
+  </data>
+  <data name="UI_955a9339" xml:space="preserve">
+    <value>🏷️ 立即创建独立的条形码标签（立即打印，无需 PDF）</value>
+  </data>
+  <data name="ProgramSettingsKeepSettingsDesc" xml:space="preserve">
+    <value>更新版本前备份此文件夹中的 'app_settings.json' 和模板文件即可保留原有设置。</value>
+  </data>
+  <data name="UI_3f1b13d5" xml:space="preserve">
+    <value>添加新的一维条形码</value>
+  </data>
+  <data name="UI_029693df" xml:space="preserve">
+    <value>↺ 恢复8个基本示例菜单</value>
+  </data>
+  <data name="TouchPrinterProfileTitleFmt" xml:space="preserve">
+    <value>⚙️ 打印机打印设置 - {0}</value>
+  </data>
+  <data name="UI_9563f394" xml:space="preserve">
+    <value>基本购买</value>
+  </data>
+  <data name="UI_d3cdb5ea" xml:space="preserve">
+    <value>添加 1 行</value>
+  </data>
+  <data name="UI_db4af4b2" xml:space="preserve">
+    <value>每一页之后</value>
+  </data>
+  <data name="UI_5057b6a8" xml:space="preserve">
+    <value>重置为字母间距 0.0、长度 100%、行距 1.0 的默认值</value>
+  </data>
+  <data name="UI_4ab7b1b8" xml:space="preserve">
+    <value>📁 打开另一个 PDF</value>
+  </data>
+  <data name="UI_b45be5e9" xml:space="preserve">
+    <value>💡 当您移动一行时，该 Excel 行中的数据会实时显示在标签上。</value>
+  </data>
+  <data name="UI_57c9afae" xml:space="preserve">
+    <value>高度（毫米）</value>
+  </data>
+  <data name="PresetFoodIngred" xml:space="preserve">
+    <value>食品配料 · 成分表</value>
+  </data>
+  <data name="AboutLanguageSelect" xml:space="preserve">
+    <value>显示语言:</value>
+  </data>
+  <data name="SplitResultSummaryFmt" xml:space="preserve">
+    <value>共拆分 {0} 个条码 (已选 {1} 个)</value>
+  </data>
+  <data name="UI_adf65192" xml:space="preserve">
+    <value>根据PDF发票文档规范导入</value>
+  </data>
+  <data name="UI_5058a086" xml:space="preserve">
+    <value>2.右丝带（祝贺词）</value>
+  </data>
+  <data name="UI_cf9c82c4" xml:space="preserve">
+    <value>送入 1 个标签（检查送纸）</value>
+  </data>
+  <data name="UI_3ce81313" xml:space="preserve">
+    <value>好的</value>
+  </data>
+  <data name="UI_3ce86991" xml:space="preserve">
+    <value>📄连接测试</value>
+  </data>
+  <data name="UI_c34c2c45" xml:space="preserve">
+    <value>位数（0补）</value>
+  </data>
+  <data name="UI_bddbe737" xml:space="preserve">
+    <value>🖨️Excel批量打印输出</value>
+  </data>
+  <data name="UI_c29e80ab" xml:space="preserve">
+    <value>编辑标签标准预设</value>
+  </data>
+  <data name="UI_ddb5be88" xml:space="preserve">
+    <value>打印速度</value>
+  </data>
+  <data name="UI_b3e7b471" xml:space="preserve">
+    <value>模块说明</value>
+  </data>
+  <data name="UI_c1a319ae" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="UI_175dcaac" xml:space="preserve">
+    <value>阳光哥特式</value>
+  </data>
+  <data name="TouchSample8Title" xml:space="preserve">
+    <value>Wi-Fi 指引二维码</value>
+  </data>
+  <data name="UI_601b3fc9" xml:space="preserve">
+    <value>💡编辑画布点击或在下面输入（输入：下一列/最后一列：打印）</value>
+  </data>
+  <data name="UI_a468c775" xml:space="preserve">
+    <value>少 1 行</value>
+  </data>
+  <data name="UI_2897344a" xml:space="preserve">
+    <value>📄 1 页 = 1 个条码多个 PDF 存储</value>
+  </data>
+  <data name="UI_90630a58" xml:space="preserve">
+    <value>所有文档选项卡均已关闭。</value>
+  </data>
+  <data name="HomeQuickTemplates" xml:space="preserve">
+    <value>常用标签规格</value>
+  </data>
+  <data name="EdDirectInputOpt" xml:space="preserve">
+    <value>(直接输入 - 固定值)</value>
+  </data>
+  <data name="UI_a49cdd75" xml:space="preserve">
+    <value>纸张规格微调（mm）</value>
+  </data>
+  <data name="UI_504b0d7f" xml:space="preserve">
+    <value>• 如果发现非法复制、未经授权的修改或传播，我们将在没有警告的情况下根据相关法律法规采取民事和刑事法律行动并要求赔偿损失。</value>
+  </data>
+  <data name="UI_9542f742" xml:space="preserve">
+    <value>⚡ 连接打印机</value>
+  </data>
+  <data name="LineDashedShort" xml:space="preserve">
+    <value>虚线</value>
+  </data>
+  <data name="UI_d696addb" xml:space="preserve">
+    <value>⚡ 一键式触摸板</value>
+  </data>
+  <data name="UI_174e6b30" xml:space="preserve">
+    <value>⚠️初始化整个触摸板（删除所有菜单和打印机设置）</value>
+  </data>
+  <data name="UI_438dc97e" xml:space="preserve">
+    <value>字体管理</value>
+  </data>
+  <data name="UI_e31a67b6" xml:space="preserve">
+    <value>第4栏禁用Excel联动，切换到直接输入模式。</value>
+  </data>
+  <data name="UI_56f5750a" xml:space="preserve">
+    <value>📄 默认打印数量和方向</value>
+  </data>
+  <data name="MenuView" xml:space="preserve">
+    <value>视图</value>
+  </data>
+  <data name="MenuFile" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="MenuEdit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="MenuInsert" xml:space="preserve">
+    <value>插入</value>
+  </data>
+  <data name="MenuData" xml:space="preserve">
+    <value>数据</value>
+  </data>
+  <data name="UI_6f778f0a" xml:space="preserve">
+    <value>相同副本后</value>
+  </data>
+  <data name="PrintDarknessDarkFmt" xml:space="preserve">
+    <value>{0}级 (较深)</value>
+  </data>
+  <data name="PS_TabDeviceSpecs" xml:space="preserve">
+    <value>⚙️ 设备管理与硬件参数</value>
+  </data>
+  <data name="AppSubtitle" xml:space="preserve">
+    <value>便捷 Excel 批量联动 &amp; 高速标签打印系统</value>
+  </data>
+  <data name="HomePrinterSettingsBtn" xml:space="preserve">
+    <value>打印机设置</value>
+  </data>
+  <data name="UI_868a16db" xml:space="preserve">
+    <value>◀ 重新调整规格</value>
+  </data>
+  <data name="UI_c1c0ba21" xml:space="preserve">
+    <value>竖写</value>
+  </data>
+  <data name="ExcelJumpBtn" xml:space="preserve">
+    <value>跳转</value>
+  </data>
+  <data name="UI_0fbd0155" xml:space="preserve">
+    <value>要打印在第一个标签上的起始编号</value>
+  </data>
+  <data name="UI_7a12f47a" xml:space="preserve">
+    <value>🧩多行/列标签纸排列设置</value>
+  </data>
+  <data name="UI_439e0adc" xml:space="preserve">
+    <value>添加新文档选项卡</value>
+  </data>
+  <data name="TouchRenameCatTitle" xml:space="preserve">
+    <value>重命名分类</value>
+  </data>
+  <data name="UI_e9787a68" xml:space="preserve">
+    <value>撕下（TEAR）</value>
+  </data>
+  <data name="UI_4b8d5278" xml:space="preserve">
+    <value>快速打印（Ctrl+P）</value>
+  </data>
+  <data name="UI_506a0494" xml:space="preserve">
+    <value>📋 为每个项目指定 Excel 列（1~8）</value>
+  </data>
+  <data name="UI_b483f5f0" xml:space="preserve">
+    <value>水平居中选择</value>
+  </data>
+  <data name="UI_d10243f1" xml:space="preserve">
+    <value>选择线型</value>
+  </data>
+  <data name="UI_c0fac06e" xml:space="preserve">
+    <value>▼ 减少（-）</value>
+  </data>
+  <data name="UI_62a3883e" xml:space="preserve">
+    <value>✂️条码分割执行和打印设置➔</value>
+  </data>
+  <data name="UI_8af9f84e" xml:space="preserve">
+    <value>直接输入：</value>
+  </data>
+  <data name="UI_ddc04742" xml:space="preserve">
+    <value>※ 当[保存并应用]时，更改会立即生效。</value>
+  </data>
+  <data name="UI_90176c4b" xml:space="preserve">
+    <value>重新启动打印机。 (维持设定值)</value>
+  </data>
+  <data name="UI_db8d1e1d" xml:space="preserve">
+    <value>编辑所选标准并将其保存为当前宽度/高度。</value>
+  </data>
+  <data name="UI_3ca7be75" xml:space="preserve">
+    <value>我保存的自定义储物箱</value>
+  </data>
+  <data name="PresetFoodMedium" xml:space="preserve">
+    <value>食品 · 保质期 · 中型</value>
+  </data>
+  <data name="UI_a44c6912" xml:space="preserve">
+    <value>选项：黑色/L</value>
+  </data>
+  <data name="UI_260f7a8f" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="UI_7bbe64ab" xml:space="preserve">
+    <value>📐选择形状（17种）</value>
+  </data>
+  <data name="UI_2bdd02d5" xml:space="preserve">
+    <value>宽度（宽毫米）：</value>
+  </data>
+  <data name="TouchToastPrinterSavedFmt" xml:space="preserve">
+    <value>⚙️ 已保存打印机 '{0}' 的独立设置。</value>
+  </data>
+  <data name="TsplNoticeBold" xml:space="preserve">
+    <value>TSPL 指令集的标签打印机(如 Xprinter)</value>
+  </data>
+  <data name="TouchMsgRestoreDefaultsConfirm" xml:space="preserve">
+    <value>确定恢复 8 个默认示例菜单卡片和默认分类吗？</value>
+  </data>
+  <data name="UI_6a916be0" xml:space="preserve">
+    <value>×1 件</value>
+  </data>
+  <data name="UI_b3a97448" xml:space="preserve">
+    <value>📑 打印范围和份数</value>
+  </data>
+  <data name="UI_12476bf3" xml:space="preserve">
+    <value>将 Excel 列更改为映射到第 7 列。</value>
+  </data>
+  <data name="HomeRecentSub" xml:space="preserve">
+    <value>加载最近编辑的标签尺寸与内容继续工作。</value>
+  </data>
+  <data name="UI_62d84606" xml:space="preserve">
+    <value>立即将当前输入的宽度/高度添加到常用规格中。</value>
+  </data>
+  <data name="UI_7a4e4650" xml:space="preserve">
+    <value>⬅ 删除</value>
+  </data>
+  <data name="UI_e95423b3" xml:space="preserve">
+    <value>直接指定页面部分</value>
+  </data>
+  <data name="UI_1843f3d0" xml:space="preserve">
+    <value>文件名：样本.pdf</value>
+  </data>
+  <data name="MenuToolsPrint" xml:space="preserve">
+    <value>打印标签...</value>
+  </data>
+  <data name="UI_b9cd97c3" xml:space="preserve">
+    <value>分辨率（DPI）</value>
+  </data>
+  <data name="UI_c0dd52d6" xml:space="preserve">
+    <value>电池片内边距增加0.5mm</value>
+  </data>
+  <data name="UI_b47ab1b8" xml:space="preserve">
+    <value>🔄刷新您的打印机</value>
+  </data>
+  <data name="UI_4b5d9a8c" xml:space="preserve">
+    <value>更改所选标签标准的名称和尺寸</value>
+  </data>
+  <data name="UI_30e15a73" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="UI_178a5138" xml:space="preserve">
+    <value>调整所有行的高度相同。</value>
+  </data>
+  <data name="UI_7bb6b2de" xml:space="preserve">
+    <value>📊 Excel 列映射（标签项 1 到 8）</value>
+  </data>
+  <data name="TouchAddNewMenu" xml:space="preserve">
+    <value>➕ 添加新菜单</value>
+  </data>
+  <data name="UI_6f3654a7" xml:space="preserve">
+    <value>🕒 最近下载的 PDF（最多 5 个）</value>
+  </data>
+  <data name="UI_509b70ef" xml:space="preserve">
+    <value>当您创建新标签时，它将出现在此处。</value>
+  </data>
+  <data name="UI_77193273" xml:space="preserve">
+    <value>规格名称（名称）</value>
+  </data>
+  <data name="UI_0a856170" xml:space="preserve">
+    <value>显示价值</value>
+  </data>
+  <data name="TableOuterLine" xml:space="preserve">
+    <value>外边框</value>
+  </data>
+  <data name="UI_8ae23ee3" xml:space="preserve">
+    <value>选择表格内的水平/垂直线条样式</value>
+  </data>
+  <data name="UI_c3051f5c" xml:space="preserve">
+    <value>🖨️选择要使用的标签打印机</value>
+  </data>
+  <data name="UI_7d4e10d5" xml:space="preserve">
+    <value>添加➔</value>
+  </data>
+  <data name="UI_1266e193" xml:space="preserve">
+    <value>显示数量 (1/40)</value>
+  </data>
+  <data name="UI_0d2c0345" xml:space="preserve">
+    <value>传感器类型</value>
+  </data>
+  <data name="AboutLanguageHeader" xml:space="preserve">
+    <value>🌐 语言设置 (Language)</value>
+  </data>
+  <data name="TouchSample2Header" xml:space="preserve">
+    <value>订单号 #{{일련번호}}</value>
+  </data>
+  <data name="TouchCardEditHint" xml:space="preserve">
+    <value> · 拖动移动 · 点击编辑</value>
+  </data>
+  <data name="MenuViewCenter" xml:space="preserve">
+    <value>居中画布</value>
+  </data>
+  <data name="TouchPrinterCutterLabel" xml:space="preserve">
+    <value>自动切纸</value>
+  </data>
+  <data name="NavPdfPrint" xml:space="preserve">
+    <value>PDF 文档打印</value>
+  </data>
+  <data name="UI_902d6631" xml:space="preserve">
+    <value>+1 年</value>
+  </data>
+  <data name="TouchToastAllReset" xml:space="preserve">
+    <value>↺ 触控面板已完全恢复为初始状态。</value>
+  </data>
+  <data name="ShapeTriangleInv" xml:space="preserve">
+    <value>倒三角形</value>
+  </data>
+  <data name="UI_176e2491" xml:space="preserve">
+    <value>行</value>
+  </data>
+  <data name="SplitPageFmt" xml:space="preserve">
+    <value>第 {0} / {1} 页</value>
+  </data>
+  <data name="UI_d17e341c" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="AboutOpenInfoFolder" xml:space="preserve">
+    <value>📁 打开设置(Info)文件夹</value>
+  </data>
+  <data name="UI_4b99d39e" xml:space="preserve">
+    <value>字母间距/字符间距（em单位，默认0.00）</value>
+  </data>
+  <data name="UI_0d319211" xml:space="preserve">
+    <value>✨ 实时花环丝带对工作室预览 · 蓝色虚线为上下边距边界</value>
+  </data>
+  <data name="LineSolid" xml:space="preserve">
+    <value>实线</value>
+  </data>
+  <data name="UI_e3986dd7" xml:space="preserve">
+    <value>将编辑区域（纸张）移动到屏幕中央（也可以通过空格+拖动/滚轮按钮拖动来移动）</value>
+  </data>
+  <data name="UI_e61879cb" xml:space="preserve">
+    <value>⚠️ 完全重置为出厂默认设置</value>
+  </data>
+  <data name="UI_4b95750c" xml:space="preserve">
+    <value>本软件根据我们的服务政策提供，支持Excel批量打印、条码生成、PDF发票打印等多种功能。但是，根据运营政策和未来更新方向，部分功能或整个服务可能会转换为付费许可，或者服务内容可能会发生变化。</value>
+  </data>
+  <data name="UI_03b2c1d6" xml:space="preserve">
+    <value>水平宽度（毫米）</value>
+  </data>
+  <data name="UI_15d54bf7" xml:space="preserve">
+    <value>多图姆</value>
+  </data>
+  <data name="UI_15d0114e" xml:space="preserve">
+    <value>将轮廓厚度增加 0.5px</value>
+  </data>
+  <data name="MenuToolsProgramSettings" xml:space="preserve">
+    <value>🔧 程序设置...</value>
+  </data>
+  <data name="UI_609c9f35" xml:space="preserve">
+    <value>📑 部分输出</value>
+  </data>
+  <data name="TouchToastDefaultsRestored" xml:space="preserve">
+    <value>↺ 已恢复 8 个默认示例菜单卡片。</value>
+  </data>
+  <data name="UI_30cad2e2" xml:space="preserve">
+    <value>➕ 添加</value>
+  </data>
+  <data name="MenuInsertSerial" xml:space="preserve">
+    <value>连续编号</value>
+  </data>
+  <data name="UI_ff9649f7" xml:space="preserve">
+    <value>长坪</value>
+  </data>
+  <data name="UI_283d29c3" xml:space="preserve">
+    <value>数字后的字符（例如 Ho）</value>
+  </data>
+  <data name="UI_0d7cc63e" xml:space="preserve">
+    <value>厚度：</value>
+  </data>
+  <data name="TouchNoLinkedLbmTitle" xml:space="preserve">
+    <value>尚未关联标签模板。</value>
+  </data>
+  <data name="TouchPrinterPaperTypeLabel" xml:space="preserve">
+    <value>纸张类型</value>
+  </data>
+  <data name="UI_7d17b6af" xml:space="preserve">
+    <value>禁用第 1 列中的 Excel 联动并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_7d147e7c" xml:space="preserve">
+    <value>复制选定的元素 (Ctrl+D)</value>
+  </data>
+  <data name="RuntimePrinterOnline" xml:space="preserve">
+    <value>打印机在线</value>
+  </data>
+  <data name="UI_449a164d" xml:space="preserve">
+    <value>宽度（毫米）</value>
+  </data>
+  <data name="UI_1a0d94db" xml:space="preserve">
+    <value>当两列平行时要在左列中打印的文本（标题/名称）</value>
+  </data>
+  <data name="SplitTagLogistics" xml:space="preserve">
+    <value>物流</value>
+  </data>
+  <data name="UI_8aa77990" xml:space="preserve">
+    <value>撤消 (Ctrl+Z)</value>
+  </data>
+  <data name="UI_30ae7b5c" xml:space="preserve">
+    <value>🧹空</value>
+  </data>
+  <data name="UI_3ee19444" xml:space="preserve">
+    <value>打印浓度（浓度）</value>
+  </data>
+  <data name="MaintSensorSensitivity" xml:space="preserve">
+    <value>传感器灵敏度 (0 ~ 31)</value>
+  </data>
+  <data name="UI_4769898c" xml:space="preserve">
+    <value>🖨️连接</value>
+  </data>
+  <data name="UI_a071c6d7" xml:space="preserve">
+    <value>长度（毫米）</value>
+  </data>
+  <data name="UI_fe6dd2d8" xml:space="preserve">
+    <value>将所有列的宽度调整为相同。</value>
+  </data>
+  <data name="MenuEditDuplicate" xml:space="preserve">
+    <value>复制选中项</value>
+  </data>
+  <data name="UI_cb585077" xml:space="preserve">
+    <value>📂 加载 Excel</value>
+  </data>
+  <data name="UI_0d7934e6" xml:space="preserve">
+    <value>点击进入韩国Xprinter官方网站（xprinter.co.kr）</value>
+  </data>
+  <data name="AboutDeveloperName" xml:space="preserve">
+    <value>Endream Inc.</value>
+  </data>
+  <data name="UI_9fb87cd6" xml:space="preserve">
+    <value>触摸菜单卡设置</value>
+  </data>
+  <data name="UI_517511be" xml:space="preserve">
+    <value>正在连接打印机...</value>
+  </data>
+  <data name="UI_cb7e5d4e" xml:space="preserve">
+    <value>打印机：</value>
+  </data>
+  <data name="UI_9179845c" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="TouchNewCardDefaultTitle" xml:space="preserve">
+    <value>新建触控卡片</value>
+  </data>
+  <data name="UI_7013ea9b" xml:space="preserve">
+    <value>编辑选定的发件人文本</value>
+  </data>
+  <data name="TsplNoticeBody1" xml:space="preserve">
+    <value> 本程序仅在支持 </value>
+  </data>
+  <data name="TsplNoticeBody2" xml:space="preserve">
+    <value> 上可正常打印及控制传感器。</value>
+  </data>
+  <data name="AboutLanguageNotice" xml:space="preserve">
+    <value>所选语言会立即保存并应用到支持的界面。</value>
+  </data>
+  <data name="UI_9d16695e" xml:space="preserve">
+    <value>身高</value>
+  </data>
+  <data name="UI_8632dc84" xml:space="preserve">
+    <value>◀ 左功能区（发送者）</value>
+  </data>
+  <data name="UI_40d60001" xml:space="preserve">
+    <value>水平间距分布均匀</value>
+  </data>
+  <data name="UI_8635d141" xml:space="preserve">
+    <value>输入测试打印的标签纸张尺寸。</value>
+  </data>
+  <data name="HomeHeroDesc" xml:space="preserve">
+    <value>自定义纸张尺寸(mm)、边距和介质类型，设计并打印新标签。</value>
+  </data>
+  <data name="UI_5ec95256" xml:space="preserve">
+    <value>电池内部余量减少0.5mm</value>
+  </data>
+  <data name="UI_79c40c5e" xml:space="preserve">
+    <value>保存格式 (.lbm) 快速选择</value>
+  </data>
+  <data name="HomeHeroStartBtn" xml:space="preserve">
+    <value>➕ 开始 ➔</value>
+  </data>
+  <data name="UI_644080d4" xml:space="preserve">
+    <value>搜索标准或用途（例如 50、courier、Coupang）</value>
+  </data>
+  <data name="HomeNewLabel" xml:space="preserve">
+    <value>新建标签</value>
+  </data>
+  <data name="EdPosBelow" xml:space="preserve">
+    <value>条码下方 (默认)</value>
+  </data>
+  <data name="EdPosAbove" xml:space="preserve">
+    <value>条码上方</value>
+  </data>
+  <data name="UI_514ccc88" xml:space="preserve">
+    <value>180°（上/下翻转）</value>
+  </data>
+  <data name="UI_fe360523" xml:space="preserve">
+    <value>内容位置</value>
+  </data>
+  <data name="UI_3dbae485" xml:space="preserve">
+    <value>标签打印设置</value>
+  </data>
+  <data name="UI_3dbad24c" xml:space="preserve">
+    <value>打印方向（旋转）：</value>
+  </data>
+  <data name="UI_3ef0027b" xml:space="preserve">
+    <value>⚙ 详细的打印设置（色带/传感器/偏移/DPI）</value>
+  </data>
+  <data name="TouchPrinterUseDefault" xml:space="preserve">
+    <value>使用打印机默认值</value>
+  </data>
+  <data name="UI_79b181fe" xml:space="preserve">
+    <value>💡 选择项目后，按[▲向上]或[▼向下]调整顺序。</value>
+  </data>
+  <data name="UI_b6f20c7a" xml:space="preserve">
+    <value>将字体大小减小 1pt</value>
+  </data>
+  <data name="UI_864e74d5" xml:space="preserve">
+    <value>附加短语合成</value>
+  </data>
+  <data name="UI_9fd7c1c7" xml:space="preserve">
+    <value>总共分离了 0 个条形码。</value>
+  </data>
+  <data name="UI_dcbc5766" xml:space="preserve">
+    <value>画布网格刻度线</value>
+  </data>
+  <data name="UI_c3813ff3" xml:space="preserve">
+    <value>自动日期/顺序输入（在输入框中单击并按下）</value>
+  </data>
+  <data name="LineZigzag" xml:space="preserve">
+    <value>锯齿线</value>
+  </data>
+  <data name="PS_ApplyAdvBtn" xml:space="preserve">
+    <value>💾 应用详细设置</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>LabelMaster</value>
+  </data>
+  <data name="UI_65f02246" xml:space="preserve">
+    <value>竖</value>
+  </data>
+  <data name="UI_cb2fc238" xml:space="preserve">
+    <value>卡默认值</value>
+  </data>
+  <data name="UI_5143a31a" xml:space="preserve">
+    <value>下边距</value>
+  </data>
+  <data name="TouchSelectSavedLbm" xml:space="preserve">
+    <value>(选择已保存的标签模板...)</value>
+  </data>
+  <data name="UI_8e0d3cbe" xml:space="preserve">
+    <value>⭐ 常用丝带字体</value>
+  </data>
+  <data name="LineDouble" xml:space="preserve">
+    <value>双线</value>
+  </data>
+  <data name="LineDotted" xml:space="preserve">
+    <value>点线</value>
+  </data>
+  <data name="UI_80e8a8e5" xml:space="preserve">
+    <value>热转印（已安装色带）</value>
+  </data>
+  <data name="UI_916dc279" xml:space="preserve">
+    <value>菜单名称/内容搜索</value>
+  </data>
+  <data name="TableLineMarginTitle" xml:space="preserve">
+    <value>📊 边框与边距</value>
+  </data>
+  <data name="UI_1965c763" xml:space="preserve">
+    <value>单元格边框和文本之间的内部边距 (mm)</value>
+  </data>
+  <data name="UI_d7d0fb8c" xml:space="preserve">
+    <value>• 代表用途：商场快递发票、运输标签、食品标签、收据</value>
+  </data>
+  <data name="PresetProductSmall" xml:space="preserve">
+    <value>小型商品条码</value>
+  </data>
+  <data name="LineDashed" xml:space="preserve">
+    <value>虚线</value>
+  </data>
+  <data name="SplitSelectedCellFmt" xml:space="preserve">
+    <value>· 已选格: {0}行 {1}列 (双击预览)</value>
+  </data>
+  <data name="UI_cab04841" xml:space="preserve">
+    <value>每次打印时，数字 001、002... 会自动增加。</value>
+  </data>
+  <data name="UI_1a897b85" xml:space="preserve">
+    <value>将字母间距减少 0.05 em</value>
+  </data>
+  <data name="MenuInsertPdf" xml:space="preserve">
+    <value>PDF</value>
+  </data>
+  <data name="UI_250d15fa" xml:space="preserve">
+    <value>下一页 ▶</value>
+  </data>
+  <data name="UI_545edafd" xml:space="preserve">
+    <value>左下角</value>
+  </data>
+  <data name="UI_fe3a6225" xml:space="preserve">
+    <value>감열식（热敏 - 리본 없음, 기본값）</value>
+  </data>
+  <data name="UI_9d51dbb2" xml:space="preserve">
+    <value>这种纸张的背面有一条黑色打印带（黑标），其位置由反射传感器检测。</value>
+  </data>
+  <data name="UI_519a5686" xml:space="preserve">
+    <value>查找并连接打印机 - LabelMaster</value>
+  </data>
+  <data name="UI_778ea8e5" xml:space="preserve">
+    <value>实时反映</value>
+  </data>
+  <data name="UI_01611c6d" xml:space="preserve">
+    <value>明天（+1 天）</value>
+  </data>
+  <data name="UI_6ce5149a" xml:space="preserve">
+    <value>📑 A4全张网格（拖动控制）</value>
+  </data>
+  <data name="UI_40eaf28d" xml:space="preserve">
+    <value>用背景阴影填充表格的第一行（标题）。</value>
+  </data>
+  <data name="UI_1345de38" xml:space="preserve">
+    <value>📶蓝牙</value>
+  </data>
+  <data name="UI_9d68ccf3" xml:space="preserve">
+    <value>🔢 使用连续的序列号（序列号）</value>
+  </data>
+  <data name="RibbonDefaultRightPhrase" xml:space="preserve">
+    <value>开业大吉</value>
+  </data>
+  <data name="UI_910dd2d1" xml:space="preserve">
+    <value>+ 保存</value>
+  </data>
+  <data name="UI_99f0a70a" xml:space="preserve">
+    <value>如果输入日期、时间和自动序列号，该值将在打印时自动转换为正确的值并显示在预览中。</value>
+  </data>
+  <data name="UI_7d930caa" xml:space="preserve">
+    <value>份数</value>
+  </data>
+  <data name="UI_99f18767" xml:space="preserve">
+    <value>可选的</value>
+  </data>
+  <data name="UI_80c6cc52" xml:space="preserve">
+    <value>下划线</value>
+  </data>
+  <data name="EdExcelColFmt" xml:space="preserve">
+    <value>[{0}列]</value>
+  </data>
+  <data name="SplitProceedingFmt" xml:space="preserve">
+    <value>⏳ 正在拆分第 {0} / {1} 页...</value>
+  </data>
+  <data name="UI_99f821f7" xml:space="preserve">
+    <value>垂直行：</value>
+  </data>
+  <data name="UI_df119eae" xml:space="preserve">
+    <value>打印方向</value>
+  </data>
+  <data name="UI_99cf6376" xml:space="preserve">
+    <value>系统安装字体中常用字体的添加/删除/排序管理</value>
+  </data>
+  <data name="SplitPresetUnit" xml:space="preserve">
+    <value>格</value>
+  </data>
+  <data name="EdNewTemplateStatusFmt" xml:space="preserve">
+    <value>已创建新标签 ({0}x{1} mm) 模板。</value>
+  </data>
+  <data name="UI_70793d01" xml:space="preserve">
+    <value>💡 用逗号 (,) 或连字符 (-) 分隔数字（例如 1、3、5-8）</value>
+  </data>
+  <data name="PresetDomesticWaybill" xml:space="preserve">
+    <value>国内运单标准</value>
+  </data>
+  <data name="UI_6e0b44f5" xml:space="preserve">
+    <value>最后一排</value>
+  </data>
+  <data name="UI_2c6d214e" xml:space="preserve">
+    <value>下一行</value>
+  </data>
+  <data name="UI_1cabf8ec" xml:space="preserve">
+    <value>📐 打印方向和分辨率</value>
+  </data>
+  <data name="UI_efee178f" xml:space="preserve">
+    <value>← 仪表板</value>
+  </data>
+  <data name="UI_06ac358f" xml:space="preserve">
+    <value>🖨️ 打印选择</value>
+  </data>
+  <data name="UI_b07cbcfa" xml:space="preserve">
+    <value>刷新已连接打印机列表</value>
+  </data>
+  <data name="UI_8dac6c90" xml:space="preserve">
+    <value>将数据源改为“（直接输入）”时即可修改</value>
+  </data>
+  <data name="EdTableCellLabelFmt" xml:space="preserve">
+    <value>[第{0}行 第{1}列]</value>
+  </data>
+  <data name="UI_130c0063" xml:space="preserve">
+    <value>层顺序（Z 索引）</value>
+  </data>
+  <data name="UI_d55bcb71" xml:space="preserve">
+    <value>删除选定的行</value>
+  </data>
+  <data name="PrinterConnCancelledFmt" xml:space="preserve">
+    <value>⏹ [{0}] 用户已取消打印机连接。</value>
+  </data>
+  <data name="UI_fe93f7f3" xml:space="preserve">
+    <value>保存当前所选打印机的单独设置（DPI、方法、切割、偏移）</value>
+  </data>
+  <data name="UI_f105168c" xml:space="preserve">
+    <value>更改要映射到第 3 列的 Excel 列。</value>
+  </data>
+  <data name="UI_bc3970bc" xml:space="preserve">
+    <value>🏷️预览最终的工作表标签</value>
+  </data>
+  <data name="UI_0bd8cfcd" xml:space="preserve">
+    <value>顶部标题（粗体标题）</value>
+  </data>
+  <data name="UI_9680b396" xml:space="preserve">
+    <value>宽度</value>
+  </data>
+  <data name="UI_a006bb49" xml:space="preserve">
+    <value>水平柱：</value>
+  </data>
+  <data name="PrinterTimeoutDetail" xml:space="preserve">
+    <value>⚠️ 打印机响应超时，请检查电源、数据线或蓝牙连接。</value>
+  </data>
+  <data name="UI_8e5c2019" xml:space="preserve">
+    <value>将此单元格居中</value>
+  </data>
+  <data name="UI_4ee4c890" xml:space="preserve">
+    <value>• 本软件的版权及所有知识产权均属于“ENDREAM Co., Ltd.”。并受到韩国版权法及相关国际法的严格保护。</value>
+  </data>
+  <data name="AddonLoadingSubtitle" xml:space="preserve">
+    <value>正在配置打印机和工作环境...</value>
+  </data>
+  <data name="UI_94db7b7a" xml:space="preserve">
+    <value>复制当前页面</value>
+  </data>
+  <data name="SplitTagGlobalStd" xml:space="preserve">
+    <value>全球标准</value>
+  </data>
+  <data name="UI_e0a79fcb" xml:space="preserve">
+    <value>添加表格格式</value>
+  </data>
+  <data name="WizStartEditBtn" xml:space="preserve">
+    <value>开始编辑 ▶</value>
+  </data>
+  <data name="UI_49ac0a56" xml:space="preserve">
+    <value>📅 今天的日期</value>
+  </data>
+  <data name="UI_8da86c2d" xml:space="preserve">
+    <value>输出标签纸尺寸和比例</value>
+  </data>
+  <data name="PrinterConnCancelledBadge" xml:space="preserve">
+    <value>⏹ 已取消连接</value>
+  </data>
+  <data name="LicenseTrialFmt" xml:space="preserve">
+    <value>🎁 免费试用 D-{0} · 今日剩余次数: {1}/{2}</value>
+  </data>
+  <data name="UI_38719513" xml:space="preserve">
+    <value>模块名称</value>
+  </data>
+  <data name="TouchPrinterCutterOn" xml:space="preserve">
+    <value>启用切纸</value>
+  </data>
+  <data name="PresetQrMini" xml:space="preserve">
+    <value>超小正方形 · QR</value>
+  </data>
+  <data name="UI_4f2058dc" xml:space="preserve">
+    <value>中心</value>
+  </data>
+  <data name="UI_efe56daa" xml:space="preserve">
+    <value>镜</value>
+  </data>
+  <data name="UI_11e9e871" xml:space="preserve">
+    <value>删除选定的元素（Del）</value>
+  </data>
+  <data name="UI_fab44d8c" xml:space="preserve">
+    <value>• 尺寸：宽100mm×高100mm（旋转）</value>
+  </data>
+  <data name="UI_8dcb3691" xml:space="preserve">
+    <value>当前连接的打印机状态</value>
+  </data>
+  <data name="UI_4eb9d293" xml:space="preserve">
+    <value>直接</value>
+  </data>
+  <data name="UI_fab89668" xml:space="preserve">
+    <value>🛠️ 编辑链接表单</value>
+  </data>
+  <data name="PrinterTimeoutStateKey" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="PrinterTimeoutStateVal" xml:space="preserve">
+    <value>⚠️ 通信响应超时 (离线)</value>
+  </data>
+  <data name="UI_c49d152d" xml:space="preserve">
+    <value>🧹 清除整个列表</value>
+  </data>
+  <data name="UI_27c04998" xml:space="preserve">
+    <value>将当前分割规格保存到预设列表</value>
+  </data>
+  <data name="UI_4edc6b0a" xml:space="preserve">
+    <value>步骤 1 / 4</value>
+  </data>
+  <data name="SplitCellPosFmt" xml:space="preserve">
+    <value>P{0} · {1}行 {2}列</value>
+  </data>
+  <data name="UI_1338d744" xml:space="preserve">
+    <value>添加序列号（序列号），该序列号会随着打印份数的增加而自动增加。</value>
+  </data>
+  <data name="UI_386ef333" xml:space="preserve">
+    <value>端口：正在检查...</value>
+  </data>
+  <data name="BtnPrint" xml:space="preserve">
+    <value>打印</value>
+  </data>
+  <data name="UI_e72fc029" xml:space="preserve">
+    <value>✕ 取消/关闭连接</value>
+  </data>
+  <data name="TouchPrinterCutterOff" xml:space="preserve">
+    <value>禁用切纸</value>
+  </data>
+  <data name="BtnApply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="UI_d9de218e" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="UI_d9db06c4" xml:space="preserve">
+    <value>选择并添加所需样式的分隔线（7 种类型）</value>
+  </data>
+  <data name="UI_3812d515" xml:space="preserve">
+    <value>编辑和删除常用标准列表</value>
+  </data>
+  <data name="BtnClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="MaintMaxPrintLength" xml:space="preserve">
+    <value>最大打印长度(mm):</value>
+  </data>
+  <data name="UI_70842f93" xml:space="preserve">
+    <value>选择上面保存的格式或使用下面的按钮在基本编辑屏幕上设计它。</value>
+  </data>
+  <data name="UI_70869aa8" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="UI_4837a73d" xml:space="preserve">
+    <value>禁用第2列中的Excel联动并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_7ff12f85" xml:space="preserve">
+    <value>如果将在基本编辑屏幕上创建的标签格式（.lbm）连接到按钮，则只需单击一下即可打印图像、条形码、表格、形状和字体。</value>
+  </data>
+  <data name="UI_0114da69" xml:space="preserve">
+    <value>热转印（使用色带）</value>
+  </data>
+  <data name="TouchAddNewMenuSub" xml:space="preserve">
+    <value>创建新的一键标签卡片</value>
+  </data>
+  <data name="UI_35e64504" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="HomePrinterMgmt" xml:space="preserve">
+    <value>打印机管理</value>
+  </data>
+  <data name="UI_420ec278" xml:space="preserve">
+    <value>将此单元格左对齐</value>
+  </data>
+  <data name="UI_258f1d7b" xml:space="preserve">
+    <value>配备黑色色带（黑纸），在油纸、镀银纸、铜版纸上进行热转印打印。</value>
+  </data>
+  <data name="UI_258dd42d" xml:space="preserve">
+    <value>风景（旋转 90°）</value>
+  </data>
+  <data name="UI_133b5fda" xml:space="preserve">
+    <value>打印所有页面</value>
+  </data>
+  <data name="UI_8ddeaf3b" xml:space="preserve">
+    <value>右对齐</value>
+  </data>
+  <data name="UI_479ba820" xml:space="preserve">
+    <value>• 打印到指定高度（mm）后，用切刀切割或手动切割。</value>
+  </data>
+  <data name="UI_f154f10a" xml:space="preserve">
+    <value>📐 字母间距和形状（高级）</value>
+  </data>
+  <data name="UI_365afe27" xml:space="preserve">
+    <value>加载已保存的功能区模板</value>
+  </data>
+  <data name="UI_44f2e36c" xml:space="preserve">
+    <value>仅打印当前预览页（第 1 行）</value>
+  </data>
+  <data name="UI_1f851ae9" xml:space="preserve">
+    <value>Excel 行中的数据实时反映在标签中。</value>
+  </data>
+  <data name="UI_132d6399" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="UI_9be89fb7" xml:space="preserve">
+    <value>◀ 返回A4分区</value>
+  </data>
+  <data name="TouchPrinterMethodLabel" xml:space="preserve">
+    <value>打印方式</value>
+  </data>
+  <data name="WizStepBadgeFmt" xml:space="preserve">
+    <value>第 {0} 步 / 4</value>
+  </data>
+  <data name="UI_f64912d2" xml:space="preserve">
+    <value>港口：-</value>
+  </data>
+  <data name="UI_f0ad4320" xml:space="preserve">
+    <value>选择并添加所需形状的形状（17种）</value>
+  </data>
+  <data name="MenuFormatBack" xml:space="preserve">
+    <value>置于底层</value>
+  </data>
+  <data name="UI_49fc7a2e" xml:space="preserve">
+    <value>前往主页➔</value>
+  </data>
+  <data name="UI_faebc5af" xml:space="preserve">
+    <value>字体</value>
+  </data>
+  <data name="PrinterNoResponseFmt" xml:space="preserve">
+    <value>🔴 [{0}] 无响应 (请检查电源、数据线或配对)</value>
+  </data>
+  <data name="TableResetCellFormatsBtn" xml:space="preserve">
+    <value>↺ 重置所有单元格格式（统一为顶部默认字体）</value>
+  </data>
+  <data name="UI_4843112d" xml:space="preserve">
+    <value>后续步骤默认立即创建新文档。</value>
+  </data>
+  <data name="UI_7e3891eb" xml:space="preserve">
+    <value>选择链接到 Excel 列或直接输入。</value>
+  </data>
+  <data name="UI_4f857477" xml:space="preserve">
+    <value>支持大容量Excel加载和连续打印</value>
+  </data>
+  <data name="UI_71123b06" xml:space="preserve">
+    <value>💻系统安装的字体</value>
+  </data>
+  <data name="UI_c6c09f73" xml:space="preserve">
+    <value>当前分配给打印机的虚拟串行 (COM) 端口号</value>
+  </data>
+  <data name="UI_bc8ee869" xml:space="preserve">
+    <value>另存为（Ctrl+Shift+S）</value>
+  </data>
+  <data name="UI_e0d607f5" xml:space="preserve">
+    <value>🎁 免费试用 D-7 · 今日剩余门票：3/3</value>
+  </data>
+  <data name="RibbonSelectPhrase" xml:space="preserve">
+    <value>📌 选择常用祝辞/挽联...</value>
+  </data>
+  <data name="UI_7e28140f" xml:space="preserve">
+    <value>删除此页</value>
+  </data>
+  <data name="UI_4ca1f6ba" xml:space="preserve">
+    <value>打印速度：</value>
+  </data>
+  <data name="UI_961e107f" xml:space="preserve">
+    <value>您可以通过拖动来更改标准芯片的顺序。</value>
+  </data>
+  <data name="UI_7e2930bd" xml:space="preserve">
+    <value>7 天后 (+7 天)</value>
+  </data>
+  <data name="UI_efbed4c4" xml:space="preserve">
+    <value>目标打印机：</value>
+  </data>
+  <data name="UI_f67be311" xml:space="preserve">
+    <value>立即断开当前元素与 Excel 的连接并切换到直接输入模式。</value>
+  </data>
+  <data name="UI_5bec3ac8" xml:space="preserve">
+    <value>通过弹出一张标签纸来检查传感器是否对齐。</value>
+  </data>
+  <data name="UI_da02a64d" xml:space="preserve">
+    <value>📁 导入现有文档</value>
+  </data>
+  <data name="UI_a8f4cd6d" xml:space="preserve">
+    <value>微调选择元素位置/大小和纸张规格</value>
+  </data>
+  <data name="ToolbarTableHeaderShade" xml:space="preserve">
+    <value>首行底纹</value>
+  </data>
+  <data name="UI_f65069d6" xml:space="preserve">
+    <value>格式：</value>
+  </data>
+  <data name="UI_824b8893" xml:space="preserve">
+    <value>🌐 网络</value>
+  </data>
+  <data name="TouchPrinterDpiLabel" xml:space="preserve">
+    <value>分辨率 (DPI)</value>
+  </data>
+  <data name="UI_50fd2bf7" xml:space="preserve">
+    <value>工作台行高（毫米）</value>
+  </data>
+  <data name="UI_bc89de85" xml:space="preserve">
+    <value>⏳ 有效期 · 天 ▾</value>
+  </data>
+  <data name="UI_fbd71534" xml:space="preserve">
+    <value>添加徽标和图形图像文件</value>
+  </data>
+  <data name="UI_a8dd656d" xml:space="preserve">
+    <value>⬆ 向前迈出一步</value>
+  </data>
+  <data name="UI_b738af62" xml:space="preserve">
+    <value>将线条粗细增加 1px</value>
+  </data>
+  <data name="UI_3b9b70f2" xml:space="preserve">
+    <value>取消 Excel 文件的链接。</value>
+  </data>
+  <data name="UI_3645296c" xml:space="preserve">
+    <value>替换为另一个 Excel 文件</value>
+  </data>
+  <data name="UI_423c414d" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="UI_96525182" xml:space="preserve">
+    <value>📐 设置位置和尺寸（以毫米为单位）</value>
+  </data>
+  <data name="UI_cc21bc53" xml:space="preserve">
+    <value>中心体（可以多行）</value>
+  </data>
+  <data name="UI_c54b923b" xml:space="preserve">
+    <value>📜 许可和使用政策</value>
+  </data>
+  <data name="UI_8a8cc9ab" xml:space="preserve">
+    <value>🔍页面预览</value>
+  </data>
+  <data name="UI_3995d549" xml:space="preserve">
+    <value>一体式纸卷（收据、卷带等），没有间隙或标记，长度由软件确定。</value>
+  </data>
+  <data name="UI_c520f847" xml:space="preserve">
+    <value>将 Excel 列更改为映射到第 8 列。</value>
+  </data>
+  <data name="PrintDarknessLightFmt" xml:space="preserve">
+    <value>{0}级 (较浅)</value>
+  </data>
+  <data name="UI_a7f45544" xml:space="preserve">
+    <value>🕒 日期显示形式&amp;自动更新</value>
+  </data>
+  <data name="UI_a7f71eed" xml:space="preserve">
+    <value>连接测试</value>
+  </data>
+  <data name="WizNextBtn" xml:space="preserve">
+    <value>下一步 ▶</value>
+  </data>
+  <data name="ProgramSettingsThemeDark" xml:space="preserve">
+    <value>🌙 深色模式</value>
+  </data>
+  <data name="ProgramSettingsThemeDesc" xml:space="preserve">
+    <value>根据您的使用环境选择浅色或深色主题。</value>
+  </data>
+  <data name="ProgramSettingsThemeNote" xml:space="preserve">
+    <value>• 立即应用于所有窗口。（标签打印预览纸张保持白色）</value>
+  </data>
+  <data name="AboutDownloadPageBtn" xml:space="preserve">
+    <value>⬇️ 最新版本下载页面</value>
+  </data>
+  <data name="UI_4287c43b" xml:space="preserve">
+    <value>尺寸</value>
+  </data>
+  <data name="UI_4cab6a33" xml:space="preserve">
+    <value>📋 重复元素</value>
+  </data>
+  <data name="UI_9bcaa94b" xml:space="preserve">
+    <value>食品/配送</value>
+  </data>
+  <data name="TableExcelMappingHint" xml:space="preserve">
+    <value>可映射Excel列</value>
+  </data>
+  <data name="UI_c6b4e43a" xml:space="preserve">
+    <value>🔄 90° 旋转</value>
+  </data>
+  <data name="UI_44bea7f4" xml:space="preserve">
+    <value>支持的打印机：</value>
+  </data>
+  <data name="UI_9e61cb0c" xml:space="preserve">
+    <value>测试打印</value>
+  </data>
+  <data name="UI_36963c78" xml:space="preserve">
+    <value>右对齐选择</value>
+  </data>
+  <data name="UI_632ab262" xml:space="preserve">
+    <value>没有链接 Excel 文件</value>
+  </data>
+  <data name="UI_632d26a1" xml:space="preserve">
+    <value>• 连接后，单击下面的[连接测试]可立即检查一张标签是否被送入。</value>
+  </data>
+  <data name="UI_7450bbf9" xml:space="preserve">
+    <value>打开主编辑屏幕设计一个全新的标签并将其连接到该按钮。</value>
+  </data>
+  <data name="UI_ab62a0fd" xml:space="preserve">
+    <value>经验</value>
+  </data>
+  <data name="TouchPrinterPaperContinuous" xml:space="preserve">
+    <value>连续纸 (小票/丝带)</value>
+  </data>
+  <data name="HomeMyTemplatesBtn" xml:space="preserve">
+    <value>我的模板库</value>
+  </data>
+  <data name="UI_978faf98" xml:space="preserve">
+    <value>📥 导入触摸板设置 (.lmpad)</value>
+  </data>
+  <data name="AboutKeepSettingsHeader" xml:space="preserve">
+    <value>💡 保留旧设置说明</value>
+  </data>
+  <data name="UI_899fb4f4" xml:space="preserve">
+    <value>⬇ 退一步</value>
+  </data>
+  <data name="UI_b760dbb3" xml:space="preserve">
+    <value>没有注册的定制规格。在顶部输入尺寸，然后点击【💾保存自定义尺寸】，就会存储在这里。</value>
+  </data>
+  <data name="UI_8ce337b7" xml:space="preserve">
+    <value>身高</value>
+  </data>
+  <data name="UI_c5431181" xml:space="preserve">
+    <value>将字体大小增加 1pt</value>
+  </data>
+  <data name="UI_b2b2efa7" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="UI_b71b1341" xml:space="preserve">
+    <value>使用此规范开始编辑 ➔</value>
+  </data>
+  <data name="UI_28d812c0" xml:space="preserve">
+    <value>发生情况：</value>
+  </data>
+  <data name="UI_90c53df8" xml:space="preserve">
+    <value>管理纸张尺寸预设，以便在打印 PDF 时快速选择。</value>
+  </data>
+  <data name="UI_b9285f61" xml:space="preserve">
+    <value>✏️修改规格...</value>
+  </data>
+  <data name="UI_05a28ce9" xml:space="preserve">
+    <value>我们继续上次编辑的标签工作。</value>
+  </data>
+  <data name="ExcelNextRow" xml:space="preserve">
+    <value>下一条 ▶</value>
+  </data>
+  <data name="EditorStatusElementDuplicated" xml:space="preserve">
+    <value>已复制所选元素。</value>
+  </data>
+  <data name="UI_634df43e" xml:space="preserve">
+    <value>仅打印左侧（发件人）</value>
+  </data>
+  <data name="UI_b923430b" xml:space="preserve">
+    <value>左/右校正 (X)：</value>
+  </data>
+  <data name="UI_5bfe042e" xml:space="preserve">
+    <value>纸张宽度（W）：</value>
+  </data>
+  <data name="UI_f619f105" xml:space="preserve">
+    <value>基于短语的位置</value>
+  </data>
+  <data name="MenuToolsPrinter" xml:space="preserve">
+    <value>打印机设置...</value>
+  </data>
+  <data name="UI_ea35b113" xml:space="preserve">
+    <value>（点击查看2栏或多栏纸张）</value>
+  </data>
+  <data name="UI_b935571d" xml:space="preserve">
+    <value>当前输入的尺寸将永久存储在下方的自定义尺寸存储框中。</value>
+  </data>
+  <data name="UI_17d7c3a0" xml:space="preserve">
+    <value>条形码编号/数据 *</value>
+  </data>
+  <data name="UI_c58e957e" xml:space="preserve">
+    <value>⚠️知识产权保护及非法修改警示</value>
+  </data>
+  <data name="UI_a11a8609" xml:space="preserve">
+    <value>➕ 创建一个新文档</value>
+  </data>
+  <data name="ShapePentagon" xml:space="preserve">
+    <value>五边形</value>
+  </data>
+  <data name="TouchSample7Footer" xml:space="preserve">
+    <value>准予出库</value>
+  </data>
+  <data name="UI_7442dba0" xml:space="preserve">
+    <value>页边距和列间距 (mm)</value>
+  </data>
+  <data name="RuntimePortPrefix" xml:space="preserve">
+    <value>端口</value>
+  </data>
+  <data name="UI_d006dca5" xml:space="preserve">
+    <value>在单元格中输入要打印的固定文本。您可以按 Enter 键更改行。</value>
+  </data>
+  <data name="UI_7ccab594" xml:space="preserve">
+    <value>将标签纸方向旋转 90 度</value>
+  </data>
+  <data name="UI_714d305c" xml:space="preserve">
+    <value>间隙纸 (GAP)</value>
+  </data>
+  <data name="UI_6894c3cf" xml:space="preserve">
+    <value>搜索在 Windows 中安装了驱动程序的蓝牙标签打印机。</value>
+  </data>
+  <data name="PS_TabPrintTools" xml:space="preserve">
+    <value>🖨️ 打印设置与工具</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>关于软件</value>
+  </data>
+  <data name="UI_90db69f1" xml:space="preserve">
+    <value>字体名称搜索（例如 Gungseo、Nanum、Hancom 等）</value>
+  </data>
+  <data name="UI_18c19e40" xml:space="preserve">
+    <value>版权所有 © 2026 亿梦股份有限公司。保留所有权利。</value>
+  </data>
+  <data name="UI_ea16207c" xml:space="preserve">
+    <value>打印位置修正：</value>
+  </data>
+  <data name="HomeRecentWorks" xml:space="preserve">
+    <value>🕒 最近记录</value>
+  </data>
+  <data name="UI_bf1baf36" xml:space="preserve">
+    <value>垂直高度（毫米）</value>
+  </data>
+  <data name="UI_b74e7606" xml:space="preserve">
+    <value>• 未经我们事先书面同意，严禁对源代码进行反编译、逆向工程、任意代码修改、二进制操作、破解分发和未经授权的商业转售。</value>
+  </data>
+  <data name="ShapeRect" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="ShapeStar" xml:space="preserve">
+    <value>星形</value>
+  </data>
+  <data name="UI_7464b054" xml:space="preserve">
+    <value>Microsoft Store 独立永久许可证</value>
+  </data>
+  <data name="UI_7cc6b844" xml:space="preserve">
+    <value>⚙️ 规格管理</value>
+  </data>
+  <data name="UI_cd1c14bd" xml:space="preserve">
+    <value>📏直接输入定制规格</value>
+  </data>
+  <data name="UI_1b4819d6" xml:space="preserve">
+    <value>保存更改的打印机设置。</value>
+  </data>
+  <data name="UI_18d550d0" xml:space="preserve">
+    <value>条码规格</value>
+  </data>
+  <data name="UI_8ca7cc08" xml:space="preserve">
+    <value>Excel数据联动：</value>
+  </data>
+  <data name="UI_02e010a9" xml:space="preserve">
+    <value>输出范围和打印数量</value>
+  </data>
+  <data name="UI_2148c2e2" xml:space="preserve">
+    <value>文具</value>
+  </data>
+  <data name="UI_d0687dcd" xml:space="preserve">
+    <value>+ 现行标准注册</value>
+  </data>
+  <data name="UI_b8accf25" xml:space="preserve">
+    <value>猎鹰</value>
+  </data>
+  <data name="UI_c031d153" xml:space="preserve">
+    <value>快速打印 PDF 发票/文档</value>
+  </data>
+  <data name="UI_2ad49778" xml:space="preserve">
+    <value>✎ 编辑</value>
+  </data>
+  <data name="TouchCatLogistics" xml:space="preserve">
+    <value>物流·包装</value>
+  </data>
+  <data name="UI_8a7f3a6f" xml:space="preserve">
+    <value>1 列 × 1 行，单个标签</value>
+  </data>
+  <data name="UI_1b18b57a" xml:space="preserve">
+    <value>开始：</value>
+  </data>
+  <data name="MaintFeedOffset" xml:space="preserve">
+    <value>走纸偏移:</value>
+  </data>
+  <data name="UI_2f33e2cd" xml:space="preserve">
+    <value>重新设计全新的标签格式来代替现有的连接。</value>
+  </data>
+  <data name="UI_3718f47f" xml:space="preserve">
+    <value>文本左对齐</value>
+  </data>
+  <data name="UI_f3bcecb1" xml:space="preserve">
+    <value>馈送 1 个标签</value>
+  </data>
+  <data name="AboutCompanyHeader" xml:space="preserve">
+    <value>🏢 公司与开发信息</value>
+  </data>
+  <data name="UI_719d3b58" xml:space="preserve">
+    <value>建立与所选打印机的即时连接（您可以立即测试它而无需关闭窗口）。</value>
+  </data>
+  <data name="UI_7ca9e36c" xml:space="preserve">
+    <value>垂直输出位置修正（mm）</value>
+  </data>
+  <data name="UI_ab95719e" xml:space="preserve">
+    <value>文本右对齐</value>
+  </data>
+  <data name="UI_370649b1" xml:space="preserve">
+    <value>第 5 排</value>
+  </data>
+  <data name="PresetCoupangStd" xml:space="preserve">
+    <value>Coupang 火箭成长标准</value>
+  </data>
+  <data name="UI_f9bfdb15" xml:space="preserve">
+    <value>打印时自动转换为当前时间（如13:05）。</value>
+  </data>
+<data name="PdfFileNameFmt" xml:space="preserve"><value>文件名: {0}</value></data><data name="PdfTotalPagesFmt" xml:space="preserve"><value>共 {0} 页</value></data><data name="PdfPageIndicatorFmt" xml:space="preserve"><value>{0} / {1} 页</value></data><data name="PdfPreviewLoadedFmt" xml:space="preserve"><value>第 {0} 页预览加载完成。(打印尺寸: {1}x{2} mm)</value></data><data name="PdfRangeSummaryFmt" xml:space="preserve"><value>(共 {0} 页)</value></data><data name="PdfPrintingStatusFmt" xml:space="preserve"><value>正在向 '{1}' 打印 {0} 页...</value></data><data name="PdfPrintDoneStatusFmt" xml:space="preserve"><value>打印完成：已输出 {0} 页 × {1} 份。</value></data><data name="PdfPrintDoneMsgFmt" xml:space="preserve"><value>已将 {0} 页 × {1} 份打印任务发送至打印机。</value></data><data name="EditorDefaultTemplateName" xml:space="preserve"><value>新建标签模板</value></data><data name="EditorTextPlaceholder" xml:space="preserve"><value>输入文本</value></data><data name="EditorImageAddedStatusFmt" xml:space="preserve"><value>图片已按原始比例添加到标签: {0}</value></data><data name="PdfExtractImageFailed" xml:space="preserve"><value>提取页面图像失败。</value></data><data name="PdfImageSavedFmt" xml:space="preserve"><value>页面图像已保存:
+{0}</value></data><data name="PdfInvalidRangeFmt" xml:space="preserve"><value>请输入有效的页码或范围。(例: 1-3, 5 / 1 ~ {0})</value></data><data name="PdfNoTargetPages" xml:space="preserve"><value>没有可打印的目标页面。</value></data><data name="PdfSelectPrinterMsg" xml:space="preserve"><value>请选择要打印的打印机。</value></data><data name="PdfPreviewErrorFmt" xml:space="preserve"><value>预览渲染错误: {0}</value></data><data name="PdfPrintErrorFmt" xml:space="preserve"><value>打印时发生错误: {0}</value></data><data name="PdfPrintFailedStatusFmt" xml:space="preserve"><value>打印失败: {0}</value></data><data name="Loc_bd402f8f" xml:space="preserve"><value>🎨 标签设计和项目格式编辑器 - LabelMaster</value></data><data name="Loc_d33c2ace" xml:space="preserve"><value>🎨 标签设计和项目格式编辑器</value></data><data name="Loc_ebe3d1b2" xml:space="preserve"><value>将标签旋转 90 度（0°/90°/180°/270°）</value></data><data name="Loc_3ce7882c" xml:space="preserve"><value>📁 加载模板</value></data><data name="Loc_5f300a05" xml:space="preserve"><value>💾 保存模板</value></data><data name="Loc_a3ff23b8" xml:space="preserve"><value>🔤 每个项目的字体、大小和条形码/格式设置</value></data><data name="Loc_2c07120c" xml:space="preserve"><value>➕ 添加列</value></data><data name="Loc_4d7efd67" xml:space="preserve"><value>添加新项目（列）（最多 8 个）</value></data><data name="Loc_736bbdaa" xml:space="preserve"><value>➖ 删除列</value></data><data name="Loc_ba4db137" xml:space="preserve"><value>删除最后一项（列）（至少 1 项）</value></data><data name="Loc_ce66d1db" xml:space="preserve"><value>第 1 栏 项目名称</value></data><data name="Loc_40a8ca1f" xml:space="preserve"><value>提示</value></data><data name="Loc_cc8ceed0" xml:space="preserve"><value>行高：</value></data><data name="Loc_91f29f18" xml:space="preserve"><value>0是自动等分</value></data><data name="Loc_663db080" xml:space="preserve"><value>💰 金额 (₩)</value></data><data name="Loc_0abff972" xml:space="preserve"><value>自动将 3 位逗号 (,) 和韩元 (₩) 符号应用于数字。</value></data><data name="Loc_b9ba1f83" xml:space="preserve"><value>🏷️条形码</value></data><data name="Loc_a903de06" xml:space="preserve"><value>将项目打印为一维/二维条形码。</value></data><data name="Loc_c6ac7e2e" xml:space="preserve"><value>选择条形码格式</value></data><data name="Loc_b8d10690" xml:space="preserve"><value>是否在条形码底部打印可读文本（HRI）</value></data><data name="Loc_04c00f77" xml:space="preserve"><value>第 2 栏 项目名称</value></data><data name="Loc_a069708f" xml:space="preserve"><value>3栏项目名称</value></data><data name="Loc_ffaa582f" xml:space="preserve"><value>第 4 栏 项目名称</value></data><data name="Loc_6d5ad604" xml:space="preserve"><value>第 5 栏 项目名称</value></data><data name="Loc_f1d20d1e" xml:space="preserve"><value>第 6 栏 项目名称</value></data><data name="Loc_d3d190b7" xml:space="preserve"><value>第 7 栏 项目名称</value></data><data name="Loc_bb05cb09" xml:space="preserve"><value>第 8 栏 项目名称</value></data><data name="Loc_c1fbc53e" xml:space="preserve"><value>⚙️ 额外的设计和详细的格式设置</value></data><data name="Loc_66b523ab" xml:space="preserve"><value>（应用表格、顶部标题、序号、日期/时间格式）</value></data><data name="Loc_64fb95aa" xml:space="preserve"><value>📐申请表</value></data><data name="Loc_f054be14" xml:space="preserve"><value>⚖️均匀划分桌子间距</value></data><data name="Loc_11121903" xml:space="preserve"><value>初始化所有行的高度均等除以相同的比例</value></data><data name="Loc_b34f0bfb" xml:space="preserve"><value>方向：</value></data><data name="Loc_e8285e3f" xml:space="preserve"><value>垂直（标题左侧）</value></data><data name="Loc_32940d27" xml:space="preserve"><value>每个项目都堆叠成一行，标题位于左侧</value></data><data name="Loc_55e5b29b" xml:space="preserve"><value>水平（标题顶部）</value></data><data name="Loc_6e3e39bd" xml:space="preserve"><value>每个项目并排布置在一列中，标题位于顶部</value></data><data name="Loc_76cc95a7" xml:space="preserve"><value>形式：</value></data><data name="Loc_4699b8f2" xml:space="preserve"><value>全网格</value></data><data name="Loc_d9a79705" xml:space="preserve"><value>外盒</value></data><data name="Loc_62cdb8f2" xml:space="preserve"><value>仅水平线</value></data><data name="Loc_0ccb2c1c" xml:space="preserve"><value>厚度：</value></data><data name="Loc_4a6b8e6f" xml:space="preserve"><value>🏷️ 在表格顶部打印标题</value></data><data name="Loc_d7cd6424" xml:space="preserve"><value>标题分隔线</value></data><data name="Loc_a4651045" xml:space="preserve"><value>标题名称：</value></data><data name="Loc_b7cdbd91" xml:space="preserve"><value>字体：</value></data><data name="Loc_abef48fc" xml:space="preserve"><value>尺寸：</value></data><data name="Loc_7342edb2" xml:space="preserve"><value>大批：</value></data><data name="Loc_20b205dd" xml:space="preserve"><value>左边</value></data><data name="Loc_65fb39b9" xml:space="preserve"><value>正确的</value></data><data name="Loc_b1699b00" xml:space="preserve"><value>🔢 序列号打印</value></data><data name="Loc_2afc2ed8" xml:space="preserve"><value>食物：</value></data><data name="Loc_e437cab4" xml:space="preserve"><value>增加(+)</value></data><data name="Loc_96586461" xml:space="preserve"><value>减少（-）</value></data><data name="Loc_d1dc3759" xml:space="preserve"><value>🕒 打印日期/时间</value></data><data name="Loc_a469d88f" xml:space="preserve"><value>前缀：</value></data><data name="Loc_7031196e" xml:space="preserve"><value>在日期之前添加短语（例如日期： 、制造日期： 、留空等）</value></data><data name="Loc_f6e24d34" xml:space="preserve"><value>YYYY-MM-DD（默认）</value></data><data name="Loc_904b5fdf" xml:space="preserve"><value>日 DD、MM、年 YYYY</value></data><data name="Loc_2844aa6d" xml:space="preserve"><value>YYYYMMDD（仅限数字）</value></data><data name="Loc_e9820834" xml:space="preserve"><value>HH:mm:ss（仅限小时）</value></data><data name="Loc_02982b4d" xml:space="preserve"><value>💡 此处设置的格式和表格/条形码设计会自动实时应用于主要打印（单页和 Excel）。</value></data><data name="Loc_92a22d4b" xml:space="preserve"><value>启动程序...</value></data><data name="Loc_6c7d7906" xml:space="preserve"><value>标签布局位置已重置为默认值。</value></data><data name="Loc_df1f6727" xml:space="preserve"><value>}的位置（X：2mm，Y：2mm）和旋转角度（0°）已初始化。</value></data><data name="Loc_aa5c9942" xml:space="preserve"><value>表格对齐已被禁用，标签已重置为默认位置（活动列：{0}）。</value></data><data name="Loc_cb6b778c" xml:space="preserve"><value>表顶部的标题已更改为排序 {0}。</value></data><data name="Loc_b61752de" xml:space="preserve"><value>日期/时间条目按 {0} 排序。</value></data><data name="Loc_8255714a" xml:space="preserve"><value>序列号项按 {0} 排序。</value></data><data name="Loc_a5ab899e" xml:space="preserve"><value>{0} 列中的[标题单元格] 已更改为 {1} 排序。</value></data><data name="Loc_7d8db3bf" xml:space="preserve"><value>列 {0} 按 {1} 排序。</value></data><data name="Loc_352515fb" xml:space="preserve"><value>表中的所有条目均已更改为 {0} 排序。</value></data><data name="Loc_262f98f0" xml:space="preserve"><value>所有项目均按每个项目的单独文本排序。</value></data><data name="Loc_b8dfd5a5" xml:space="preserve"><value>当存在三个或更多活动列时，甚至垂直对齐也适用。</value></data><data name="Loc_d272968d" xml:space="preserve"><value>第 1 列 (Y:{0}mm) 和 {1} 列 (Y:{2}mm) 之间的 {3} 项以等间隔 ({4:F1}mm) 对齐。</value></data><data name="Loc_4e84066e" xml:space="preserve"><value>水平表中每列的宽度被均匀分割。</value></data><data name="Loc_7f644e3b" xml:space="preserve"><value>当存在三个或更多活动列时，适用水平均匀对齐。</value></data><data name="Loc_6489be1e" xml:space="preserve"><value>第 1 列 (X:{0}mm) 和 {1} 列 (X:{2}mm) 之间的 {3} 项以相等的水平间距 ({4:F1}mm) 排列。</value></data><data name="Loc_3a7441d0" xml:space="preserve"><value>表格对齐（网格）已关闭。</value></data><data name="Loc_6478aecb" xml:space="preserve"><value>自动删除条形码行并将 {0} 文本项与表格的垂直中心对齐。</value></data><data name="Loc_c9db1a65" xml:space="preserve"><value>未选择打印机，因此仅保存 PC 设置。</value></data><data name="Loc_9750ba73" xml:space="preserve"><value>指导</value></data><data name="Loc_46ac607e" xml:space="preserve"><value>详细设置（最大打印长度、传感器灵敏度、偏移）已应用于打印机。</value></data><data name="Loc_96a1a223" xml:space="preserve"><value>申请完成</value></data><data name="Loc_663307ae" xml:space="preserve"><value>设置已保存，但发送到打印机失败。
+({0})</value></data><data name="Loc_18578b4c" xml:space="preserve"><value>传输失败</value></data><data name="Loc_5572ee8e" xml:space="preserve"><value>请选择要连接的目标打印机。</value></data><data name="Loc_54125139" xml:space="preserve"><value>需要选择打印机</value></data><data name="Loc_4a6d079f" xml:space="preserve"><value>虚拟COM端口连接</value></data><data name="Loc_fc1857d5" xml:space="preserve"><value>蓝牙配对正在进行中</value></data><data name="Loc_1434f70d" xml:space="preserve"><value>⏳ [{0}] 连接蓝牙并创建虚拟 COM 端口...</value></data><data name="Loc_5403dc30" xml:space="preserve"><value>
+
+启动连接检查和硬件信息查询。</value></data><data name="Loc_215ee46b" xml:space="preserve"><value>连接完成</value></data><data name="Loc_4d071b56" xml:space="preserve"><value>配对完成</value></data><data name="Loc_687fa9ce" xml:space="preserve"><value>连接失败</value></data><data name="Loc_f0a5f266" xml:space="preserve"><value>没有为选定的 [{0}] 蓝牙打印机分配有效的串行 (COM) 端口。
+
+首先，点击【搜索蓝牙设备】更新端口。</value></data><data name="Loc_6c9b0d20" xml:space="preserve"><value>COM 端口未分配</value></data><data name="Loc_833da6ca" xml:space="preserve"><value>🔍 检测到 USB 打印机：[{0}]</value></data><data name="Loc_c171b185" xml:space="preserve"><value>自动检测并选择连接的 USB 打印机 [{0}]。</value></data><data name="Loc_edc0ac3c" xml:space="preserve"><value>USB打印机自动检测</value></data><data name="Loc_b51741f5" xml:space="preserve"><value>⚠️ 未找到已连接的 USB 打印机。</value></data><data name="Loc_0f48bb04" xml:space="preserve"><value>找不到连接的 USB 打印机。请检查电缆和电源。</value></data><data name="Loc_fe5bad31" xml:space="preserve"><value>USB打印机检测</value></data><data name="Loc_69c482ff" xml:space="preserve"><value>USB 检测错误：{0}</value></data><data name="Loc_2e91333a" xml:space="preserve"><value>检测 USB 打印机时出错：{0}</value></data><data name="Loc_08ffab5e" xml:space="preserve"><value>错误</value></data><data name="Loc_7e12de4f" xml:space="preserve"><value>🌐 正在本地网络（同一频段）搜索 Xprinter...</value></data><data name="Loc_dc1a16cf" xml:space="preserve"><value>🌐 网络打印机{0} 搜索完成！ [{1}]</value></data><data name="Loc_8322f9a0" xml:space="preserve"><value>{0} Xprinter 在网络上找到！
+
+第一个搜索设备： {1}
+串行/MAC： {2}</value></data><data name="Loc_fb36c81c" xml:space="preserve"><value>网络打印机搜索完成</value></data><data name="Loc_5a16adc5" xml:space="preserve"><value>⚠️未找到网络 Xprinter。</value></data><data name="Loc_92c9bcc7" xml:space="preserve"><value>未发现 Xprinter 在当前网络频段上做出响应。
+请检查打印机电源和网络连接状态。</value></data><data name="Loc_9b69a2be" xml:space="preserve"><value>网络搜索结果</value></data><data name="Loc_aca92229" xml:space="preserve"><value>网络发现错误：{0}</value></data><data name="Loc_473ed1c3" xml:space="preserve"><value>请输入打印机IP地址进行测试。</value></data><data name="Loc_3bd23330" xml:space="preserve"><value>需要输入IP地址</value></data><data name="Loc_96b01e6f" xml:space="preserve"><value>🌐 [{0}:{1}] 测试通信...</value></data><data name="Loc_33bf138f" xml:space="preserve"><value>🟢 网络打印机通讯成功！ （序列号：{0}）</value></data><data name="Loc_8c796df6" xml:space="preserve"><value>网络打印机通讯成功！
+
+IP 地址：{0}:{1}
+传入串行/信息：{2}
+
+打印机已被自动选择为当前打印目标。</value></data><data name="Loc_14a49300" xml:space="preserve"><value>TCP/IP通信测试成功</value></data><data name="Loc_75f0ddda" xml:space="preserve"><value>🔴[{0}:{1}] 没有回复</value></data><data name="Loc_a9d002e7" xml:space="preserve"><value>[{0}:{1}] 连接失败。
+请检查 IP 地址和打印机电源/网络状态。</value></data><data name="Loc_b6b9df8b" xml:space="preserve"><value>TCP/IP 通讯故障</value></data><data name="Loc_d0e270c6" xml:space="preserve"><value>通讯测试错误：{0}</value></data><data name="Loc_8ab93596" xml:space="preserve"><value>请选择您要测试的蓝牙COM端口。</value></data><data name="Loc_2ffd1b6f" xml:space="preserve"><value>需要选择COM端口</value></data><data name="Loc_c9052dc8" xml:space="preserve"><value>📶 [{0}] 正在检查蓝牙通信...</value></data><data name="Loc_5d07faa5" xml:space="preserve"><value>🟢 [{0}] 蓝牙通讯成功！ （状态：{1}）</value></data><data name="Loc_fc0dc951" xml:space="preserve"><value>蓝牙打印机通讯检查成功！
+
+• 设备名称：{0}
+• COM 端口：{1}
+• 状态/响应：{2}
+
+打印机被自动选为当前打印目标。</value></data><data name="Loc_a169b0e7" xml:space="preserve"><value>检查蓝牙连接</value></data><data name="Loc_cf60bc5e" xml:space="preserve"><value>🔴[{0}] 没有回复</value></data><data name="Loc_0689af2d" xml:space="preserve"><value>[{0}] 连接检查失败。
+
+检查：
+1. 确保打印机已开启
+2. 检查 Windows 设置中的蓝牙配对状态
+3. 确保传出虚拟 COM 端口号正确</value></data><data name="Loc_283054ac" xml:space="preserve"><value>蓝牙连接失败</value></data><data name="Loc_203a3da8" xml:space="preserve"><value>通讯检查错误：{0}</value></data><data name="Loc_e1e04a4a" xml:space="preserve"><value>无法打开 Windows 蓝牙设置：{0}</value></data><data name="Loc_857c7227" xml:space="preserve"><value>无法打开 Windows 蓝牙 COM 设置：{0}</value></data><data name="Loc_f7eef904" xml:space="preserve"><value>📶 正在搜索已注册的蓝牙串行 (COM) 端口和打印机...</value></data><data name="Loc_599a5329" xml:space="preserve"><value>📶 蓝牙驱动打印机{0}搜索完成。从列表中选择您的打印机。</value></data><data name="Loc_0f0a4ecc" xml:space="preserve"><value>我们发现 {0} 已在 Windows 中注册的蓝牙标签打印机！
+
+{1}
+
+从列表中选择要使用的打印机。</value></data><data name="Loc_1c64929c" xml:space="preserve"><value>蓝牙搜索完成</value></data><data name="Loc_ec37b942" xml:space="preserve"><value>⚠️ Windows 中没有安装蓝牙打印机驱动程序。</value></data><data name="Loc_879986c7" xml:space="preserve"><value>我找不到 Windows 上安装的蓝牙标签打印机驱动程序。
+
+要使用蓝牙标签打印机，请先安装制造商的（Xprinter）驱动程序并将端口连接到相应的蓝牙 COM 端口。</value></data><data name="Loc_effe45e6" xml:space="preserve"><value>蓝牙驱动搜索结果</value></data><data name="Loc_c60d61d3" xml:space="preserve"><value>蓝牙搜索错误：{0}</value></data><data name="Loc_f7499936" xml:space="preserve"><value>添加了新行 [No.{0}]。直接在网格中输入。</value></data><data name="Loc_f33da1ff" xml:space="preserve"><value>所有设置文件已成功保存。</value></data><data name="Loc_75bf16bf" xml:space="preserve"><value>无法保存设置：{0}</value></data><data name="Loc_6cd59389" xml:space="preserve"><value>已保存模板：{0}</value></data><data name="Loc_ce9e937c" xml:space="preserve"><value>标签模板文件已保存。
+
+路径：{0}</value></data><data name="Loc_1a00cfe8" xml:space="preserve"><value>模板已保存</value></data><data name="Loc_1bd7141d" xml:space="preserve"><value>保存模板失败：{0}</value></data><data name="Loc_f8b2f2d1" xml:space="preserve"><value>标签模板已成功加载。
+
+文件名：{0}</value></data><data name="Loc_a0e49f16" xml:space="preserve"><value>模板加载完成</value></data><data name="Loc_cee50396" xml:space="preserve"><value>无法加载模板：{0}</value></data><data name="Loc_bf03bcc1" xml:space="preserve"><value>必须至少保留 1 列。</value></data><data name="Loc_d3f1b4c4" xml:space="preserve"><value>警报</value></data><data name="Loc_8dfd2e15" xml:space="preserve"><value>您想删除[{0}列'{1}']吗？当删除
+时，后面的列会自动排序到前面。</value></data><data name="Loc_078f3d61" xml:space="preserve"><value>删除列名称</value></data><data name="Loc_8d08b506" xml:space="preserve"><value>[{0} 列 '{1}'] 已被删除。 （剩余列：{2}）</value></data><data name="Loc_8a801cdb" xml:space="preserve"><value>[列 {0}] 已移至位置 {1}。</value></data><data name="Loc_d38f89e0" xml:space="preserve"><value>[列 {0}] 已下移至位置 {1}。</value></data><data name="Loc_ed81208e" xml:space="preserve"><value>项目{0}</value></data><data name="Loc_8170d801" xml:space="preserve"><value>添加了[列 {0} ('{1}')]。</value></data><data name="Loc_750d6665" xml:space="preserve"><value>没有打印记录可保存到 Excel。</value></data><data name="Loc_755cde50" xml:space="preserve"><value>保存的 Excel 文件：{0}</value></data><data name="Loc_d69c51aa" xml:space="preserve"><value>Excel 文件已成功保存。</value></data><data name="Loc_4f8e308f" xml:space="preserve"><value>完全的</value></data><data name="Loc_cd9a8030" xml:space="preserve"><value>无法保存 Excel 文件：{0}</value></data><data name="Loc_aac45a94" xml:space="preserve"><value>Excel 保存失败：{0}</value></data><data name="Loc_48070091" xml:space="preserve"><value>找不到指定的 Excel 文件：
+{0}</value></data><data name="Loc_9bf2846f" xml:space="preserve"><value>没有文件</value></data><data name="Loc_1aca34be" xml:space="preserve"><value>Excel 加载成功：{0}（总共 {1} 行，{2} 列）</value></data><data name="Loc_2feedd5c" xml:space="preserve"><value>已成功从 Excel 文件加载总共 {0} 数据和 {1} 列。
+单击每个元素后，在右侧的“数据源”中连接每个所需的 Excel 列。</value></data><data name="Loc_f3ee49ec" xml:space="preserve"><value>Excel 加载完成</value></data><data name="Loc_c4ac0735" xml:space="preserve"><value>Excel 加载失败：{0}</value></data><data name="Loc_92b0bf5c" xml:space="preserve"><value>无法打开 Excel 文件：{0}</value></data><data name="Loc_2d7cd13a" xml:space="preserve"><value>在选定的备份文件中找不到有效数据。</value></data><data name="Loc_3f4532c8" xml:space="preserve"><value>恢复失败</value></data><data name="Loc_46dac41a" xml:space="preserve"><value>备份恢复完成：{0}（{1} 例）</value></data><data name="Loc_226748d0" xml:space="preserve"><value>已从备份文件 ({0}) 中成功恢复总共 {1} 数据。</value></data><data name="Loc_1d55d103" xml:space="preserve"><value>备份恢复失败：{0}</value></data><data name="Loc_3d9f64dd" xml:space="preserve"><value>恢复备份时出错：
+{0}</value></data><data name="Loc_bab949b5" xml:space="preserve"><value>选择或单击要复制和添加的记录行的复选框。</value></data><data name="Loc_6b314b75" xml:space="preserve"><value>📋 所选行数据的总共 {0} 个副本已添加到原始行的正下方。 （数量：每个{1}）</value></data><data name="Loc_4814acb6" xml:space="preserve"><value>📋 [No.{0}] 行数据已复制并直接添加到下面。</value></data><data name="Loc_65ca82e0" xml:space="preserve"><value>请先选择或勾选您要删除的记录行。</value></data><data name="Loc_63843da2" xml:space="preserve"><value>确认删除历史记录</value></data><data name="Loc_33021208" xml:space="preserve"><value>没有要重置的记录。</value></data><data name="Loc_84a1b00b" xml:space="preserve"><value>您想删除 DataGrid 中的所有打印和输入历史记录吗？
+（保存的历史文件也被初始化）</value></data><data name="Loc_ed64aa6f" xml:space="preserve"><value>重置整个历史记录</value></data><data name="Loc_37061219" xml:space="preserve"><value>所有记录均已重置。</value></data><data name="Loc_a65f261e" xml:space="preserve"><value>没有连接打印机。</value></data><data name="Loc_8dbf4e52" xml:space="preserve"><value>您想将打印机上的所有设置恢复出厂设置吗？
+
+⚠️ 注意：初始化完成后，必须重新进行传感器校准。</value></data><data name="Loc_c75fd1fa" xml:space="preserve"><value>确认打印机恢复出厂设置</value></data><data name="Loc_5722780f" xml:space="preserve"><value>{0} 命令已发送。</value></data><data name="Loc_2f1731f3" xml:space="preserve"><value>{0} 命令已成功发送。</value></data><data name="Loc_052f06c8" xml:space="preserve"><value>打印机控制</value></data><data name="Loc_78fef640" xml:space="preserve"><value>{0} 传输失败：{1}</value></data><data name="Loc_7142497b" xml:space="preserve"><value>运行错误：{0}</value></data><data name="Loc_69588ea1" xml:space="preserve"><value>{0} 执行错误：{1}</value></data><data name="Loc_79e67b3a" xml:space="preserve"><value>没有选择打印机。请选择打印机。</value></data><data name="Loc_53d8f047" xml:space="preserve"><value>打印通知</value></data><data name="Loc_985b8625" xml:space="preserve"><value>打印创建失败：{0}</value></data><data name="Loc_39d3743d" xml:space="preserve"><value>没有历史数据可打印。</value></data><data name="Loc_588f1154" xml:space="preserve"><value>起始数字 ({0}) 大于结束数字 ({1})。请正确输入范围。</value></data><data name="Loc_04b5f7a1" xml:space="preserve"><value>范围误差</value></data><data name="Loc_371d5ee5" xml:space="preserve"><value>没有与指定部分（No.{0} 至 No.{1}）对应的记录。</value></data><data name="Loc_4e9823cb" xml:space="preserve"><value>多页嵌套打印完成：{0} 页 × {1} 张</value></data><data name="Loc_f8d8b526" xml:space="preserve"><value>单次打印完成：{0} 张</value></data><data name="Loc_bcc47a34" xml:space="preserve"><value>打印 1 个测试标签 ({0}x{1}mm)</value></data><data name="Loc_86f9ab44" xml:space="preserve"><value>测试打印失败：{0}</value></data><data name="Loc_27a73fb7" xml:space="preserve"><value>打印 1 个测试标签</value></data><data name="Loc_01e6b4d1" xml:space="preserve"><value>请输入要记录的数据。</value></data><data name="Loc_1b398562" xml:space="preserve"><value>已保存记录（共{0}例）：No.{1}~No.{2}</value></data><data name="Loc_40427942" xml:space="preserve"><value>没有可批量打印的记录。</value></data><data name="Loc_25e8caf5" xml:space="preserve"><value>您想批量打印列表中所有 {0} 项目的标签吗？</value></data><data name="Loc_a347eaa9" xml:space="preserve"><value>检查完整打印</value></data><data name="Loc_776a1abd" xml:space="preserve"><value>所有打印均已完成：成功完成 {1} 份（份数：{2}），总共 {0} 份</value></data><data name="Loc_e935dc24" xml:space="preserve"><value>没有未打印的数据。</value></data><data name="Loc_17ad11eb" xml:space="preserve"><value>您想要打印总共 {0} 个未打印项目吗？</value></data><data name="Loc_e2ddc783" xml:space="preserve"><value>检查未打印的输出</value></data><data name="Loc_a380ca9f" xml:space="preserve"><value>非打印输出已完成：{1} 共 {0} 成功（张数：{2}）</value></data><data name="Loc_989ba59f" xml:space="preserve"><value>请选择要打印的数据。 （选择复选框或单击行）</value></data><data name="Loc_ceb23784" xml:space="preserve"><value>已完成选定的输出：{1} 成功（份数：{2}），总共 {0} 个案例成功（份数：{2}）</value></data><data name="Loc_166a75ae" xml:space="preserve"><value>所选元素的 Excel 链接已取消。您可以直接编辑它。</value></data><data name="Loc_c43897ce" xml:space="preserve"><value>{0} 列的 Excel 链接已被禁用。可以直接输入。</value></data><data name="Loc_fdf978d9" xml:space="preserve"><value>均匀分割表格列宽。</value></data><data name="Loc_5ef79fb6" xml:space="preserve"><value>均匀分割表格行高。</value></data><data name="Loc_87e04b4d" xml:space="preserve"><value>表中的所有单独格式均已重置并恢复为默认字体。</value></data><data name="Loc_b90d3313" xml:space="preserve"><value>模板加载失败：{0}</value></data><data name="Loc_f808cd83" xml:space="preserve"><value>模板加载成功：{0}</value></data><data name="Loc_e5272028" xml:space="preserve"><value>无法加载图像：{0}</value></data><data name="Loc_98f5004c" xml:space="preserve"><value>PDF 第 1 页图像已添加到标签：{0}</value></data><data name="Loc_733619c5" xml:space="preserve"><value>PDF 页面渲染失败。</value></data><data name="Loc_6ccef14b" xml:space="preserve"><value>网格捕捉 (1mm) 已启用。</value></data><data name="Loc_447af91c" xml:space="preserve"><value>网格捕捉已禁用（0.1 毫米自由移动）。</value></data><data name="Loc_896ee435" xml:space="preserve"><value>您已切换到页面 {0} / {1}。</value></data><data name="Loc_7a5c894f" xml:space="preserve"><value>添加了新页面 ({0}page)。</value></data><data name="Loc_be7137e7" xml:space="preserve"><value>当前页面已被复制并添加为页面 {0}。</value></data><data name="Loc_b1166f94" xml:space="preserve"><value>您确定要删除页面 {0}({1}P) 吗？
+页面内的所有元素都会一起删除。</value></data><data name="Loc_6ce1d17d" xml:space="preserve"><value>确认页面删除</value></data><data name="Loc_0e8bfbfa" xml:space="preserve"><value>该页面已被删除。 （当前 {0}/{1} 页）</value></data><data name="Loc_f5220c66" xml:space="preserve"><value>将页面 {0} 移至页面 {1} 位置。</value></data><data name="Loc_863ae6e8" xml:space="preserve"><value>切换文档：{0}</value></data><data name="Loc_3b2ed90c" xml:space="preserve"><value>文件{0}</value></data><data name="Loc_fce6b183" xml:space="preserve"><value>我关闭了所有打开的模板选项卡。</value></data><data name="Loc_e29e1ee8" xml:space="preserve"><value>没有更多操作可撤消。</value></data><data name="Loc_6575373b" xml:space="preserve"><value>撤消完成 (Ctrl+Z)。</value></data><data name="Loc_d737c4f9" xml:space="preserve"><value>没有更多任务需要重做。</value></data><data name="Loc_a0c053bf" xml:space="preserve"><value>重做已完成 (Ctrl+Y)。</value></data><data name="Loc_cd4d4238" xml:space="preserve"><value>剪贴板中没有复制的元素（先使用 Ctrl+C 复制它们）。</value></data><data name="Loc_c4175041" xml:space="preserve"><value>元素已粘贴 (Ctrl+V)。</value></data><data name="Loc_21235420" xml:space="preserve"><value>选择所有 {0} 元素 (Ctrl+A)。</value></data><data name="Loc_46a4d2f3" xml:space="preserve"><value>根据其标签，所选元素为 {0}。</value></data><data name="Loc_86da4bf9" xml:space="preserve"><value>对于水平等间距分布，必须选择 3 个或更多元素。</value></data><data name="Loc_e8e54643" xml:space="preserve"><value>垂直等间距分布需要选择三个或更多元素。</value></data><data name="Loc_b080538c" xml:space="preserve"><value>所选的 {0} 元素为 {1}。</value></data><data name="Loc_13b29cd6" xml:space="preserve"><value>{0} 元素被带到前面。</value></data><data name="Loc_54f446e3" xml:space="preserve"><value>所选元素已被带到前面。</value></data><data name="Loc_0585b81b" xml:space="preserve"><value>{0} 元素被发送到末尾。</value></data><data name="Loc_80e64ab6" xml:space="preserve"><value>选定的元素已被发送到后面。</value></data><data name="Loc_7b1d8136" xml:space="preserve"><value>将 {0} 元素向前移动了一步。</value></data><data name="Loc_7b313e8e" xml:space="preserve"><value>将所选元素向前移动一步。</value></data><data name="Loc_3df1a6ba" xml:space="preserve"><value>{0} 元素被退回一步。</value></data><data name="Loc_bbe2748d" xml:space="preserve"><value>所选元素已后退一步。</value></data><data name="Loc_43c4e57b" xml:space="preserve"><value>所有标签元素均已删除 (Del)。</value></data><data name="Loc_8761d7cd" xml:space="preserve"><value>{0} 元素被删除 (Del)。</value></data><data name="Loc_b916039c" xml:space="preserve"><value>选定的标签元素已被删除 (Del)。</value></data><data name="Loc_9ee8ef90" xml:space="preserve"><value>Excel 链接已被禁用。</value></data><data name="Loc_3e96b623" xml:space="preserve"><value>打开链接时出错：{0}</value></data><data name="Loc_15a884a8" xml:space="preserve"><value>打开下载链接时出错：{0}</value></data><data name="Loc_a04bc956" xml:space="preserve"><value>{0}热量</value></data><data name="Loc_55f426fd" xml:space="preserve"><value>[{0}column: {1}] 格式和条形码设置</value></data><data name="Loc_2718fb7b" xml:space="preserve"><value>[{0}] 正在连接</value></data><data name="Loc_778b432d" xml:space="preserve"><value>从组合框中选择要链接到所选标签元素的 Excel 列。</value></data><data name="Loc_86ba0120" xml:space="preserve"><value>📋 选定元素列映射</value></data><data name="Loc_1c067a5c" xml:space="preserve"><value>✔️ 将映射应用于选定的元素</value></data><data name="Loc_f4e07348" xml:space="preserve"><value>链接列：{0}</value></data><data name="Loc_e7d3038f" xml:space="preserve"><value>断开（保持直接输入值）</value></data><data name="Loc_dfb69d80" xml:space="preserve"><value>映射列：{0} / 最多 8</value></data><data name="Loc_f8b30540" xml:space="preserve"><value>请将 Excel 列映射到至少一项。</value></data><data name="Loc_c635219e" xml:space="preserve"><value>请为 [列 {0}] 输入新的列标题名称：</value></data><data name="Loc_b8d28100" xml:space="preserve"><value>请输入标题名称。</value></data><data name="Loc_ce153196" xml:space="preserve"><value>输入正确的水平和垂直尺寸（1 至 {0} mm），然后按“保存”按钮。</value></data><data name="Loc_b32945f4" xml:space="preserve"><value>输入错误</value></data><data name="Loc_faedb3ac" xml:space="preserve"><value>这是已注册的自定义规范。 （{0:0.#} x {1:0.#} 毫米）</value></data><data name="Loc_b92b57fe" xml:space="preserve"><value>规格 {0:0.#} x {1:0.#} mm 已注册在“我保存的自定义规格”中。</value></data><data name="Loc_3b75bbee" xml:space="preserve"><value>您确定要从列表中删除自定义尺寸 [{0:0.#} x {1:0.#} mm] 吗？</value></data><data name="Loc_41290efb" xml:space="preserve"><value>确认删除规格</value></data><data name="Loc_8839f16f" xml:space="preserve"><value>请输入正确的水平和垂直尺寸（1 至 {0} 毫米）。</value></data><data name="Loc_c8585518" xml:space="preserve"><value>请输入正确的水平和垂直尺寸（毫米）。</value></data><data name="Loc_a28761ef" xml:space="preserve"><value>请先从列表中选择需要修改的标准项目。</value></data><data name="Loc_2bfe8013" xml:space="preserve"><value>必须至少维持一项纸质标准。</value></data><data name="Loc_0481cfe6" xml:space="preserve"><value>无法删除</value></data><data name="Loc_137ec97d" xml:space="preserve"><value>您确定要删除“{0}”规范吗？</value></data><data name="Loc_f34c0dec" xml:space="preserve"><value>确认删除</value></data><data name="Loc_8af03ef1" xml:space="preserve"><value>请选择您要从列表中删除的标准项目。</value></data><data name="Loc_bcec5695" xml:space="preserve"><value>您想将常用规格列表重置为系统默认值吗？</value></data><data name="Loc_deaba096" xml:space="preserve"><value>对于宽度，请输入 5 毫米到 500 毫米之间的有效数字。</value></data><data name="Loc_9ff8ab2e" xml:space="preserve"><value>对于高度，请输入 5 毫米到 500 毫米之间的有效数字。</value></data><data name="Loc_3979f470" xml:space="preserve"><value>找不到指定的 PDF 文件。</value></data><data name="Loc_485dd01b" xml:space="preserve"><value>文件错误</value></data><data name="Loc_3def090f" xml:space="preserve"><value>纸张尺寸设置为 {0}x{1} 毫米。</value></data><data name="Loc_a0da506d" xml:space="preserve"><value>所选标准已保存为“{0}”({1}x{2}mm)。</value></data><data name="Loc_3c7c8a14" xml:space="preserve"><value>首先选择要删除的纸质标准芯片。</value></data><data name="Loc_a0a4766e" xml:space="preserve"><value>必须至少维持一项标准。</value></data><data name="Loc_681c86be" xml:space="preserve"><value>“{0}”规范已被删除。</value></data><data name="Loc_a2175f8f" xml:space="preserve"><value>“{0}”({1}x{2}mm) 标准已注册。</value></data><data name="Loc_4eb54d39" xml:space="preserve"><value>“{0}”({1}x{2}mm) 已添加到常用标准中。</value></data><data name="Loc_1725bbc3" xml:space="preserve"><value>常用纸张标准列表已更新。</value></data><data name="Loc_7601480e" xml:space="preserve"><value>您确定要删除“{0}”({1}x{2}mm) 规格吗？</value></data><data name="Loc_4e2f605d" xml:space="preserve"><value>请输入标准名称。</value></data><data name="Loc_1b676c81" xml:space="preserve"><value>请输入正确的水平宽度（毫米）。</value></data><data name="Loc_7182dd60" xml:space="preserve"><value>请输入正确的垂直高度（毫米）。</value></data><data name="Loc_2b6cff03" xml:space="preserve"><value>水平宽度应设置在10mm至300mm之间。</value></data><data name="Loc_49f1fd31" xml:space="preserve"><value>垂直高度应设置在10mm至300mm之间。</value></data><data name="Loc_285a968a" xml:space="preserve"><value>请先选择要修改的标准项目。</value></data><data name="Loc_ec63f3c3" xml:space="preserve"><value>从列表中选择一个标签标准作为开始。</value></data><data name="Loc_e573e14b" xml:space="preserve"><value>从列表中选择要修改的标准。</value></data><data name="Loc_8d5af601" xml:space="preserve"><value>请首先选择您要用于打印的打印机。</value></data><data name="Loc_b52b8d1e" xml:space="preserve"><value>选择打印机</value></data><data name="Loc_4fa0cced" xml:space="preserve"><value>检测到系统上安装了 ℹ️ {0} 标签打印机</value></data><data name="Loc_99719cc8" xml:space="preserve"><value>⚠️没有安装标签打印机。安装驱动程序后，点击【🔄刷新】。</value></data><data name="Loc_f6bc098a" xml:space="preserve"><value>状态：🔴没有打印机</value></data><data name="Loc_120cbce1" xml:space="preserve"><value>端口：{0}{1}</value></data><data name="Loc_f92d6ad7" xml:space="preserve"><value>状态：已选中（可通过下方【连接测试】查看是否正常）</value></data><data name="Loc_e57f5fb0" xml:space="preserve"><value>✅ 当前选择：[{0}] ({1}: {2})</value></data><data name="Loc_46137898" xml:space="preserve"><value>状态： 不可用</value></data><data name="Loc_84a3febf" xml:space="preserve"><value>请先选择要连接的打印机。</value></data><data name="Loc_bff7686a" xml:space="preserve"><value>[{0}] 与打印机的连接已建立！
+
+尝试在不关闭窗口的情况下运行下面的[📄 连接测试] 或[🎯 纸张感应]。</value></data><data name="Loc_6d04fc39" xml:space="preserve"><value>打印机连接完成</value></data><data name="Loc_5083d2a1" xml:space="preserve"><value>请先选择打印机。</value></data><data name="Loc_24ecab42" xml:space="preserve"><value>[{0}] 已成功向打印机发送连接测试（送一张标签）命令。</value></data><data name="Loc_36175d05" xml:space="preserve"><value>连接测试完成</value></data><data name="Loc_6de3104c" xml:space="preserve"><value>发送连接测试命令失败：{0}
+
+检查打印机电源和 USB 连接状态。</value></data><data name="Loc_23f2e619" xml:space="preserve"><value>连接测试错误：{0}</value></data><data name="Loc_2510955a" xml:space="preserve"><value>[{0}] 纸张传感（自动测量和校正）命令已发送至打印机。
+送入 1 至 2 张纸并完成传感器测量。</value></data><data name="Loc_e49c128f" xml:space="preserve"><value>纸张感应完成</value></data><data name="Loc_3f4f8610" xml:space="preserve"><value>纸张感应命令传输失败：{0}
+
+检查打印机电源和电缆连接。</value></data><data name="Loc_dfe8cfa3" xml:space="preserve"><value>纸张感应错误：{0}</value></data><data name="Loc_2f21f8b8" xml:space="preserve"><value>[{0}] 您想用打印机打印自我硬件诊断 (SELFTEST) 标签吗？</value></data><data name="Loc_d8493a55" xml:space="preserve"><value>自检打印</value></data><data name="Loc_d080b269" xml:space="preserve"><value>自检打印命令已发送。</value></data><data name="Loc_4ed1c7b4" xml:space="preserve"><value>自检</value></data><data name="Loc_b5d55fb1" xml:space="preserve"><value>命令传输失败：{0}
+
+检查打印机电源和电缆连接。</value></data><data name="Loc_ba9d7434" xml:space="preserve"><value>自检命令错误：{0}</value></data><data name="Loc_00566ab4" xml:space="preserve"><value>打印机详细信息 (TSPL)</value></data><data name="Loc_7110f177" xml:space="preserve"><value>打印机信息检索失败：{0}</value></data><data name="Loc_28c960db" xml:space="preserve"><value>请选择要连接的打印机。</value></data><data name="Loc_3df66f65" xml:space="preserve"><value>共有 {0} 个病例有关联</value></data><data name="Loc_217e0f7c" xml:space="preserve"><value>打印所有数据（1 到 {0} 行，总共 {1} 项）</value></data><data name="Loc_90b35c63" xml:space="preserve"><value>仅打印当前预览页（第 {0} 行）</value></data><data name="Loc_1372687b" xml:space="preserve"><value>打印整页（1 至 {0} 页，总共 {1} 张）</value></data><data name="Loc_d685dde3" xml:space="preserve"><value>仅打印当前页（页 {0}）</value></data><data name="Loc_dbb7b5b1" xml:space="preserve"><value>{0}列 × {1}行 · 合计 {2:0.#}×{3:0.#}mm</value></data><data name="Loc_7bc9a66c" xml:space="preserve"><value>进纸命令期间发生错误：{0}</value></data><data name="Loc_28058c60" xml:space="preserve"><value>请选择您想要打印的打印机。</value></data><data name="Loc_91546872" xml:space="preserve"><value>当前行（第 {0} 行）已完成 {1} 张标签的打印。</value></data><data name="Loc_c653cd7e" xml:space="preserve"><value>请输入正确的页码进行打印。 （示例：1、3、5-8）</value></data><data name="Loc_a4b06998" xml:space="preserve"><value>页面录入说明</value></data><data name="Loc_39a16a49" xml:space="preserve"><value>指定页的打印已完成：总共 {0} 中的 {1} 成功（每页 {2}）</value></data><data name="Loc_a0d3d4da" xml:space="preserve"><value>打开 Info 文件夹时出错：{0}</value></data><data name="Loc_019eea1d" xml:space="preserve"><value>标签大师 {0} 开始...</value></data><data name="Loc_a18bc8e7" xml:space="preserve"><value>没有连接标签打印机。</value></data><data name="Loc_7221932c" xml:space="preserve"><value>未连接标签打印机</value></data><data name="Loc_0b965d57" xml:space="preserve"><value>打印机未连接</value></data><data name="Loc_ffe055d1" xml:space="preserve"><value>未连接标签打印机或已关闭。</value></data><data name="Loc_7fd6f437" xml:space="preserve"><value>打印机检测错误：{0}</value></data><data name="Loc_13a68106" xml:space="preserve"><value>无法检查打印机状态</value></data><data name="Loc_24ffd607" xml:space="preserve"><value>标签{0}×{1}毫米</value></data><data name="Loc_5c979911" xml:space="preserve"><value>打开官网时出错：{0}</value></data><data name="Loc_f613c3d8" xml:space="preserve"><value>打开正品耗材商城链接时出错：{0}</value></data><data name="Loc_b4bdfb5c" xml:space="preserve"><value>打印机连接状态已刷新。</value></data><data name="Loc_2cfb25dc" xml:space="preserve"><value>打印机状态</value></data><data name="Loc_8f053f2b" xml:space="preserve"><value>当前没有在线（已连接）的标签打印机。
+检查打印机电源和电缆连接。</value></data><data name="Loc_ebbc6d89" xml:space="preserve"><value>发送进给命令失败。检查打印机脱机状态。</value></data><data name="Loc_2380f59c" xml:space="preserve"><value>进给指令错误：{0}</value></data><data name="Loc_25dd8db8" xml:space="preserve"><value>目前没有在线标签打印机。</value></data><data name="Loc_82429649" xml:space="preserve"><value>发送归位对齐命令失败。</value></data><data name="Loc_49f4fb87" xml:space="preserve"><value>原点对齐错误：{0}</value></data><data name="Loc_0de6ea01" xml:space="preserve"><value>传感器自动测量和校准命令已发送。
+打印机送入1-2张纸并完成测量。</value></data><data name="Loc_a3409825" xml:space="preserve"><value>传感器测量</value></data><data name="Loc_e83c247d" xml:space="preserve"><value>发送命令失败。</value></data><data name="Loc_2f9e7b98" xml:space="preserve"><value>传感器校准错误：{0}</value></data><data name="Loc_992d613a" xml:space="preserve"><value>[{0}] 您想用打印机打印自我硬件诊断 (SELFTEST) 标签吗？
+打印打印机的IP、固件版本、传感器电压等。</value></data><data name="Loc_c6bda514" xml:space="preserve"><value>发送自检命令失败。</value></data><data name="Loc_13741cdc" xml:space="preserve"><value>保存日期：{0}</value></data><data name="Loc_08de9673" xml:space="preserve"><value>打开打印机设置时出错：{0}</value></data><data name="Loc_c09d2c3b" xml:space="preserve"><value>默认标签规格已恢复。</value></data><data name="Loc_b241c8b7" xml:space="preserve"><value>请输入 1 到 500 毫米之间的整数宽度尺寸。</value></data><data name="Loc_d6c530f0" xml:space="preserve"><value>确认输入</value></data><data name="Loc_9bc7f391" xml:space="preserve"><value>请输入 1 到 500 毫米之间的整数高度尺寸。</value></data><data name="Loc_acd8b0c0" xml:space="preserve"><value>💾 保存并触摸即可完成</value></data><data name="Loc_4c6afe12" xml:space="preserve"><value>保存编辑的格式并返回触摸菜单卡设置。</value></data><data name="Loc_b0a050e5" xml:space="preserve"><value>没有可供注册的标签设计。</value></data><data name="Loc_4f53cb47" xml:space="preserve"><value>无法保存当前标签格式。</value></data><data name="Loc_9af3c3c7" xml:space="preserve"><value>⚡ '{0}'菜单已注册到触摸板[{1}]类别中。</value></data><data name="Loc_c4ce4b03" xml:space="preserve"><value>注册触摸板时出错：{0}</value></data><data name="Loc_d2210158" xml:space="preserve"><value>至少需要 1 页。</value></data><data name="Loc_4c791c33" xml:space="preserve"><value>请拖动支持的文件（图像、PDF、Excel *.xlsx/*.xls、模板 *.lbm）。</value></data><data name="Loc_b25e21ad" xml:space="preserve"><value>文件类型通知</value></data><data name="Loc_7665e6db" xml:space="preserve"><value>购买完成</value></data><data name="Loc_5cc1f97d" xml:space="preserve"><value>🟢 您已经拥有永久许可证。</value></data><data name="Loc_d3591602" xml:space="preserve"><value>所有功能均可使用，无次数或时间限制。</value></data><data name="Loc_53cc9bb4" xml:space="preserve"><value>✓ 此功能已经存在</value></data><data name="Loc_87b03ca8" xml:space="preserve"><value>体验D-{0} · 今天0/3次</value></data><data name="Loc_15958fbf" xml:space="preserve"><value>⏳ 今天您已经使用了所有免费试用券（3 次）。</value></data><data name="Loc_a1837156" xml:space="preserve"><value>3张门票将于明天午夜（00:00）充值。 （剩余试用期：{0} 天）
+无需等待，立即购买永久收藏，您可以立即打印无限份副本。</value></data><data name="Loc_552a0ba1" xml:space="preserve"><value>经验D-{0} · {1}/3次</value></data><data name="Loc_c8faca64" xml:space="preserve"><value>🎁 目前有 7 天免费试用（剩余天数：{0} 天）</value></data><data name="Loc_bded3015" xml:space="preserve"><value>今天剩余的免费门票：{0}/{1}。如果您永久购买，则可以终身使用，没有门票限制，也没有体验期限。</value></data><data name="Loc_61597d10" xml:space="preserve"><value>经验已过期/锁定</value></data><data name="Loc_d2f8196b" xml:space="preserve"><value>试用期结束后，工作室将被禁止访问。
+如果您与 Microsoft Store 分开永久解锁该产品，则可以立即使用它。</value></data><data name="Loc_33cda942" xml:space="preserve"><value>⏳ 正在连接到 Microsoft Store 支付窗口...</value></data><data name="Loc_6865fdda" xml:space="preserve"><value>同步完成</value></data><data name="Loc_f8e38de9" xml:space="preserve"><value>没有可打开的 PDF 页面。</value></data><data name="Loc_72dc2818" xml:space="preserve"><value>⚠️ 分隔线卡在条形码/字符的 {0} 位置（检测到的行：{1} 行）。点击【✨AI自动检测/排序】。</value></data><data name="Loc_489abfec" xml:space="preserve"><value>“{0}”规范已保存。</value></data><data name="Loc_dbe0a5e5" xml:space="preserve"><value>保存预设</value></data><data name="Loc_a10551be" xml:space="preserve"><value>必须至少保留一项预设。</value></data><data name="Loc_56c3c658" xml:space="preserve"><value>您确定要删除“{0}”预设吗？</value></data><data name="Loc_60731c97" xml:space="preserve"><value>到期日期：{0:yyyy-MM-dd}</value></data><data name="Loc_ceabf283" xml:space="preserve"><value>⏳ 分割条形码和修剪边距...</value></data><data name="Loc_6a0dda9a" xml:space="preserve"><value>没有可打印的标签。</value></data><data name="Loc_9cd53d09" xml:space="preserve"><value>请从顶部选择您要打印的打印机。</value></data><data name="Loc_0b4154de" xml:space="preserve"><value>⏳ 打印并发送总共 {0} 标签...</value></data><data name="Loc_b6e18b12" xml:space="preserve"><value>⏳ {0} / {1} 正在发送标签打印...</value></data><data name="Loc_8f068c85" xml:space="preserve"><value>✅ 总共打印了 {0} × {1} 张！</value></data><data name="Loc_91f7aedd" xml:space="preserve"><value>❌ 打印失败：{0}</value></data><data name="Loc_e876303f" xml:space="preserve"><value>打印错误</value></data><data name="Loc_f4c1c911" xml:space="preserve"><value>没有要保存的标签。</value></data><data name="Loc_19d4f04e" xml:space="preserve"><value>⏳ {0} / {1} 创建 PDF 页面...</value></data><data name="Loc_d69f65da" xml:space="preserve"><value>📄 已保存：{0}</value></data><data name="Loc_ab6ae165" xml:space="preserve"><value>❌ PDF 保存失败：{0}</value></data><data name="Loc_05990fc4" xml:space="preserve"><value>保存 PDF 时出错：{0}</value></data><data name="Loc_aa43af90" xml:space="preserve"><value>请输入条形码号码。</value></data><data name="Loc_dc462836" xml:space="preserve"><value>EAN-13 标准要求输入 12 到 13 个数字。</value></data><data name="Loc_27d3a3f8" xml:space="preserve"><value>预览错误：{0}</value></data><data name="Loc_e7138cfd" xml:space="preserve"><value>请在顶部选择您的打印机。</value></data><data name="Loc_7231988a" xml:space="preserve"><value>已打印 {0} 张单独的条形码标签。</value></data><data name="Loc_d9868d85" xml:space="preserve"><value>打印完成</value></data><data name="Loc_97edc4d7" xml:space="preserve"><value>打印失败：{0}</value></data><data name="Loc_37dd4fea" xml:space="preserve"><value>条形码创建/打印错误：{0}</value></data><data name="Loc_cf819f98" xml:space="preserve"><value>↺ 当前功能区设置已重置为默认值。</value></data><data name="Loc_af575c93" xml:space="preserve"><value>↺ Ribbon Studio 中的所有设置和保存列表均已重置。</value></data><data name="Loc_2dd627d5" xml:space="preserve"><value>📋 模板“{0}”已加载。</value></data><data name="Loc_53cfb820" xml:space="preserve"><value>💾“{0}”功能区模板已保存。</value></data><data name="Loc_164daa1e" xml:space="preserve"><value>您确定要删除“{0}”功能区模板吗？</value></data><data name="Loc_cd437a9d" xml:space="preserve"><value>删除模板</value></data><data name="Loc_995b5be0" xml:space="preserve"><value>🗑 模板“{0}”已被删除。</value></data><data name="Loc_e9fe4e0a" xml:space="preserve"><value>请先从列表中选择您要删除的模板。</value></data><data name="Loc_2cea9fe9" xml:space="preserve"><value>请输入您要保存的祝贺或哀悼短语。</value></data><data name="Loc_c15eda1c" xml:space="preserve"><value>您确定要删除短语“{0}”吗？</value></data><data name="Loc_73768d45" xml:space="preserve"><value>删除短语</value></data><data name="Loc_24414eb1" xml:space="preserve"><value>您确定要删除“{0}”条目吗？</value></data><data name="Loc_1076fc0f" xml:space="preserve"><value>请输入要保存的发件人信息。</value></data><data name="Loc_cbc77b13" xml:space="preserve"><value>⏳ 正在将花环丝带打印数据发送到打印机...</value></data><data name="Loc_32f1dac6" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] 花圈丝带打印及传送完成！</value></data><data name="Loc_cf8a979e" xml:space="preserve"><value>花环色带输出已发送到打印机。</value></data><data name="Loc_c27278e1" xml:space="preserve"><value>↔ “{0}”的位置已更改。 （按ESC结束编辑）</value></data><data name="Loc_9121d503" xml:space="preserve"><value>✅ 编辑模式已结束。 （如果你触摸卡片，它就会立即打印）</value></data><data name="Loc_697b7dd1" xml:space="preserve"><value>✅ 日期/时间/序列格式已保存。</value></data><data name="Loc_048f42e0" xml:space="preserve"><value>请输入类别名称。</value></data><data name="Loc_e20677c0" xml:space="preserve"><value>“全部”是默认选项卡名称，无法使用。</value></data><data name="Loc_71c388f9" xml:space="preserve"><value>类别“{0}”已存在。</value></data><data name="Loc_691d065e" xml:space="preserve"><value>检查是否有重复项</value></data><data name="Loc_2508224a" xml:space="preserve"><value>✅ 添加了“{0}”类别。</value></data><data name="Loc_3e96e2de" xml:space="preserve"><value>✎ 类别已从“{0}”→“{1}”更改。</value></data><data name="Loc_1d3c263d" xml:space="preserve"><value>🗑 '{0}' 类别已被删除。</value></data><data name="Loc_e823dbce" xml:space="preserve"><value>🎨 更新了‘{0}’连接标签设计。</value></data><data name="Loc_e70904e6" xml:space="preserve"><value>打开编辑屏幕时出错：{0}</value></data><data name="Loc_1b95a6e5" xml:space="preserve"><value>🗑 ‘{0}’菜单已被删除。</value></data><data name="Loc_b5f13230" xml:space="preserve"><value>✅ “{0}”菜单设置已保存。</value></data><data name="Loc_4a3d8ae7" xml:space="preserve"><value>📋“{0}”菜单已被复制。</value></data><data name="Loc_8e6b9080" xml:space="preserve"><value>⏳ 正在打印 {0} ({2}张)...</value></data><data name="Loc_b45fd545" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] {1} ({3}张) 打印完成</value></data><data name="Loc_c2ce4984" xml:space="preserve"><value>无需更改触摸菜单卡。</value></data><data name="Loc_91fc4ecf" xml:space="preserve"><value>请输入有效的宽度（15~210mm）和高度（10~300mm）数字。</value></data><data name="Loc_720a2076" xml:space="preserve"><value>📐 总共{0}卡的纸张规格已更改为{1:0}×{2:0}毫米。</value></data><data name="Loc_bf0e8b7c" xml:space="preserve"><value>没有卡可以更改。</value></data><data name="Loc_1cdada32" xml:space="preserve"><value>➕“{0}”菜单已添加到“{1}”类别中。</value></data><data name="Loc_21a95007" xml:space="preserve"><value>您的触摸板设置已保存。</value></data><data name="Loc_1ec962d6" xml:space="preserve"><value>导出完成</value></data><data name="Loc_8294f45f" xml:space="preserve"><value>{0} 菜单卡已加载。</value></data><data name="Loc_4cd9a045" xml:space="preserve"><value>导入完成</value></data><data name="Loc_30f3519b" xml:space="preserve"><value>导入错误：{0}</value></data><data name="Loc_5d1ddc47" xml:space="preserve"><value>必须至少保留一种字体。</value></data><data name="Loc_81cc3343" xml:space="preserve"><value>请先选择您要设置的打印机。</value></data><data name="Loc_84aa9624" xml:space="preserve"><value>请输入 Wi-Fi 名称 (SSID)。</value></data><data name="Loc_8baec352" xml:space="preserve"><value>请输入菜单（按钮）名称。</value></data><data name="Loc_d72cc21b" xml:space="preserve"><value>选择要连接的标签格式（.lbm）或单击[编辑屏幕上的新设计]首先创建格式。</value></data><data name="Loc_7655d5e1" xml:space="preserve"><value>需要选择格式</value></data><data name="Loc_c0975516" xml:space="preserve"><value>高级设置</value></data><data name="Loc_bbd77a91" xml:space="preserve"><value>更改打印机时发生错误：{0}</value></data><data name="Loc_61dfece5" xml:space="preserve"><value>更新打印机列表时出错：{0}</value></data><data name="Loc_cd6b4bb0" xml:space="preserve"><value>CALIBRATION 命令传输失败：{0}</value></data><data name="Loc_7c5f46bd" xml:space="preserve"><value>条形码列选择</value></data><data name="Loc_d3ae9586" xml:space="preserve"><value>选择要用作条形码的列：</value></data><data name="Loc_cea1abe9" xml:space="preserve"><value>检索列信息时发生错误：{0}</value></data><data name="Loc_1f87d755" xml:space="preserve"><value>请选择一列。</value></data><data name="Loc_2b2fab61" xml:space="preserve"><value>预览第一行：</value></data><data name="Loc_ef5ea17c" xml:space="preserve"><value>栏目设置</value></data><data name="Loc_87438e62" xml:space="preserve"><value>사용할 컬럼을 선택해주세요.</value></data><data name="Loc_0424120c" xml:space="preserve"><value>更新预览时出错：{0}</value></data><data name="Loc_471e7051" xml:space="preserve"><value>请至少选择一列。</value></data><data name="Loc_6d3bdc5f" xml:space="preserve"><value>可视化标签布局编辑器</value></data><data name="Loc_40646958" xml:space="preserve"><value>您想将所有设置重置为默认值吗？</value></data><data name="Loc_2d7cf974" xml:space="preserve"><value>重置</value></data><data name="Loc_7220990c" xml:space="preserve"><value>导出布局设置</value></data><data name="Loc_f4d94266" xml:space="preserve"><value>布局设置已成功导出。</value></data><data name="Loc_2161a495" xml:space="preserve"><value>导出错误：{0}</value></data><data name="Loc_e669c35d" xml:space="preserve"><value>获取布局设置</value></data><data name="Loc_50b2d806" xml:space="preserve"><value>布局设置已成功导入。</value></data><data name="Loc_a0a456de" xml:space="preserve"><value>편집 중: {0}</value></data><data name="Loc_774fe686" xml:space="preserve"><value>라이선스 파일을 찾을 수 없습니다.</value></data><data name="Loc_c110ef2e" xml:space="preserve"><value>读取许可证文件时发生错误：{0}</value></data><data name="Loc_3c9a268c" xml:space="preserve"><value>该程序是演示版本。
+加载 Excel 数据时，该函数限制最多 5 行。</value></data><data name="Loc_8e5ef88c" xml:space="preserve"><value>第 1 栏</value></data><data name="Loc_353e78e5" xml:space="preserve"><value>컬럼2</value></data><data name="Loc_e290c9bf" xml:space="preserve"><value>컬럼3</value></data><data name="Loc_3d161d55" xml:space="preserve"><value>第 4 栏</value></data><data name="Loc_a1f4a32f" xml:space="preserve"><value>未选择打印机。</value></data><data name="Loc_217ddf35" xml:space="preserve"><value>인쇄할 데이터가 없습니다.</value></data><data name="Loc_bd022806" xml:space="preserve"><value>인쇄 중 메모리 접근 오류가 발생했습니다: {0}</value></data><data name="Loc_d8647479" xml:space="preserve"><value>没有要打印的数据。</value></data><data name="Loc_c6c4d9d1" xml:space="preserve"><value>출력 처리 중 오류가 발생했습니다: {0}</value></data><data name="Loc_0b469415" xml:space="preserve"><value>프린터 준비중..</value></data><data name="Loc_f0ff96b0" xml:space="preserve"><value>연결된 프린터 없음</value></data><data name="Loc_c34a418a" xml:space="preserve"><value>시리얼번호 매칭 실패</value></data><data name="Loc_b6e744b0" xml:space="preserve"><value>레이아웃 설정 창을 열 수 없습니다.
+{0}</value></data><data name="Loc_6206746c" xml:space="preserve"><value>엑셀 데이터가 로드되지 않았습니다.
+먼저 엑셀 연동을 활성화하고 파일을 선택해주세요.</value></data><data name="Loc_de335bb3" xml:space="preserve"><value>연동 파일: {0}</value></data><data name="Loc_623bf18e" xml:space="preserve"><value>컬럼1:</value></data><data name="Loc_bca77965" xml:space="preserve"><value>컬럼2:</value></data><data name="Loc_df4ffc77" xml:space="preserve"><value>컬럼3:</value></data><data name="Loc_e7535a03" xml:space="preserve"><value>컬럼4:</value></data><data name="Loc_db22657f" xml:space="preserve"><value>링크를 열 수 없습니다.
+{0}</value></data><data name="Loc_68850ae9" xml:space="preserve"><value>공통문구</value></data><data name="Loc_27b897ce" xml:space="preserve"><value>仅支持 Excel 文件（.xlsx、.xlsm、.csv）。</value></data><data name="Loc_f24d13ed" xml:space="preserve"><value>엑셀 파일 열기 오류: {0}</value></data><data name="Loc_c3c2d311" xml:space="preserve"><value>HOME 명령어 전송 실패: {0}</value></data><data name="Loc_599cb1c0" xml:space="preserve"><value>Excel 数据未加载。</value></data><data name="Loc_6661f89c" xml:space="preserve"><value>검색할 값을 입력해주세요.</value></data><data name="Loc_7acc2071" xml:space="preserve"><value>입력한 값과 일치하는 행을 찾을 수 없습니다.</value></data><data name="Loc_3ddaaac5" xml:space="preserve"><value>검색 실패</value></data><data name="Loc_73261f67" xml:space="preserve"><value>검색 중 오류가 발생했습니다: {0}</value></data><data name="Loc_1b274a1e" xml:space="preserve"><value>라벨 크기: {0}x{1}mm</value></data><data name="Loc_e5a0536d" xml:space="preserve"><value>엑셀 파일 선택</value></data><data name="Loc_b4b319f5" xml:space="preserve"><value>CSV 파일이 성공적으로 로드되었습니다.
+총 {0}개의 행이 있습니다.
+첫 번째 컬럼이 바코드로 사용됩니다.</value></data><data name="Loc_1e06f391" xml:space="preserve"><value>CSV 파일에서 데이터를 읽을 수 없습니다.</value></data><data name="Loc_b781a676" xml:space="preserve"><value>구버전 엑셀 파일(.xls)은 지원되지 않습니다.
+Excel에서 '다른 이름으로 저장'을 통해 'Excel 통합 문서(*.xlsx)' 형식으로 저장한 후 다시 선택해 주세요.</value></data><data name="Loc_ef79fdea" xml:space="preserve"><value>지원되지 않는 파일 형식입니다.
+'.xlsx', '.xlsm' 또는 '.csv' 파일만 지원합니다.</value></data><data name="Loc_fb82a988" xml:space="preserve"><value>엑셀 데이터 로드 오류: {0}</value></data><data name="Loc_ebc49fbe" xml:space="preserve"><value>워크시트를 찾을 수 없습니다.</value></data><data name="Loc_233936e0" xml:space="preserve"><value>엑셀 파일에 데이터가 없습니다.</value></data><data name="Loc_9e6f418f" xml:space="preserve"><value>엑셀 파일이 성공적으로 로드되었습니다.
+총 {0}개의 행이 있습니다.
+
+선택된 컬럼들:
+{1}</value></data><data name="Loc_c1b8c761" xml:space="preserve"><value>선택된 컬럼에 유효한 데이터가 없습니다.</value></data><data name="Loc_337c2930" xml:space="preserve"><value>엑셀 파일 처리 중 오류가 발생했습니다: {0}</value></data><data name="Loc_82d746c4" xml:space="preserve"><value>지원하지 않는 파일 형식입니다.
+CSV, XLSX, XLS 파일만 지원됩니다.</value></data><data name="Loc_81f57e13" xml:space="preserve"><value>엑셀 파일 읽기 중 오류가 발생했습니다: {0}</value></data><data name="Loc_e02fb3db" xml:space="preserve"><value>엑셀에서 '{0}'를 찾을 수 없습니다.
+기본 바코드만 출력됩니다.</value></data><data name="Loc_85f5ea2a" xml:space="preserve"><value>엑셀 연동 처리 오류: {0}</value></data><data name="Loc_e73cc226" xml:space="preserve"><value>엑셀 데이터가 로드되지 않았습니다.
+먼저 엑셀 파일을 선택해주세요.</value></data><data name="Loc_a036ed69" xml:space="preserve"><value>출력 확인</value></data><data name="Loc_3da2a70f" xml:space="preserve"><value>출력할 유효한 데이터가 없습니다.</value></data><data name="Loc_845788c3" xml:space="preserve"><value>엑셀 구간 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_6f341a80" xml:space="preserve"><value>인쇄할 컬럼이 선택되지 않았습니다.
+컬럼 위치 설정에서 최소 1개 이상의 컬럼을 활성화해주세요.</value></data><data name="Loc_64f4fd41" xml:space="preserve"><value>전체 출력 확인</value></data><data name="Loc_b101d068" xml:space="preserve"><value>다중 컬럼 엑셀 구간 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_d8f55699" xml:space="preserve"><value>프로그램 정보를 열 수 없습니다: {0}</value></data><data name="Loc_d9dd0e00" xml:space="preserve"><value>프로젝트 저장</value></data><data name="Loc_779ff377" xml:space="preserve"><value>프로젝트가 저장되었습니다.</value></data><data name="Loc_64e12b18" xml:space="preserve"><value>저장 오류: {0}</value></data><data name="Loc_2575d370" xml:space="preserve"><value>프로젝트 불러오기</value></data><data name="Loc_4fdfb0e3" xml:space="preserve"><value>프로젝트를 불러왔습니다.</value></data><data name="Loc_bb9b464b" xml:space="preserve"><value>불러오기 오류: {0}</value></data><data name="Loc_daf7149c" xml:space="preserve"><value>라이센스 정보를 열 수 없습니다: {0}</value></data><data name="Loc_8ecfb74a" xml:space="preserve"><value>가격</value></data><data name="Loc_af5c7201" xml:space="preserve"><value>비고</value></data><data name="Loc_9757db00" xml:space="preserve"><value>AdjustForm을 열 수 없습니다.
+{0}</value></data><data name="Loc_9b1382e2" xml:space="preserve"><value>컬럼 {0}:</value></data><data name="Loc_8c71db4a" xml:space="preserve"><value>컬럼 1(품명):</value></data><data name="Loc_1c71459f" xml:space="preserve"><value>컬럼 2(가격):</value></data><data name="Loc_bc3588a5" xml:space="preserve"><value>컬럼 3(비고):</value></data><data name="Loc_893557b4" xml:space="preserve"><value>컬럼 4(바코드):</value></data><data name="Loc_167306db" xml:space="preserve"><value>공용문구</value></data><data name="Loc_cc996616" xml:space="preserve"><value>엑셀 파일(.xlsx, .xls, .csv)만 지원합니다.</value></data><data name="Loc_14e0ca97" xml:space="preserve"><value>엑셀 파일의 모든 데이터를 출력하시겠습니까?
+
+총 {0}개의 행이 있습니다.</value></data><data name="Loc_1610c525" xml:space="preserve"><value>엑셀 전체 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_f42ca448" xml:space="preserve"><value>엑셀 파일의 모든 데이터를 출력하시겠습니까?
+
+총 {0}개의 행이 있습니다.
+선택된 컬럼 수: {1}개</value></data><data name="Loc_bf48954d" xml:space="preserve"><value>다중 컬럼 엑셀 전체 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_bf21a742" xml:space="preserve"><value>위치 조절</value></data><data name="Loc_856a60a1" xml:space="preserve"><value>가로 폭</value></data><data name="Loc_9806b858" xml:space="preserve"><value>저장 중 오류가 발생했습니다: {0}</value></data><data name="Loc_b782b0a3" xml:space="preserve"><value>저장 오류</value></data><data name="Loc_b0a1a9a5" xml:space="preserve"><value>인쇄 준비중 (0%)</value></data><data name="Loc_b0ee86e1" xml:space="preserve"><value>인쇄준비중 ({0}%) </value></data><data name="Loc_07bad201" xml:space="preserve"><value>전송 완료: {0} / {1} 페이지
+실제 출력: {2} / {3} 페이지</value></data><data name="Loc_6e0f4916" xml:space="preserve"><value>오류: {0}번째 인쇄 도중 멈춤</value></data><data name="Loc_83633849" xml:space="preserve"><value>인쇄가 완료되었습니다.</value></data><data name="Loc_133815d2" xml:space="preserve"><value>로그인에 실패하였습니다.</value></data><data name="PdfOpenBtnShort" xml:space="preserve"><value>📂 打开 PDF</value></data><data name="TouchQrHint" xml:space="preserve"><value>请输入要编码到二维码中的文本或网址 (URL)</value></data><data name="TouchBarcodeHint" xml:space="preserve"><value>输入条码编号（留空则不打印条码）</value></data><data name="PrinterConnectedSpoolerFmt" xml:space="preserve"><value>✅ [{0}] 已正常连接 (Windows 打印后台处理程序模式)</value></data><data name="PrinterConnectedSerialFmt" xml:space="preserve"><value>✅ [{0}] 已正常连接 (序列号: {1})</value></data><data name="PrinterReadySpoolerBadge" xml:space="preserve"><value>🟢 准备就绪 (后台处理模式)</value></data><data name="PrinterReadyBadge" xml:space="preserve"><value>🟢 准备就绪 (Ready)</value></data><data name="PrinterQueryFailedFmt" xml:space="preserve"><value>❌ 查询信息失败: {0}</value></data><data name="HwSpecCommMode" xml:space="preserve"><value>通信模式</value></data><data name="HwSpecTsplBidi" xml:space="preserve"><value>TSPL 双向模式</value></data><data name="HwSpecSpoolerMode" xml:space="preserve"><value>Windows 打印后台模式</value></data><data name="HwSpecResolution" xml:space="preserve"><value>分辨率</value></data><data name="HwSpecManualSuffix" xml:space="preserve"><value>(手动)</value></data><data name="HwSpecModel" xml:space="preserve"><value>型号</value></data><data name="HwSpecSerial" xml:space="preserve"><value>序列号</value></data><data name="HwSpecFirmware" xml:space="preserve"><value>固件版本</value></data><data name="HwSpecMileage" xml:space="preserve"><value>累计打印距离</value></data><data name="HwSpecSensorType" xml:space="preserve"><value>传感器类型</value></data><data name="HwSpecPaperWidth" xml:space="preserve"><value>纸张宽度</value></data><data name="HwSpecPaperLength" xml:space="preserve"><value>纸张长度</value></data><data name="HwSpecGap" xml:space="preserve"><value>间隙(Gap)</value></data><data name="HwSpecBline" xml:space="preserve"><value>黑标(Bline)</value></data><data name="HwSpecRibbon" xml:space="preserve"><value>使用碳带</value></data><data name="HwSpecCutter" xml:space="preserve"><value>使用切刀</value></data><data name="HwSpecPostPrint" xml:space="preserve"><value>打印后动作</value></data><data name="HwSpecPrintSpeed" xml:space="preserve"><value>打印速度</value></data><data name="HwSpecPrintDensity" xml:space="preserve"><value>打印浓度</value></data><data name="HwSpecGapInt" xml:space="preserve"><value>间隙灵敏度</value></data><data name="HwSpecBlineInt" xml:space="preserve"><value>黑标灵敏度</value></data><data name="HwSpecContInt" xml:space="preserve"><value>连续纸灵敏度</value></data><data name="HwSpecFeedOffset" xml:space="preserve"><value>进纸偏移</value></data><data name="HwSpecLimitFeed" xml:space="preserve"><value>最大进纸距离</value></data><data name="HwSpecRefPoint" xml:space="preserve"><value>打印基准点</value></data><data name="HwSpecIpAddr" xml:space="preserve"><value>IP 地址</value></data><data name="HwSpecMacAddr" xml:space="preserve"><value>MAC 地址</value></data><data name="HwSpecComPort" xml:space="preserve"><value>COM 端口</value></data><data name="HwSpecConnPort" xml:space="preserve"><value>连接端口</value></data><data name="HwSpecConnType" xml:space="preserve"><value>连接方式</value></data><data name="HwSpecLiveStatus" xml:space="preserve"><value>实时状态</value></data><data name="HwStatusReady" xml:space="preserve"><value>就绪 (Ready)</value></data><data name="HwStatusReadySpooler" xml:space="preserve"><value>就绪 (后台打印模式)</value></data><data name="HwStatusReadyBtSerial" xml:space="preserve"><value>就绪 (蓝牙串口模式)</value></data><data name="HwStatusOfflineUsb" xml:space="preserve"><value>脱机 (USB未连接 / 电源关闭)</value></data><data name="HwStatusOfflineNet" xml:space="preserve"><value>脱机 (网络无响应 / 电源关闭)</value></data><data name="HwStatusOfflineBt" xml:space="preserve"><value>脱机 (蓝牙未连接 / 电源关闭)</value></data><data name="HwStatusOfflineNoResp" xml:space="preserve"><value>脱机 (通信无响应)</value></data><data name="HwStatusOfflineWork" xml:space="preserve"><value>脱机 (脱机工作)</value></data><data name="TouchToastEditModeHint" xml:space="preserve"><value>⚙️ 编辑模式: 拖动排序 · 点击编辑 · ESC退出</value></data><data name="RibbonTopMarginLabel" xml:space="preserve"><value>上边距</value></data><data name="BtDiscTitle" xml:space="preserve"><value>搜索附近蓝牙设备</value></data><data name="BtDiscOpenBtn" xml:space="preserve"><value>📡 搜索附近设备</value></data><data name="BtDiscOpenTip" xml:space="preserve"><value>搜索附近的蓝牙打印机并在程序中直接配对。（无需驱动程序）</value></data><data name="BtDiscHint" xml:space="preserve"><value>请开启打印机电源并设为配对（可被发现）模式后搜索。仅经典蓝牙（SPP）打印机支持通过串口打印。</value></data><data name="BtDiscColName" xml:space="preserve"><value>设备名称</value></data><data name="BtDiscColMac" xml:space="preserve"><value>MAC 地址</value></data><data name="BtDiscColStatus" xml:space="preserve"><value>状态</value></data><data name="BtDiscColPort" xml:space="preserve"><value>端口</value></data><data name="BtDiscStatusPaired" xml:space="preserve"><value>已配对</value></data><data name="BtDiscStatusUnpaired" xml:space="preserve"><value>未配对</value></data><data name="BtDiscStatusConnected" xml:space="preserve"><value>已连接</value></data><data name="BtDiscScanBtn" xml:space="preserve"><value>🔄 重新搜索</value></data><data name="BtDiscPairBtn" xml:space="preserve"><value>🔗 配对所选设备</value></data><data name="BtDiscCloseBtn" xml:space="preserve"><value>关闭</value></data><data name="BtDiscShowAll" xml:space="preserve"><value>显示非打印机设备</value></data><data name="BtDiscPinLabel" xml:space="preserve"><value>PIN（可选）</value></data><data name="BtDiscScanning" xml:space="preserve"><value>⏳ 正在搜索附近的蓝牙设备...（约10秒）</value></data><data name="BtDiscFoundFmt" xml:space="preserve"><value>✅ 找到 {0} 台设备（打印机 {1} 台）</value></data><data name="BtDiscNoneFound" xml:space="preserve"><value>附近未找到蓝牙设备，请确认打印机处于可发现模式。</value></data><data name="BtDiscNoAdapter" xml:space="preserve"><value>未找到蓝牙适配器或蓝牙已关闭。请在 Windows 设置中开启蓝牙。</value></data><data name="BtDiscSelectFirst" xml:space="preserve"><value>请先从列表中选择要配对的设备。</value></data><data name="BtDiscPairingFmt" xml:space="preserve"><value>⏳ 正在配对 [{0}] 并配置串口（SPP）...</value></data><data name="BtDiscPairSuccessFmt" xml:space="preserve"><value>✅ [{0}] 配对完成 · 已分配端口 {1}。</value></data><data name="BtDiscPairNoPortFmt" xml:space="preserve"><value>[{0}] 已完成配对，但未生成串口（COM）。请稍后重新搜索或确认是否支持 SPP。</value></data><data name="BtDiscPairFailFmt" xml:space="preserve"><value>❌ 配对失败: {0}</value></data><data name="BtDiscAlreadyPairedFmt" xml:space="preserve"><value>✅ [{0}] 已配对设备 · 端口 {1}</value></data><data name="BtDiscConnectedToast" xml:space="preserve"><value>✅ 已将蓝牙打印机 [{0}] ({1}) 设为目标设备。</value></data><data name="BtDiscRowPairBtn" xml:space="preserve"><value>配对</value></data>
+  <data name="BtPairDeviceNotFoundFmt" xml:space="preserve">
+    <value>未能在附近找到该蓝牙打印机('{0}')。请检查打印机电源。</value>
+  </data>
+  <data name="BtPairAuthFailedFmt" xml:space="preserve">
+    <value>蓝牙配对(认证)失败。(错误代码: {0})
+请在 Windows [设置 &gt; 蓝牙]中手动进行配对。</value>
+  </data>
+  <data name="BtPairSuccessMsgFmt" xml:space="preserve">
+    <value>[{0}] 设备已成功配对，并已创建 {1} 端口。</value>
+  </data>
+  <data name="BtPairSuccessNoPortMsgFmt" xml:space="preserve">
+    <value>[{0}] 设备已成功配对。
+
+Windows 创建虚拟串口(COM)可能需要一些时间。
+请稍后点击刷新或搜索附近设备以更新端口。</value>
+  </data>
+  <data name="BtPairErrorFmt" xml:space="preserve">
+    <value>配对过程中发生错误: {0}</value>
+  </data>
+  <data name="BtSerialSendFailedFmt" xml:space="preserve">
+    <value>蓝牙串口({0})发送失败: {1}</value>
+  </data>
+
+  <data name="OfflineBannerBadge" xml:space="preserve">
+    <value>离线就绪</value>
+  </data>
+  <data name="OfflineBannerMainTitle" xml:space="preserve">
+    <value>无需互联网，所有标签设计与打印功能均可正常运行</value>
+  </data>
+  <data name="OfflineBannerMainSub" xml:space="preserve">
+    <value>USB · 网络 · 蓝牙打印、Excel 批量打印及 PDF 打印现可直接使用。</value>
+  </data>
+  <data name="OfflineSidebarTitle" xml:space="preserve">
+    <value>LabelMaster Studio</value>
+  </data>
+  <data name="OfflineSidebarSub" xml:space="preserve">
+    <value>无需联网
+即可立即打印</value>
+  </data>
+  <data name="OfflineSidebarTag" xml:space="preserve">
+    <value>TSPL · Excel · PDF</value>
+  </data>
+
+  <data name="NavTroubleshootingGuide" xml:space="preserve">
+    <value>打印故障排查指南</value>
+  </data>
+  <data name="TsGuideWindowTitle" xml:space="preserve">
+    <value>打印错误排查与解决指南</value>
+  </data>
+  <data name="TsGuideSubtitle" xml:space="preserve">
+    <value>查看各常见症状的原因与解决步骤，并可直接前往打印机设置进行调整。</value>
+  </data>
+  <data name="TsBtnOpenPrinterSettings" xml:space="preserve">
+    <value>⚙️ 打开打印机设置</value>
+  </data>
+  <data name="TsBtnClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="TsQuickTip" xml:space="preserve">
+    <value>💡 大多数走纸偏移或字迹浅淡问题，可通过[打印机设置]中的纸张自动校准和提高打印浓度(10~12)解决。</value>
+  </data>
+  <data name="TsItem1Title" xml:space="preserve">
+    <value>1. 打印机列表中未显示设备</value>
+  </data>
+  <data name="TsItem1Steps" xml:space="preserve">
+    <value>• 请确认打印机电源已开启，并将 USB 线直接连接至电脑主机背面接口。
+• 检查 Windows [设备和打印机]中是否已正确安装打印机驱动。
+• 点击顶部或设置中的[刷新打印机]重新加载列表。</value>
+  </data>
+  <data name="TsItem2Title" xml:space="preserve">
+    <value>2. 蓝牙打印机连接或配对失败</value>
+  </data>
+  <data name="TsItem2Steps" xml:space="preserve">
+    <value>• 开启打印机并使其处于可发现/配对模式，然后运行[打印机设置 &gt; 蓝牙 &gt; 搜索附近设备]。
+• 若配对后未立即出现 COM 端口，请等待 3~5 秒后再次点击搜索或刷新。
+• 即使未安装官方驱动，只要分配了 COM 端口即可直接打印。</value>
+  </data>
+  <data name="TsItem3Title" xml:space="preserve">
+    <value>3. 打印位置上下偏移或连续出空白标签</value>
+  </data>
+  <data name="TsItem3Steps" xml:space="preserve">
+    <value>• 运行[打印机设置 &gt; 纸张感应校准]让打印机重新识别标签间隙。
+• 确认编辑画面中的标签尺寸(宽×高 mm)与感应模式(间隙纸 / 黑标纸 / 连续纸)与实际纸卷一致。
+• 可通过 X/Y 偏移量(mm)进行精细微调。</value>
+  </data>
+  <data name="TsItem4Title" xml:space="preserve">
+    <value>4. 条码或文字模糊导致无法扫码识别</value>
+  </data>
+  <data name="TsItem4Steps" xml:space="preserve">
+    <value>• 在[打印机设置]中将打印浓度(Darkness)提高至 10~12。
+• 将打印速度降至 3~4 inch/sec 可获得更清晰的打印效果。
+• 检查热敏/热转印(碳带)模式选择及碳带是否松弛。</value>
+  </data>
+  <data name="TsItem5Title" xml:space="preserve">
+    <value>5. 打印队列卡住或传输失败</value>
+  </data>
+  <data name="TsItem5Steps" xml:space="preserve">
+    <value>• 检查打印机上盖是否完全扣紧，以及是否缺纸或卡纸(红灯闪烁)。
+• 在 Windows 打印队列中清除卡住的任务，然后重启打印机电源。
+• 先在[打印机设置]中执行[测试打印]确认连接通信正常。</value>
+  </data>
+  <data name="TsItem6Title" xml:space="preserve">
+    <value>6. Excel 或 PDF 文件无法加载</value>
+  </data>
+  <data name="TsItem6Steps" xml:space="preserve">
+    <value>• 若该文件正被 Microsoft Excel 打开占用，请先关闭 Excel 再重试。
+• 请解除工作簿密码保护，并重新另存为标准“Excel 工作簿 (.xlsx)”。
+• 带密码加密的 PDF 请先解除密码后再导入。</value>
+  </data>
+
+  <data name="TsErrorPromptTitle" xml:space="preserve">
+    <value>打印错误提示</value>
+  </data>
+  <data name="TsErrorPromptBodyFmt" xml:space="preserve">
+    <value>打印过程中发生错误。
+
+[错误详情]
+{0}
+
+是否打开打印故障排查指南查看解决方法？</value>
+  </data>
+  <data name="TsBatchErrorSummaryFmt" xml:space="preserve">
+    <value>共 {0} 项中有 {1} 项打印失败。
+({2})</value>
+  </data>
 </root>

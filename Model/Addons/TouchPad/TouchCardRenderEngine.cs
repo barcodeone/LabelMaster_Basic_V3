@@ -19,43 +19,60 @@ namespace BarcodePrint.Model.Addons.TouchPad
     /// </summary>
     public static class TouchCardRenderEngine
     {
-        public static string ResolveMacros(string input, int dailySerial)
+        public static string ResolveMacros(string input, int dailySerial, TouchPadData boardOptions = null)
         {
             if (string.IsNullOrEmpty(input)) return "";
+
+            string dateFmt = !string.IsNullOrWhiteSpace(boardOptions?.DateFormat) ? boardOptions.DateFormat : "yyyy-MM-dd";
+            string timeFmt = !string.IsNullOrWhiteSpace(boardOptions?.TimeFormat) ? boardOptions.TimeFormat : "HH:mm";
+            int digits = (boardOptions != null && boardOptions.SerialDigits >= 1 && boardOptions.SerialDigits <= 6) ? boardOptions.SerialDigits : 3;
 
             DateTime now = DateTime.Now;
             string[] korDays = { "일", "월", "화", "수", "목", "금", "토" };
             string dayKor = korDays[(int)now.DayOfWeek] + "요일";
+            string lang = (BarcodePrint.Services.LocalizationService.Instance.CurrentLanguageCode ?? "ko").ToLowerInvariant();
+            string dayLocalized = lang.StartsWith("ko")
+                ? dayKor
+                : now.ToString("dddd", CultureInfo.CurrentUICulture);
 
             string result = input
-                .Replace("{{오늘}}", now.ToString("yyyy-MM-dd"))
-                .Replace("{{현재시간}}", now.ToString("HH:mm"))
+                .Replace("{{오늘}}", now.ToString(dateFmt))
+                .Replace("{{현재시간}}", now.ToString(timeFmt))
                 .Replace("{{요일}}", dayKor)
-                .Replace("{{일련번호}}", dailySerial.ToString("D3"))
-                .Replace("{{+1일}}", now.AddDays(1).ToString("yyyy-MM-dd"))
-                .Replace("{{+2일}}", now.AddDays(2).ToString("yyyy-MM-dd"))
-                .Replace("{{+3일}}", now.AddDays(3).ToString("yyyy-MM-dd"))
-                .Replace("{{+7일}}", now.AddDays(7).ToString("yyyy-MM-dd"))
-                .Replace("{{+1개월}}", now.AddMonths(1).ToString("yyyy-MM-dd"))
-                .Replace("{{+6개월}}", now.AddMonths(6).ToString("yyyy-MM-dd"))
-                .Replace("{{+1년}}", now.AddYears(1).ToString("yyyy-MM-dd"));
+                .Replace("{{일련번호}}", dailySerial.ToString($"D{digits}"))
+                .Replace("{{+1일}}", now.AddDays(1).ToString(dateFmt))
+                .Replace("{{+2일}}", now.AddDays(2).ToString(dateFmt))
+                .Replace("{{+3일}}", now.AddDays(3).ToString(dateFmt))
+                .Replace("{{+7일}}", now.AddDays(7).ToString(dateFmt))
+                .Replace("{{+1개월}}", now.AddMonths(1).ToString(dateFmt))
+                .Replace("{{+6개월}}", now.AddMonths(6).ToString(dateFmt))
+                .Replace("{{+1년}}", now.AddYears(1).ToString(dateFmt));
 
-            // 일반화된 {{+N일}} 패턴 지원
-            result = Regex.Replace(result, @"\{\{\+(\d+)일\}\}", m =>
+            // 다국어 공용 영문 매크로 토큰 지원 (대소문자 무관)
+            result = Regex.Replace(result, @"\{\{(TODAY|DATE)\}\}", now.ToString(dateFmt), RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\{\{(TIME|NOW)\}\}", now.ToString(timeFmt), RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\{\{(WEEKDAY|DAY)\}\}", dayLocalized, RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\{\{(SERIAL|COUNT)\}\}", dailySerial.ToString($"D{digits}"), RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\{\{\+1M\}\}", now.AddMonths(1).ToString(dateFmt), RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\{\{\+6M\}\}", now.AddMonths(6).ToString(dateFmt), RegexOptions.IgnoreCase);
+            result = Regex.Replace(result, @"\{\{\+1Y\}\}", now.AddYears(1).ToString(dateFmt), RegexOptions.IgnoreCase);
+
+            // 일반화된 {{+N일}} / {{+ND}} 패턴 지원
+            result = Regex.Replace(result, @"\{\{\+(\d+)(?:일|D)\}\}", m =>
             {
                 int days = int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
-                return now.AddDays(days).ToString("yyyy-MM-dd");
-            });
+                return now.AddDays(days).ToString(dateFmt);
+            }, RegexOptions.IgnoreCase);
 
             return result;
         }
 
-        public static Bitmap RenderCardToBitmap(TouchCardItem card, int dailySerial, int dpi = 203)
+        public static Bitmap RenderCardToBitmap(TouchCardItem card, int dailySerial, int dpi = 203, TouchPadData boardOptions = null)
         {
             // 연결된 .lbm 템플릿 파일이 존재하면 템플릿 기반 렌더링 시도
             if (!string.IsNullOrWhiteSpace(card.LinkedLbmPath) && File.Exists(card.LinkedLbmPath))
             {
-                var lbmBmp = TryRenderLinkedLbm(card.LinkedLbmPath, card.PaperWidthMm, card.PaperHeightMm, dailySerial, dpi);
+                var lbmBmp = TryRenderLinkedLbm(card.LinkedLbmPath, card.PaperWidthMm, card.PaperHeightMm, dailySerial, dpi, boardOptions);
                 if (lbmBmp != null) return lbmBmp;
             }
 
@@ -63,10 +80,10 @@ namespace BarcodePrint.Model.Addons.TouchPad
             int outW = Math.Max(140, (int)Math.Round(card.PaperWidthMm * dpmm));
             int outH = Math.Max(100, (int)Math.Round(card.PaperHeightMm * dpmm));
 
-            string header = ResolveMacros(card.PrintHeader, dailySerial);
-            string body = ResolveMacros(card.PrintBody, dailySerial);
-            string footer = ResolveMacros(card.PrintFooter, dailySerial);
-            string barcode = ResolveMacros(card.BarcodeValue, dailySerial);
+            string header = ResolveMacros(card.PrintHeader, dailySerial, boardOptions);
+            string body = ResolveMacros(card.PrintBody, dailySerial, boardOptions);
+            string footer = ResolveMacros(card.PrintFooter, dailySerial, boardOptions);
+            string barcode = ResolveMacros(card.BarcodeValue, dailySerial, boardOptions);
 
             var bmp = new Bitmap(outW, outH, PixelFormat.Format32bppArgb);
             using (var g = Graphics.FromImage(bmp))
@@ -90,7 +107,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
                 if (!string.IsNullOrWhiteSpace(header))
                 {
                     float hFontPx = Math.Max(13f, outH * 0.145f);
-                    using (var hf = new Font("맑은 고딕", hFontPx, FontStyle.Bold, GraphicsUnit.Pixel))
+                    using (var hf = new Font(BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontName, hFontPx, FontStyle.Bold, GraphicsUnit.Pixel))
                     using (var sf = new StringFormat { Alignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter })
                     {
                         var hSize = g.MeasureString(header, hf, (int)availW);
@@ -126,7 +143,13 @@ namespace BarcodePrint.Model.Addons.TouchPad
                         curY += textH;
                     }
 
-                    bool isQr = barcode.Length > 24 || barcode.Contains(":") || barcode.Contains("http");
+                    bool isQr;
+                    if (string.Equals(card.BarcodeFormatType, "QR", StringComparison.OrdinalIgnoreCase))
+                        isQr = true;
+                    else if (string.Equals(card.BarcodeFormatType, "BARCODE", StringComparison.OrdinalIgnoreCase))
+                        isQr = false;
+                    else
+                        isQr = barcode.Length > 24 || barcode.Contains(":") || barcode.Contains("http");
                     var writer = new BarcodeWriter
                     {
                         Format = isQr ? BarcodeFormat.QR_CODE : BarcodeFormat.CODE_128,
@@ -160,7 +183,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
                 if (!string.IsNullOrWhiteSpace(footer))
                 {
                     float fFontPx = Math.Max(10f, outH * 0.095f);
-                    using (var ff = new Font("맑은 고딕", fFontPx, FontStyle.Bold, GraphicsUnit.Pixel))
+                    using (var ff = new Font(BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontName, fFontPx, FontStyle.Bold, GraphicsUnit.Pixel))
                     using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
                     {
                         g.DrawString(footer, ff, Brushes.Black, new RectangleF(padX, outH - padY - footerH, availW, footerH), sf);
@@ -176,7 +199,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
             float fontPx = Math.Max(11f, h * 0.28f);
             for (int attempt = 0; attempt < 8; attempt++)
             {
-                using (var f = new Font("맑은 고딕", fontPx, FontStyle.Bold, GraphicsUnit.Pixel))
+                using (var f = new Font(BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontName, fontPx, FontStyle.Bold, GraphicsUnit.Pixel))
                 {
                     var measured = g.MeasureString(text, f, (int)w);
                     if (measured.Height <= h || fontPx <= 10f)
@@ -192,7 +215,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
             }
         }
 
-        private static Bitmap TryRenderLinkedLbm(string lbmPath, double fallbackW, double fallbackH, int dailySerial, int dpi)
+        private static Bitmap TryRenderLinkedLbm(string lbmPath, double fallbackW, double fallbackH, int dailySerial, int dpi, TouchPadData boardOptions = null)
         {
             try
             {
@@ -230,7 +253,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
                             {
                                 try { rawVal = DateTime.Now.ToString(el.DateTimeFormat); } catch { }
                             }
-                            string val = ResolveMacros(rawVal, dailySerial);
+                            string val = ResolveMacros(rawVal, dailySerial, boardOptions);
 
                             var state = g.Save();
                             try
@@ -278,11 +301,6 @@ namespace BarcodePrint.Model.Addons.TouchPad
                                     var wpfBmp = ImageFormatHelper.LoadBitmapSource(el.Content, (int)Math.Max(600, Math.Max(ew, eh) * 1.5));
                                     if (wpfBmp != null && wpfBmp.PixelWidth > 0 && wpfBmp.PixelHeight > 0)
                                     {
-                                        var targetRect = ImageFormatHelper.CalculateUniformRect(
-                                            new System.Windows.Rect(ex, ey, ew, eh),
-                                            wpfBmp.PixelWidth,
-                                            wpfBmp.PixelHeight);
-
                                         using (var ms = new MemoryStream())
                                         {
                                             var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder();
@@ -291,7 +309,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
                                             ms.Position = 0;
                                             using (var gdiImg = Image.FromStream(ms))
                                             {
-                                                g.DrawImage(gdiImg, (float)targetRect.X, (float)targetRect.Y, (float)targetRect.Width, (float)targetRect.Height);
+                                                g.DrawImage(gdiImg, ex, ey, ew, eh);
                                             }
                                         }
                                     }
@@ -358,7 +376,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
                                 }
                                 else if (el.Type == ElementType.TABLE)
                                 {
-                                    RenderLinkedTable(g, el, ex, ey, ew, eh, dailySerial, dpmm);
+                                    RenderLinkedTable(g, el, ex, ey, ew, eh, dailySerial, dpmm, boardOptions);
                                 }
                             }
                             finally
@@ -399,7 +417,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
             }
         }
 
-        private static void RenderLinkedTable(Graphics g, TemplateElement el, float x, float y, float w, float h, int dailySerial, double dpmm)
+        private static void RenderLinkedTable(Graphics g, TemplateElement el, float x, float y, float w, float h, int dailySerial, double dpmm, TouchPadData boardOptions = null)
         {
             el.EnsureTableData();
             int rows = Math.Max(1, el.Rows);
@@ -445,7 +463,7 @@ namespace BarcodePrint.Model.Addons.TouchPad
                 if (el.TableData[r] == null) continue;
                 for (int c = 0; c < cols && c < el.TableData[r].Length; c++)
                 {
-                    string txt = ResolveMacros(el.TableData[r][c] ?? "", dailySerial);
+                    string txt = ResolveMacros(el.TableData[r][c] ?? "", dailySerial, boardOptions);
                     if (string.IsNullOrWhiteSpace(txt)) continue;
 
                     var cellStyle = el.GetCellResolvedStyle(r, c);

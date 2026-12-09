@@ -812,10 +812,10 @@ namespace BarcodePrint.View
             try
             {
                 // 가격표용 라벨 텍스트
-                label_ProductName.Text = "품명";     // 첫 번째 필드
-                label_Price.Text = "가격";    // 두 번째 필드
-                label_Barcode.Text = "바코드";     // 세 번째 필드
-                label_Option.Text = "비고";       // 네 번째 필드
+                label_ProductName.Text = BarcodePrint.Services.LocalizationService.Instance["EdTableItem"];     // 첫 번째 필드
+                label_Price.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_8ecfb74a"];    // 두 번째 필드
+                label_Barcode.Text = BarcodePrint.Services.LocalizationService.Instance["UI_cd93fef8"];     // 세 번째 필드
+                label_Option.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_af5c7201"];       // 네 번째 필드
                 label_ProductName.Visible = true;      // 품명 라벨 표시
                 label_Price.Visible = true;      // 가격 라벨 표시
                 label_Barcode.Visible = true;      // 바코드 라벨 표시
@@ -1004,7 +1004,7 @@ namespace BarcodePrint.View
                 if (string.IsNullOrEmpty(PRINT_INFO_CLASS.PrinterInfo.printerName))
                 {
                     System.Diagnostics.Debug.WriteLine("프린터가 선택되지 않음");
-                    MessageBox.Show("프린터가 선택되지 않았습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_a1f4a32f"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -1022,7 +1022,7 @@ namespace BarcodePrint.View
                     if (string.IsNullOrEmpty(printData))
                     {
                         System.Diagnostics.Debug.WriteLine("인쇄할 데이터가 없음");
-                        MessageBox.Show("인쇄할 데이터가 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_217ddf35"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
                 }
@@ -1047,13 +1047,13 @@ namespace BarcodePrint.View
             {
                 System.Diagnostics.Debug.WriteLine($"PrintStart에서 AccessViolationException 발생: {avEx.Message}");
                 System.Diagnostics.Debug.WriteLine($"스택 트레이스: {avEx.StackTrace}");
-                MessageBox.Show($"인쇄 중 메모리 접근 오류가 발생했습니다: {avEx.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_bd022806"], avEx.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"PrintStart에서 예외 발생: {ex.GetType().Name} - {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"스택 트레이스: {ex.StackTrace}");
-                MessageBox.Show($"인쇄 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfPrintErrorFmt"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1693,7 +1693,7 @@ namespace BarcodePrint.View
                 {
                     System.Diagnostics.Debug.WriteLine($"[경고] 출력할 데이터가 없습니다.");
                     System.Diagnostics.Debug.WriteLine($"========================================");
-                    System.Windows.MessageBox.Show("출력할 데이터가 없습니다.", "알림",
+                    System.Windows.MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_d8647479"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"],
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
@@ -1701,7 +1701,7 @@ namespace BarcodePrint.View
             {
                 System.Diagnostics.Debug.WriteLine($"다중 입력 처리 오류: {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"========================================");
-                System.Windows.MessageBox.Show($"출력 처리 중 오류가 발생했습니다: {ex.Message}", "오류",
+                System.Windows.MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c6c4d9d1"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
@@ -1957,7 +1957,7 @@ namespace BarcodePrint.View
             {
                 System.Diagnostics.Debug.WriteLine($"[MainForm] AdjustForm 생성/표시 오류: {ex.GetType().Name} - {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"스택 트레이스: {ex.StackTrace}");
-                MessageBox.Show($"AdjustForm을 열 수 없습니다.\n{ex.Message}", "오류", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_9757db00"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
             }
         }
 
@@ -2062,7 +2062,7 @@ namespace BarcodePrint.View
                 else
                 {
                     System.Diagnostics.Debug.WriteLine($"[엑셀 출력 실패] 조건 미충족");
-                    MessageBox.Show("엑셀 데이터가 로드되지 않았습니다.\n먼저 엑셀 연동을 활성화하고 파일을 선택해주세요.",
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_6206746c"],
                         "알림", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
                 }
 
@@ -2140,7 +2140,7 @@ namespace BarcodePrint.View
             if (hasValidExcelData)
             {
                 string fileName = Path.GetFileName(excelFilePath);
-                label_ExcelFileName.Text = $"연동 파일: {fileName}";
+                label_ExcelFileName.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_de335bb3"], fileName);
                 label_ExcelFileName.Visible = true;
             }
             else
@@ -2160,7 +2160,7 @@ namespace BarcodePrint.View
             if (!string.IsNullOrEmpty(excelFilePath) && File.Exists(excelFilePath))
             {
                 string fileName = Path.GetFileName(excelFilePath);
-                label_ExcelFileName.Text = $"연동 파일: {fileName}";
+                label_ExcelFileName.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_de335bb3"], fileName);
                 label_ExcelFileName.Visible = true;
             }
             else
@@ -2182,7 +2182,7 @@ namespace BarcodePrint.View
                 // 먼저 모든 라벨 초기화
                 for (int i = 0; i < labels.Length; i++)
                 {
-                    labels[i].Text = $"컬럼 {i + 1}:";
+                    labels[i].Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_9b1382e2"], i + 1);
                 }
 
                 // 활성화된 컬럼명 표시
@@ -2196,7 +2196,7 @@ namespace BarcodePrint.View
                         }
                         else
                         {
-                            labels[setting.ColumnIndex].Text = $"컬럼 {setting.ColumnIndex + 1}:";
+                            labels[setting.ColumnIndex].Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_9b1382e2"], setting.ColumnIndex + 1);
                         }
                     }
                 }
@@ -2215,10 +2215,10 @@ namespace BarcodePrint.View
             try
             {
                 // 가격표용 라벨 텍스트 (엑셀 모드)
-                label_ProductName.Text = "컬럼 1(품명):";  // 인덱스 0
-                label_Price.Text = "컬럼 2(가격):";  // 인덱스 1
-                label_Option.Text = "컬럼 3(비고):"; // 인덱스 2
-                label_Barcode.Text = "컬럼 4(바코드):"; // 인덱스 3
+                label_ProductName.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_8c71db4a"];  // 인덱스 0
+                label_Price.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_1c71459f"];  // 인덱스 1
+                label_Option.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_bc3588a5"]; // 인덱스 2
+                label_Barcode.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_893557b4"]; // 인덱스 3
                 label_ProductName.Visible = true;          // 품명 라벨 표시
                 label_Price.Visible = true;          // 가격 라벨 표시
                 label_Option.Visible = true;           // 비고 라벨 표시
@@ -2249,7 +2249,7 @@ namespace BarcodePrint.View
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"링크 열기 오류: {ex.Message}");
-                MessageBox.Show($"링크를 열 수 없습니다.\n{CompanyLink}", "알림",
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_db22657f"], CompanyLink), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"],
                     System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
             }
         }
@@ -2521,7 +2521,7 @@ namespace BarcodePrint.View
                     }
                     else
                     {
-                        textBox_Title.Text = "공용문구";
+                        textBox_Title.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_167306db"];
                     }
 
                     textBox_Title.Enabled = touchSwitch_Title.Checked;
@@ -2887,7 +2887,7 @@ namespace BarcodePrint.View
                         }
                         else
                         {
-                            System.Windows.Forms.MessageBox.Show("엑셀 파일(.xlsx, .xls, .csv)만 지원합니다.", "알림",
+                            System.Windows.Forms.MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_cc996616"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"],
                                 System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Warning);
                         }
                     }
@@ -2897,7 +2897,7 @@ namespace BarcodePrint.View
             {
                 System.Diagnostics.Debug.WriteLine($"[드래그 앤 드롭 Drop 오류] {ex.GetType().Name} - {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"스택 트레이스: {ex.StackTrace}");
-                System.Windows.Forms.MessageBox.Show($"엑셀 파일 열기 오류: {ex.Message}", "오류",
+                System.Windows.Forms.MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f24d13ed"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                     System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Error);
             }
         }
@@ -3797,7 +3797,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"HOME 명령어 전송 실패: {ex.Message}", "오류");
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c3c2d311"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
 
             // 포커스 자동 이동 처리
@@ -4318,7 +4318,7 @@ namespace BarcodePrint.View
 
                     // MessageBox 표시 전 포커스 제거
                     this.ActiveControl = null;
-                    MessageBox.Show("엑셀 데이터가 로드되지 않았습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_599cb1c0"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
 
                     // MessageBox 닫힌 후 이벤트 큐 처리 및 대기
                     System.Windows.Forms.Application.DoEvents();
@@ -4357,7 +4357,7 @@ namespace BarcodePrint.View
                     // MessageBox 표시 전 포커스 제거 (엔터키 중복 방지)
                     this.ActiveControl = null;
 
-                    MessageBox.Show("검색할 값을 입력해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_6661f89c"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
 
                     // MessageBox 닫힌 후 이벤트 큐 처리 및 대기
                     System.Windows.Forms.Application.DoEvents();  // 대기 중인 이벤트 처리
@@ -4477,7 +4477,7 @@ namespace BarcodePrint.View
 
                     // MessageBox 표시
                     this.ActiveControl = null;
-                    MessageBox.Show("입력한 값과 일치하는 행을 찾을 수 없습니다.", "검색 실패", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_7acc2071"], BarcodePrint.Services.LocalizationService.Instance["Loc_3ddaaac5"], MessageBoxButton.OK, MessageBoxImage.Warning);
 
                     // MessageBox 닫힌 후 폼 자체로 포커스 이동 (TextBox 자동 포커스 방지)
                     this.Focus();
@@ -4490,7 +4490,7 @@ namespace BarcodePrint.View
                 System.Diagnostics.Debug.WriteLine($"[엑셀 검색 오류] {ex.Message}");
                 isSearchingExcel = false;
                 this.ActiveControl = null;
-                MessageBox.Show($"검색 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_73261f67"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
 
                 // MessageBox 닫힌 후 폼 자체로 포커스 이동
                 this.Focus();
@@ -4678,7 +4678,7 @@ namespace BarcodePrint.View
                 // label_LabelSize 업데이트
                 if (label_LabelSize != null)
                 {
-                    label_LabelSize.Text = $"라벨 크기: {originalWidth}x{originalHeight}mm";
+                    label_LabelSize.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1b274a1e"], originalWidth, originalHeight);
                 }
 
 
@@ -4783,7 +4783,7 @@ namespace BarcodePrint.View
             {
                 OpenFileDialog openFileDialog = new OpenFileDialog();
                 openFileDialog.Filter = "Excel Files (*.xlsx;*.xls;*.csv)|*.xlsx;*.xls;*.csv|Excel 2007+ (*.xlsx)|*.xlsx|Excel 97-2003 (*.xls)|*.xls|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*";
-                openFileDialog.Title = "엑셀 파일 선택";
+                openFileDialog.Title = BarcodePrint.Services.LocalizationService.Instance["Loc_e5a0536d"];
 
                 // 마지막 사용한 폴더 경로 설정 (없으면 프로그램 실행 경로 사용)
                 if (!string.IsNullOrEmpty(appSettings.LastUsedFolder) && Directory.Exists(appSettings.LastUsedFolder))
@@ -4820,7 +4820,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"엑셀 파일 열기 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f24d13ed"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -4860,7 +4860,7 @@ namespace BarcodePrint.View
                             }
                         }
 
-                        MessageBox.Show($"CSV 파일이 성공적으로 로드되었습니다.\n총 {excelData.Rows.Count}개의 행이 있습니다.\n첫 번째 컬럼이 바코드로 사용됩니다.",
+                        MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b4b319f5"], excelData.Rows.Count),
                             "성공", MessageBoxButton.OK, MessageBoxImage.Information);
 
                         // 디버그 정보 출력
@@ -4870,13 +4870,13 @@ namespace BarcodePrint.View
                     }
                     else
                     {
-                        MessageBox.Show("CSV 파일에서 데이터를 읽을 수 없습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_1e06f391"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"엑셀 데이터 로드 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_fb82a988"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"엑셀 데이터 로드 오류: {ex.Message}");
             }
         }
@@ -4894,7 +4894,7 @@ namespace BarcodePrint.View
 
                     if (worksheet == null)
                     {
-                        MessageBox.Show("워크시트를 찾을 수 없습니다.", "오류",
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_ebc49fbe"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                             MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
@@ -4902,7 +4902,7 @@ namespace BarcodePrint.View
                     var range = worksheet.RangeUsed();
                     if (range == null)
                     {
-                        MessageBox.Show("엑셀 파일에 데이터가 없습니다.", "오류",
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_233936e0"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                             MessageBoxButton.OK, MessageBoxImage.Error);
                         return;
                     }
@@ -5004,7 +5004,7 @@ namespace BarcodePrint.View
                                     }
                                 }
 
-                                MessageBox.Show($"엑셀 파일이 성공적으로 로드되었습니다.\n총 {excelData.Rows.Count}개의 행이 있습니다.\n\n선택된 컬럼들:\n{columnInfo}",
+                                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_9e6f418f"], excelData.Rows.Count, columnInfo),
                                     "성공", MessageBoxButton.OK, MessageBoxImage.Information);
 
                                 // 디버그 정보 출력
@@ -5048,7 +5048,7 @@ namespace BarcodePrint.View
                             }
                             else
                             {
-                                MessageBox.Show("선택된 컬럼에 유효한 데이터가 없습니다.", "오류",
+                                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c1b8c761"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                                     MessageBoxButton.OK, MessageBoxImage.Error);
 
                                 // 데이터가 없으면 버튼 비활성화
@@ -5060,7 +5060,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"엑셀 파일 처리 중 오류가 발생했습니다: {ex.Message}", "오류",
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_337c2930"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"엑셀 파일 처리 오류: {ex.Message}");
             }
@@ -5241,7 +5241,7 @@ namespace BarcodePrint.View
 
                         if (worksheet == null)
                         {
-                            MessageBox.Show("워크시트를 찾을 수 없습니다.", "오류",
+                            MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_ebc49fbe"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                                 MessageBoxButton.OK, MessageBoxImage.Error);
                             return null;
                         }
@@ -5249,7 +5249,7 @@ namespace BarcodePrint.View
                         var range = worksheet.RangeUsed();
                         if (range == null)
                         {
-                            MessageBox.Show("엑셀 파일에 데이터가 없습니다.", "오류",
+                            MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_233936e0"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                                 MessageBoxButton.OK, MessageBoxImage.Error);
                             return null;
                         }
@@ -5293,7 +5293,7 @@ namespace BarcodePrint.View
                 }
                 else
                 {
-                    MessageBox.Show("지원하지 않는 파일 형식입니다.\nCSV, XLSX, XLS 파일만 지원됩니다.",
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_82d746c4"],
                         "알림", MessageBoxButton.OK, MessageBoxImage.Information);
                     return null;
                 }
@@ -5303,7 +5303,7 @@ namespace BarcodePrint.View
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"엑셀 파일 읽기 오류: {ex.Message}");
-                MessageBox.Show($"엑셀 파일 읽기 중 오류가 발생했습니다: {ex.Message}", "오류",
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_81f57e13"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"],
                     MessageBoxButton.OK, MessageBoxImage.Error);
                 return null;
             }
@@ -5507,13 +5507,13 @@ namespace BarcodePrint.View
                     barcodePrintManager.AddToPrintQueue(barcode, barcodeSize, barcodeX, barcodeY, barcodeHeight);
                     PrintStart();
 
-                    MessageBox.Show($"엑셀에서 '{barcode}'를 찾을 수 없습니다.\n기본 바코드만 출력됩니다.",
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e02fb3db"], barcode),
                         "매칭 실패", MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"엑셀 연동 처리 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_85f5ea2a"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"엑셀 연동 처리 오류: {ex.Message}");
             }
         }
@@ -5528,13 +5528,13 @@ namespace BarcodePrint.View
                 // 엑셀 모드가 아니거나 데이터가 없는 경우 확인
                 if (!isExcelMode || excelData == null || excelData.Rows.Count == 0)
                 {
-                    MessageBox.Show("엑셀 데이터가 로드되지 않았습니다.\n먼저 엑셀 파일을 선택해주세요.",
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e73cc226"],
                         "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 // 확인 대화상자 표시
-                var result = MessageBox.Show($"엑셀 파일의 모든 데이터를 출력하시겠습니까?\n\n총 {excelData.Rows.Count}개의 행이 있습니다.",
+                var result = MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_14e0ca97"], excelData.Rows.Count),
                     "전체 출력 확인", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.No)
@@ -5587,17 +5587,17 @@ namespace BarcodePrint.View
                     System.Threading.Thread.Sleep(100); // 인쇄 시작 시간 확보
 
                     string message = $"출력이 완료되었습니다.\n성공: {validCount}개";
-                    MessageBox.Show(message, "출력 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(message, BarcodePrint.Services.LocalizationService.Instance["Loc_d9868d85"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
                     System.Diagnostics.Debug.WriteLine($"[인쇄 취소] validCount=0 - 유효한 데이터가 없음");
-                    MessageBox.Show("출력할 유효한 데이터가 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_3da2a70f"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"엑셀 전체 출력 중 오류가 발생했습니다: {ex.Message}",
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1610c525"], ex.Message),
                     "오류", MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"엑셀 전체 출력 오류: {ex.Message}");
             }
@@ -5618,7 +5618,7 @@ namespace BarcodePrint.View
                 if (!isExcelMode || excelData == null || excelData.Rows.Count == 0 || multiColumnSettings.Count == 0)
                 {
                     System.Diagnostics.Debug.WriteLine($"[검증 실패] isExcelMode={isExcelMode}, excelData={excelData != null}, Rows={excelData?.Rows.Count ?? 0}, multiColumnSettings={multiColumnSettings?.Count ?? 0}");
-                    MessageBox.Show("엑셀 데이터가 로드되지 않았습니다.\n먼저 엑셀 파일을 선택해주세요.",
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e73cc226"],
                         "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -5644,13 +5644,13 @@ namespace BarcodePrint.View
                 if (enabledColumns == 0)
                 {
                     System.Diagnostics.Debug.WriteLine($"[인쇄 취소] 활성화된 컬럼이 없음 - enabledColumns={enabledColumns}");
-                    MessageBox.Show("인쇄할 컬럼이 선택되지 않았습니다.\n컬럼 위치 설정에서 최소 1개 이상의 컬럼을 활성화해주세요.",
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_6f341a80"],
                         "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
                 // 확인 대화상자 표시
-                var result = MessageBox.Show($"엑셀 파일의 모든 데이터를 출력하시겠습니까?\n\n총 {excelData.Rows.Count}개의 행이 있습니다.\n선택된 컬럼 수: {multiColumnSettings.Count}개",
+                var result = MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f42ca448"], excelData.Rows.Count, multiColumnSettings.Count),
                     "전체 출력 확인", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.No)
@@ -5702,7 +5702,7 @@ namespace BarcodePrint.View
                     if (string.IsNullOrEmpty(PRINT_INFO_CLASS.PrinterInfo.printerName))
                     {
                         System.Diagnostics.Debug.WriteLine("프린터가 선택되지 않음");
-                        MessageBox.Show("프린터가 선택되지 않았습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_a1f4a32f"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
 
@@ -5728,17 +5728,17 @@ namespace BarcodePrint.View
                         message += $"\n오류: {errorCount}개";
                     }
 
-                    MessageBox.Show(message, "출력 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(message, BarcodePrint.Services.LocalizationService.Instance["Loc_d9868d85"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
                     System.Diagnostics.Debug.WriteLine($"[인쇄 취소] validCount=0 - 활성화된 컬럼이나 데이터가 없음");
-                    MessageBox.Show("출력할 유효한 데이터가 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_3da2a70f"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"다중 컬럼 엑셀 전체 출력 중 오류가 발생했습니다: {ex.Message}",
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_bf48954d"], ex.Message),
                     "오류", MessageBoxButton.OK, MessageBoxImage.Error);
                 System.Diagnostics.Debug.WriteLine($"다중 컬럼 엑셀 전체 출력 오류: {ex.Message}");
             }
@@ -5760,7 +5760,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"프로그램 정보를 열 수 없습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_d8f55699"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -5993,7 +5993,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"라이센스 정보를 열 수 없습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_daf7149c"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

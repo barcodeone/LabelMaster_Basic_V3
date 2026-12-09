@@ -20,7 +20,7 @@ namespace BarcodePrint.Model
 
         public int Row { get; }
         public int Column { get; }
-        public string CellLabel => $"[{Row + 1}행 {Column + 1}열]";
+        public string CellLabel => string.Format(BarcodePrint.Services.LocalizationService.Instance["EdTableCellLabelFmt"], Row + 1, Column + 1);
         public bool IsHeader => Row == 0;
 
         public ObservableCollection<NameCodePair> AvailableExcelOptions => _getExcelOptions?.Invoke() ?? new ObservableCollection<NameCodePair>();

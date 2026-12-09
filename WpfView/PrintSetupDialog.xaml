@@ -1,10 +1,11 @@
 <Window x:Class="BarcodePrint.WpfView.PrintSetupDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="라벨 인쇄 설정 - LabelMaster"
+        Title="{Binding [UI_3a3e900e], Source={x:Static svc:LocalizationService.Instance}}"
         Width="540" SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
@@ -33,11 +34,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E2E8F0"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter TargetName="border" Property="BorderBrush" Value="#94A3B8"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#CBD5E1"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding PressedBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -61,7 +62,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter Property="Foreground" Value="#0F172A"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -88,11 +89,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter TargetName="border" Property="BorderBrush" Value="#94A3B8"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#E2E8F0"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -152,7 +153,7 @@
                 <Button DockPanel.Dock="Right" Content="✕" Click="OnCloseClick" Style="{StaticResource DialogCloseBtnStyle}" Width="32" Height="32"/>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="🖨️" FontSize="18" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="라벨 인쇄 설정 (Print Setup)" FontWeight="Bold" FontSize="17" Foreground="#1E293B" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding [UI_3dbae485], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="17" Foreground="#1E293B" VerticalAlignment="Center"/>
                 </StackPanel>
             </DockPanel>
 
@@ -168,8 +169,8 @@
                     <!-- ============================================================== -->
                     <Border Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="10" Padding="12,9" Margin="0,0,0,12">
                         <DockPanel>
-                            <TextBlock Text="🖨️ 출력 프린터" FontSize="12.5" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                            <Button DockPanel.Dock="Right" Content="🔄" Click="OnRefreshPrintersClick" Style="{StaticResource DialogStepBtnStyle}" Width="32" Height="32" Margin="6,0,0,0" ToolTip="연결된 프린터 목록 새로고침"/>
+                            <TextBlock Text="{Binding [UI_b81eb79f], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Button DockPanel.Dock="Right" Content="🔄" Click="OnRefreshPrintersClick" Style="{StaticResource DialogStepBtnStyle}" Width="32" Height="32" Margin="6,0,0,0" ToolTip="{Binding [UI_b07cbcfa], Source={x:Static svc:LocalizationService.Instance}}"/>
                             <ComboBox x:Name="CboTargetPrinter" Height="32" FontSize="12.5" FontWeight="SemiBold" VerticalContentAlignment="Center" SelectionChanged="OnTargetPrinterSelectionChanged"/>
                         </DockPanel>
                     </Border>
@@ -180,41 +181,41 @@
                     <Border x:Name="BorderExcelPrintRange" Background="#F0FDFA" BorderBrush="#5EEAD4" BorderThickness="1.5" CornerRadius="10" Padding="14,12" Margin="0,0,0,14">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,8">
-                                <TextBlock Text="📊 엑셀 데이터 인쇄 범위" FontWeight="Bold" FontSize="13.5" Foreground="#0F766E" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [UI_cdc5c228], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#0F766E" VerticalAlignment="Center"/>
                                 <Border Background="#CCFBF1" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right">
-                                    <TextBlock x:Name="TxtExcelTotalInfo" Text="총 0건 연동됨" FontSize="11" FontWeight="Bold" Foreground="#0D9488"/>
+                                    <TextBlock x:Name="TxtExcelTotalInfo" Text="{Binding [UI_2ffc9df8], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="#0D9488"/>
                                 </Border>
                             </DockPanel>
 
                             <!-- 라디오 버튼 그룹 -->
                             <StackPanel Margin="2,2,0,0">
                                 <!-- 1. 전체 데이터 인쇄 -->
-                                <RadioButton x:Name="RbExcelAll" GroupName="ExcelPrintRange" Content="전체 데이터 인쇄" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" IsChecked="True" Margin="0,3" Checked="OnExcelRangeOptionChanged"/>
+                                <RadioButton x:Name="RbExcelAll" GroupName="ExcelPrintRange" Content="{Binding [UI_304c4270], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" IsChecked="True" Margin="0,3" Checked="OnExcelRangeOptionChanged"/>
 
                                 <!-- 2. 현재 미리보기 페이지만 인쇄 -->
-                                <RadioButton x:Name="RbExcelCurrent" GroupName="ExcelPrintRange" Content="현재 미리보기 페이지만 인쇄 (제 1행)" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" Margin="0,4" Checked="OnExcelRangeOptionChanged"/>
+                                <RadioButton x:Name="RbExcelCurrent" GroupName="ExcelPrintRange" Content="{Binding [UI_44f2e36c], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" Margin="0,4" Checked="OnExcelRangeOptionChanged"/>
 
                                 <!-- 3. 구간 지정 인쇄 -->
-                                <RadioButton x:Name="RbExcelRange" GroupName="ExcelPrintRange" Content="구간 지정 인쇄 (시작 행 ~ 종료 행)" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" Margin="0,4" Checked="OnExcelRangeOptionChanged"/>
+                                <RadioButton x:Name="RbExcelRange" GroupName="ExcelPrintRange" Content="{Binding [UI_40078a6a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" Margin="0,4" Checked="OnExcelRangeOptionChanged"/>
 
                                 <!-- 구간 지정 입력 폼 (숨김/표시) -->
                                 <Border x:Name="PanelExcelRangeInputs" Background="White" BorderBrush="#99F6E4" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="22,2,0,6" Visibility="Collapsed">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="시작 행:" FontSize="12" Foreground="#0F766E" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_6d6eb0c7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#0F766E" VerticalAlignment="Center"/>
                                         <TextBox x:Name="TxtRangeStart" Width="55" Height="28" Margin="6,0,12,0" Text="1" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                                        <TextBlock Text="종료 행:" FontSize="12" Foreground="#0F766E" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_c0ef3d2d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#0F766E" VerticalAlignment="Center"/>
                                         <TextBox x:Name="TxtRangeEnd" Width="55" Height="28" Margin="6,0,0,0" Text="1" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
 
                                 <!-- 4. 특정 페이지 직접 지정 -->
-                                <RadioButton x:Name="RbExcelSpecific" GroupName="ExcelPrintRange" Content="특정 페이지 직접 지정" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" Margin="0,4" Checked="OnExcelRangeOptionChanged"/>
+                                <RadioButton x:Name="RbExcelSpecific" GroupName="ExcelPrintRange" Content="{Binding [UI_f451bdd5], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#134E4A" Margin="0,4" Checked="OnExcelRangeOptionChanged"/>
 
                                 <!-- 특정 페이지 입력 폼 (숨김/표시) -->
                                 <Border x:Name="PanelExcelSpecificInputs" Background="White" BorderBrush="#99F6E4" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="22,2,0,4" Visibility="Collapsed">
                                     <StackPanel>
-                                        <TextBox x:Name="TxtSpecificPages" Height="30" Padding="8,4" FontSize="12" ToolTip="쉼표(,) 또는 하이픈(-)으로 페이지를 지정합니다. 예: 1, 3, 5-8"/>
-                                        <TextBlock Text="💡 쉼표(,) 또는 하이픈(-)으로 번호 구분 (예: 1, 3, 5-8)" FontSize="10.5" Foreground="#0D9488" Margin="0,4,0,0"/>
+                                        <TextBox x:Name="TxtSpecificPages" Height="30" Padding="8,4" FontSize="12" ToolTip="{Binding [UI_097c6046], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                        <TextBlock Text="{Binding [UI_70793d01], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#0D9488" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -227,32 +228,32 @@
                     <Border x:Name="BorderTemplatePageRange" Background="#EFF6FF" BorderBrush="#93C5FD" BorderThickness="1.5" CornerRadius="10" Padding="14,12" Margin="0,0,0,14" Visibility="Collapsed">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,8">
-                                <TextBlock Text="📑 다중 페이지 인쇄 범위" FontWeight="Bold" FontSize="13.5" Foreground="#1E40AF" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [UI_abfea5ab], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#1E40AF" VerticalAlignment="Center"/>
                                 <Border Background="#DBEAFE" CornerRadius="4" Padding="6,2" HorizontalAlignment="Right">
-                                    <TextBlock x:Name="TxtTemplatePageTotalInfo" Text="총 1페이지" FontSize="11" FontWeight="Bold" Foreground="#1D4ED8"/>
+                                    <TextBlock x:Name="TxtTemplatePageTotalInfo" Text="{Binding [UI_0753fe08], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="#1D4ED8"/>
                                 </Border>
                             </DockPanel>
 
                             <StackPanel Margin="2,2,0,0">
-                                <RadioButton x:Name="RbPageAll" GroupName="TemplatePageRange" Content="전체 페이지 인쇄" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" IsChecked="True" Margin="0,3" Checked="OnTemplatePageRangeOptionChanged"/>
-                                <RadioButton x:Name="RbPageCurrent" GroupName="TemplatePageRange" Content="현재 페이지 인쇄" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" Margin="0,4" Checked="OnTemplatePageRangeOptionChanged"/>
-                                <RadioButton x:Name="RbPageRange" GroupName="TemplatePageRange" Content="구간 지정 인쇄 (시작 ~ 종료 페이지)" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" Margin="0,4" Checked="OnTemplatePageRangeOptionChanged"/>
+                                <RadioButton x:Name="RbPageAll" GroupName="TemplatePageRange" Content="{Binding [UI_464471ec], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" IsChecked="True" Margin="0,3" Checked="OnTemplatePageRangeOptionChanged"/>
+                                <RadioButton x:Name="RbPageCurrent" GroupName="TemplatePageRange" Content="{Binding [UI_ad289ad3], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" Margin="0,4" Checked="OnTemplatePageRangeOptionChanged"/>
+                                <RadioButton x:Name="RbPageRange" GroupName="TemplatePageRange" Content="{Binding [UI_81259255], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" Margin="0,4" Checked="OnTemplatePageRangeOptionChanged"/>
 
                                 <Border x:Name="PanelPageRangeInputs" Background="White" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="22,2,0,6" Visibility="Collapsed">
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock Text="시작 페이지:" FontSize="12" Foreground="#1E40AF" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_0ed79ce2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#1E40AF" VerticalAlignment="Center"/>
                                         <TextBox x:Name="TxtPageRangeStart" Width="55" Height="28" Margin="6,0,12,0" Text="1" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
-                                        <TextBlock Text="종료 페이지:" FontSize="12" Foreground="#1E40AF" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_cbcf3aa5], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#1E40AF" VerticalAlignment="Center"/>
                                         <TextBox x:Name="TxtPageRangeEnd" Width="55" Height="28" Margin="6,0,0,0" Text="1" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
                                     </StackPanel>
                                 </Border>
 
-                                <RadioButton x:Name="RbPageSpecific" GroupName="TemplatePageRange" Content="특정 페이지 직접 지정" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" Margin="0,4" Checked="OnTemplatePageRangeOptionChanged"/>
+                                <RadioButton x:Name="RbPageSpecific" GroupName="TemplatePageRange" Content="{Binding [UI_f451bdd5], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="SemiBold" Foreground="#1E3A8A" Margin="0,4" Checked="OnTemplatePageRangeOptionChanged"/>
 
                                 <Border x:Name="PanelPageSpecificInputs" Background="White" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="22,2,0,4" Visibility="Collapsed">
                                     <StackPanel>
-                                        <TextBox x:Name="TxtPageSpecific" Height="30" Padding="8,4" FontSize="12" ToolTip="쉼표(,) 또는 하이픈(-)으로 페이지를 지정합니다. 예: 1, 3, 5-8"/>
-                                        <TextBlock Text="💡 쉼표(,) 또는 하이픈(-)으로 번호 구분 (예: 1, 3, 5-8)" FontSize="10.5" Foreground="#2563EB" Margin="0,4,0,0"/>
+                                        <TextBox x:Name="TxtPageSpecific" Height="30" Padding="8,4" FontSize="12" ToolTip="{Binding [UI_097c6046], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                        <TextBlock Text="{Binding [UI_70793d01], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" Foreground="#2563EB" Margin="0,4,0,0"/>
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -264,7 +265,7 @@
                     <!-- ============================================================== -->
                     <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1.2" CornerRadius="10" Padding="14,12" Margin="0,0,0,12">
                         <StackPanel>
-                            <TextBlock Text="📄 기본 인쇄 매수 및 방향" FontWeight="Bold" FontSize="13.5" Foreground="#1E293B" Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding [UI_56f5750a], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="13.5" Foreground="#1E293B" Margin="0,0,0,10"/>
 
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -275,7 +276,7 @@
 
                                 <!-- 인쇄 매수 조절 -->
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="인쇄 매수" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{Binding [UI_71c67160], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,6"/>
                                     <DockPanel LastChildFill="True">
                                         <Button Content="-" Click="OnCopiesMinusClick" Style="{StaticResource DialogStepBtnStyle}" Width="32" Height="34"/>
                                         <Button DockPanel.Dock="Right" Content="+" Click="OnCopiesPlusClick" Style="{StaticResource DialogStepBtnStyle}" Width="32" Height="34"/>
@@ -285,12 +286,12 @@
 
                                 <!-- 인쇄 방향 (회전) -->
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="인쇄 방향" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{Binding [UI_df119eae], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="SemiBold" Foreground="#64748B" Margin="0,0,0,6"/>
                                     <ComboBox x:Name="CboRotation" Height="34" FontSize="12.5" VerticalContentAlignment="Center" SelectedIndex="0">
-                                        <ComboBoxItem Content="0° (정방향 기본)"/>
-                                        <ComboBoxItem Content="90° (시계방향 90°)"/>
-                                        <ComboBoxItem Content="180° (상하 반전)"/>
-                                        <ComboBoxItem Content="270° (반시계 90°)"/>
+                                        <ComboBoxItem Content="{Binding [UI_aff2b35d], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding [UI_54ce37ee], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding [UI_514ccc88], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                        <ComboBoxItem Content="{Binding [UI_8f96323c], Source={x:Static svc:LocalizationService.Instance}}"/>
                                     </ComboBox>
                                 </StackPanel>
                             </Grid>
@@ -302,8 +303,8 @@
                     <!-- ============================================================== -->
                     <Border x:Name="BorderMultiLayoutInfo" Background="#EEF2FF" BorderBrush="#C7D2FE" BorderThickness="1.2" CornerRadius="8" Padding="12,8" Margin="0,0,0,12" Visibility="Collapsed">
                         <DockPanel>
-                            <TextBlock Text="🧩 다중 행·열 배열 출력" FontWeight="Bold" FontSize="12.5" Foreground="#3730A3" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="TxtMultiLayoutSummary" Text="2열 × 1행" FontSize="12" FontWeight="Bold" Foreground="#4338CA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding [UI_1ad3849b], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="12.5" Foreground="#3730A3" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtMultiLayoutSummary" Text="{Binding [UI_ee0c567c], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="Bold" Foreground="#4338CA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                         </DockPanel>
                     </Border>
 
@@ -313,7 +314,7 @@
                     <Button x:Name="BtnToggleAdvanced" Click="OnToggleAdvancedClick" Background="Transparent" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Left" Margin="2,0,0,8" Padding="0,4">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock x:Name="TxtToggleAdvancedArrow" Text="▶" FontSize="11" Foreground="#4F46E5" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="TxtToggleAdvancedLabel" Text="고급 인쇄 옵션 펼치기 (속도/농도/센서/오프셋)" FontSize="12.5" FontWeight="Bold" Foreground="#4F46E5" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtToggleAdvancedLabel" Text="{Binding [UI_c2dbd277], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="#4F46E5" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
 
@@ -322,10 +323,10 @@
                         <StackPanel>
                             <!-- 1. 인쇄 방식 -->
                             <DockPanel Margin="0,0,0,10">
-                                <TextBlock Text="인쇄 방식" Width="80" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [UI_37d3f70b], Source={x:Static svc:LocalizationService.Instance}}" MinWidth="115" Margin="0,0,8,0" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="CboPrintMethod" Height="30" FontSize="12" VerticalContentAlignment="Center" SelectedIndex="0">
-                                    <ComboBoxItem Content="감열식 (Direct Thermal - 감열지 필수)"/>
-                                    <ComboBoxItem Content="열전사 (Thermal Transfer - 잉크 리본 장착)"/>
+                                    <ComboBoxItem Content="{Binding [UI_97ab9d56], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                    <ComboBoxItem Content="{Binding [UI_80e8a8e5], Source={x:Static svc:LocalizationService.Instance}}"/>
                                 </ComboBox>
                             </DockPanel>
 
@@ -338,23 +339,23 @@
                                 </Grid.ColumnDefinitions>
                                 <!-- 속도 -->
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="인쇄 속도" FontSize="12" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding [UI_ddb5be88], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
                                     <ComboBox x:Name="CboSpeed" Height="30" FontSize="12" VerticalContentAlignment="Center"/>
                                 </StackPanel>
                                 <!-- 농도 -->
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="인쇄 농도 (Darkness)" FontSize="12" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding [UI_3ee19444], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,4"/>
                                     <ComboBox x:Name="CboDarkness" Height="30" FontSize="12" VerticalContentAlignment="Center"/>
                                 </StackPanel>
                             </Grid>
 
                             <!-- 3. 용지 센서 및 간격 (Gap / Bline / Continuous) -->
                             <DockPanel Margin="0,0,0,8">
-                                <TextBlock Text="센서 유형" Width="80" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [UI_0d2c0345], Source={x:Static svc:LocalizationService.Instance}}" MinWidth="115" Margin="0,0,8,0" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="CboPaperSensor" Height="30" FontSize="12" VerticalContentAlignment="Center" SelectedIndex="0">
-                                    <ComboBoxItem Content="간격 용지 (GAP / 라벨 스티커)"/>
-                                    <ComboBoxItem Content="블랙마크 (BLINE / 뒷면 검은선)"/>
-                                    <ComboBoxItem Content="연속 용지 (CONTINUOUS / 영수증 등)"/>
+                                    <ComboBoxItem Content="{Binding [UI_e9e289c6], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                    <ComboBoxItem Content="{Binding [UI_8eb37cef], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                    <ComboBoxItem Content="{Binding [UI_8c6af2d2], Source={x:Static svc:LocalizationService.Instance}}"/>
                                 </ComboBox>
                             </DockPanel>
 
@@ -366,12 +367,12 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <DockPanel Grid.Column="0">
-                                    <TextBlock Text="간격(Gap): " FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding [UI_0706bbb4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBox x:Name="TxtGapHeight" Text="2.0" Height="28" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
                                 </DockPanel>
                                 <DockPanel Grid.Column="2">
-                                    <TextBlock Text="피드(Feed): " FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding [UI_e8139458], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBox x:Name="TxtFeedOffset" Text="0.0" Height="28" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
                                 </DockPanel>
@@ -379,9 +380,9 @@
 
                             <!-- 4-1. 수동 DPI & 가로/세로 오프셋 -->
                             <DockPanel Margin="0,0,0,8">
-                                <TextBlock Text="해상도(DPI)" Width="80" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [UI_b9cd97c3], Source={x:Static svc:LocalizationService.Instance}}" MinWidth="115" Margin="0,0,8,0" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="CboPrinterDpi" Height="30" FontSize="12" VerticalContentAlignment="Center" SelectedIndex="0">
-                                    <ComboBoxItem Content="자동 감지 (Auto)" Tag="0"/>
+                                    <ComboBoxItem Content="{Binding [UI_09813a40], Source={x:Static svc:LocalizationService.Instance}}" Tag="0"/>
                                     <ComboBoxItem Content="203 DPI (8 dots/mm)" Tag="203"/>
                                     <ComboBoxItem Content="300 DPI (12 dots/mm)" Tag="300"/>
                                 </ComboBox>
@@ -392,23 +393,23 @@
                                     <ColumnDefinition Width="10"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <DockPanel Grid.Column="0" ToolTip="인쇄 위치 좌우 미세 보정 (+: 오른쪽, -: 왼쪽)">
-                                    <TextBlock Text="좌우 보정(X): " FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                <DockPanel Grid.Column="0" ToolTip="{Binding [UI_aac1037d], Source={x:Static svc:LocalizationService.Instance}}">
+                                    <TextBlock Text="{Binding [UI_b923430b], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBox x:Name="TxtOffsetX" Text="0" Height="28" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" InputMethod.IsInputMethodEnabled="False" LostFocus="OnOffsetInputLostFocus"/>
                                 </DockPanel>
-                                <DockPanel Grid.Column="2" ToolTip="인쇄 위치 상하 미세 보정 (+: 아래쪽, -: 위쪽)">
-                                    <TextBlock Text="상하 보정(Y): " FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                <DockPanel Grid.Column="2" ToolTip="{Binding [UI_e3b38411], Source={x:Static svc:LocalizationService.Instance}}">
+                                    <TextBlock Text="{Binding [UI_498643e2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBlock DockPanel.Dock="Right" Text=" mm" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
                                     <TextBox x:Name="TxtOffsetY" Text="0" Height="28" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" InputMethod.IsInputMethodEnabled="False" LostFocus="OnOffsetInputLostFocus"/>
                                 </DockPanel>
                             </Grid>
 
                             <!-- 5. 빠른 급지 테스트 -->
-                            <Button Click="OnQuickFeedClick" Style="{StaticResource DialogSecondaryBtnStyle}" Height="34" FontSize="12" ToolTip="라벨 용지 1장을 배출하여 센서 정렬을 점검합니다.">
+                            <Button Click="OnQuickFeedClick" Style="{StaticResource DialogSecondaryBtnStyle}" Height="34" FontSize="12" ToolTip="{Binding [UI_5bec3ac8], Source={x:Static svc:LocalizationService.Instance}}">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="📄" FontSize="12" Margin="0,0,6,0"/>
-                                    <TextBlock Text="라벨 1장 급지 (피드 점검)" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding [UI_cf9c82c4], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="SemiBold"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -424,11 +425,11 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" Content="닫기" Click="OnCloseClick" Style="{StaticResource DialogSecondaryBtnStyle}" IsCancel="True"/>
+                <Button Grid.Column="0" Content="{Binding [UI_218e2ae6], Source={x:Static svc:LocalizationService.Instance}}" Click="OnCloseClick" Style="{StaticResource DialogSecondaryBtnStyle}" IsCancel="True"/>
                 <Button x:Name="BtnStartPrint" Grid.Column="2" Click="OnStartPrintClick" Style="{StaticResource DialogPrimaryBtnStyle}" IsDefault="True">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                         <TextBlock Text="🖨️" FontSize="15" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                        <TextBlock Text="라벨 인쇄 시작" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding [UI_53660fd1], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
             </Grid>

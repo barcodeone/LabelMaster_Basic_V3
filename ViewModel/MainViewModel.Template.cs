@@ -149,22 +149,23 @@ namespace BarcodePrint.ViewModel
         {
             get
             {
-                if (SelectedElement == null) return "🏷️ 라벨 인쇄 & 엑셀 연동";
+                var loc = BarcodePrint.Services.LocalizationService.Instance;
+                if (SelectedElement == null) return loc["EdDefaultHeader"];
                 switch (SelectedElement.Type)
                 {
-                    case ElementType.TEXT: return "📝 텍스트 서식";
-                    case ElementType.BARCODE: return $"🏷️ 1D 바코드 ({SelectedElement.BarcodeType})";
-                    case ElementType.QR_CODE: return $"📱 2D 코드 ({SelectedElement.BarcodeType})";
+                    case ElementType.TEXT: return loc["EdHeaderText"];
+                    case ElementType.BARCODE: return string.Format(loc["EdHeaderBarcode"], SelectedElement.BarcodeType);
+                    case ElementType.QR_CODE: return string.Format(loc["EdHeaderQr"], SelectedElement.BarcodeType);
                     case ElementType.LINE:
                         var lineItem = AvailableLineStyles.FirstOrDefault(x => x.Code == SelectedElement.LineStyle);
-                        return lineItem != null ? $"{lineItem.Icon} 구분선 ({lineItem.Name})" : $"📏 구분선 ({SelectedElement.LineStyle})";
+                        return lineItem != null ? $"{lineItem.Icon} {string.Format(loc["EdHeaderLine"], lineItem.Name)}" : $"📏 {string.Format(loc["EdHeaderLine"], SelectedElement.LineStyle)}";
                     case ElementType.SHAPE:
                         var shapeItem = AvailableShapeTypes.FirstOrDefault(x => x.Code == SelectedElement.ShapeType);
-                        return shapeItem != null ? $"{shapeItem.Icon} 도형 ({shapeItem.Name})" : $"📐 도형 ({SelectedElement.ShapeType})";
-                    case ElementType.IMAGE: return "🖼️ 이미지";
-                    case ElementType.TABLE: return "📊 표";
-                    case ElementType.DATE_TIME: return "🕒 날짜/시간";
-                    default: return "선택된 요소";
+                        return shapeItem != null ? $"{shapeItem.Icon} {string.Format(loc["EdHeaderShape"], shapeItem.Name)}" : $"📐 {string.Format(loc["EdHeaderShape"], SelectedElement.ShapeType)}";
+                    case ElementType.IMAGE: return loc["EdHeaderImage"];
+                    case ElementType.TABLE: return loc["EdHeaderTable"];
+                    case ElementType.DATE_TIME: return loc["EdHeaderDateTime"];
+                    default: return loc["EdHeaderDefault"];
                 }
             }
         }
@@ -200,50 +201,50 @@ namespace BarcodePrint.ViewModel
 
         public ObservableCollection<NameCodePair> AvailableBarcodeTextPositions { get; } = new ObservableCollection<NameCodePair>
         {
-            new NameCodePair("BELOW", "바코드 아래 (기본)"),
-            new NameCodePair("ABOVE", "바코드 위"),
-            new NameCodePair("NONE", "미표시 (숨김)")
+            new NameCodePair("BELOW", BarcodePrint.Services.LocalizationService.Instance["EdPosBelow"]),
+            new NameCodePair("ABOVE", BarcodePrint.Services.LocalizationService.Instance["EdPosAbove"]),
+            new NameCodePair("NONE", BarcodePrint.Services.LocalizationService.Instance["EdPosNone"])
         };
 
         public ObservableCollection<NameCodePair> AvailableShapeTypes { get; } = new ObservableCollection<NameCodePair>
         {
-            new NameCodePair("RECTANGLE", "직사각형", "⬛"),
-            new NameCodePair("ROUNDED_RECT", "둥근 사각형", "▢"),
-            new NameCodePair("CIRCLE", "원 / 타원", "⚪"),
-            new NameCodePair("TRIANGLE", "삼각형", "🔺"),
-            new NameCodePair("TRIANGLE_INVERTED", "역삼각형", "🔻"),
-            new NameCodePair("DIAMOND", "마름모", "🔶"),
-            new NameCodePair("PENTAGON", "오각형", "⬟"),
-            new NameCodePair("HEXAGON", "육각형", "⬢"),
-            new NameCodePair("OCTAGON", "팔각형", "🛑"),
-            new NameCodePair("STAR", "별", "⭐"),
-            new NameCodePair("HEART", "하트", "❤️"),
-            new NameCodePair("CLOUD", "구름", "☁️"),
-            new NameCodePair("SPEECH_BUBBLE", "말풍선", "💬"),
-            new NameCodePair("ARROW_RIGHT", "우측 화살표", "➔"),
-            new NameCodePair("ARROW_LEFT", "좌측 화살표", "⬅️"),
-            new NameCodePair("ARROW_BOTH", "양방향 화살표", "↔️"),
-            new NameCodePair("CROSS", "십자가", "➕")
+            new NameCodePair("RECTANGLE", BarcodePrint.Services.LocalizationService.Instance["ShapeRect"], "⬛"),
+            new NameCodePair("ROUNDED_RECT", BarcodePrint.Services.LocalizationService.Instance["ShapeRoundedRect"], "▢"),
+            new NameCodePair("CIRCLE", BarcodePrint.Services.LocalizationService.Instance["ShapeCircle"], "⚪"),
+            new NameCodePair("TRIANGLE", BarcodePrint.Services.LocalizationService.Instance["ShapeTriangle"], "🔺"),
+            new NameCodePair("TRIANGLE_INVERTED", BarcodePrint.Services.LocalizationService.Instance["ShapeTriangleInv"], "🔻"),
+            new NameCodePair("DIAMOND", BarcodePrint.Services.LocalizationService.Instance["ShapeDiamond"], "🔶"),
+            new NameCodePair("PENTAGON", BarcodePrint.Services.LocalizationService.Instance["ShapePentagon"], "⬟"),
+            new NameCodePair("HEXAGON", BarcodePrint.Services.LocalizationService.Instance["ShapeHexagon"], "⬢"),
+            new NameCodePair("OCTAGON", BarcodePrint.Services.LocalizationService.Instance["ShapeOctagon"], "🛑"),
+            new NameCodePair("STAR", BarcodePrint.Services.LocalizationService.Instance["ShapeStar"], "⭐"),
+            new NameCodePair("HEART", BarcodePrint.Services.LocalizationService.Instance["ShapeHeart"], "❤️"),
+            new NameCodePair("CLOUD", BarcodePrint.Services.LocalizationService.Instance["ShapeCloud"], "☁️"),
+            new NameCodePair("SPEECH_BUBBLE", BarcodePrint.Services.LocalizationService.Instance["ShapeSpeech"], "💬"),
+            new NameCodePair("ARROW_RIGHT", BarcodePrint.Services.LocalizationService.Instance["ShapeArrowR"], "➔"),
+            new NameCodePair("ARROW_LEFT", BarcodePrint.Services.LocalizationService.Instance["ShapeArrowL"], "⬅️"),
+            new NameCodePair("ARROW_BOTH", BarcodePrint.Services.LocalizationService.Instance["ShapeArrowBoth"], "↔️"),
+            new NameCodePair("CROSS", BarcodePrint.Services.LocalizationService.Instance["ShapeCross"], "➕")
         };
 
         public ObservableCollection<NameCodePair> AvailableLineStyles { get; } = new ObservableCollection<NameCodePair>
         {
-            new NameCodePair("SOLID", "실선", "───"),
-            new NameCodePair("DASHED", "파선 (대시)", "- - -"),
-            new NameCodePair("DOTTED", "점선", "·······"),
-            new NameCodePair("DASH_DOT", "일점쇄선", "─ · ─"),
-            new NameCodePair("DOUBLE", "이중선", "═══"),
-            new NameCodePair("WAVY", "물결선", "〰️〰️"),
-            new NameCodePair("ZIGZAG", "지그재그", "⚡⚡")
+            new NameCodePair("SOLID", BarcodePrint.Services.LocalizationService.Instance["LineSolid"], "───"),
+            new NameCodePair("DASHED", BarcodePrint.Services.LocalizationService.Instance["LineDashed"], "- - -"),
+            new NameCodePair("DOTTED", BarcodePrint.Services.LocalizationService.Instance["LineDotted"], "·······"),
+            new NameCodePair("DASH_DOT", BarcodePrint.Services.LocalizationService.Instance["LineDashDot"], "─ · ─"),
+            new NameCodePair("DOUBLE", BarcodePrint.Services.LocalizationService.Instance["LineDouble"], "═══"),
+            new NameCodePair("WAVY", BarcodePrint.Services.LocalizationService.Instance["LineWavy"], "〰️〰️"),
+            new NameCodePair("ZIGZAG", BarcodePrint.Services.LocalizationService.Instance["LineZigzag"], "⚡⚡")
         };
 
         public ObservableCollection<NameCodePair> AvailableTableLineStyles { get; } = new ObservableCollection<NameCodePair>
         {
-            new NameCodePair("SOLID", "실선", "───"),
-            new NameCodePair("DASHED", "파선", "- - -"),
-            new NameCodePair("DOTTED", "점선", "····"),
-            new NameCodePair("DASH_DOT", "일점쇄선", "─·─"),
-            new NameCodePair("NONE", "없음", "✕")
+            new NameCodePair("SOLID", BarcodePrint.Services.LocalizationService.Instance["LineSolid"], "───"),
+            new NameCodePair("DASHED", BarcodePrint.Services.LocalizationService.Instance["LineDashedShort"], "- - -"),
+            new NameCodePair("DOTTED", BarcodePrint.Services.LocalizationService.Instance["LineDotted"], "····"),
+            new NameCodePair("DASH_DOT", BarcodePrint.Services.LocalizationService.Instance["LineDashDot"], "─·─"),
+            new NameCodePair("NONE", BarcodePrint.Services.LocalizationService.Instance["LineNone"], "✕")
         };
 
         private List<string> _loadedExcelHeaders = new List<string>();
@@ -279,7 +280,7 @@ namespace BarcodePrint.ViewModel
                 _availableExcelColumnOptions = new ObservableCollection<NameCodePair>();
             }
             _availableExcelColumnOptions.Clear();
-            _availableExcelColumnOptions.Add(new NameCodePair("0", "(직접 입력 - 고정값)"));
+            _availableExcelColumnOptions.Add(new NameCodePair("0", BarcodePrint.Services.LocalizationService.Instance["EdDirectInputOpt"]));
 
             // 실제 엑셀 파일이 로드되었을 때만 해당 엑셀 시트의 컬럼 옵션 제공
             if (IsExcelFileLoaded && _loadedExcelHeaders != null && _loadedExcelHeaders.Count > 0)
@@ -288,7 +289,8 @@ namespace BarcodePrint.ViewModel
                 {
                     string header = _loadedExcelHeaders[i];
                     string colLetter = BarcodePrint.Services.ExcelService.GetColumnLetter(i + 1);
-                    string name = string.IsNullOrWhiteSpace(header) ? $"[{colLetter}열]" : $"[{colLetter}열] {header}";
+                    string colTag = string.Format(BarcodePrint.Services.LocalizationService.Instance["EdExcelColFmt"], colLetter);
+                    string name = string.IsNullOrWhiteSpace(header) ? colTag : $"{colTag} {header}";
                     _availableExcelColumnOptions.Add(new NameCodePair((i + 1).ToString(), name));
                 }
             }
@@ -380,7 +382,7 @@ namespace BarcodePrint.ViewModel
                     NotifyColumnExcelChanged(SelectedElement.InputOrder);
                 }
                 UpdatePreview();
-                StatusMessage = "선택된 요소의 엑셀 연동이 해제되었습니다. 직접 수정이 가능합니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_166a75ae"];
             }
         }
 
@@ -419,7 +421,7 @@ namespace BarcodePrint.ViewModel
         public void UnlinkColumnExcel(int colNum)
         {
             SetColumnDataSource(colNum, "0");
-            StatusMessage = $"{colNum}열의 엑셀 연동이 해제되었습니다. 직접 입력이 가능합니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c43897ce"], colNum);
         }
 
         public void NotifyColumnExcelChanged(int colNum)
@@ -799,7 +801,7 @@ namespace BarcodePrint.ViewModel
             if (SelectedElement == null || SelectedElement.Type != ElementType.TABLE) return;
             SelectedElement.ColumnWidths = null;
             UpdatePreview();
-            StatusMessage = "표 열 너비를 균등하게 분할했습니다.";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_fdf978d9"];
         }
 
         public void EvenTableRows()
@@ -807,7 +809,7 @@ namespace BarcodePrint.ViewModel
             if (SelectedElement == null || SelectedElement.Type != ElementType.TABLE) return;
             SelectedElement.RowHeights = null;
             UpdatePreview();
-            StatusMessage = "표 행 높이를 균등하게 분할했습니다.";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_5ef79fb6"];
         }
 
         public int SelectedElementTableRows
@@ -1013,6 +1015,20 @@ namespace BarcodePrint.ViewModel
             }
         }
 
+        private string _tableTargetFontName = "맑은 고딕";
+        public string TableTargetFontName
+        {
+            get => _tableTargetFontName;
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value) && _tableTargetFontName != value)
+                {
+                    _tableTargetFontName = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         private string _tableTargetAlignment = "CENTER";
         public string TableTargetAlignment
         {
@@ -1041,19 +1057,25 @@ namespace BarcodePrint.ViewModel
         public void ApplyTableRowFont()
         {
             if (SelectedElement == null || SelectedElement.Type != ElementType.TABLE) return;
-            SelectedElement.SetRowStyle(SelectedTableRowIndex, SelectedElement.FontName, TableTargetFontSize, TableTargetIsBold, TableTargetAlignment);
+            int rowIdx = Math.Max(0, Math.Min(SelectedElement.Rows - 1, SelectedTableRowIndex));
+            SelectedTableRowIndex = rowIdx;
+            string fontName = !string.IsNullOrWhiteSpace(TableTargetFontName) ? TableTargetFontName : SelectedElement.FontName;
+            SelectedElement.SetRowStyle(rowIdx, fontName, TableTargetFontSize, TableTargetIsBold, TableTargetAlignment);
             RefreshTableCells();
             UpdatePreview();
-            StatusMessage = $"{SelectedTableRowIndex + 1}행 전체 서식을 적용했습니다. (크기: {TableTargetFontSize:0.#}pt, 굵기: {(TableTargetIsBold ? "굵게" : "보통")})";
+            StatusMessage = $"{rowIdx + 1}행 전체 서식을 적용했습니다. ({fontName}, {TableTargetFontSize:0.#}pt, {(TableTargetIsBold ? "굵게" : "보통")})";
         }
 
         public void ApplyTableColumnFont()
         {
             if (SelectedElement == null || SelectedElement.Type != ElementType.TABLE) return;
-            SelectedElement.SetColumnStyle(SelectedTableColumnIndex, SelectedElement.FontName, TableTargetFontSize, TableTargetIsBold, TableTargetAlignment);
+            int colIdx = Math.Max(0, Math.Min(SelectedElement.Columns - 1, SelectedTableColumnIndex));
+            SelectedTableColumnIndex = colIdx;
+            string fontName = !string.IsNullOrWhiteSpace(TableTargetFontName) ? TableTargetFontName : SelectedElement.FontName;
+            SelectedElement.SetColumnStyle(colIdx, fontName, TableTargetFontSize, TableTargetIsBold, TableTargetAlignment);
             RefreshTableCells();
             UpdatePreview();
-            StatusMessage = $"{SelectedTableColumnIndex + 1}열 전체 서식을 적용했습니다. (크기: {TableTargetFontSize:0.#}pt, 굵기: {(TableTargetIsBold ? "굵게" : "보통")})";
+            StatusMessage = $"{colIdx + 1}열 전체 서식을 적용했습니다. ({fontName}, {TableTargetFontSize:0.#}pt, {(TableTargetIsBold ? "굵게" : "보통")})";
         }
 
         public void ResetTableFonts()
@@ -1062,7 +1084,7 @@ namespace BarcodePrint.ViewModel
             SelectedElement.ClearAllCellStyles();
             RefreshTableCells();
             UpdatePreview();
-            StatusMessage = "표의 모든 개별 서식을 초기화하고 기본 폰트로 복원했습니다.";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_87e04b4d"];
         }
 
         public void StepTableCellFontSize(TableCellItem item, double delta)
@@ -1090,6 +1112,9 @@ namespace BarcodePrint.ViewModel
 
         public void RefreshTableCells()
         {
+            int prevRow = SelectedTableRowIndex;
+            int prevCol = SelectedTableColumnIndex;
+
             _selectedElementTableCells.Clear();
             _availableTableRows.Clear();
             _availableTableColumns.Clear();
@@ -1108,8 +1133,8 @@ namespace BarcodePrint.ViewModel
                 {
                     _availableTableColumns.Add(new NameCodePair(c.ToString(), $"{c + 1}열"));
                 }
-                if (SelectedTableRowIndex >= rows) SelectedTableRowIndex = 0;
-                if (SelectedTableColumnIndex >= cols) SelectedTableColumnIndex = 0;
+                SelectedTableRowIndex = (prevRow >= 0 && prevRow < rows) ? prevRow : 0;
+                SelectedTableColumnIndex = (prevCol >= 0 && prevCol < cols) ? prevCol : 0;
 
                 for (int r = 0; r < rows; r++)
                 {
@@ -1845,7 +1870,7 @@ namespace BarcodePrint.ViewModel
             }
 
             _currentTemplateFilePath = "";
-            _currentRecentTitle = $"라벨 {wInt}×{hInt} mm";
+            _currentRecentTitle = $"{BarcodePrint.Services.LocalizationService.Instance["RuntimeLabelPrefix"]} {wInt}×{hInt} mm";
 
             // 새 깨끗한 템플릿 초기화
             _currentTemplate = new LabelTemplateModel
@@ -1863,7 +1888,7 @@ namespace BarcodePrint.ViewModel
             if (effW <= 0) effW = EffectivePaperWidth > 0 ? EffectivePaperWidth : 80.0;
             if (effH <= 0) effH = EffectivePaperHeight > 0 ? EffectivePaperHeight : 60.0;
 
-            string initContent = "텍스트";
+            string initContent = BarcodePrint.Services.LocalizationService.Instance["EdSampleText"];
             string initFont = "맑은 고딕";
             int initFontSize = 14;
             double actualW = CalculateExactTextWidthMm(initContent, initFont, initFontSize, true, false);
@@ -1920,7 +1945,7 @@ namespace BarcodePrint.ViewModel
 
             OnPropertyChanged(nameof(CurrentTemplate));
             OnPropertyChanged(nameof(TemplateElements));
-            StatusMessage = $"새 라벨 규격 ({width}x{height} mm) 템플릿이 생성되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["EdNewTemplateStatusFmt"], width, height);
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
         }
@@ -1936,7 +1961,7 @@ namespace BarcodePrint.ViewModel
             }
             else
             {
-                StatusMessage = $"템플릿 로드 실패: {err}";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b90d3313"], err);
             }
         }
 
@@ -1964,6 +1989,13 @@ namespace BarcodePrint.ViewModel
 
             using (SuppressPreviewUpdate())
             {
+                // ClearColumnData 호출 시 SyncInputColToTemplateElement가 이전/신규 템플릿 요소를 덮어쓰지 않도록 먼저 초기화
+                _currentTemplate = null;
+                for (int c = 1; c <= 8; c++)
+                {
+                    ClearColumnData(c);
+                }
+
                 _currentTemplate = loaded;
                 if (loaded.Pages != null)
                 {
@@ -2001,12 +2033,6 @@ namespace BarcodePrint.ViewModel
                 PageMarginBottomMm = loaded.PageMarginBottomMm;
                 ColumnGapMm = loaded.ColumnGapMm >= 0 ? loaded.ColumnGapMm : 2.0;
                 RowGapMm = loaded.RowGapMm >= 0 ? loaded.RowGapMm : 2.0;
-
-                // 기존 1~8열 입력값 초기화 후 템플릿의 변수 요소들로 동기화
-                for (int c = 1; c <= 8; c++)
-                {
-                    ClearColumnData(c);
-                }
 
                 if (loaded.Elements != null && loaded.Elements.Count > 0)
                 {
@@ -2079,7 +2105,7 @@ namespace BarcodePrint.ViewModel
             if (string.IsNullOrWhiteSpace(title) ||
                 System.Text.RegularExpressions.Regex.IsMatch(title, @"^라벨\s+\d+×\d+\s*mm$"))
             {
-                title = $"라벨 {EffectivePaperWidth}×{EffectivePaperHeight} mm";
+                title = $"{BarcodePrint.Services.LocalizationService.Instance["RuntimeLabelPrefix"]} {EffectivePaperWidth}×{EffectivePaperHeight} mm";
             }
 
             _currentRecentTitle = title;
@@ -2103,7 +2129,7 @@ namespace BarcodePrint.ViewModel
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
 
-            StatusMessage = $"템플릿 로드 완료: {title}";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f808cd83"], title);
         }
 
         public void AddImageElement()
@@ -2173,12 +2199,12 @@ namespace BarcodePrint.ViewModel
                 CurrentTemplate.Elements.Add(imgElem);
                 SelectedElement = imgElem;
                 OnPropertyChanged(nameof(TemplateElements));
-                StatusMessage = $"이미지 파일이 원본 비율로 라벨에 추가되었습니다: {System.IO.Path.GetFileName(filePath)}";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["EditorImageAddedStatusFmt"], System.IO.Path.GetFileName(filePath));
                 UpdatePreview();
             }
             catch (Exception ex)
             {
-                StatusMessage = $"이미지 불러오기 실패: {ex.Message}";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e5272028"], ex.Message);
             }
         }
 
@@ -2208,11 +2234,11 @@ namespace BarcodePrint.ViewModel
                 if (!string.IsNullOrEmpty(tempPng) && System.IO.File.Exists(tempPng))
                 {
                     ImportImageFile(tempPng);
-                    StatusMessage = $"PDF 1페이지 이미지가 라벨에 추가되었습니다: {System.IO.Path.GetFileName(filePath)}";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_98f5004c"], System.IO.Path.GetFileName(filePath));
                 }
                 else
                 {
-                    StatusMessage = "PDF 페이지 렌더링에 실패했습니다.";
+                    StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_733619c5"];
                 }
             }
             else
@@ -2269,7 +2295,7 @@ namespace BarcodePrint.ViewModel
             {
                 newElem.IsSerial = true;
                 newElem.IsVariable = false;
-                newElem.HeaderName = "순번";
+                newElem.HeaderName = BarcodePrint.Services.LocalizationService.Instance["UI_07bc1846"];
                 newElem.SerialStartNumber = 1;
                 newElem.SerialStep = 1;
                 newElem.SerialDigits = 4;
@@ -2319,7 +2345,7 @@ namespace BarcodePrint.ViewModel
             }
 
             OnPropertyChanged(nameof(TemplateElements));
-            StatusMessage = $"새 {type} 요소가 라벨에 추가되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["EditorStatusElementAddedFmt"], type);
             UpdatePreview();
         }
 
@@ -2352,7 +2378,7 @@ namespace BarcodePrint.ViewModel
                 {
                     _snapToGrid = value;
                     OnPropertyChanged();
-                    StatusMessage = value ? "격자 스냅(1mm)이 활성화되었습니다." : "격자 스냅이 해제되었습니다 (0.1mm 자유 이동).";
+                    StatusMessage = value ? BarcodePrint.Services.LocalizationService.Instance["Loc_6ccef14b"] : BarcodePrint.Services.LocalizationService.Instance["Loc_447af91c"];
                 }
             }
         }
@@ -2502,7 +2528,7 @@ namespace BarcodePrint.ViewModel
             OnPropertyChanged(nameof(TemplateElements));
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
-            StatusMessage = $"{CurrentPageNumber} / {TotalPageCount} 페이지로 전환했습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_896ee435"], CurrentPageNumber, TotalPageCount);
         }
 
         public void AddNewPage()
@@ -2513,7 +2539,7 @@ namespace BarcodePrint.ViewModel
 
             double effW = EffectivePaperWidth > 0 ? EffectivePaperWidth : 80.0;
             double effH = EffectivePaperHeight > 0 ? EffectivePaperHeight : 60.0;
-            string initContent = "텍스트";
+            string initContent = BarcodePrint.Services.LocalizationService.Instance["EdSampleText"];
             int initFontSize = 14;
             double actualW = CalculateExactTextWidthMm(initContent, "맑은 고딕", initFontSize, true, false);
             double actualH = initFontSize * 0.352778 * 1.4;
@@ -2539,7 +2565,7 @@ namespace BarcodePrint.ViewModel
             OnPropertyChanged(nameof(TemplateElements));
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
-            StatusMessage = $"새 페이지({CurrentPageNumber}페이지)가 추가되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7a5c894f"], CurrentPageNumber);
         }
 
         public void DuplicateCurrentPage()
@@ -2568,7 +2594,7 @@ namespace BarcodePrint.ViewModel
             OnPropertyChanged(nameof(TemplateElements));
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
-            StatusMessage = $"현재 페이지를 복제해 {CurrentPageNumber}페이지로 추가했습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_be7137e7"], CurrentPageNumber);
         }
 
         public void DeleteCurrentPage()
@@ -2581,7 +2607,7 @@ namespace BarcodePrint.ViewModel
             if (_currentTemplate == null || _pageElementsList.Count <= 1) return;
             if (pageIndex < 0 || pageIndex >= _pageElementsList.Count) return;
 
-            if (!_dialogService.ShowQuestion($"{pageIndex + 1}페이지({pageIndex + 1}P)를 삭제하시겠습니까?\n페이지 내 모든 요소가 함께 삭제됩니다.", "페이지 삭제 확인"))
+            if (!_dialogService.ShowQuestion(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b1166f94"], pageIndex + 1, pageIndex + 1), BarcodePrint.Services.LocalizationService.Instance["Loc_6ce1d17d"]))
             {
                 return;
             }
@@ -2612,7 +2638,7 @@ namespace BarcodePrint.ViewModel
             OnPropertyChanged(nameof(TemplateElements));
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
-            StatusMessage = $"페이지가 삭제되었습니다. (현재 {CurrentPageNumber}/{TotalPageCount} 페이지)";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_0e8bfbfa"], CurrentPageNumber, TotalPageCount);
         }
 
         public void MovePage(int fromIndex, int toIndex)
@@ -2643,7 +2669,7 @@ namespace BarcodePrint.ViewModel
             OnPropertyChanged(nameof(TemplateElements));
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
-            StatusMessage = $"{fromIndex + 1}페이지를 {toIndex + 1}페이지 위치로 이동했습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f5220c66"], fromIndex + 1, toIndex + 1);
         }
 
         #endregion
@@ -2746,7 +2772,9 @@ namespace BarcodePrint.ViewModel
 
             var tab = new DocumentTabItem
             {
-                Title = string.IsNullOrWhiteSpace(title) ? $"문서{_newTabCounter++}" : title,
+                Title = string.IsNullOrWhiteSpace(title)
+                    ? $"{BarcodePrint.Services.LocalizationService.Instance["EditorNewDocTabPrefix"]}{_newTabCounter++}"
+                    : title,
                 FilePath = filePath ?? "",
                 Template = _currentTemplate,
                 Pages = _pageElementsList.Select(p => p ?? new List<TemplateElement>()).ToList(),
@@ -2869,7 +2897,7 @@ namespace BarcodePrint.ViewModel
             ActiveColumnCountChanged?.Invoke(ActiveColumnCount);
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
-            StatusMessage = $"문서 전환: {targetTab.Title}";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_863ae6e8"], targetTab.Title);
         }
 
         public void CreateNewBlankTab()
@@ -2883,7 +2911,7 @@ namespace BarcodePrint.ViewModel
             ApplyWizardSetup(curW, curH, pType, rot);
             if (_activeTab != null)
             {
-                _activeTab.Title = $"문서{_newTabCounter}";
+                _activeTab.Title = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3b2ed90c"], _newTabCounter);
                 _currentRecentTitle = _activeTab.Title;
             }
         }
@@ -2896,9 +2924,10 @@ namespace BarcodePrint.ViewModel
             bool isDirty = (tab == _activeTab) ? IsDocumentDirty : tab.IsDirty;
             if (!isDirty) return true;
 
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             var result = _dialogService.ShowYesNoCancel(
-                $"'{tab.Title}' 문서에 저장되지 않은 변경 사항이 있습니다.\n변경 내용을 저장하시겠습니까?",
-                "문서 저장 확인");
+                string.Format(loc["ConfirmSaveMsgFmt"], tab.Title),
+                loc["ConfirmSaveTitle"]);
 
             if (result == System.Windows.MessageBoxResult.Cancel) return false;
             if (result == System.Windows.MessageBoxResult.No) return true;
@@ -2916,10 +2945,11 @@ namespace BarcodePrint.ViewModel
             {
                 if (_currentTemplate != null && IsDocumentDirty)
                 {
-                    string title = !string.IsNullOrWhiteSpace(_currentRecentTitle) ? _currentRecentTitle : "현재 문서";
+                    string title = !string.IsNullOrWhiteSpace(_currentRecentTitle) ? _currentRecentTitle : "Document";
+                    var loc = BarcodePrint.Services.LocalizationService.Instance;
                     var result = _dialogService.ShowYesNoCancel(
-                        $"'{title}' 문서에 저장되지 않은 변경 사항이 있습니다.\n변경 내용을 저장하시겠습니까?",
-                        "문서 저장 확인");
+                        string.Format(loc["ConfirmSaveMsgFmt"], title),
+                        loc["ConfirmSaveTitle"]);
                     if (result == System.Windows.MessageBoxResult.Cancel) return false;
                     if (result == System.Windows.MessageBoxResult.Yes) return ExecuteExportTemplate();
                 }
@@ -2963,7 +2993,7 @@ namespace BarcodePrint.ViewModel
                 OnPropertyChanged(nameof(SelectedElementTypeText));
                 ActiveColumnCountChanged?.Invoke(ActiveColumnCount);
                 RequestPreviewRedraw?.Invoke();
-                StatusMessage = "열린 템플릿 탭을 모두 닫았습니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_fce6b183"];
 
                 RequestNewLabelWizard?.Invoke();
                 return;
@@ -3028,7 +3058,7 @@ namespace BarcodePrint.ViewModel
         {
             if (_undoStack == null || _undoStack.Count == 0 || CurrentTemplate?.Elements == null)
             {
-                StatusMessage = "더 이상 실행 취소할 작업이 없습니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_e29e1ee8"];
                 return;
             }
 
@@ -3045,7 +3075,7 @@ namespace BarcodePrint.ViewModel
                 SelectedElement = CurrentTemplate.Elements.LastOrDefault();
             }
             OnPropertyChanged(nameof(TemplateElements));
-            StatusMessage = "실행 취소(Undo) 완료 (Ctrl+Z).";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_6575373b"];
             UpdatePreview();
         }
 
@@ -3053,7 +3083,7 @@ namespace BarcodePrint.ViewModel
         {
             if (_redoStack == null || _redoStack.Count == 0 || CurrentTemplate?.Elements == null)
             {
-                StatusMessage = "더 이상 다시 실행할 작업이 없습니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_d737c4f9"];
                 return;
             }
 
@@ -3070,7 +3100,7 @@ namespace BarcodePrint.ViewModel
                 SelectedElement = CurrentTemplate.Elements.LastOrDefault();
             }
             OnPropertyChanged(nameof(TemplateElements));
-            StatusMessage = "다시 실행(Redo) 완료 (Ctrl+Y).";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_a0c053bf"];
             UpdatePreview();
         }
 
@@ -3094,7 +3124,7 @@ namespace BarcodePrint.ViewModel
         {
             if (_clipboardElement == null || CurrentTemplate?.Elements == null)
             {
-                StatusMessage = "클립보드에 복사된 요소가 없습니다 (Ctrl+C로 먼저 복사하세요).";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_cd4d4238"];
                 return;
             }
 
@@ -3125,7 +3155,7 @@ namespace BarcodePrint.ViewModel
             SelectedElement = pasted;
             SyncPagesToTemplate();
             OnPropertyChanged(nameof(TemplateElements));
-            StatusMessage = "요소가 붙여넣기되었습니다 (Ctrl+V).";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_c4175041"];
             UpdatePreview();
             RequestPreviewRedraw?.Invoke();
         }
@@ -3240,7 +3270,7 @@ namespace BarcodePrint.ViewModel
             if (CurrentTemplate == null) InitializeDefaultTemplateFromCurrentSettings();
             if (CurrentTemplate?.Elements == null || CurrentTemplate.Elements.Count == 0) return;
             SetSelectedElements(CurrentTemplate.Elements);
-            StatusMessage = $"총 {CurrentTemplate.Elements.Count}개 요소 전체가 선택되었습니다 (Ctrl+A).";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_21235420"], CurrentTemplate.Elements.Count);
         }
 
         #region 선택 요소 정렬 (Alignment & Distribution)
@@ -3319,7 +3349,7 @@ namespace BarcodePrint.ViewModel
                         break;
                 }
                 SyncElementToLegacyColumn(el);
-                StatusMessage = $"선택한 요소가 라벨 기준으로 {GetAlignName(alignmentType)}되었습니다.";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_46a4d2f3"], GetAlignName(alignmentType));
                 UpdatePreview();
                 return;
             }
@@ -3369,7 +3399,7 @@ namespace BarcodePrint.ViewModel
                     }
                     else
                     {
-                        StatusMessage = "가로 등간격 배분은 3개 이상의 요소를 선택해야 합니다.";
+                        StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_86da4bf9"];
                         return;
                     }
                     break;
@@ -3390,14 +3420,14 @@ namespace BarcodePrint.ViewModel
                     }
                     else
                     {
-                        StatusMessage = "세로 등간격 배분은 3개 이상의 요소를 선택해야 합니다.";
+                        StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_e8e54643"];
                         return;
                     }
                     break;
             }
 
             foreach (var el in targets) SyncElementToLegacyColumn(el);
-            StatusMessage = $"선택한 {targets.Count}개 요소가 {GetAlignName(alignmentType)}되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b080538c"], targets.Count, GetAlignName(alignmentType));
             UpdatePreview();
         }
 
@@ -3520,7 +3550,7 @@ namespace BarcodePrint.ViewModel
                 }
             }
 
-            StatusMessage = targets.Count > 1 ? $"{targets.Count}개 요소를 맨 앞으로 가져왔습니다." : "선택한 요소를 맨 앞으로 가져왔습니다.";
+            StatusMessage = targets.Count > 1 ? string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_13b29cd6"], targets.Count) : BarcodePrint.Services.LocalizationService.Instance["Loc_54f446e3"];
             UpdatePreview();
         }
 
@@ -3541,7 +3571,7 @@ namespace BarcodePrint.ViewModel
                 }
             }
 
-            StatusMessage = targets.Count > 1 ? $"{targets.Count}개 요소를 맨 뒤로 보냈습니다." : "선택한 요소를 맨 뒤로 보냈습니다.";
+            StatusMessage = targets.Count > 1 ? string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_0585b81b"], targets.Count) : BarcodePrint.Services.LocalizationService.Instance["Loc_80e64ab6"];
             UpdatePreview();
         }
 
@@ -3564,7 +3594,7 @@ namespace BarcodePrint.ViewModel
                 }
             }
 
-            StatusMessage = targets.Count > 1 ? $"{targets.Count}개 요소를 한 단계 앞으로 가져왔습니다." : "선택한 요소를 한 단계 앞으로 가져왔습니다.";
+            StatusMessage = targets.Count > 1 ? string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7b1d8136"], targets.Count) : BarcodePrint.Services.LocalizationService.Instance["Loc_7b313e8e"];
             UpdatePreview();
         }
 
@@ -3587,7 +3617,7 @@ namespace BarcodePrint.ViewModel
                 }
             }
 
-            StatusMessage = targets.Count > 1 ? $"{targets.Count}개 요소를 한 단계 뒤로 보냈습니다." : "선택한 요소를 한 단계 뒤로 보냈습니다.";
+            StatusMessage = targets.Count > 1 ? string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3df1a6ba"], targets.Count) : BarcodePrint.Services.LocalizationService.Instance["Loc_bbe2748d"];
             UpdatePreview();
         }
 
@@ -3613,7 +3643,7 @@ namespace BarcodePrint.ViewModel
                     ClearSelectedElements();
                     SelectedElement = null;
                     SelectedItemIndex = -1;
-                    StatusMessage = "모든 라벨 요소가 삭제되었습니다 (Del).";
+                    StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_43c4e57b"];
                 }
                 else
                 {
@@ -3652,7 +3682,7 @@ namespace BarcodePrint.ViewModel
                         ? SelectedElement.InputOrder - 1
                         : -1;
 
-                    StatusMessage = targets.Count > 1 ? $"{targets.Count}개 요소가 삭제되었습니다 (Del)." : "선택한 라벨 요소가 삭제되었습니다 (Del).";
+                    StatusMessage = targets.Count > 1 ? string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8761d7cd"], targets.Count) : BarcodePrint.Services.LocalizationService.Instance["Loc_b916039c"];
                 }
             }
 
@@ -3927,7 +3957,7 @@ namespace BarcodePrint.ViewModel
             LoadedExcelHeaders = new List<string>();
             Records.Clear();
             CurrentPreviewIndex = 0;
-            StatusMessage = "엑셀 연동이 해제되었습니다.";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_9ee8ef90"];
             OnPropertyChanged(nameof(IsExcelFileLoaded));
             OnPropertyChanged(nameof(IsExcelFileNotLoaded));
             OnPropertyChanged(nameof(IsSelectedElementExcelLinked));

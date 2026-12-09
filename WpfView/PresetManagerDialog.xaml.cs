@@ -138,7 +138,7 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show("수정할 규격 항목을 먼저 선택해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_285a968a"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

@@ -133,6 +133,7 @@ namespace BarcodePrint.ViewModel
         public ICommand SetConnectionTypeCommand { get; private set; }
         public ICommand ScanNetworkPrintersCommand { get; private set; }
         public ICommand ScanBluetoothPrintersCommand { get; private set; }
+        public ICommand OpenBluetoothDiscoveryCommand { get; private set; }
         public ICommand TestTcpConnectionCommand { get; private set; }
         public ICommand TestBluetoothConnectionCommand { get; private set; }
         public ICommand OpenBluetoothSettingsCommand { get; private set; }
@@ -369,7 +370,7 @@ namespace BarcodePrint.ViewModel
             ResetPrinterCommand = new RelayCommand(_ => ExecutePrinterAction("RESET"));
             RebootPrinterCommand = ResetPrinterCommand;
             FactoryResetPrinterCommand = new RelayCommand(_ => ExecutePrinterAction("FACTORY_RESET"));
-            SetConnectionTypeCommand = new RelayCommand(param => { if (param != null) SelectedConnectionType = param.ToString(); });
+            SetConnectionTypeCommand = new RelayCommand(param => { if (param != null) { _userSelectedConnectionTab = true; SelectedConnectionType = param.ToString(); } });
             ScanNetworkPrintersCommand = new RelayCommand(async _ => await ExecuteScanNetworkPrintersAsync());
             TestTcpConnectionCommand = new RelayCommand(_ => ExecuteTestTcpConnection());
             TestBluetoothConnectionCommand = new RelayCommand(_ => ExecuteTestBluetoothConnection());
@@ -534,6 +535,7 @@ namespace BarcodePrint.ViewModel
             ConnectPrinterCommand = new RelayCommand(_ => ExecuteConnectPrinter());
             ReadPrinterHardwareInfoCommand = new RelayCommand(_ => ExecuteConnectPrinter());
             ScanBluetoothPrintersCommand = new RelayCommand(async _ => await ExecuteScanBluetoothPrintersAsync());
+            OpenBluetoothDiscoveryCommand = new RelayCommand(_ => ExecuteOpenBluetoothDiscovery());
             CalibrateCommand = new RelayCommand(_ => ExecutePrinterAction("GAPDETECT"));
         }
 
@@ -569,7 +571,7 @@ namespace BarcodePrint.ViewModel
             SaveSettingsSilently(immediate: true);
             if (string.IsNullOrEmpty(SelectedPrinterName))
             {
-                _dialogService.ShowMessage("프린터가 선택되지 않아 PC 설정만 저장되었습니다.", "안내", MessageBoxImage.Information);
+                _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_c9db1a65"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxImage.Information);
                 return;
             }
             var sb = new System.Text.StringBuilder();
@@ -589,9 +591,9 @@ namespace BarcodePrint.ViewModel
             byte[] bytes = System.Text.Encoding.ASCII.GetBytes(sb.ToString());
             bool ok = _printerService.SendLabelPrintBytes(SelectedPrinterName, bytes, _cachedPrinters, out string err);
             if (ok)
-                _dialogService.ShowMessage("상세 설정(최대 인쇄길이·센서감도·Offset)이 프린터에 적용되었습니다.", "적용 완료", MessageBoxImage.Information);
+                _dialogService.ShowMessage(BarcodePrint.Services.LocalizationService.Instance["Loc_46ac607e"], BarcodePrint.Services.LocalizationService.Instance["Loc_96a1a223"], MessageBoxImage.Information);
             else
-                _dialogService.ShowMessage($"설정은 저장되었으나 프린터 전송에 실패했습니다.\n({err})", "전송 실패", MessageBoxImage.Warning);
+                _dialogService.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_663307ae"], err), BarcodePrint.Services.LocalizationService.Instance["Loc_18578b4c"], MessageBoxImage.Warning);
         }
 
         public ICommand IncreaseTableTitleSpacingCommand { get; private set; }
@@ -650,7 +652,7 @@ namespace BarcodePrint.ViewModel
         {
             if (string.IsNullOrEmpty(TargetPrinterName))
             {
-                _dialogService?.ShowWarning("연결할 대상 프린터를 선택해주세요.", "프린터 선택 필요");
+                _dialogService?.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_5572ee8e"], BarcodePrint.Services.LocalizationService.Instance["Loc_54125139"]);
                 return;
             }
 
@@ -664,11 +666,11 @@ namespace BarcodePrint.ViewModel
                     ? $"선택하신 [{targetInfo.FriendlyName}] 블루투스 프린터는 Windows에 등록되어 있으나 가상 직렬(COM) 포트가 아직 생성되지 않았습니다.\n\n지금 자동으로 직렬 포트(SPP) 서비스를 활성화하고 COM 포트를 연결하시겠습니까?"
                     : $"선택하신 [{targetInfo.FriendlyName}] 블루투스 프린터는 아직 Windows에 페어링되지 않았습니다.\n\n지금 자동으로 블루투스 페어링(기본 PIN: 0000 / 1234) 및 가상 직렬(COM) 포트 생성을 진행하시겠습니까?";
 
-                bool confirmed = _dialogService != null && _dialogService.ShowQuestion(promptMsg, isJustPort ? "가상 COM 포트 연결" : "블루투스 페어링 진행");
+                bool confirmed = _dialogService != null && _dialogService.ShowQuestion(promptMsg, isJustPort ? BarcodePrint.Services.LocalizationService.Instance["Loc_4a6d079f"] : BarcodePrint.Services.LocalizationService.Instance["Loc_fc1857d5"]);
 
                 if (confirmed)
                 {
-                    StatusMessage = $"⏳ [{targetInfo.FriendlyName}] 블루투스 연결 및 가상 COM 포트 생성 중...";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1434f70d"], targetInfo.FriendlyName);
 
                     // 고유 MAC 주소(Address/Serial) 또는 장치명 정확히 추출 (MAC 주소 최우선)
                     string devId = "";
@@ -702,7 +704,7 @@ namespace BarcodePrint.ViewModel
                             SelectedPrinterName = targetInfo.Name;
                             BluetoothPortName = pairRes.portName;
 
-                            _dialogService?.ShowMessage(pairRes.message + "\n\n연결 점검 및 하드웨어 정보 조회를 시작합니다.", "연결 완료", System.Windows.MessageBoxImage.Information);
+                            _dialogService?.ShowMessage(pairRes.message + BarcodePrint.Services.LocalizationService.Instance["Loc_5403dc30"], BarcodePrint.Services.LocalizationService.Instance["Loc_215ee46b"], System.Windows.MessageBoxImage.Information);
                             ExecuteReadPrinterHardwareInfo(showLoadingPopup: true);
                         }
                         else
@@ -716,13 +718,13 @@ namespace BarcodePrint.ViewModel
                             SelectedPrinterName = targetInfo.Name;
                             BluetoothPortName = "가상포트 연결 필요";
 
-                            _dialogService?.ShowMessage(pairRes.message, "페어링 완료", System.Windows.MessageBoxImage.Information);
+                            _dialogService?.ShowMessage(pairRes.message, BarcodePrint.Services.LocalizationService.Instance["Loc_4d071b56"], System.Windows.MessageBoxImage.Information);
                         }
                         return;
                     }
                     else
                     {
-                        _dialogService?.ShowError(pairRes.message, "연결 실패");
+                        _dialogService?.ShowError(pairRes.message, BarcodePrint.Services.LocalizationService.Instance["Loc_687fa9ce"]);
                         return;
                     }
                 }
@@ -761,7 +763,7 @@ namespace BarcodePrint.ViewModel
 
                 if (string.IsNullOrEmpty(targetPort) || !Regex.IsMatch(targetPort, @"COM\d+", RegexOptions.IgnoreCase))
                 {
-                    _dialogService?.ShowWarning($"선택하신 [{TargetPrinterName}] 블루투스 프린터에 할당된 유효한 직렬(COM) 포트가 없습니다.\n\n먼저 [블루투스 장치 검색]을 눌러 포트를 갱신해주세요.", "COM 포트 미할당");
+                    _dialogService?.ShowWarning(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f0a5f266"], TargetPrinterName), BarcodePrint.Services.LocalizationService.Instance["Loc_6c9b0d20"]);
                     return;
                 }
 
@@ -807,7 +809,7 @@ namespace BarcodePrint.ViewModel
                     _settings.Save();
                 }
 
-                PrinterHardwareSummaryText = $"⏳ [{SelectedPrinterName}] 프린터 하드웨어 정보 실시간 통신 중...";
+                PrinterHardwareSummaryText = string.Format(BarcodePrint.Services.LocalizationService.Instance["PrinterHwQueryingFmt"], SelectedPrinterName);
 
                 // 연결 시도 안내 팝업 표시
                 if (showLoadingPopup && Application.Current != null)
@@ -839,8 +841,9 @@ namespace BarcodePrint.ViewModel
 
                 if (token.IsCancellationRequested)
                 {
-                    PrinterHardwareSummaryText = $"⏹ [{currentPrinter}] 프린터 연결 시도가 사용자에 의해 취소되었습니다.";
-                    PrinterStatusBadge = "⏹ 연결 취소됨";
+                    var loc = BarcodePrint.Services.LocalizationService.Instance;
+                    PrinterHardwareSummaryText = string.Format(loc["PrinterConnCancelledFmt"], currentPrinter);
+                    PrinterStatusBadge = loc["PrinterConnCancelledBadge"];
                     PrinterStatusColor = "#64748B";
                     IsCurrentPrinterAuthorized = false;
                     return;
@@ -853,16 +856,17 @@ namespace BarcodePrint.ViewModel
                 }
                 else
                 {
+                    var loc = BarcodePrint.Services.LocalizationService.Instance;
                     dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                    dict["상태"] = "⚠️ 통신 응답 시간 초과 (오프라인)";
-                    dict["STATUS"] = "⚠️ 프린터 통신 응답 시간이 초과되었습니다. 전원 및 블루투스 연결을 확인하세요.";
+                    dict[loc["PrinterTimeoutStateKey"]] = loc["PrinterTimeoutStateVal"];
+                    dict["STATUS"] = loc["PrinterTimeoutDetail"];
                 }
 
                 PrinterHardwareDetailsList.Clear();
                 string serial = "-";
                 foreach (var kvp in dict)
                 {
-                    PrinterHardwareDetailsList.Add(kvp);
+                    PrinterHardwareDetailsList.Add(LocalizePrinterHardwareKvp(kvp));
                     if (kvp.Key.Equals("시리얼", StringComparison.OrdinalIgnoreCase))
                     {
                         serial = kvp.Value;
@@ -927,9 +931,10 @@ namespace BarcodePrint.ViewModel
 
                 if (!isSuccess)
                 {
+                    var loc = BarcodePrint.Services.LocalizationService.Instance;
                     IsCurrentPrinterAuthorized = false;
-                    PrinterHardwareSummaryText = $"🔴 [{currentPrinter}] 통신 응답 없음 (전원 꺼짐 / 케이블 또는 페어링 확인)";
-                    PrinterStatusBadge = "🔴 오프라인 (통신 응답 없음 / 전원 꺼짐)";
+                    PrinterHardwareSummaryText = string.Format(loc["PrinterNoResponseFmt"], currentPrinter);
+                    PrinterStatusBadge = loc["PrinterOfflineBadge"];
                     PrinterStatusColor = "#DC2626";
                     PrinterSerialLogger.WriteLog($"[프린터 하드웨어 점검] 대상: {currentPrinter}, 통신 응답 없음 (오프라인)");
                 }
@@ -944,17 +949,18 @@ namespace BarcodePrint.ViewModel
 
                     PrinterSerialLogger.WriteLog($"[프린터 시리얼 검증] 대상: {currentPrinter}, 수신 시리얼: {serial}, 모드: {(isSpoolerFallback ? "스풀러 모드" : "TSPL 다이렉트")}, 라이선스 상태: {licenseMode}");
 
+                    var locConn = BarcodePrint.Services.LocalizationService.Instance;
                     IsCurrentPrinterAuthorized = true;
                     if (isSpoolerFallback)
                     {
-                        PrinterHardwareSummaryText = $"✅ [{currentPrinter}] 정상 연결됨 (Windows 스풀러 인쇄 모드)";
-                        PrinterStatusBadge = "🟢 정상 준비 (스풀러 모드)";
+                        PrinterHardwareSummaryText = string.Format(locConn["PrinterConnectedSpoolerFmt"], currentPrinter);
+                        PrinterStatusBadge = locConn["PrinterReadySpoolerBadge"];
                         PrinterStatusColor = "#16A34A";
                     }
                     else
                     {
-                        PrinterHardwareSummaryText = $"✅ [{currentPrinter}] 정상 연결됨 (시리얼: {serial})";
-                        PrinterStatusBadge = "🟢 정상 준비 (Ready)";
+                        PrinterHardwareSummaryText = string.Format(locConn["PrinterConnectedSerialFmt"], currentPrinter, serial);
+                        PrinterStatusBadge = locConn["PrinterReadyBadge"];
                         PrinterStatusColor = "#16A34A";
 
                         // UI 스레드 프리징을 방지하기 위해 백그라운드 태스크로 상태 조회 실행
@@ -967,7 +973,7 @@ namespace BarcodePrint.ViewModel
             }
             catch (Exception ex)
             {
-                PrinterHardwareSummaryText = $"❌ 정보 조회 실패: {ex.Message}";
+                PrinterHardwareSummaryText = string.Format(BarcodePrint.Services.LocalizationService.Instance["PrinterQueryFailedFmt"], ex.Message);
                 IsCurrentPrinterAuthorized = false;
             }
             finally
@@ -980,6 +986,59 @@ namespace BarcodePrint.ViewModel
                 _hardwareInfoCts = null;
                 _isReadingHardwareInfo = false;
             }
+        }
+
+        private static KeyValuePair<string, string> LocalizePrinterHardwareKvp(KeyValuePair<string, string> kvp)
+        {
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            string k = kvp.Key;
+            string v = kvp.Value ?? "";
+
+            switch (k)
+            {
+                case "통신 모드": k = loc["HwSpecCommMode"]; break;
+                case "해상도": k = loc["HwSpecResolution"]; break;
+                case "모델명": k = loc["HwSpecModel"]; break;
+                case "시리얼": k = loc["HwSpecSerial"]; break;
+                case "펌웨어": k = loc["HwSpecFirmware"]; break;
+                case "누적거리": k = loc["HwSpecMileage"]; break;
+                case "센서타입": k = loc["HwSpecSensorType"]; break;
+                case "용지폭": k = loc["HwSpecPaperWidth"]; break;
+                case "용지길이": k = loc["HwSpecPaperLength"]; break;
+                case "간격(Gap)": k = loc["HwSpecGap"]; break;
+                case "표시(Bline)": k = loc["HwSpecBline"]; break;
+                case "리본사용": k = loc["HwSpecRibbon"]; break;
+                case "커터사용": k = loc["HwSpecCutter"]; break;
+                case "인쇄후작업": k = loc["HwSpecPostPrint"]; break;
+                case "인쇄속도": k = loc["HwSpecPrintSpeed"]; break;
+                case "인쇄농도": k = loc["HwSpecPrintDensity"]; break;
+                case "갭 감도": k = loc["HwSpecGapInt"]; break;
+                case "블랙마크 감도": k = loc["HwSpecBlineInt"]; break;
+                case "연속지 감도": k = loc["HwSpecContInt"]; break;
+                case "용지 공급 오프셋": k = loc["HwSpecFeedOffset"]; break;
+                case "최대 인쇄 거리": k = loc["HwSpecLimitFeed"]; break;
+                case "인쇄 기준점": k = loc["HwSpecRefPoint"]; break;
+                case "IP 주소": k = loc["HwSpecIpAddr"]; break;
+                case "MAC 주소": k = loc["HwSpecMacAddr"]; break;
+                case "COM 포트": k = loc["HwSpecComPort"]; break;
+                case "연결 포트": k = loc["HwSpecConnPort"]; break;
+                case "연결 방식": k = loc["HwSpecConnType"]; break;
+                case "실시간 상태": k = loc["HwSpecLiveStatus"]; break;
+            }
+
+            if (v == "TSPL 양방향 모드") v = loc["HwSpecTsplBidi"];
+            else if (v.StartsWith("Windows 스풀러 인쇄 모드")) v = loc["HwSpecSpoolerMode"];
+            else if (v.Contains("(수동)")) v = v.Replace("(수동)", loc["HwSpecManualSuffix"]);
+            else if (v == "정상 준비 (Ready)") v = loc["HwStatusReady"];
+            else if (v == "정상 준비 (스풀러 인쇄 모드)") v = loc["HwStatusReadySpooler"];
+            else if (v == "정상 준비 (블루투스 직렬 모드)") v = loc["HwStatusReadyBtSerial"];
+            else if (v == "오프라인 (USB 케이블 미연결 / 전원 꺼짐)") v = loc["HwStatusOfflineUsb"];
+            else if (v == "오프라인 (네트워크 응답 없음 / 전원 꺼짐)") v = loc["HwStatusOfflineNet"];
+            else if (v == "오프라인 (블루투스 미연결 / 전원 꺼짐)") v = loc["HwStatusOfflineBt"];
+            else if (v == "오프라인 (통신 응답 없음)") v = loc["HwStatusOfflineNoResp"];
+            else if (v == "오프라인 (WorkOffline)") v = loc["HwStatusOfflineWork"];
+
+            return new KeyValuePair<string, string>(k, v);
         }
 
         private void ExecuteOpenDesignEditor()
@@ -1086,22 +1145,22 @@ namespace BarcodePrint.ViewModel
                         SelectedPrinterName = AvailablePrinters[0];
                     }
 
-                    StatusMessage = $"🔍 USB 프린터 감지 완료: [{SelectedPrinterName}]";
-                    _dialogService?.ShowMessage($"연결된 USB 프린터 [{SelectedPrinterName}]을(를) 자동 감지하여 선택했습니다.", "USB 프린터 자동 감지", System.Windows.MessageBoxImage.Information);
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_833da6ca"], SelectedPrinterName);
+                    _dialogService?.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c171b185"], SelectedPrinterName), BarcodePrint.Services.LocalizationService.Instance["Loc_edc0ac3c"], System.Windows.MessageBoxImage.Information);
 
                     // 하드웨어 정보 실시간 조회
                     ExecuteReadPrinterHardwareInfo();
                 }
                 else
                 {
-                    StatusMessage = "⚠️ 연결된 USB 프린터를 찾을 수 없습니다.";
-                    _dialogService?.ShowWarning("연결된 USB 프린터를 찾을 수 없습니다. 케이블 및 전원을 확인해주세요.", "USB 프린터 감지");
+                    StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_b51741f5"];
+                    _dialogService?.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_0f48bb04"], BarcodePrint.Services.LocalizationService.Instance["Loc_fe5bad31"]);
                 }
             }
             catch (Exception ex)
             {
-                StatusMessage = $"USB 감지 오류: {ex.Message}";
-                _dialogService?.ShowError($"USB 프린터 감지 중 오류가 발생했습니다: {ex.Message}", "오류");
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_69c482ff"], ex.Message);
+                _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2e91333a"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 
@@ -1110,7 +1169,7 @@ namespace BarcodePrint.ViewModel
             try
             {
                 IsScanningNetwork = true;
-                StatusMessage = "🌐 로컬 네트워크(동일 대역)의 Xprinter를 검색 중입니다...";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_7e12de4f"];
                 var found = await UsbPrinterHelper.ScanSubnetForXprinterTcpAsync();
                 if (found != null && found.Count > 0)
                 {
@@ -1131,22 +1190,22 @@ namespace BarcodePrint.ViewModel
                     ApplyPrinterFilter();
                     SelectedPrinterName = found[0].Name;
                     TcpPrinterIp = found[0].Address;
-                    StatusMessage = $"🌐 네트워크 프린터 {found.Count}대 검색 완료! [{found[0].Name}]";
-                    _dialogService?.ShowMessage($"네트워크 상에서 {found.Count}대의 Xprinter를 발견했습니다!\n\n첫 번째 검색 장치: {found[0].Name}\n시리얼/MAC: {found[0].Serial}", "네트워크 프린터 검색 완료", System.Windows.MessageBoxImage.Information);
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_dc1a16cf"], found.Count, found[0].Name);
+                    _dialogService?.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8322f9a0"], found.Count, found[0].Name, found[0].Serial), BarcodePrint.Services.LocalizationService.Instance["Loc_fb36c81c"], System.Windows.MessageBoxImage.Information);
                     
                     // 하드웨어 정보 즉시 실시간 조회
                     ExecuteReadPrinterHardwareInfo();
                 }
                 else
                 {
-                    StatusMessage = "⚠️ 검색된 네트워크 Xprinter가 없습니다.";
-                    _dialogService?.ShowWarning("현재 네트워크 대역에서 응답하는 Xprinter를 찾을 수 없습니다.\n프린터 전원 및 네트워크 연결 상태를 확인해주세요.", "네트워크 검색 결과");
+                    StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_5a16adc5"];
+                    _dialogService?.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_92c9bcc7"], BarcodePrint.Services.LocalizationService.Instance["Loc_9b69a2be"]);
                 }
             }
             catch (Exception ex)
             {
-                StatusMessage = $"네트워크 검색 오류: {ex.Message}";
-                _dialogService?.ShowError($"네트워크 검색 오류: {ex.Message}", "오류");
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_aca92229"], ex.Message);
+                _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_aca92229"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
             finally
             {
@@ -1160,15 +1219,15 @@ namespace BarcodePrint.ViewModel
             {
                 if (string.IsNullOrEmpty(TcpPrinterIp))
                 {
-                    _dialogService?.ShowWarning("테스트할 프린터 IP 주소를 입력해주세요.", "IP 주소 입력 필요");
+                    _dialogService?.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_473ed1c3"], BarcodePrint.Services.LocalizationService.Instance["Loc_3bd23330"]);
                     return;
                 }
 
-                StatusMessage = $"🌐 [{TcpPrinterIp}:{TcpPrinterPort}] 통신 테스트 중...";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_96b01e6f"], TcpPrinterIp, TcpPrinterPort);
                 string res = UsbPrinterHelper.QueryTsplSerialViaTcp(TcpPrinterIp, TcpPrinterPort, 1200);
                 if (!string.IsNullOrEmpty(res) && res != "-")
                 {
-                    StatusMessage = $"🟢 네트워크 프린터 통신 성공! (시리얼: {res})";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_33bf138f"], res);
 
                     // 통신 성공한 장치를 즉시 캐시 및 인쇄 대상 프린터로 자동 등록 및 선택
                     string netDeviceName = $"[네트워크] {TcpPrinterIp}";
@@ -1194,20 +1253,20 @@ namespace BarcodePrint.ViewModel
                     ApplyPrinterFilter();
                     SelectedPrinterName = netDeviceName;
 
-                    _dialogService?.ShowMessage($"네트워크 프린터 통신 성공!\n\nIP 주소: {TcpPrinterIp}:{TcpPrinterPort}\n수신 시리얼/정보: {res}\n\n해당 프린터가 현재 인쇄 대상으로 자동 선택되었습니다.", "TCP/IP 통신 테스트 성공", System.Windows.MessageBoxImage.Information);
+                    _dialogService?.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8c796df6"], TcpPrinterIp, TcpPrinterPort, res), BarcodePrint.Services.LocalizationService.Instance["Loc_14a49300"], System.Windows.MessageBoxImage.Information);
 
                     // 우측 하드웨어 정보 실시간 자동 로드
                     ExecuteReadPrinterHardwareInfo();
                 }
                 else
                 {
-                    StatusMessage = $"🔴 [{TcpPrinterIp}:{TcpPrinterPort}] 응답 없음";
-                    _dialogService?.ShowWarning($"[{TcpPrinterIp}:{TcpPrinterPort}] 연결에 실패했습니다.\nIP 주소 및 프린터 전원/네트워크 상태를 확인해주세요.", "TCP/IP 통신 실패");
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_75f0ddda"], TcpPrinterIp, TcpPrinterPort);
+                    _dialogService?.ShowWarning(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a9d002e7"], TcpPrinterIp, TcpPrinterPort), BarcodePrint.Services.LocalizationService.Instance["Loc_b6b9df8b"]);
                 }
             }
             catch (Exception ex)
             {
-                _dialogService?.ShowError($"통신 테스트 오류: {ex.Message}", "오류");
+                _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_d0e270c6"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 
@@ -1217,11 +1276,11 @@ namespace BarcodePrint.ViewModel
             {
                 if (string.IsNullOrEmpty(BluetoothPortName))
                 {
-                    _dialogService?.ShowWarning("테스트할 블루투스 COM 포트를 선택해주세요.", "COM 포트 선택 필요");
+                    _dialogService?.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_8ab93596"], BarcodePrint.Services.LocalizationService.Instance["Loc_2ffd1b6f"]);
                     return;
                 }
 
-                StatusMessage = $"📶 [{BluetoothPortName}] 블루투스 통신 점검 중...";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c9052dc8"], BluetoothPortName);
                 var prevCursor = System.Windows.Input.Mouse.OverrideCursor;
                 System.Windows.Input.Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
 
@@ -1243,7 +1302,7 @@ namespace BarcodePrint.ViewModel
                         realDevName = (res.StartsWith("XP-") || res.StartsWith("Xprinter")) ? res : "Xprinter (Bluetooth)";
                     }
                     string btDeviceName = !string.IsNullOrEmpty(realDevName) ? $"[블루투스] {realDevName}" : "[블루투스] 블루투스 라벨 프린터";
-                    StatusMessage = $"🟢 [{realDevName}] 블루투스 통신 성공! (상태: {res})";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_5d07faa5"], realDevName, res);
 
                     // 통신 성공한 블루투스 장치를 즉시 캐시 및 인쇄 대상 프린터로 자동 등록 및 선택
                     var existing = _cachedPrinters.FirstOrDefault(p => p.Type == "Bluetooth" && (p.PortName == BluetoothPortName || p.FriendlyName == realDevName));
@@ -1271,20 +1330,20 @@ namespace BarcodePrint.ViewModel
                     SelectedPrinterName = btDeviceName;
                     TargetPrinterName = btDeviceName;
 
-                    _dialogService?.ShowMessage($"블루투스 프린터 통신 점검 성공!\n\n• 장치명: {realDevName}\n• COM 포트: {BluetoothPortName}\n• 상태/응답: {res}\n\n해당 프린터가 현재 인쇄 대상으로 자동 선택되었습니다.", "블루투스 연결 확인", System.Windows.MessageBoxImage.Information);
+                    _dialogService?.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_fc0dc951"], realDevName, BluetoothPortName, res), BarcodePrint.Services.LocalizationService.Instance["Loc_a169b0e7"], System.Windows.MessageBoxImage.Information);
 
                     // 우측 하드웨어 정보 실시간 자동 로드
                     ExecuteReadPrinterHardwareInfo();
                 }
                 else
                 {
-                    StatusMessage = $"🔴 [{BluetoothPortName}] 응답 없음";
-                    _dialogService?.ShowWarning($"[{BluetoothPortName}] 연결 점검에 실패했습니다.\n\n확인 사항:\n1. 프린터 전원이 켜져 있는지 확인\n2. Windows 설정에서 블루투스 페어링 상태 확인\n3. 올바른 발신 가상 COM 포트 번호인지 확인", "블루투스 연결 실패");
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_cf60bc5e"], BluetoothPortName);
+                    _dialogService?.ShowWarning(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_0689af2d"], BluetoothPortName), BarcodePrint.Services.LocalizationService.Instance["Loc_283054ac"]);
                 }
             }
             catch (Exception ex)
             {
-                _dialogService?.ShowError($"통신 점검 오류: {ex.Message}", "오류");
+                _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_203a3da8"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 
@@ -1302,7 +1361,7 @@ namespace BarcodePrint.ViewModel
                 }
                 catch (Exception ex)
                 {
-                    _dialogService?.ShowError($"Windows 블루투스 설정을 열 수 없습니다: {ex.Message}", "오류");
+                    _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e1e04a4a"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
                 }
             }
         }
@@ -1325,7 +1384,81 @@ namespace BarcodePrint.ViewModel
             }
             catch (Exception ex)
             {
-                _dialogService?.ShowError($"Windows 블루투스 COM 설정을 열 수 없습니다: {ex.Message}", "오류");
+                _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_857c7227"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
+            }
+        }
+
+        private void ExecuteOpenBluetoothDiscovery()
+        {
+            try
+            {
+                var owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive)
+                    ?? Application.Current?.MainWindow;
+                var dlg = new WpfView.BluetoothDiscoveryDialog();
+                if (owner != null && owner != dlg) dlg.Owner = owner;
+                if (dlg.ShowDialog() != true) return;
+
+                string port = dlg.ViewModel.PairedPortName;
+                string devName = dlg.ViewModel.PairedDeviceName;
+                if (string.IsNullOrEmpty(port)) return;
+
+                string displayName = $"[BT] {devName} ({port})";
+                UsbPrinterInfo targetEntry = _cachedPrinters?.FirstOrDefault(p =>
+                    !string.IsNullOrEmpty(p.PortName) &&
+                    p.PortName.Equals(port, StringComparison.OrdinalIgnoreCase));
+
+                if (targetEntry == null)
+                {
+                    targetEntry = new UsbPrinterInfo
+                    {
+                        Name = displayName,
+                        FriendlyName = devName,
+                        PortName = port,
+                        Address = port,
+                        Serial = dlg.ViewModel.PairedMac12,
+                        Type = "Bluetooth",
+                        IsPaired = true
+                    };
+                    _cachedPrinters?.Add(targetEntry);
+                }
+                else
+                {
+                    targetEntry.Name = displayName;
+                    targetEntry.FriendlyName = devName;
+                    targetEntry.Type = "Bluetooth";
+                    targetEntry.IsPaired = true;
+                    targetEntry.Address = port;
+                }
+
+                _userSelectedConnectionTab = true;
+                SelectedConnectionType = "BT";
+                ApplyPrinterFilter();
+
+                string finalName = targetEntry?.Name ?? displayName;
+                if (!AvailablePrinters.Contains(finalName))
+                {
+                    finalName = AvailablePrinters.FirstOrDefault(x => x.IndexOf(devName, StringComparison.OrdinalIgnoreCase) >= 0) ?? finalName;
+                }
+
+                BluetoothPortName = port;
+                TargetPrinterName = finalName;
+                SelectedPrinterName = finalName;
+                if (_settings != null)
+                {
+                    _settings.LastSelectedPrinterName = finalName;
+                    _settings.BluetoothPortName = port;
+                    _settings.Save();
+                }
+                CheckRealtimePrinterStatus();
+
+                var loc = BarcodePrint.Services.LocalizationService.Instance;
+                StatusMessage = string.Format(loc["BtDiscConnectedToast"], devName, port);
+            }
+            catch (Exception ex)
+            {
+                _dialogService?.ShowError(
+                    string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c60d61d3"], ex.Message),
+                    BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 
@@ -1334,7 +1467,7 @@ namespace BarcodePrint.ViewModel
             try
             {
                 IsScanningBluetooth = true;
-                StatusMessage = "📶 등록된 블루투스 직렬(COM) 포트 및 프린터를 검색 중입니다...";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_f7eef904"];
                 var found = await UsbPrinterHelper.ScanBluetoothPrintersAsync();
                 if (found != null && found.Count > 0)
                 {
@@ -1379,21 +1512,21 @@ namespace BarcodePrint.ViewModel
                         TargetPrinterName = found[0].Name;
                     }
 
-                    StatusMessage = $"📶 블루투스 드라이버 프린터 {found.Count}개 검색 완료. 목록에서 프린터를 선택하세요.";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_599a5329"], found.Count);
 
                     var devSummary = string.Join("\n", found.Select(f => $"• {f.Name} (포트: {f.PortName})"));
-                    _dialogService?.ShowMessage($"Windows에 등록된 블루투스 라벨 프린터 {found.Count}개를 검색했습니다!\n\n{devSummary}\n\n목록에서 프린터를 선택하여 사용하세요.", "블루투스 검색 완료", System.Windows.MessageBoxImage.Information);
+                    _dialogService?.ShowMessage(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_0f0a4ecc"], found.Count, devSummary), BarcodePrint.Services.LocalizationService.Instance["Loc_1c64929c"], System.Windows.MessageBoxImage.Information);
                 }
                 else
                 {
-                    StatusMessage = "⚠️ Windows에 설치된 블루투스 프린터 드라이버가 없습니다.";
-                    _dialogService?.ShowWarning("Windows에 설치된 블루투스 라벨 프린터 드라이버를 찾지 못했습니다.\n\n블루투스 라벨 프린터를 사용하시려면 제조사(Xprinter) 드라이버를 먼저 설치하고, 포트를 해당 블루투스 COM 포트로 연결해주세요.", "블루투스 드라이버 검색 결과");
+                    StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_ec37b942"];
+                    _dialogService?.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_879986c7"], BarcodePrint.Services.LocalizationService.Instance["Loc_effe45e6"]);
                 }
             }
             catch (Exception ex)
             {
-                StatusMessage = $"블루투스 검색 오류: {ex.Message}";
-                _dialogService?.ShowError($"블루투스 검색 오류: {ex.Message}", "오류");
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c60d61d3"], ex.Message);
+                _dialogService?.ShowError(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c60d61d3"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
             finally
             {

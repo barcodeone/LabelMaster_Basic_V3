@@ -41,14 +41,13 @@ def get_s3_client():
     )
 
 
-def upload_zip_to_r2(s3, local_path, target_key):
-    """단일 압축 파일을 Cloudflare R2에 업로드합니다."""
+def upload_file_to_r2(s3, local_path, target_key, content_type="application/octet-stream"):
+    """단일 파일을 Cloudflare R2에 업로드합니다."""
     if not os.path.exists(local_path):
-        print(f"[ERROR] 로컬 압축 파일을 찾을 수 없습니다: {local_path}")
+        print(f"[ERROR] 로컬 파일을 찾을 수 없습니다: {local_path}")
         return False
 
     file_size = os.path.getsize(local_path)
-    content_type = "application/x-zip-compressed"
 
     print(f"\n[R2 업로드 시작] {local_path} ({file_size:,} bytes)")
     print(f" -> Bucket: [{BUCKET_NAME}] Key: '{target_key}'")
@@ -70,6 +69,11 @@ def upload_zip_to_r2(s3, local_path, target_key):
     except Exception as ex:
         print(f"[ERROR] 오류 발생: {ex}")
         return False
+
+
+def upload_zip_to_r2(s3, local_path, target_key):
+    """단일 압축 파일을 Cloudflare R2에 업로드합니다."""
+    return upload_file_to_r2(s3, local_path, target_key, content_type="application/x-zip-compressed")
 
 
 def verify_bucket_contents(s3, verified_key):
@@ -108,9 +112,12 @@ def main():
     target_zip_name = f"LabelMaster_v{version}.zip"
     target_zip_path = os.path.join(base_dir, "bin", target_zip_name)
 
+    versioned_only = "--versioned-only" in sys.argv
+    positional_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+
     # 명령행 인자로 특정 ZIP 경로가 지정된 경우
-    if len(sys.argv) >= 2:
-        custom_path = sys.argv[1]
+    if positional_args:
+        custom_path = positional_args[0]
         if not os.path.isabs(custom_path):
             custom_path = os.path.join(base_dir, custom_path)
         if not custom_path.lower().endswith(".zip"):
@@ -134,22 +141,37 @@ def main():
     if not success:
         sys.exit(1)
 
-    # 2. 공식 최신 다운로드 링크용 공통 압축 파일(LabelMaster.zip) 업로드
+    # 2. 공식 최신 다운로드 링크용 공통 압축 파일(LabelMaster.zip) 업로드 (--versioned-only 시 건너뜀)
     latest_zip_path = os.path.join(base_dir, "bin", "LabelMaster.zip")
-    if os.path.exists(latest_zip_path):
+    if not versioned_only and os.path.exists(latest_zip_path):
         print("\n[INFO] 공식 다운로드 링크용 최신 압축 파일(LabelMaster.zip) 갱신 업로드 중...")
         upload_zip_to_r2(s3, latest_zip_path, "LabelMaster.zip")
 
+    # 3. 오프라인 Windows 설치 파일(LabelMaster_Setup_v{version}.exe) 업로드
+    setup_ver_name = f"LabelMaster_Setup_v{version}.exe"
+    setup_ver_path = os.path.join(base_dir, "bin", setup_ver_name)
+    setup_uploaded = False
+    if os.path.exists(setup_ver_path):
+        print(f"\n[INFO] Windows 설치 파일({setup_ver_name}) 업로드 중...")
+        setup_uploaded = upload_file_to_r2(s3, setup_ver_path, setup_ver_name, content_type="application/octet-stream")
+        if setup_uploaded and not versioned_only:
+            upload_file_to_r2(s3, setup_ver_path, "LabelMaster_Setup.exe", content_type="application/octet-stream")
+
     # 버킷 목록 검증
-    verify_bucket_contents(s3, verified_key="LabelMaster.zip")
+    verify_bucket_contents(s3, verified_key=setup_ver_name if setup_uploaded else target_zip_name)
 
     download_url = f"{PUBLIC_DOMAIN}/{target_zip_name}"
     latest_url = f"{PUBLIC_DOMAIN}/LabelMaster.zip"
     print("\n==================================================")
-    print("[SUCCESS] Cloudflare R2 최신 압축 파일 업로드 완료!")
-    print(f"1. 버전별 주소: {download_url}")
-    print(f"2. 공식 최신 링크 주소: {latest_url}")
-    print(f"3. xpix.co.kr 공식 링크: https://xpix.co.kr/labelmaster/windows/download")
+    print("[SUCCESS] Cloudflare R2 배포 파일 업로드 완료!")
+    print(f"1. 버전별 ZIP 주소:   {download_url}")
+    if not versioned_only:
+        print(f"2. 공식 최신 ZIP 주소: {latest_url}")
+    if setup_uploaded:
+        print(f"3. 버전별 Setup 주소:  {PUBLIC_DOMAIN}/{setup_ver_name}")
+        if not versioned_only:
+            print(f"4. 공식 최신 Setup:    {PUBLIC_DOMAIN}/LabelMaster_Setup.exe")
+    print(f"5. xpix.co.kr 공식 링크: https://xpix.co.kr/labelmaster/windows/download")
     print("==================================================")
 
 

@@ -82,11 +82,11 @@ namespace BarcodePrint.View
             try
             {
                 // 폼 제목
-                this.Text = "고급 설정";
+                this.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_c0975516"];
 
                 // 라벨 텍스트 설정 (인코딩 문제 방지)
                 if (label1 != null)
-                    label1.Text = "프린터 선택";
+                    label1.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_b52b8d1e"];
 
                 System.Diagnostics.Debug.WriteLine("[AdjustForm] 한글 텍스트 설정 완료");
             }
@@ -430,7 +430,7 @@ namespace BarcodePrint.View
                              {
                                  this.Invoke(new Action(() =>
                                  {
-                                     MessageBox.Show($"프린터 변경 중 오류가 발생했습니다: {ex.Message}", 
+                                     MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_bbd77a91"], ex.Message), 
                                                      "오류", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                  }));
                              }
@@ -501,7 +501,7 @@ namespace BarcodePrint.View
                     {
                         this.Invoke(new Action(() =>
                         {
-                            MessageBox.Show($"프린터 목록 업데이트 중 오류가 발생했습니다: {ex.Message}", 
+                            MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_61dfece5"], ex.Message), 
                                             "오류", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }));
                     }
@@ -777,7 +777,7 @@ namespace BarcodePrint.View
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"CALIBRATION 명령어 전송 실패: {ex.Message}", "오류");
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_cd6b4bb0"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"]);
             }
         }
 

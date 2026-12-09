@@ -70,7 +70,7 @@ namespace BarcodePrint.WpfView
         {
             if (!int.TryParse(TxtWidth?.Text?.Trim(), out int w) || w <= 0 || w > 500)
             {
-                MessageBox.Show(this, "가로(Width) 크기는 1 ~ 500 mm 사이의 정수로 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, BarcodePrint.Services.LocalizationService.Instance["Loc_b241c8b7"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtWidth?.Focus();
                 TxtWidth?.SelectAll();
                 return;
@@ -78,7 +78,7 @@ namespace BarcodePrint.WpfView
 
             if (!int.TryParse(TxtHeight?.Text?.Trim(), out int h) || h <= 0 || h > 500)
             {
-                MessageBox.Show(this, "세로(Height) 크기는 1 ~ 500 mm 사이의 정수로 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, BarcodePrint.Services.LocalizationService.Instance["Loc_9bc7f391"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtHeight?.Focus();
                 TxtHeight?.SelectAll();
                 return;

@@ -29,9 +29,9 @@ namespace BarcodePrint.WpfView
             _isInitializing = true;
 
             // 1. 헤더 설정
-            TxtColBadge.Text = $"{_colIndex}열";
+            TxtColBadge.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a04bc956"], _colIndex);
             string headerName = _vm.GetHeaderByIndex(_colIndex);
-            TxtTitle.Text = $"[{_colIndex}열: {headerName}] 서식 및 바코드 설정";
+            TxtTitle.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_55f426fd"], _colIndex, headerName);
             TxtHeaderName.Text = headerName;
 
             // 2. 글꼴 콤보박스
@@ -117,7 +117,7 @@ namespace BarcodePrint.WpfView
             if (!string.IsNullOrEmpty(header))
             {
                 _vm.SetHeaderByIndex(_colIndex, header);
-                TxtTitle.Text = $"[{_colIndex}열: {header}] 서식 및 바코드 설정";
+                TxtTitle.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_55f426fd"], _colIndex, header);
             }
 
             // 2. 글꼴

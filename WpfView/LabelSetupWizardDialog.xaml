@@ -1,14 +1,15 @@
 <Window x:Class="BarcodePrint.WpfView.LabelSetupWizardDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="새 라벨 만들기 마법사 - LabelMaster"
-        Width="640" Height="560" MinWidth="600" MinHeight="520"
+        Title="{Binding [UI_eab71403], Source={x:Static svc:LocalizationService.Instance}}"
+        Width="680" Height="560" MinWidth="640" MinHeight="520"
         WindowStartupLocation="CenterOwner"
         FontFamily="Malgun Gothic"
-        Background="#F8FAFC"
+        Background="{Binding WindowBgBrush, Source={x:Static svc:ThemeService.Instance}}"
         ResizeMode="NoResize">
 
     <Window.Resources>
@@ -34,7 +35,7 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="border" Property="BorderBrush" Value="#2563EB"/>
-                                <Setter TargetName="border" Property="Background" Value="#EFF6FF"/>
+                                <Setter TargetName="border" Property="Background" Value="{Binding AccentHoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -56,10 +57,26 @@
                             <ContentPresenter/>
                         </Border>
                         <ControlTemplate.Triggers>
-                            <Trigger Property="IsChecked" Value="True">
+                            <DataTrigger Binding="{Binding IsDarkTheme, Source={x:Static svc:ThemeService.Instance}}" Value="True">
+                                <Setter TargetName="cardBorder" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="cardBorder" Property="BorderBrush" Value="#334155"/>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsDarkTheme, Source={x:Static svc:ThemeService.Instance}}" Value="False"/>
+                                    <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
                                 <Setter TargetName="cardBorder" Property="BorderBrush" Value="#2563EB"/>
                                 <Setter TargetName="cardBorder" Property="Background" Value="#EFF6FF"/>
-                            </Trigger>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsDarkTheme, Source={x:Static svc:ThemeService.Instance}}" Value="True"/>
+                                    <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter TargetName="cardBorder" Property="BorderBrush" Value="#60A5FA"/>
+                                <Setter TargetName="cardBorder" Property="Background" Value="#1E3A8A"/>
+                            </MultiDataTrigger>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="cardBorder" Property="BorderBrush" Value="#3B82F6"/>
                             </Trigger>
@@ -71,10 +88,10 @@
 
         <!-- Mini Step Plus/Minus Button Style -->
         <Style x:Key="MiniStepBtnStyle" TargetType="Button">
-            <Setter Property="Background" Value="#F1F5F9"/>
-            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="Background" Value="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+            <Setter Property="BorderBrush" Value="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Foreground" Value="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Width" Value="34"/>
@@ -88,8 +105,8 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="b" Property="Background" Value="#E2E8F0"/>
-                                <Setter TargetName="b" Property="BorderBrush" Value="#94A3B8"/>
+                                <Setter TargetName="b" Property="Background" Value="{Binding HoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                <Setter TargetName="b" Property="BorderBrush" Value="{Binding AccentBorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -120,11 +137,11 @@
                     <StackPanel Grid.Column="0">
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,4" VerticalAlignment="Center">
                             <Border x:Name="BadgeStep" Background="#2563EB" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                <TextBlock x:Name="TxtStepBadge" Text="1단계 / 4" FontWeight="Bold" FontSize="11.5" Foreground="White"/>
+                                <TextBlock x:Name="TxtStepBadge" Text="{Binding [UI_4edc6b0a], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" FontSize="11.5" Foreground="White"/>
                             </Border>
-                            <TextBlock x:Name="TxtStepTitle" Text="라벨 규격(사이즈) 선택" FontWeight="ExtraBold" FontSize="17" Foreground="{StaticResource TextMainBrush}"/>
+                            <TextBlock x:Name="TxtStepTitle" Text="{Binding [UI_91d9ae50], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="ExtraBold" FontSize="17" Foreground="{StaticResource TextMainBrush}"/>
                         </StackPanel>
-                        <TextBlock x:Name="TxtStepDesc" Text="출력할 라벨의 가로 및 세로 크기(mm)를 입력하세요." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="2,0,0,0"/>
+                        <TextBlock x:Name="TxtStepDesc" Text="{Binding [UI_d6b576db], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="2,0,0,0"/>
                     </StackPanel>
 
                     <!-- Step Dots & Percent -->
@@ -162,14 +179,14 @@
 
                             <!-- Left: Width / Height Controls -->
                             <StackPanel Grid.Column="0">
-                                <DockPanel Margin="0,0,0,12">
-                                    <TextBlock Text="📏 사용자 지정 규격 직접 입력" FontSize="13.5" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
-                                    <Button Content="💾 맞춤 규격 저장" Click="OnSaveCustomSizeClick" HorizontalAlignment="Right" Height="28" Padding="10,0" Background="#EFF6FF" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11" BorderBrush="#BFDBFE" BorderThickness="1" Cursor="Hand" ToolTip="현재 입력한 크기를 아래 맞춤 규격 보관함에 영구 저장합니다."/>
+                                <DockPanel Margin="0,0,0,12" LastChildFill="True">
+                                    <Button DockPanel.Dock="Right" Content="{Binding [UI_09ced4d7], Source={x:Static svc:LocalizationService.Instance}}" Click="OnSaveCustomSizeClick" Height="28" Padding="10,0" Margin="8,0,0,0" Background="{Binding AccentBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding AccentTextBrush, Source={x:Static svc:ThemeService.Instance}}" FontWeight="Bold" FontSize="11" BorderBrush="{Binding AccentBorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" Cursor="Hand" ToolTip="{Binding [UI_b935571d], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                    <TextBlock Text="{Binding [UI_cd1c14bd], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                 </DockPanel>
 
                                 <!-- Width Row -->
                                 <DockPanel Margin="0,0,0,10">
-                                    <TextBlock Text="가로 너비 (Width)" Width="110" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding [UI_19de1b26], Source={x:Static svc:LocalizationService.Instance}}" Width="110" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                     <Button Content="-" Click="OnWidthMinusClick" Style="{StaticResource MiniStepBtnStyle}"/>
                                     <TextBox x:Name="TxtWidth" Text="80" TextChanged="OnDimensionsChanged" Width="76" Height="36" FontSize="15" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="4,0" BorderBrush="#94A3B8" BorderThickness="1.2"/>
                                     <Button Content="+" Click="OnWidthPlusClick" Style="{StaticResource MiniStepBtnStyle}"/>
@@ -178,7 +195,7 @@
 
                                 <!-- Height Row -->
                                 <DockPanel>
-                                    <TextBlock Text="세로 높이 (Height)" Width="110" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding [UI_9d16695e], Source={x:Static svc:LocalizationService.Instance}}" Width="110" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextSubBrush}" VerticalAlignment="Center"/>
                                     <Button Content="-" Click="OnHeightMinusClick" Style="{StaticResource MiniStepBtnStyle}"/>
                                     <TextBox x:Name="TxtHeight" Text="60" TextChanged="OnDimensionsChanged" Width="76" Height="36" FontSize="15" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" Margin="4,0" BorderBrush="#94A3B8" BorderThickness="1.2"/>
                                     <Button Content="+" Click="OnHeightPlusClick" Style="{StaticResource MiniStepBtnStyle}"/>
@@ -195,7 +212,7 @@
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
 
-                                    <TextBlock Grid.Row="0" Text="실시간 라벨 비율 프리뷰" FontSize="10.5" FontWeight="Bold" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                    <TextBlock Grid.Row="0" Text="{Binding [UI_9b6856a4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,0,0,4"/>
 
                                     <!-- Miniature Container (120x80 max) -->
                                     <Border Grid.Row="1" Width="130" Height="86" Background="#E2E8F0" CornerRadius="6" VerticalAlignment="Center" HorizontalAlignment="Center">
@@ -212,91 +229,98 @@
                                         </Grid>
                                     </Border>
 
-                                    <TextBlock Grid.Row="2" x:Name="TxtMiniatureRatioDesc" Text="1:1 정사각형 라벨" FontSize="10" Foreground="#2563EB" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                    <TextBlock Grid.Row="2" x:Name="TxtMiniatureRatioDesc" Text="{Binding [UI_a1b9fdcb], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10" Foreground="#2563EB" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0"/>
                                 </Grid>
                             </Border>
                         </Grid>
                     </Border>
 
                     <!-- Multi-Column / Multi-Row Label Layout Card (기본 접힘 상태, 필요 시 클릭하여 확장) -->
-                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
+                    <Border Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="10" Padding="14,10" Margin="0,0,0,10">
                         <StackPanel>
                             <Button Click="OnToggleMultiLayoutClick" Background="Transparent" BorderThickness="0" Padding="0" HorizontalContentAlignment="Stretch" Cursor="Hand">
-                                <DockPanel>
-                                    <Border DockPanel.Dock="Right" Background="#EEF2FF" CornerRadius="4" Padding="8,3" VerticalAlignment="Center">
-                                        <TextBlock x:Name="TxtMultiLayoutSummary" Text="1열 × 1행 · 단일 라벨" FontSize="11" FontWeight="Bold" Foreground="#4338CA"/>
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="Transparent">
+                                            <ContentPresenter/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <DockPanel LastChildFill="True">
+                                    <Border DockPanel.Dock="Right" Background="{Binding AccentBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding AccentBorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="4" Padding="8,3" Margin="8,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtMultiLayoutSummary" Text="{Binding [UI_8a7f3a6f], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="{Binding AccentTextBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                     </Border>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <TextBlock x:Name="TxtMultiLayoutArrow" Text="▶" FontSize="11" Foreground="#4338CA" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                        <TextBlock Text="🧩 다중 행·열 라벨지 배열 설정" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
-                                        <TextBlock Text=" (2열·다열 용지 시 클릭)" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
-                                    </StackPanel>
+                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtMultiLayoutArrow" Text="▶" FontSize="11" Foreground="{Binding AccentTextBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                        <TextBlock Text="{Binding [UI_7a12f47a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_ea35b113], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center"/>
+                                    </WrapPanel>
                                 </DockPanel>
                             </Button>
 
                             <StackPanel x:Name="PanelMultiLayoutContent" Visibility="Collapsed" Margin="0,10,0,0">
                                 <!-- 빠른 배열 프리셋 칩 -->
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                    <TextBlock Text="빠른 선택:" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                    <Button Content="2열 × 1행" Click="OnMultiPresetClick" Tag="2,1" Padding="8,3" Margin="0,0,6,0" FontSize="11" FontWeight="SemiBold" Background="White" BorderBrush="#CBD5E1" Cursor="Hand"/>
-                                    <Button Content="3열 × 1행" Click="OnMultiPresetClick" Tag="3,1" Padding="8,3" Margin="0,0,6,0" FontSize="11" FontWeight="SemiBold" Background="White" BorderBrush="#CBD5E1" Cursor="Hand"/>
-                                    <Button Content="2열 × 2행" Click="OnMultiPresetClick" Tag="2,2" Padding="8,3" Margin="0,0,6,0" FontSize="11" FontWeight="SemiBold" Background="White" BorderBrush="#CBD5E1" Cursor="Hand"/>
-                                    <Button Content="1열 × 1행 (초기화)" Click="OnMultiPresetClick" Tag="1,1" Padding="8,3" FontSize="11" Foreground="#64748B" Background="#F1F5F9" BorderBrush="#CBD5E1" Cursor="Hand"/>
-                                </StackPanel>
+                                <WrapPanel Margin="0,0,0,8">
+                                    <TextBlock Text="{Binding [UI_bb045e63], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" Margin="0,0,8,4"/>
+                                    <Button Content="{Binding [UI_ee0c567c], Source={x:Static svc:LocalizationService.Instance}}" Click="OnMultiPresetClick" Tag="2,1" Padding="8,3" Margin="0,0,6,4" FontSize="11" FontWeight="SemiBold" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" Cursor="Hand"/>
+                                    <Button Content="{Binding [UI_ed37ed64], Source={x:Static svc:LocalizationService.Instance}}" Click="OnMultiPresetClick" Tag="3,1" Padding="8,3" Margin="0,0,6,4" FontSize="11" FontWeight="SemiBold" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" Cursor="Hand"/>
+                                    <Button Content="{Binding [UI_5d5b47e0], Source={x:Static svc:LocalizationService.Instance}}" Click="OnMultiPresetClick" Tag="2,2" Padding="8,3" Margin="0,0,6,4" FontSize="11" FontWeight="SemiBold" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" Cursor="Hand"/>
+                                    <Button Content="{Binding [UI_0aeb8cee], Source={x:Static svc:LocalizationService.Instance}}" Click="OnMultiPresetClick" Tag="1,1" Padding="8,3" Margin="0,0,0,4" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" Cursor="Hand"/>
+                                </WrapPanel>
 
                                 <!-- 1. 칸 수 & 칸 간격 -->
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="12"/>
-                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="1.25*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Border Grid.Column="0" Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                                    <Border Grid.Column="0" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="6" Padding="10,8">
                                         <StackPanel>
-                                            <TextBlock Text="라벨 칸 수 (개수)" FontSize="11" FontWeight="Bold" Foreground="#334155" Margin="0,0,0,6"/>
-                                            <DockPanel Margin="0,0,0,6">
-                                                <TextBlock Text="가로 열:" Width="54" FontSize="11.5" Foreground="#475569" VerticalAlignment="Center"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="COL:-1" Width="26" Height="26" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
-                                                    <TextBox x:Name="TxtLabelColumns" Text="1" Width="44" Height="26" Margin="3,0" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
-                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="COL:1" Width="26" Height="26" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
+                                            <TextBlock Text="{Binding [UI_10cd955e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,0,0,6" TextWrapping="Wrap"/>
+                                            <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="COL:-1" Width="26" Height="26" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <TextBox x:Name="TxtLabelColumns" Text="1" Width="42" Height="26" Margin="3,0" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
+                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="COL:1" Width="26" Height="26" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                                 </StackPanel>
+                                                <TextBlock Text="{Binding [UI_a006bb49], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                             </DockPanel>
-                                            <DockPanel>
-                                                <TextBlock Text="세로 행:" Width="54" FontSize="11.5" Foreground="#475569" VerticalAlignment="Center"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="ROW:-1" Width="26" Height="26" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
-                                                    <TextBox x:Name="TxtLabelRows" Text="1" Width="44" Height="26" Margin="3,0" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
-                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="ROW:1" Width="26" Height="26" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
+                                            <DockPanel LastChildFill="True">
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="ROW:-1" Width="26" Height="26" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <TextBox x:Name="TxtLabelRows" Text="1" Width="42" Height="26" Margin="3,0" FontSize="12.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
+                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="ROW:1" Width="26" Height="26" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                                 </StackPanel>
+                                                <TextBlock Text="{Binding [UI_99f821f7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                             </DockPanel>
                                         </StackPanel>
                                     </Border>
 
-                                    <Border Grid.Column="2" Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                                    <Border Grid.Column="2" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="6" Padding="10,8">
                                         <StackPanel>
-                                            <TextBlock Text="여백 및 칸 간격 (mm)" FontSize="11" FontWeight="Bold" Foreground="#334155" Margin="0,0,0,6"/>
-                                            <DockPanel Margin="0,0,0,6">
-                                                <TextBlock Text="열/행 간격:" Width="66" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="CGAP:-0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
-                                                    <TextBox x:Name="TxtColumnGap" Text="2" Width="34" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
-                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="CGAP:0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1" Margin="0,0,6,0"/>
-                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="RGAP:-0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
-                                                    <TextBox x:Name="TxtRowGap" Text="2" Width="34" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
-                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="RGAP:0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
+                                            <TextBlock Text="{Binding [UI_7442dba0], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,0,0,6" TextWrapping="Wrap"/>
+                                            <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="CGAP:-0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <TextBox x:Name="TxtColumnGap" Text="2" Width="32" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
+                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="CGAP:0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,0,6,0"/>
+                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="RGAP:-0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <TextBox x:Name="TxtRowGap" Text="2" Width="32" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
+                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="RGAP:0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                                 </StackPanel>
+                                                <TextBlock Text="{Binding [UI_bd870203], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                             </DockPanel>
-                                            <DockPanel>
-                                                <TextBlock Text="좌/우 여백:" Width="66" FontSize="11" Foreground="#64748B" VerticalAlignment="Center"/>
-                                                <StackPanel Orientation="Horizontal">
-                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="ML:-0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
-                                                    <TextBox x:Name="TxtMarginLeft" Text="0" Width="34" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
-                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="ML:0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1" Margin="0,0,6,0"/>
-                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="MR:-0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
-                                                    <TextBox x:Name="TxtMarginRight" Text="0" Width="34" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
-                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="MR:0.5" Width="20" Height="24" FontWeight="Bold" Background="#F1F5F9" BorderBrush="#CBD5E1"/>
+                                            <DockPanel LastChildFill="True">
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
+                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="ML:-0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <TextBox x:Name="TxtMarginLeft" Text="0" Width="32" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
+                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="ML:0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,0,6,0"/>
+                                                    <Button Content="-" Click="OnMultiStepperClick" Tag="MR:-0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    <TextBox x:Name="TxtMarginRight" Text="0" Width="32" Height="24" Margin="2,0" FontSize="11.5" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" TextChanged="OnDimensionsChanged"/>
+                                                    <Button Content="+" Click="OnMultiStepperClick" Tag="MR:0.5" Width="20" Height="24" FontWeight="Bold" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                                 </StackPanel>
+                                                <TextBlock Text="{Binding [UI_5c2d1fe3], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" VerticalAlignment="Center" TextWrapping="Wrap"/>
                                             </DockPanel>
                                         </StackPanel>
                                     </Border>
@@ -306,20 +330,20 @@
                     </Border>
 
                     <!-- User Custom Saved Presets Section -->
-                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,10">
+                    <Border Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,10">
                         <StackPanel>
-                            <DockPanel Margin="0,0,0,6">
+                            <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding [UI_59016cf7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="⭐" FontSize="13" Margin="0,0,6,0"/>
-                                    <TextBlock Text="내가 저장한 맞춤 규격 보관함" FontSize="12.5" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                                    <TextBlock Text="{Binding [UI_3ca7be75], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <TextBlock Text="※ 규격 클릭시 즉시 적용 / [✕] 삭제" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                             </DockPanel>
 
                             <WrapPanel x:Name="PanelCustomPresets" Orientation="Horizontal" Margin="0,2,0,0">
                                 <!-- 동적 칩 추가 -->
                             </WrapPanel>
-                            <TextBlock x:Name="TxtNoCustomPresets" Text="등록된 맞춤 규격이 없습니다. 상단에서 크기를 입력하고 [💾 맞춤 규격 저장]을 누르면 여기에 보관됩니다." FontSize="11" Foreground="#94A3B8" Margin="4,3,0,2"/>
+                            <TextBlock x:Name="TxtNoCustomPresets" Text="{Binding [UI_b760dbb3], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="4,3,0,2" TextWrapping="Wrap"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -355,13 +379,13 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="라벨 갭(GAP) 용지" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                                <TextBlock Text="{Binding [UI_e7cb373d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#ECFDF5" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="가장 널리 쓰이는 표준 용지" FontSize="10.5" FontWeight="Bold" Foreground="#059669"/>
+                                    <TextBlock Text="{Binding [UI_e0666645], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#059669"/>
                                 </Border>
                             </StackPanel>
-                            <TextBlock Text="스티커 라벨 사이에 2~3mm의 투명한 간격(Gap)이 있는 표준 롤 라벨입니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock Text="• 투과 센서(GAP Detect)로 라벨 시작점을 100% 오차 없이 자동 감지합니다." FontSize="11" Foreground="#2563EB" Margin="0,3,0,0"/>
+                            <TextBlock Text="{Binding [UI_941ffd8b], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding [UI_351cbf05], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#3B82F6" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -389,13 +413,13 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="블랙마크(Black Mark) 용지" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                                <TextBlock Text="{Binding [UI_91fd02b8], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#F1F5F9" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="검은색 반사 마크" FontSize="10.5" FontWeight="Bold" Foreground="#475569"/>
+                                    <TextBlock Text="{Binding [UI_1fd71e8d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#475569"/>
                                 </Border>
                             </StackPanel>
-                            <TextBlock Text="용지 뒷면에 검은색 인쇄 띠(블랙마크)가 있어 반사 센서로 위치를 감지하는 용지입니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock Text="• 영화 티켓, 입장권, 특수 태그 등에 주로 사용됩니다." FontSize="11" Foreground="#475569" Margin="0,3,0,0"/>
+                            <TextBlock Text="{Binding [UI_9d51dbb2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding [UI_0a015fe8], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -423,14 +447,14 @@
                             </Viewbox>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="연속(Continuous) 용지" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                            <WrapPanel>
+                                <TextBlock Text="{Binding [UI_6aaacfd7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#FFFBEB" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="틈 없는 일체형 롤지" FontSize="10.5" FontWeight="Bold" Foreground="#D97706"/>
+                                    <TextBlock Text="{Binding [UI_97ce7851], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#D97706"/>
                                 </Border>
-                            </StackPanel>
-                            <TextBlock Text="간격이나 마크가 없는 일체형 롤지(영수증, 롤 테이프 등)로 소프트웨어에서 길이를 결정합니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock Text="• 지정된 높이(mm)만큼 인쇄한 뒤 커터로 절단하거나 수동으로 절취합니다." FontSize="11" Foreground="#D97706" Margin="0,3,0,0"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding [UI_3995d549], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding [UI_479ba820], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#D97706" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -469,13 +493,13 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="세로 방향 (Portrait, 0° 회전)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                                <TextBlock Text="{Binding [UI_5cc2e947], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#EFF6FF" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="기본 표준 방향" FontSize="10.5" FontWeight="Bold" Foreground="#2563EB"/>
+                                    <TextBlock Text="{Binding [UI_daa6dee2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#2563EB"/>
                                 </Border>
                             </StackPanel>
-                            <TextBlock Text="표준 라벨 방향입니다. 텍스트가 바르게 표시되며 위에서 아래 방향으로 급지됩니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock x:Name="TxtOrientPortraitDimsDesc" Text="• 크기: 가로 100mm × 세로 100mm" FontSize="11" Foreground="#2563EB" Margin="0,3,0,0"/>
+                            <TextBlock Text="{Binding [UI_f99566f0], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="TxtOrientPortraitDimsDesc" Text="{Binding [UI_1d39e226], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#3B82F6" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -508,13 +532,13 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="가로 방향 (Landscape, 90° 회전)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                                <TextBlock Text="{Binding [UI_258dd42d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#F0FDF4" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="90도 회전 급지" FontSize="10.5" FontWeight="Bold" Foreground="#059669"/>
+                                    <TextBlock Text="{Binding [UI_41aaa0e8], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#059669"/>
                                 </Border>
                             </StackPanel>
-                            <TextBlock Text="라벨이 90도 회전되어 인쇄됩니다. 폭이 좁은 프린터에서 넓은 폭의 서식을 인쇄할 때 사용합니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock x:Name="TxtOrientLandscapeDimsDesc" Text="• 크기: 가로 100mm × 세로 100mm (회전 적용)" FontSize="11" Foreground="#059669" Margin="0,3,0,0"/>
+                            <TextBlock Text="{Binding [UI_c79a465e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="TxtOrientLandscapeDimsDesc" Text="{Binding [UI_fab44d8c], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#10B981" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -551,14 +575,14 @@
                             </Viewbox>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="감열식 (Direct Thermal - 리본 없음, 기본값)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                            <WrapPanel>
+                                <TextBlock Text="{Binding [UI_fe3a6225], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#ECFDF5" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="먹지 불필요" FontSize="10.5" FontWeight="Bold" Foreground="#059669"/>
+                                    <TextBlock Text="{Binding [UI_fec8189a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#059669"/>
                                 </Border>
-                            </StackPanel>
-                            <TextBlock Text="잉크 리본(먹지) 없이 열에 반응하는 감열지에 헤드가 직접 열을 가해 인쇄합니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock Text="• 대표 사용처: 쇼핑몰 택배 송장, 배송 라벨, 식품 표기 라벨, 영수증" FontSize="11" Foreground="#059669" Margin="0,3,0,0"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding [UI_166fd334], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding [UI_d7d0fb8c], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#059669" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -591,14 +615,14 @@
                             </Viewbox>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="열전사 (Thermal Transfer - 잉크 리본 사용)" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                            <WrapPanel>
+                                <TextBlock Text="{Binding [UI_0114da69], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Border Background="#FAF5FF" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
-                                    <TextBlock Text="영구 보존 인쇄" FontSize="10.5" FontWeight="Bold" Foreground="#7C3AED"/>
+                                    <TextBlock Text="{Binding [UI_d650c0c1], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#7C3AED"/>
                                 </Border>
-                            </StackPanel>
-                            <TextBlock Text="검정 잉크 리본(먹지)을 장착하여 유포지, 은무데드롱지, 아트지에 열로 전사 인쇄합니다." FontSize="12" Foreground="{StaticResource TextSubBrush}" Margin="0,3,0,0"/>
-                            <TextBlock Text="• 대표 사용처: 전자부품 스티커, 자산 관리 표, 화학/옥외 방수 라벨" FontSize="11" Foreground="#7C3AED" Margin="0,3,0,0"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding [UI_258f1d7b], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="{Binding TextSecondaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding [UI_32f28f43], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#7C3AED" Margin="0,3,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
                 </RadioButton>
@@ -606,17 +630,17 @@
         </Grid>
 
         <!-- 2. Bottom Navigation Buttons -->
-        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="22,14">
+        <Border Grid.Row="2" Background="{Binding CardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="0,1,0,0" Padding="22,14">
             <DockPanel>
-                <Button x:Name="BtnPrev" Content="◀ 이전 단계" Click="OnPrevClick" Width="110" Height="40" Background="#F1F5F9" Foreground="#475569" FontWeight="Bold" FontSize="13" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand" Visibility="Collapsed">
+                <Button x:Name="BtnPrev" Content="{Binding [UI_9c594f67], Source={x:Static svc:LocalizationService.Instance}}" Click="OnPrevClick" MinWidth="110" Padding="14,0" Height="40" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" FontWeight="Bold" FontSize="13" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" Cursor="Hand" Visibility="Collapsed">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
-                            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
                                 <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="b" Property="Background" Value="#E2E8F0"/>
+                                    <Setter TargetName="b" Property="BorderBrush" Value="#3B82F6"/>
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>
@@ -624,8 +648,8 @@
                 </Button>
                 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button Content="취소" Click="OnCancelClick" Width="80" Height="40" Background="Transparent" Foreground="#64748B" FontWeight="SemiBold" FontSize="13" BorderThickness="0" Cursor="Hand" Margin="0,0,10,0"/>
-                    <Button x:Name="BtnQuickFinish" Content="완료 ✔" Click="OnFinishClick" Height="40" Padding="18,0" Background="#16A34A" Foreground="White" FontWeight="Bold" FontSize="13" BorderThickness="0" Cursor="Hand" Margin="0,0,10,0" ToolTip="이후 단계는 기본값으로 즉시 새 문서를 생성합니다.">
+                    <Button Content="{Binding [UI_d9de218e], Source={x:Static svc:LocalizationService.Instance}}" Click="OnCancelClick" Width="80" Height="40" Background="Transparent" Foreground="#64748B" FontWeight="SemiBold" FontSize="13" BorderThickness="0" Cursor="Hand" Margin="0,0,10,0"/>
+                    <Button x:Name="BtnQuickFinish" Content="{Binding [UI_812b4091], Source={x:Static svc:LocalizationService.Instance}}" Click="OnFinishClick" Height="40" Padding="18,0" Background="#16A34A" Foreground="White" FontWeight="Bold" FontSize="13" BorderThickness="0" Cursor="Hand" Margin="0,0,10,0" ToolTip="{Binding [UI_4843112d], Source={x:Static svc:LocalizationService.Instance}}">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
@@ -642,7 +666,7 @@
                             </ControlTemplate>
                         </Button.Template>
                     </Button>
-                    <Button x:Name="BtnNext" Content="다음 단계 ▶" Click="OnNextClick" MinWidth="120" Width="Auto" Height="40" Padding="18,0" Background="#2563EB" Foreground="White" FontWeight="Bold" FontSize="13.5" BorderThickness="0" Cursor="Hand">
+                    <Button x:Name="BtnNext" Content="{Binding [UI_b3f45216], Source={x:Static svc:LocalizationService.Instance}}" Click="OnNextClick" MinWidth="120" Width="Auto" Height="40" Padding="18,0" Background="#2563EB" Foreground="White" FontWeight="Bold" FontSize="13.5" BorderThickness="0" Cursor="Hand">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">

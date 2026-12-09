@@ -1687,8 +1687,133 @@ namespace BarcodePrint.Model
         }
 
         /// <summary>
-        /// Windows 시스템에 정식 드라이버로 등록된 블루투스/직렬(COM) 라벨 프린터를 스캔하여 UsbPrinterInfo 리스트 반환
-        /// (드라이버가 설치되지 않은 미등록/미페어링 기기는 제외하고 정상 인쇄 가능한 드라이버 프린터만 안전하게 반환)
+        /// Windows 프린터 드라이버가 설치되지 않았더라도 블루투스 페어링으로 가상 COM 포트(Outgoing SPP)가 생성된 장치를 검색합니다.
+        /// </summary>
+        public static List<UsbPrinterInfo> GetDriverlessBluetoothComPrinters()
+        {
+            var results = new List<UsbPrinterInfo>();
+            try
+            {
+                var activeComs = new HashSet<string>(GetAvailableComPorts(), StringComparer.OrdinalIgnoreCase);
+                if (activeComs.Count == 0) return results;
+
+                var macMap = GetPairedBluetoothDeviceMap();
+                string[] nonPrinterKeywords = new[]
+                {
+                    "headset", "earbuds", "buds", "airpods", "mouse", "keyboard",
+                    "audio", "speaker", "handsfree", "avrcp", "a2dp", "iphone", "galaxy"
+                };
+
+                // 1. 레지스트리 BTHENUM에서 활성 COM 포트에 매핑된 Outgoing 블루투스 장치 수집
+                try
+                {
+                    using (var bthKey = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Enum\BTHENUM"))
+                    {
+                        if (bthKey != null)
+                        {
+                            foreach (var sub1 in bthKey.GetSubKeyNames())
+                            {
+                                using (var k1 = bthKey.OpenSubKey(sub1))
+                                {
+                                    if (k1 == null) continue;
+                                    foreach (var sub2 in k1.GetSubKeyNames())
+                                    {
+                                        using (var k2 = k1.OpenSubKey(sub2))
+                                        {
+                                            if (k2 == null) continue;
+                                            string portName = null;
+                                            using (var pKey = k2.OpenSubKey("Device Parameters"))
+                                            {
+                                                portName = pKey?.GetValue("PortName")?.ToString()?.Trim();
+                                            }
+                                            if (string.IsNullOrEmpty(portName) || !activeComs.Contains(portName)) continue;
+
+                                            // Outgoing SPP 포트는 원격 MAC(12자리 HEX)을 포함하며, Incoming 서버 포트(000000000000)는 제외
+                                            var macMatch = Regex.Match(sub2, @"&([0-9A-Fa-f]{12})_", RegexOptions.IgnoreCase);
+                                            if (!macMatch.Success)
+                                            {
+                                                macMatch = Regex.Match(sub2, @"([0-9A-Fa-f]{12})", RegexOptions.IgnoreCase);
+                                            }
+                                            if (!macMatch.Success) continue;
+
+                                            string mac = macMatch.Groups[1].Value.ToUpperInvariant();
+                                            if (mac == "000000000000") continue;
+
+                                            string devName = null;
+                                            macMap.TryGetValue(mac, out devName);
+                                            if (string.IsNullOrWhiteSpace(devName))
+                                            {
+                                                devName = GetBluetoothDeviceNameForPort(portName);
+                                            }
+                                            if (string.IsNullOrWhiteSpace(devName) || devName.Equals("블루투스 장치", StringComparison.OrdinalIgnoreCase))
+                                            {
+                                                devName = $"Bluetooth Printer ({portName})";
+                                            }
+
+                                            if (nonPrinterKeywords.Any(kw => devName.IndexOf(kw, StringComparison.OrdinalIgnoreCase) >= 0))
+                                            {
+                                                continue;
+                                            }
+
+                                            string displayName = devName.IndexOf(portName, StringComparison.OrdinalIgnoreCase) >= 0
+                                                ? $"[BT] {devName}"
+                                                : $"[BT] {devName} ({portName})";
+
+                                            if (!results.Any(x => x.PortName.Equals(portName, StringComparison.OrdinalIgnoreCase)))
+                                            {
+                                                results.Add(new UsbPrinterInfo
+                                                {
+                                                    Name = displayName,
+                                                    FriendlyName = devName,
+                                                    PortName = portName.ToUpperInvariant(),
+                                                    Serial = mac,
+                                                    Type = "Bluetooth",
+                                                    Address = portName.ToUpperInvariant(),
+                                                    IsPaired = true
+                                                });
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                catch { }
+
+                // 2. 보조 경로: 페어링된 블루투스 프린터 이름 -> COM 포트 역매핑 보강
+                try
+                {
+                    var pairedNames = GetPairedBluetoothPrinterNames();
+                    foreach (var bthName in pairedNames)
+                    {
+                        string btPort = GetBluetoothPortForDeviceName(bthName);
+                        if (string.IsNullOrEmpty(btPort) || !activeComs.Contains(btPort)) continue;
+                        if (results.Any(x => x.PortName.Equals(btPort, StringComparison.OrdinalIgnoreCase))) continue;
+
+                        results.Add(new UsbPrinterInfo
+                        {
+                            Name = $"[BT] {bthName} ({btPort.ToUpperInvariant()})",
+                            FriendlyName = bthName,
+                            PortName = btPort.ToUpperInvariant(),
+                            Serial = "-",
+                            Type = "Bluetooth",
+                            Address = btPort.ToUpperInvariant(),
+                            IsPaired = true
+                        });
+                    }
+                }
+                catch { }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"드라이버리스 블루투스 COM 장치 탐색 오류: {ex.Message}");
+            }
+            return results;
+        }
+
+        /// <summary>
+        /// Windows에 설치된 블루투스 드라이버 프린터 + 드라이버 없이 페어링된 블루투스 가상 COM(SPP) 프린터를 모두 검색합니다.
         /// </summary>
         public static async Task<List<UsbPrinterInfo>> ScanBluetoothPrintersAsync()
         {
@@ -1733,7 +1858,6 @@ namespace BarcodePrint.Model
                                             string driver = obj["DriverName"]?.ToString() ?? "";
 
                                             if (string.IsNullOrEmpty(name)) continue;
-                                            if (!IsXprinterDevice(name, driver)) continue;
 
                                             bool isBtPort = port.ToUpper().Contains("COM") || port.ToUpper().Contains("BTH") || port.ToUpper().Contains("BLUETOOTH");
                                             if (isBtPort)
@@ -1756,6 +1880,18 @@ namespace BarcodePrint.Model
                                     }
                                 }
                             }
+                        }
+                    }
+
+                    // 3. 드라이버 없이 Windows에 블루투스 페어링되어 가상 COM 포트(Outgoing SPP)가 생성된 장치 병합
+                    var driverlessBt = GetDriverlessBluetoothComPrinters();
+                    foreach (var bt in driverlessBt)
+                    {
+                        if (!list.Any(x =>
+                            x.PortName.Equals(bt.PortName, StringComparison.OrdinalIgnoreCase) ||
+                            x.Name.Equals(bt.Name, StringComparison.OrdinalIgnoreCase)))
+                        {
+                            list.Add(bt);
                         }
                     }
                 }
@@ -1812,9 +1948,111 @@ namespace BarcodePrint.Model
         }
 
         /// <summary>
+        /// 주변 블루투스 장치를 무선 검색하여 프린터 여부, 페어링 상태, 할당된 COM 포트 정보와 함께 반환합니다.
+        /// </summary>
+        public static async Task<(List<BluetoothDiscoveredDevice> devices, bool adapterAvailable)> DiscoverNearbyBluetoothDevicesAsync(byte timeoutMultiplier = 8)
+        {
+            return await Task.Run(() =>
+            {
+                var list = new List<BluetoothDiscoveredDevice>();
+                try
+                {
+                    var sp = new BLUETOOTH_DEVICE_SEARCH_PARAMS
+                    {
+                        dwSize = Marshal.SizeOf(typeof(BLUETOOTH_DEVICE_SEARCH_PARAMS)),
+                        fReturnAuthenticated = true,
+                        fReturnRemembered = true,
+                        fReturnUnknown = true,
+                        fReturnConnected = true,
+                        fIssueInquiry = true,
+                        cTimeoutMultiplier = timeoutMultiplier,
+                        hRadio = IntPtr.Zero
+                    };
+
+                    var di = new BLUETOOTH_DEVICE_INFO
+                    {
+                        dwSize = Marshal.SizeOf(typeof(BLUETOOTH_DEVICE_INFO))
+                    };
+
+                    IntPtr hFind = BluetoothFindFirstDevice(ref sp, ref di);
+                    if (hFind == IntPtr.Zero)
+                    {
+                        int err = Marshal.GetLastWin32Error();
+                        return (list, err == 259); // ERROR_NO_MORE_ITEMS
+                    }
+
+                    var seenMacs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    string[] printerNameTokens = new[]
+                    {
+                        "Xprinter", "XP-", "Printer", "Label", "POS", "BTP", "MPT",
+                        "TSC", "Bixolon", "Zebra", "Sewoo", "Citizen", "RPP", "Barcode"
+                    };
+
+                    try
+                    {
+                        do
+                        {
+                            string mac12 = di.Address.ToString("X12").ToUpperInvariant();
+                            if (!string.IsNullOrEmpty(mac12) && mac12 != "000000000000" && seenMacs.Add(mac12))
+                            {
+                                string macDisplay = string.Join(":", Enumerable.Range(0, 6).Select(i => mac12.Substring(i * 2, 2)));
+                                string devName = (di.szName ?? "").Trim();
+                                if (string.IsNullOrEmpty(devName))
+                                {
+                                    devName = $"Unknown ({macDisplay})";
+                                }
+
+                                uint cod = di.ulClassofDevice;
+                                int major = (int)((cod >> 8) & 0x1F);
+                                bool codPrinter = major == 0x06 && (cod & 0x80) != 0;
+                                bool namePrinter = printerNameTokens.Any(tok => devName.IndexOf(tok, StringComparison.OrdinalIgnoreCase) >= 0);
+                                bool isPaired = di.fAuthenticated || di.fRemembered;
+                                string comPort = isPaired ? (FindComPortForBluetoothMac(mac12) ?? "") : "";
+
+                                list.Add(new BluetoothDiscoveredDevice
+                                {
+                                    Name = devName,
+                                    Mac12 = mac12,
+                                    MacDisplay = macDisplay,
+                                    ClassOfDevice = cod,
+                                    IsPrinter = codPrinter || namePrinter,
+                                    IsConnected = di.fConnected,
+                                    IsPaired = isPaired,
+                                    ComPort = comPort
+                                });
+                            }
+
+                            di = new BLUETOOTH_DEVICE_INFO
+                            {
+                                dwSize = Marshal.SizeOf(typeof(BLUETOOTH_DEVICE_INFO))
+                            };
+                        } while (BluetoothFindNextDevice(hFind, ref di));
+                    }
+                    finally
+                    {
+                        BluetoothFindDeviceClose(hFind);
+                    }
+
+                    list = list
+                        .OrderByDescending(d => d.IsPrinter)
+                        .ThenByDescending(d => d.IsPaired)
+                        .ThenBy(d => d.Name, StringComparer.OrdinalIgnoreCase)
+                        .ToList();
+
+                    return (list, true);
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"주변 블루투스 검색 오류: {ex.Message}");
+                    return (list, false);
+                }
+            });
+        }
+
+        /// <summary>
         /// 미페어링된 블루투스 프린터를 윈도우에 자동 페어링하고, 가상 직렬(COM) 포트를 활성화하여 생성된 COM 포트명을 반환
         /// </summary>
-        public static async Task<(bool success, string portName, string message)> PairAndSetupBluetoothPrinterAsync(string rawMacOrName)
+        public static async Task<(bool success, string portName, string message)> PairAndSetupBluetoothPrinterAsync(string rawMacOrName, string customPin = null)
         {
             return await Task.Run(() =>
             {
@@ -1887,14 +2125,23 @@ namespace BarcodePrint.Model
 
                     if (!found)
                     {
-                        return (false, "", $"주변에서 해당 블루투스 프린터('{cleanInput}')를 검색하지 못했습니다. 프린터 전원을 확인해주세요.");
+                        return (false, "", string.Format(BarcodePrint.Services.LocalizationService.Instance["BtPairDeviceNotFoundFmt"], cleanInput));
                     }
 
                     // 2. 이미 인증되어 있지 않다면 페어링(Authenticate) 수행
                     if (!targetDi.fAuthenticated)
                     {
-                        // 1차 0000 시도
-                        uint authRes = BluetoothAuthenticateDevice(IntPtr.Zero, IntPtr.Zero, ref targetDi, "0000", 4);
+                        uint authRes = 1;
+                        if (!string.IsNullOrWhiteSpace(customPin))
+                        {
+                            string trimmedPin = customPin.Trim();
+                            authRes = BluetoothAuthenticateDevice(IntPtr.Zero, IntPtr.Zero, ref targetDi, trimmedPin, (ulong)trimmedPin.Length);
+                        }
+                        if (authRes != 0)
+                        {
+                            // 1차 0000 시도
+                            authRes = BluetoothAuthenticateDevice(IntPtr.Zero, IntPtr.Zero, ref targetDi, "0000", 4);
+                        }
                         if (authRes != 0)
                         {
                             // 2차 1234 시도
@@ -1903,7 +2150,7 @@ namespace BarcodePrint.Model
 
                         if (authRes != 0)
                         {
-                            return (false, "", $"블루투스 페어링(인증)에 실패했습니다. (오류코드: {authRes})\nWindows [설정 > Bluetooth]에서 직접 페어링을 진행해주세요.");
+                            return (false, "", string.Format(BarcodePrint.Services.LocalizationService.Instance["BtPairAuthFailedFmt"], authRes));
                         }
                     }
 
@@ -1948,19 +2195,85 @@ namespace BarcodePrint.Model
 
                     if (!string.IsNullOrEmpty(matchedPort))
                     {
-                        return (true, matchedPort, $"[{targetDi.szName}] 장치가 성공적으로 페어링되고 {matchedPort} 포트가 생성되었습니다.");
+                        InvalidatePrinterCache();
+                        return (true, matchedPort, string.Format(BarcodePrint.Services.LocalizationService.Instance["BtPairSuccessMsgFmt"], targetDi.szName, matchedPort));
                     }
                     else
                     {
+                        InvalidatePrinterCache();
                         // ⚠️ 주의: 절대 기존 다른 장치의 포트(availablePorts.Last)를 반환하지 않음!
-                        return (true, "", $"[{targetDi.szName}] 장치가 성공적으로 페어링되었습니다.\n\nWindows에서 가상 직렬(COM) 포트를 생성하는 데 시간이 걸릴 수 있습니다.\n잠시 후 [블루투스 장치 검색]을 눌러 포트를 갱신해주세요.");
+                        return (true, "", string.Format(BarcodePrint.Services.LocalizationService.Instance["BtPairSuccessNoPortMsgFmt"], targetDi.szName));
                     }
                 }
                 catch (Exception ex)
                 {
-                    return (false, "", $"페어링 중 오류 발생: {ex.Message}");
+                    return (false, "", string.Format(BarcodePrint.Services.LocalizationService.Instance["BtPairErrorFmt"], ex.Message));
                 }
             });
+        }
+    }
+
+    public class BluetoothDiscoveredDevice : System.ComponentModel.INotifyPropertyChanged
+    {
+        private bool _isPaired;
+        private string _comPort = "";
+
+        public string Name { get; set; } = "";
+        public string Mac12 { get; set; } = "";
+        public string MacDisplay { get; set; } = "";
+        public uint ClassOfDevice { get; set; }
+        public bool IsPrinter { get; set; }
+        public bool IsConnected { get; set; }
+
+        public bool IsPaired
+        {
+            get => _isPaired;
+            set
+            {
+                if (_isPaired != value)
+                {
+                    _isPaired = value;
+                    OnPropertyChanged(nameof(IsPaired));
+                    OnPropertyChanged(nameof(StatusText));
+                    OnPropertyChanged(nameof(PortDisplay));
+                }
+            }
+        }
+
+        public string ComPort
+        {
+            get => _comPort;
+            set
+            {
+                string next = value ?? "";
+                if (_comPort != next)
+                {
+                    _comPort = next;
+                    OnPropertyChanged(nameof(ComPort));
+                    OnPropertyChanged(nameof(StatusText));
+                    OnPropertyChanged(nameof(PortDisplay));
+                }
+            }
+        }
+
+        public string DeviceIcon => IsPrinter ? "🖨" : "📶";
+        public string PortDisplay => string.IsNullOrEmpty(ComPort) ? "-" : ComPort;
+
+        public string StatusText
+        {
+            get
+            {
+                var loc = BarcodePrint.Services.LocalizationService.Instance;
+                if (IsConnected && IsPaired) return loc["BtDiscStatusConnected"];
+                if (IsPaired) return loc["BtDiscStatusPaired"];
+                return loc["BtDiscStatusUnpaired"];
+            }
+        }
+
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        protected void OnPropertyChanged(string propertyName)
+        {
+            PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
         }
     }
 

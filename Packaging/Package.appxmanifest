@@ -12,8 +12,8 @@
     Version="2.0.0.0" />
 
   <Properties>
-    <DisplayName>라벨마스터 - LabelMaster</DisplayName>
-    <PublisherDisplayName>이엔드림 주식회사</PublisherDisplayName>
+    <DisplayName>LabelMaster</DisplayName>
+    <PublisherDisplayName>ENDREAM Inc.</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -22,14 +22,24 @@
   </Dependencies>
 
   <Resources>
+    <Resource Language="en-US" />
     <Resource Language="ko-KR" />
+    <Resource Language="ja-JP" />
+    <Resource Language="zh-CN" />
+    <Resource Language="de-DE" />
+    <Resource Language="es-ES" />
+    <Resource Language="fr-FR" />
+    <Resource Language="id-ID" />
+    <Resource Language="pt-BR" />
+    <Resource Language="ru-RU" />
+    <Resource Language="vi-VN" />
   </Resources>
 
   <Applications>
     <Application Id="LabelMasterApp" Executable="LabelMaster.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="라벨마스터 - LabelMaster"
-        Description="TSPL 열전사/감열 라벨 디자인 및 대량 인쇄, A4 바코드 분할, 화환 리본, 터치 패드 통합 솔루션"
+        DisplayName="LabelMaster"
+        Description="All-in-One TSPL Thermal Label Design, Excel Batch Printing, PDF Splitter, Flower Ribbon &amp; Quick TouchPad Studio"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">

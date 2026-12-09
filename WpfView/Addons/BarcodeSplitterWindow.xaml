@@ -2,11 +2,12 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:ctrl="clr-namespace:BarcodePrint.WpfView.Addons.Controls"
-        Title="📦 쇼핑몰 A4 바코드 자동 분할 스튜디오 - 라벨마스터 PRO"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
+        Title="{Binding [UI_c78dcc9d], Source={x:Static svc:LocalizationService.Instance}}"
         Width="1180" Height="720" MinWidth="960" MinHeight="560"
         WindowStartupLocation="CenterOwner"
         AllowDrop="True" Drop="OnWindowDrop" DragOver="OnWindowDragOver"
-        FontFamily="Pretendard, 맑은 고딕, Malgun Gothic, Segoe UI, sans-serif"
+        FontFamily="{Binding DefaultUiFontFamily, Source={x:Static svc:LocalizationService.Instance}}"
         Background="#F1F5F9">
     <Window.Resources>
         <Style x:Key="PrimaryBtn" TargetType="Button">
@@ -193,7 +194,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#DBEAFE"/>
+                                <Setter TargetName="bdr" Property="Background" Value="{Binding AccentPressedBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter TargetName="bdr" Property="BorderBrush" Value="#60A5FA"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
@@ -257,7 +258,7 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#DBEAFE"/>
+                                <Setter TargetName="bdr" Property="Background" Value="{Binding AccentPressedBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
                                 <Setter Property="Foreground" Value="#1D4ED8"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
@@ -324,6 +325,10 @@
     </Window.Resources>
 
     <Grid AllowDrop="True" Drop="OnWindowDrop" DragOver="OnWindowDragOver">
+        <Grid.LayoutTransform>
+            <ScaleTransform ScaleX="{Binding Scale, Source={x:Static svc:UiScaleService.Instance}}"
+                            ScaleY="{Binding Scale, Source={x:Static svc:UiScaleService.Instance}}"/>
+        </Grid.LayoutTransform>
         <Grid.Background>
             <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                 <GradientStop Color="#F1F5F9" Offset="0"/>
@@ -346,16 +351,18 @@
             </Border.Background>
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Content="← 대시보드" Style="{StaticResource HeaderGlassBtn}" Margin="0,0,10,0" Click="OnBackToDashboardClick" ToolTip="라벨마스터 홈(대시보드)으로 돌아갑니다."/>
-                    <Button x:Name="BtnBackHome" Content="◀ 처음으로" Style="{StaticResource HeaderGlassBtn}" Visibility="Collapsed" Margin="0,0,10,0" Click="OnBackToHomeClick"/>
-                    <TextBlock Text="📦 A4 바코드 자동 분할기" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-                    <Border CornerRadius="4" Padding="6,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                <DockPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0" LastChildFill="True">
+                    <Button DockPanel.Dock="Left" Content="{Binding [UI_efee178f], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource HeaderGlassBtn}" Margin="0,0,6,0" Click="OnBackToDashboardClick" ToolTip="{Binding [UI_56928700], Source={x:Static svc:LocalizationService.Instance}}"/>
+                    <Button x:Name="BtnBackHome" DockPanel.Dock="Left" Content="{Binding [UI_cd5e55bc], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource HeaderGlassBtn}" Visibility="Collapsed" Margin="0,0,6,0" Click="OnBackToHomeClick"/>
+                    <Button x:Name="BtnUpgradeNow" DockPanel.Dock="Right" Content="{Binding [UI_9dc94b75], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource ProGoldBtn}" Margin="6,0,0,0" Click="OnUpgradeClick"/>
+                    <Border x:Name="LicenseBadgeBorder" DockPanel.Dock="Right" Background="#1E293B" BorderBrush="#60A5FA" BorderThickness="1" CornerRadius="6" Padding="7,2" Margin="6,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtLicenseBanner" Text="{Binding [UI_e0d607f5], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="Bold" Foreground="#DBEAFE"/>
+                    </Border>
+                    <Border DockPanel.Dock="Right" CornerRadius="4" Padding="5,2" Margin="6,0,0,0" VerticalAlignment="Center">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                                 <GradientStop Color="#FDE047" Offset="0"/>
@@ -364,16 +371,13 @@
                         </Border.Background>
                         <TextBlock Text="PRO" FontSize="9.5" FontWeight="ExtraBold" Foreground="#1E1B08"/>
                     </Border>
-                    <Border x:Name="LicenseBadgeBorder" Background="#1E293B" BorderBrush="#60A5FA" BorderThickness="1" CornerRadius="6" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center">
-                        <TextBlock x:Name="TxtLicenseBanner" Text="🎁 무료 체험 D-7 · 오늘 남은 티켓: 3/3회" FontSize="11" FontWeight="Bold" Foreground="#DBEAFE"/>
-                    </Border>
-                    <Button x:Name="BtnUpgradeNow" Content="👑 PRO 구매" Style="{StaticResource ProGoldBtn}" Margin="8,0,0,0" Click="OnUpgradeClick"/>
-                </StackPanel>
+                    <TextBlock Text="{Binding [UI_320cef71], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="BtnOpenGenerator" Content="🏷️ 단독 바코드 생성" Style="{StaticResource HeaderGlassBtn}" Margin="0,0,12,0" Click="OnOpenGeneratorClick" ToolTip="PDF 없이 바코드/QR 라벨을 직접 입력해 즉시 인쇄합니다."/>
-                    <TextBlock Text="출력 프린터:" FontSize="11.5" FontWeight="SemiBold" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                    <ComboBox x:Name="CboPrinters" Width="200" Height="28" VerticalContentAlignment="Center" SelectionChanged="OnPrinterSelectionChanged"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnOpenGenerator" Content="{Binding [UI_59fc2144], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource HeaderGlassBtn}" Margin="0,0,10,0" Click="OnOpenGeneratorClick" ToolTip="{Binding [UI_d27f0680], Source={x:Static svc:LocalizationService.Instance}}"/>
+                    <TextBlock Text="{Binding [UI_212ef36a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="CboPrinters" Width="185" Height="28" VerticalContentAlignment="Center" SelectionChanged="OnPrinterSelectionChanged" DropDownOpened="OnPrinterComboDropDownOpened"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -402,12 +406,9 @@
                     <Border Width="48" Height="48" CornerRadius="12" Background="#DBEAFE" HorizontalAlignment="Center">
                         <TextBlock Text="📄" FontSize="26" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
-                    <TextBlock Text="A4 바코드 PDF 파일을 여기에 끌어다 놓으세요" FontSize="16.5" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center" Margin="0,8,0,4"/>
-                    <TextBlock Text="쿠팡 로켓그로스(40/24/18칸), 아마존 FBA(44/30/27칸), 이베이, 월마트 등 A4 시트 자동 분할 지원" FontSize="12" Foreground="#475569" HorizontalAlignment="Center" Margin="0,0,0,12"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button Content="📂 A4 바코드 PDF 열기" Style="{StaticResource PrimaryBtn}" Height="36" Padding="18,0" Margin="0,0,10,0" Click="OnOpenSinglePdfClick"/>
-                        <Button Content="📚 여러 낱장 PDF 일괄 병합" Style="{StaticResource SecondaryBtn}" Height="36" Padding="16,0" Click="OnOpenBatchPdfClick"/>
-                    </StackPanel>
+                    <TextBlock Text="{Binding [UI_654a2f70], Source={x:Static svc:LocalizationService.Instance}}" FontSize="16.5" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center" Margin="0,8,0,4"/>
+                    <TextBlock Text="{Binding [UI_c65022bf], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#475569" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                    <Button Content="{Binding [UI_c2a77dd2], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource PrimaryBtn}" Height="36" Padding="20,0" HorizontalAlignment="Center" Click="OnOpenPdfClick"/>
                 </StackPanel>
             </Border>
 
@@ -421,15 +422,15 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                        <TextBlock Text="🕒 최근 다운로드 PDF (최대 5건)" FontSize="13.5" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
-                        <Button Content="새로고침" Style="{StaticResource SecondaryBtn}" Padding="8,2" FontSize="11" HorizontalAlignment="Right" Click="OnRefreshLocalPdfsClick"/>
+                        <TextBlock Text="{Binding [UI_6f3654a7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                        <Button Content="{Binding [UI_423c414d], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="8,2" FontSize="11" HorizontalAlignment="Right" Click="OnRefreshLocalPdfsClick"/>
                     </DockPanel>
                     <ListBox x:Name="LstLocalPdfs" Grid.Row="1" BorderThickness="0" Background="Transparent" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="OnLocalPdfDoubleClick">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="4,6">
                                     <DockPanel LastChildFill="True">
-                                        <Button Content="열기" Tag="{Binding FullPath}" Click="OnQuickOpenLocalPdfClick" Style="{StaticResource PrimaryBtn}" Padding="14,4" FontSize="11.5" DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                        <Button Content="{Binding [UI_13d631b6], Source={x:Static svc:LocalizationService.Instance}}" Tag="{Binding FullPath}" Click="OnQuickOpenLocalPdfClick" Style="{StaticResource PrimaryBtn}" Padding="14,4" FontSize="11.5" DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                         <Border DockPanel.Dock="Left" Width="30" Height="30" CornerRadius="6" Background="#EFF6FF" Margin="0,0,10,0" VerticalAlignment="Center">
                                             <TextBlock Text="PDF" FontSize="9.5" FontWeight="ExtraBold" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
@@ -455,9 +456,9 @@
                     <DropShadowEffect BlurRadius="14" ShadowDepth="2" Opacity="0.08" Color="#0F172A"/>
                 </Border.Effect>
                 <StackPanel>
-                    <DockPanel Margin="0,0,0,12">
-                        <TextBlock Text="🏷️ 단독 바코드 라벨 즉시 생성 (PDF 없이 바로 출력)" FontSize="15.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                        <Button Content="◀ A4 분할로 돌아가기" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" HorizontalAlignment="Right" Click="OnBackToHomeClick"/>
+                    <DockPanel Margin="0,0,0,12" LastChildFill="True">
+                        <Button DockPanel.Dock="Right" Content="{Binding [UI_9be89fb7], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" Margin="10,0,0,0" VerticalAlignment="Center" Click="OnBackToHomeClick"/>
+                        <TextBlock Text="{Binding [UI_955a9339], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" TextWrapping="Wrap"/>
                     </DockPanel>
 
                     <Grid Margin="0,0,0,6">
@@ -467,16 +468,16 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="바코드 규격" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_18d550d0], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
                             <ComboBox x:Name="CboGenFormat" Height="28" SelectedIndex="0" SelectionChanged="OnGenInputChanged">
-                                <ComboBoxItem Content="CODE 128 (표준)" Tag="CODE_128"/>
+                                <ComboBoxItem Content="{Binding [UI_81530416], Source={x:Static svc:LocalizationService.Instance}}" Tag="CODE_128"/>
                                 <ComboBoxItem Content="QR CODE (2D)" Tag="QR_CODE"/>
-                                <ComboBoxItem Content="EAN-13 (13자리)" Tag="EAN_13"/>
+                                <ComboBoxItem Content="{Binding [UI_a620d9aa], Source={x:Static svc:LocalizationService.Instance}}" Tag="EAN_13"/>
                                 <ComboBoxItem Content="CODE 39" Tag="CODE_39"/>
                             </ComboBox>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="바코드 번호 / 데이터 *" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_17d7c3a0], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
                             <TextBox x:Name="TxtGenCode" Height="28" Padding="6,4" Text="8801234567890" TextChanged="OnGenInputChanged"/>
                         </StackPanel>
                     </Grid>
@@ -488,12 +489,12 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="상품명 (상단)" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
-                            <TextBox x:Name="TxtGenTitle" Height="28" Padding="6,4" Text="프리미엄 라벨 샘플 상품" TextChanged="OnGenInputChanged"/>
+                            <TextBlock Text="{Binding [UI_7201ce6b], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
+                            <TextBox x:Name="TxtGenTitle" Height="28" Padding="6,4" Text="" TextChanged="OnGenInputChanged"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="옵션 / 부제목 (하단)" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
-                            <TextBox x:Name="TxtGenSub" Height="28" Padding="6,4" Text="옵션: 블랙 / L" TextChanged="OnGenInputChanged"/>
+                            <TextBlock Text="{Binding [UI_4e4696a4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,2"/>
+                            <TextBox x:Name="TxtGenSub" Height="28" Padding="6,4" Text="" TextChanged="OnGenInputChanged"/>
                         </StackPanel>
                     </Grid>
 
@@ -506,7 +507,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="가로(mm)" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_dad727d7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                             <Border Style="{StaticResource NumericSpinBorder}">
                                 <DockPanel>
                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -518,7 +519,7 @@
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Column="2">
-                            <TextBlock Text="세로(mm)" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_40899418], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                             <Border Style="{StaticResource NumericSpinBorder}">
                                 <DockPanel>
                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -530,7 +531,7 @@
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Column="4">
-                            <TextBlock Text="출력 매수" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                            <TextBlock Text="{Binding [UI_bbbfb3e5], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                             <Border Style="{StaticResource NumericSpinBorder}">
                                 <DockPanel>
                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -551,12 +552,12 @@
                         </Grid>
                     </Border>
 
-                    <Button Content="🖨️ 생성 및 즉시 인쇄하기" Style="{StaticResource PrimaryBtn}" Height="36" Click="OnPrintGeneratedBarcodeClick"/>
+                    <Button Content="{Binding [UI_20c83ce0], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource PrimaryBtn}" Height="36" Click="OnPrintGeneratedBarcodeClick"/>
 
                     <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
                         <StackPanel>
-                            <TextBlock Text="💡 A4 분할 3단계 워크플로우" FontSize="11.5" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,3"/>
-                            <TextBlock Text="1. A4 PDF 업로드 → 2. 규격 선택 또는 AI 자동 감지 → 3. 분리된 낱장 라벨 확인 후 열전사/감열 프린터로 일괄 연속 출력" FontSize="11" Foreground="#475569" TextWrapping="Wrap" LineHeight="15"/>
+                            <TextBlock Text="{Binding [UI_247ff679], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,3"/>
+                            <TextBlock Text="{Binding [UI_c8b4533e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#475569" TextWrapping="Wrap" LineHeight="15"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -586,15 +587,15 @@
                     <!-- 상단 뷰 모드 전환 -->
                     <DockPanel Grid.Row="0" Margin="0,0,0,8">
                         <StackPanel Orientation="Horizontal">
-                            <RadioButton x:Name="RbViewFullSheet" Content="📑 A4 전체 시트 격자 (드래그 조절)" IsChecked="True" FontWeight="Bold" Margin="0,0,16,0" VerticalAlignment="Center" Checked="OnWizardViewModeChanged"/>
-                            <RadioButton x:Name="RbViewSingleLabel" Content="🏷️ 최종 낱장 라벨 미리보기" FontWeight="Bold" VerticalAlignment="Center" Checked="OnWizardViewModeChanged"/>
+                            <RadioButton x:Name="RbViewFullSheet" Content="{Binding [UI_6ce5149a], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="True" FontWeight="Bold" Margin="0,0,16,0" VerticalAlignment="Center" Checked="OnWizardViewModeChanged"/>
+                            <RadioButton x:Name="RbViewSingleLabel" Content="{Binding [UI_bc3970bc], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" VerticalAlignment="Center" Checked="OnWizardViewModeChanged"/>
                         </StackPanel>
-                        <TextBlock x:Name="TxtWizardFileLabel" Text="파일명.pdf" FontSize="12" Foreground="#64748B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtWizardFileLabel" Text="{Binding [UI_dfe38f12], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#64748B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </DockPanel>
 
                     <!-- 오분할 경고 배너 -->
                     <Border x:Name="ClippingWarningBanner" Grid.Row="1" Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,0,6" Visibility="Collapsed">
-                        <TextBlock x:Name="TxtClippingWarning" Text="⚠️ 구분선이 바코드나 글자를 자르고 있습니다. 우측 [AI 자동 정렬] 또는 빨간 선을 드래그해 조정하세요." FontSize="11.5" FontWeight="SemiBold" Foreground="#B91C1C"/>
+                        <TextBlock x:Name="TxtClippingWarning" Text="{Binding [UI_9280c157], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#B91C1C"/>
                     </Border>
 
                     <!-- A4 격자 컨트롤 -->
@@ -603,8 +604,8 @@
                     <!-- 단일 라벨 실물 미리보기 -->
                     <Border x:Name="SingleLabelPreviewBox" Grid.Row="2" Background="#0F172A" CornerRadius="10" Visibility="Collapsed" Padding="20">
                         <Grid>
-                            <Border Background="White" CornerRadius="6" Padding="8" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" MaxHeight="360">
-                                <Image x:Name="ImgSingleCellPreview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <Border Tag="KeepLightTheme" Background="White" CornerRadius="6" Padding="8" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" MaxHeight="360">
+                                <Image x:Name="ImgSingleCellPreview" Stretch="Uniform" UseLayoutRounding="True" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="HighQuality"/>
                             </Border>
                         </Grid>
                     </Border>
@@ -612,12 +613,12 @@
                     <!-- 하단 페이지/셀 네비게이션 -->
                     <DockPanel Grid.Row="3" Margin="0,8,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <Button Content="◀ 이전 페이지" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" Click="OnPrevPdfPageClick" Margin="0,0,6,0"/>
-                            <TextBlock x:Name="TxtPdfPageStatus" Text="1 / 1 페이지" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0"/>
-                            <Button Content="다음 페이지 ▶" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" Click="OnNextPdfPageClick" Margin="6,0,0,0"/>
-                            <TextBlock x:Name="TxtSelectedCellStatus" Text="· 선택 칸: 1행 1열 (더블클릭 시 낱장 미리보기)" FontSize="11" Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            <Button Content="{Binding [UI_5819501f], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" Click="OnPrevPdfPageClick" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="TxtPdfPageStatus" Text="{Binding [UI_3f3bce1e], Source={x:Static svc:LocalizationService.Instance}}" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0"/>
+                            <Button Content="{Binding [UI_9983e561], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" Click="OnNextPdfPageClick" Margin="6,0,0,0"/>
+                            <TextBlock x:Name="TxtSelectedCellStatus" Text="{Binding [UI_fde160b4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" VerticalAlignment="Center" Margin="10,0,0,0"/>
                         </StackPanel>
-                        <Button Content="↺ 구분선 초기화" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" HorizontalAlignment="Right" Click="OnResetGridSplitsClick"/>
+                        <Button Content="{Binding [UI_89f01695], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="10,4" FontSize="11.5" HorizontalAlignment="Right" Click="OnResetGridSplitsClick"/>
                     </DockPanel>
                 </Grid>
             </Border>
@@ -633,14 +634,14 @@
                     <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,6">
-                                <TextBlock Text="1. A4 분할 규격 선택" FontSize="13" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                <Button Content="✨ AI 자동 감지·정렬" Style="{StaticResource PrimaryBtn}" Padding="8,3" FontSize="11" HorizontalAlignment="Right" Click="OnAutoDetectAndAlignClick"/>
+                                <TextBlock Text="{Binding [UI_81c353f1], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                <Button Content="{Binding [UI_fa43def2], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource PrimaryBtn}" Padding="8,3" FontSize="11" HorizontalAlignment="Right" Click="OnAutoDetectAndAlignClick"/>
                             </DockPanel>
 
                             <DockPanel Margin="0,0,0,6">
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="6,0,0,0">
-                                    <Button Content="+ 저장" Style="{StaticResource SecondaryBtn}" Padding="8,3" FontSize="11" Margin="0,0,4,0" Click="OnSaveCustomGridPresetClick" ToolTip="현재 분할 규격을 프리셋 목록에 저장"/>
-                                    <Button Content="삭제" Style="{StaticResource SecondaryBtn}" Padding="8,3" FontSize="11" Foreground="#B91C1C" Click="OnDeleteCustomGridPresetClick" ToolTip="선택한 분할 프리셋 삭제"/>
+                                    <Button Content="{Binding [UI_910dd2d1], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="8,3" FontSize="11" Margin="0,0,4,0" Click="OnSaveCustomGridPresetClick" ToolTip="{Binding [UI_27c04998], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                    <Button Content="{Binding [UI_30e15a73], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="8,3" FontSize="11" Foreground="#B91C1C" Click="OnDeleteCustomGridPresetClick" ToolTip="{Binding [UI_417976b5], Source={x:Static svc:LocalizationService.Instance}}"/>
                                 </StackPanel>
                                 <ComboBox x:Name="CboGridPresets" Height="28" FontSize="12" SelectionChanged="OnGridPresetChanged"/>
                             </DockPanel>
@@ -652,7 +653,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
-                                    <TextBlock Text="열 (가로 칸수)" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding [UI_4bc8aec8], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                                     <Border Style="{StaticResource NumericSpinBorder}">
                                         <DockPanel>
                                             <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -664,7 +665,7 @@
                                     </Border>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="행 (세로 칸수)" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
+                                    <TextBlock Text="{Binding [UI_b25fc105], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#64748B" Margin="0,0,0,2"/>
                                     <Border Style="{StaticResource NumericSpinBorder}">
                                         <DockPanel>
                                             <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -679,15 +680,15 @@
 
                             <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="0,8,0,0">
                                 <StackPanel>
-                                    <TextBlock Text="✨ 자동 최적화 기본 적용 중" FontSize="12" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,4"/>
-                                    <TextBlock Text="• 빈 칸(백지) 자동 감지 및 출력 제외&#x0a;• 외곽 불필요한 흰 여백 자동 제거&#x0a;• 바코드·상품명 중심축 스마트 중앙 정렬" FontSize="11.5" Foreground="#475569" LineHeight="18"/>
-                                    <TextBlock Text="💡 좌측 A4 미리보기에서 빨간 점선을 드래그해 칸 경계를 미세 조정할 수 있습니다." FontSize="11" Foreground="#2563EB" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                    <TextBlock Text="{Binding [UI_c8033e78], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,4"/>
+                                    <TextBlock Text="{Binding [UI_9875f992], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" Foreground="#475569" LineHeight="18"/>
+                                    <TextBlock Text="{Binding [UI_2316d2f2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#2563EB" TextWrapping="Wrap" Margin="0,8,0,0"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
                     </ScrollViewer>
 
-                    <Button x:Name="BtnProceedToResults" Grid.Row="1" Content="✂️ 바코드 분할 실행 및 인쇄 설정으로 ➔" Style="{StaticResource PrimaryBtn}" Height="40" Margin="0,8,0,0" Click="OnProceedToResultsClick"/>
+                    <Button x:Name="BtnProceedToResults" Grid.Row="1" Content="{Binding [UI_62a3883e], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource PrimaryBtn}" Height="40" Margin="0,8,0,0" Click="OnProceedToResultsClick"/>
                 </Grid>
             </Border>
         </Grid>
@@ -711,11 +712,11 @@
                     </Grid.RowDefinitions>
 
                     <DockPanel Grid.Row="0" Margin="0,0,0,10">
-                        <TextBlock x:Name="TxtResultsSummary" Text="총 0개의 바코드가 분리되었습니다." FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtResultsSummary" Text="{Binding [UI_9fd7c1c7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button Content="전체 선택" Style="{StaticResource SecondaryBtn}" Padding="9,4" FontSize="11" Margin="0,0,5,0" Click="OnSelectAllItemsClick"/>
-                            <Button Content="선택 해제" Style="{StaticResource SecondaryBtn}" Padding="9,4" FontSize="11" Margin="0,0,5,0" Click="OnDeselectAllItemsClick"/>
-                            <Button Content="◀ 규격 다시 조절" Style="{StaticResource SecondaryBtn}" Padding="9,4" FontSize="11" Click="OnBackToWizardClick"/>
+                            <Button Content="{Binding [UI_73743fab], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="9,4" FontSize="11" Margin="0,0,5,0" Click="OnSelectAllItemsClick"/>
+                            <Button Content="{Binding [UI_2da8fab5], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="9,4" FontSize="11" Margin="0,0,5,0" Click="OnDeselectAllItemsClick"/>
+                            <Button Content="{Binding [UI_868a16db], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Padding="9,4" FontSize="11" Click="OnBackToWizardClick"/>
                         </StackPanel>
                     </DockPanel>
 
@@ -728,11 +729,11 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Width="178" Margin="5" Background="#F8FAFC" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="8" Padding="7" Cursor="Hand" MouseLeftButtonUp="OnResultCardMouseLeftButtonUp">
+                                    <Border Width="178" Margin="5" Background="{Binding SubCardBgBrush, Source={x:Static svc:ThemeService.Instance}}" BorderBrush="{Binding BorderBrush, Source={x:Static svc:ThemeService.Instance}}" BorderThickness="1" CornerRadius="8" Padding="7" Cursor="Hand" MouseLeftButtonUp="OnResultCardMouseLeftButtonUp">
                                         <StackPanel>
                                             <DockPanel Margin="0,0,0,4">
                                                 <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Click="OnResultItemCheckChanged" VerticalAlignment="Center"/>
-                                                <TextBlock Text="{Binding Title}" FontSize="11" FontWeight="Bold" Foreground="#1E293B" Margin="4,0,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Title}" FontSize="11" FontWeight="Bold" Foreground="{Binding TextPrimaryBrush, Source={x:Static svc:ThemeService.Instance}}" Margin="4,0,0,0" TextTrimming="CharacterEllipsis"/>
                                             </DockPanel>
                                             <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="4" Height="96" Padding="4">
                                                 <Image Source="{Binding PreviewSource}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -766,10 +767,10 @@
                                         <Border Style="{StaticResource SectionStepBadge}">
                                             <TextBlock Text="1" FontSize="10.5" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <TextBlock Text="출력 라벨 용지 크기 &amp; 배율" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_8da86c2d], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
                                     </StackPanel>
 
-                                    <Grid Margin="0,0,0,7">
+                                    <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="6"/>
@@ -778,7 +779,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0">
-                                            <TextBlock Text="가로 (mm)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                            <TextBlock Text="{Binding [UI_dad1ceb4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Border Style="{StaticResource NumericSpinBorder}">
                                                 <DockPanel>
                                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -790,7 +791,7 @@
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2">
-                                            <TextBlock Text="세로 (mm)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                            <TextBlock Text="{Binding [UI_a071c6d7], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Border Style="{StaticResource NumericSpinBorder}">
                                                 <DockPanel>
                                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -802,7 +803,7 @@
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Grid.Column="4">
-                                            <TextBlock Text="배율 (%)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                            <TextBlock Text="{Binding [UI_929caa8b], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Border Style="{StaticResource NumericSpinBorder}">
                                                 <DockPanel>
                                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -815,14 +816,45 @@
                                         </StackPanel>
                                     </Grid>
 
-                                    <Grid>
+                                    <ToggleButton x:Name="BtnToggleContentOffset" HorizontalAlignment="Left" Margin="0,7,0,0" Cursor="Hand" IsChecked="False">
+                                        <ToggleButton.Template>
+                                            <ControlTemplate TargetType="ToggleButton">
+                                                <Border x:Name="bdr" Background="Transparent" Padding="2,2">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock x:Name="ArrowTxt" Text="▸" FontSize="10.5" Foreground="#2563EB" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                                        <TextBlock Text="{Binding [UI_d711cc99], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsChecked" Value="True">
+                                                        <Setter TargetName="ArrowTxt" Property="Text" Value="▾"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="bdr" Property="Background" Value="{Binding AccentHoverBgBrush, Source={x:Static svc:ThemeService.Instance}}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </ToggleButton.Template>
+                                    </ToggleButton>
+
+                                    <Grid Margin="0,6,0,0">
+                                        <Grid.Style>
+                                            <Style TargetType="Grid">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsChecked, ElementName=BtnToggleContentOffset}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
                                             <ColumnDefinition Width="6"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0">
-                                            <TextBlock Text="내용 위치 X (mm)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                            <TextBlock Text="{Binding [UI_fe360523], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Border Style="{StaticResource NumericSpinBorder}">
                                                 <DockPanel>
                                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -834,7 +866,7 @@
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2">
-                                            <TextBlock Text="내용 위치 Y (mm)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                            <TextBlock Text="{Binding [UI_6d663540], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Border Style="{StaticResource NumericSpinBorder}">
                                                 <DockPanel>
                                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -856,94 +888,107 @@
                                         <Border Style="{StaticResource SectionStepBadge}">
                                             <TextBlock Text="2" FontSize="10.5" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <TextBlock Text="추가 문구 / 유통기한 / 일련번호" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_e7ddd4db], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
                                     </StackPanel>
 
-                                    <DockPanel Margin="0,0,0,6">
-                                        <CheckBox x:Name="ChkOverlayIndex" DockPanel.Dock="Right" Content="순번(1/40) 표시" FontSize="11" FontWeight="SemiBold" Foreground="#334155" VerticalAlignment="Center" Checked="OnOptionChanged" Unchecked="OnOptionChanged"/>
-                                        <CheckBox x:Name="ChkOverlayEnabled" Content="추가 문구 합성" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center" Checked="OnOptionChanged" Unchecked="OnOptionChanged"/>
+                                    <DockPanel Margin="0">
+                                        <CheckBox x:Name="ChkOverlayIndex" DockPanel.Dock="Right" Content="{Binding [UI_1266e193], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" FontWeight="SemiBold" Foreground="#334155" VerticalAlignment="Center" Checked="OnOptionChanged" Unchecked="OnOptionChanged"/>
+                                        <CheckBox x:Name="ChkOverlayEnabled" Content="{Binding [UI_864e74d5], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center" Checked="OnOptionChanged" Unchecked="OnOptionChanged"/>
                                     </DockPanel>
 
-                                    <TextBox x:Name="TxtOverlayText" Height="29" Margin="0,0,0,6" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
+                                    <StackPanel x:Name="OverlayOptionsPanel" Margin="0,7,0,0">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsChecked, ElementName=ChkOverlayEnabled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
 
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                                        <Button Content="+6개월" Style="{StaticResource QuickChipBtn}" Margin="0,0,5,0" Click="OnQuickExpiryClick" Tag="6"/>
-                                        <Button Content="+1년" Style="{StaticResource QuickChipBtn}" Margin="0,0,5,0" Click="OnQuickExpiryClick" Tag="12"/>
-                                        <Button Content="+2년" Style="{StaticResource QuickChipBtn}" Click="OnQuickExpiryClick" Tag="24"/>
+                                        <TextBox x:Name="TxtOverlayText" Height="29" Margin="0,0,0,6" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <Button Content="{Binding [UI_41d7e611], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource QuickChipBtn}" Margin="0,0,5,0" Click="OnQuickExpiryClick" Tag="6"/>
+                                            <Button Content="{Binding [UI_902d6631], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource QuickChipBtn}" Margin="0,0,5,0" Click="OnQuickExpiryClick" Tag="12"/>
+                                            <Button Content="{Binding [UI_5243f49e], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource QuickChipBtn}" Click="OnQuickExpiryClick" Tag="24"/>
+                                        </StackPanel>
+
+                                        <Grid Margin="0,0,0,7">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{Binding [UI_f619f105], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                                <ComboBox x:Name="CboOverlayPos" Style="{StaticResource ModernComboBox}" SelectedIndex="0" SelectionChanged="OnOverlayStyleChanged">
+                                                    <ComboBoxItem Content="{Binding [UI_4bd1cfad], Source={x:Static svc:LocalizationService.Instance}}" Tag="BottomCenter"/>
+                                                    <ComboBoxItem Content="{Binding [UI_c8b36044], Source={x:Static svc:LocalizationService.Instance}}" Tag="TopCenter"/>
+                                                    <ComboBoxItem Content="{Binding [UI_545edafd], Source={x:Static svc:LocalizationService.Instance}}" Tag="BottomLeft"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="{Binding [UI_faebc5af], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                                <ComboBox x:Name="CboOverlayFont" Style="{StaticResource ModernComboBox}" SelectedIndex="0" SelectionChanged="OnOverlayStyleChanged">
+                                                    <ComboBoxItem Content="{Binding [UI_175dcaac], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                                    <ComboBoxItem Content="{Binding [UI_15d54bf7], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                                    <ComboBoxItem Content="{Binding [UI_83d47369], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                                    <ComboBoxItem Content="{Binding [UI_fb0a3bd5], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                                    <ComboBoxItem Content="{Binding [UI_7eb2ba14], Source={x:Static svc:LocalizationService.Instance}}"/>
+                                                    <ComboBoxItem Content="Arial"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="0.9*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock Text="{Binding [UI_c8059912], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                                <Border Style="{StaticResource NumericSpinBorder}">
+                                                    <DockPanel>
+                                                        <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
+                                                            <RepeatButton Content="▲" Style="{StaticResource NumericSpinBtn}" Tag="TxtOverlayFontSize,1,6,28,0" Click="OnNumericStepClick"/>
+                                                            <RepeatButton Content="▼" Style="{StaticResource NumericSpinBtn}" BorderThickness="1,1,0,0" Tag="TxtOverlayFontSize,-1,6,28,0" Click="OnNumericStepClick"/>
+                                                        </UniformGrid>
+                                                        <TextBox x:Name="TxtOverlayFontSize" Style="{StaticResource NumericSpinTextBox}" FontSize="11.5" Text="12" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
+                                                    </DockPanel>
+                                                </Border>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock Text="{Binding [UI_2148c2e2], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                                <Border Style="{StaticResource NumericSpinBorder}">
+                                                    <DockPanel>
+                                                        <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
+                                                            <RepeatButton Content="▲" Style="{StaticResource NumericSpinBtn}" Tag="TxtOverlayOffsetX,0.5,-25,25,1" Click="OnNumericStepClick"/>
+                                                            <RepeatButton Content="▼" Style="{StaticResource NumericSpinBtn}" BorderThickness="1,1,0,0" Tag="TxtOverlayOffsetX,-0.5,-25,25,1" Click="OnNumericStepClick"/>
+                                                        </UniformGrid>
+                                                        <TextBox x:Name="TxtOverlayOffsetX" Style="{StaticResource NumericSpinTextBox}" FontSize="11.5" Text="0" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
+                                                    </DockPanel>
+                                                </Border>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="4">
+                                                <TextBlock Text="{Binding [UI_e08215b4], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                                <Border Style="{StaticResource NumericSpinBorder}">
+                                                    <DockPanel>
+                                                        <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
+                                                            <RepeatButton Content="▲" Style="{StaticResource NumericSpinBtn}" Tag="TxtOverlayOffsetY,0.5,-25,25,1" Click="OnNumericStepClick"/>
+                                                            <RepeatButton Content="▼" Style="{StaticResource NumericSpinBtn}" BorderThickness="1,1,0,0" Tag="TxtOverlayOffsetY,-0.5,-25,25,1" Click="OnNumericStepClick"/>
+                                                        </UniformGrid>
+                                                        <TextBox x:Name="TxtOverlayOffsetY" Style="{StaticResource NumericSpinTextBox}" FontSize="11.5" Text="1.5" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
+                                                    </DockPanel>
+                                                </Border>
+                                            </StackPanel>
+                                        </Grid>
                                     </StackPanel>
-
-                                    <Grid Margin="0,0,0,7">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="6"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0">
-                                            <TextBlock Text="문구 기준 위치" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
-                                            <ComboBox x:Name="CboOverlayPos" Style="{StaticResource ModernComboBox}" SelectedIndex="0" SelectionChanged="OnOverlayStyleChanged">
-                                                <ComboBoxItem Content="하단 중앙" Tag="BottomCenter"/>
-                                                <ComboBoxItem Content="상단 중앙" Tag="TopCenter"/>
-                                                <ComboBoxItem Content="하단 좌측" Tag="BottomLeft"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2">
-                                            <TextBlock Text="폰트" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
-                                            <ComboBox x:Name="CboOverlayFont" Style="{StaticResource ModernComboBox}" SelectedIndex="0" SelectionChanged="OnOverlayStyleChanged">
-                                                <ComboBoxItem Content="맑은 고딕"/>
-                                                <ComboBoxItem Content="돋움"/>
-                                                <ComboBoxItem Content="굴림"/>
-                                                <ComboBoxItem Content="바탕"/>
-                                                <ComboBoxItem Content="궁서"/>
-                                                <ComboBoxItem Content="Arial"/>
-                                            </ComboBox>
-                                        </StackPanel>
-                                    </Grid>
-
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="0.9*"/>
-                                            <ColumnDefinition Width="6"/>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="6"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0">
-                                            <TextBlock Text="크기 (pt)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
-                                            <Border Style="{StaticResource NumericSpinBorder}">
-                                                <DockPanel>
-                                                    <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
-                                                        <RepeatButton Content="▲" Style="{StaticResource NumericSpinBtn}" Tag="TxtOverlayFontSize,1,6,28,0" Click="OnNumericStepClick"/>
-                                                        <RepeatButton Content="▼" Style="{StaticResource NumericSpinBtn}" BorderThickness="1,1,0,0" Tag="TxtOverlayFontSize,-1,6,28,0" Click="OnNumericStepClick"/>
-                                                    </UniformGrid>
-                                                    <TextBox x:Name="TxtOverlayFontSize" Style="{StaticResource NumericSpinTextBox}" FontSize="11.5" Text="12" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
-                                                </DockPanel>
-                                            </Border>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2">
-                                            <TextBlock Text="문구 X (mm)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
-                                            <Border Style="{StaticResource NumericSpinBorder}">
-                                                <DockPanel>
-                                                    <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
-                                                        <RepeatButton Content="▲" Style="{StaticResource NumericSpinBtn}" Tag="TxtOverlayOffsetX,0.5,-25,25,1" Click="OnNumericStepClick"/>
-                                                        <RepeatButton Content="▼" Style="{StaticResource NumericSpinBtn}" BorderThickness="1,1,0,0" Tag="TxtOverlayOffsetX,-0.5,-25,25,1" Click="OnNumericStepClick"/>
-                                                    </UniformGrid>
-                                                    <TextBox x:Name="TxtOverlayOffsetX" Style="{StaticResource NumericSpinTextBox}" FontSize="11.5" Text="0" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
-                                                </DockPanel>
-                                            </Border>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="4">
-                                            <TextBlock Text="문구 Y (mm)" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
-                                            <Border Style="{StaticResource NumericSpinBorder}">
-                                                <DockPanel>
-                                                    <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
-                                                        <RepeatButton Content="▲" Style="{StaticResource NumericSpinBtn}" Tag="TxtOverlayOffsetY,0.5,-25,25,1" Click="OnNumericStepClick"/>
-                                                        <RepeatButton Content="▼" Style="{StaticResource NumericSpinBtn}" BorderThickness="1,1,0,0" Tag="TxtOverlayOffsetY,-0.5,-25,25,1" Click="OnNumericStepClick"/>
-                                                    </UniformGrid>
-                                                    <TextBox x:Name="TxtOverlayOffsetY" Style="{StaticResource NumericSpinTextBox}" FontSize="11.5" Text="1.5" LostFocus="OnOutputSpecChanged" PreviewKeyDown="OnWizardInputPreviewKeyDown"/>
-                                                </DockPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Grid>
                                 </StackPanel>
                             </Border>
 
@@ -954,23 +999,32 @@
                                         <Border Style="{StaticResource SectionStepBadge}">
                                             <TextBlock Text="3" FontSize="10.5" FontWeight="ExtraBold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
-                                        <TextBlock Text="출력 범위 및 인쇄 매수" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [UI_02e010a9], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
                                     </StackPanel>
 
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
-                                        <RadioButton x:Name="RbOutAll" Content="전체" IsChecked="True" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,12,0"/>
-                                        <RadioButton x:Name="RbOutSelected" Content="선택 항목" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,12,0"/>
-                                        <RadioButton x:Name="RbOutRange" Content="구간 지정" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                        <RadioButton x:Name="RbOutAll" Content="{Binding [UI_d1d0de88], Source={x:Static svc:LocalizationService.Instance}}" IsChecked="True" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,12,0"/>
+                                        <RadioButton x:Name="RbOutSelected" Content="{Binding [UI_99f18767], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" Margin="0,0,12,0"/>
+                                        <RadioButton x:Name="RbOutRange" Content="{Binding [UI_39f9384a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B"/>
                                     </StackPanel>
 
                                     <Grid>
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="1.25*"/>
-                                            <ColumnDefinition Width="10"/>
-                                            <ColumnDefinition Width="0.85*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0">
-                                            <TextBlock Text="출력 구간" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                        <StackPanel x:Name="RangeInputPanel" Grid.Column="0" Width="170" Margin="0,0,10,0">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsChecked, ElementName=RbOutRange}" Value="True">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock Text="{Binding [UI_e882e8a6], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*"/>
@@ -982,8 +1036,8 @@
                                                 <TextBox x:Name="TxtRangeEnd" Grid.Column="2" Height="29" Text="10" FontWeight="SemiBold" Padding="4,0" HorizontalContentAlignment="Center" TextChanged="OnRangeTextChanged"/>
                                             </Grid>
                                         </StackPanel>
-                                        <StackPanel Grid.Column="2">
-                                            <TextBlock Text="인쇄 매수" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
+                                        <StackPanel Grid.Column="1" MinWidth="110" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding [UI_71c67160], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10.5" FontWeight="SemiBold" Foreground="#64748B" Margin="1,0,0,3"/>
                                             <Border Style="{StaticResource NumericSpinBorder}">
                                                 <DockPanel>
                                                     <UniformGrid DockPanel.Dock="Right" Rows="2" Columns="1">
@@ -1003,8 +1057,8 @@
                     </ScrollViewer>
 
                     <StackPanel Grid.Row="1" Margin="0,8,0,0">
-                        <Button Content="🖨️ 감열 라벨 프린터 연속 인쇄" Style="{StaticResource PrimaryBtn}" Height="40" FontSize="13.5" Margin="0,0,0,6" Click="OnStartPrintSplitLabelsClick"/>
-                        <Button Content="📄 1페이지=1바코드 다중 PDF 저장" Style="{StaticResource SecondaryBtn}" Height="33" FontSize="12" Click="OnExportSplitPdfClick"/>
+                        <Button Content="{Binding [UI_eb2ecad6], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource PrimaryBtn}" Height="40" FontSize="13.5" Margin="0,0,0,6" Click="OnStartPrintSplitLabelsClick"/>
+                        <Button Content="{Binding [UI_2897344a], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource SecondaryBtn}" Height="33" FontSize="12" Click="OnExportSplitPdfClick"/>
                     </StackPanel>
                 </Grid>
             </Border>

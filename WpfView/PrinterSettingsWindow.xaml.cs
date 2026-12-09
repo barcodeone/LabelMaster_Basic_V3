@@ -68,7 +68,7 @@ namespace BarcodePrint.WpfView
             string chosen = ViewModel.TargetPrinterName;
             if (string.IsNullOrWhiteSpace(chosen))
             {
-                MessageBox.Show(this, "인쇄에 사용할 프린터를 먼저 선택해 주세요.", "프린터 선택", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(this, BarcodePrint.Services.LocalizationService.Instance["Loc_8d5af601"], BarcodePrint.Services.LocalizationService.Instance["Loc_b52b8d1e"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

@@ -82,28 +82,29 @@ namespace BarcodePrint.Model
                 IsVariable = (type == ElementType.TEXT || type == ElementType.BARCODE || type == ElementType.QR_CODE)
             };
 
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             switch (type)
             {
                 case ElementType.TEXT:
-                    elem.Content = !string.IsNullOrEmpty(initialContent) ? initialContent : "텍스트";
+                    elem.Content = !string.IsNullOrEmpty(initialContent) ? initialContent : loc["UI_b2b2efa7"];
                     elem.Width = 0.0; // 0: 텍스트 실제 크기에 100% 자동 맞춤
                     elem.Height = 0.0;
                     elem.FontSize = 10.0;
-                    elem.HeaderName = "텍스트 항목";
+                    elem.HeaderName = loc["UI_b2b2efa7"];
                     break;
                 case ElementType.BARCODE:
                     elem.Content = !string.IsNullOrEmpty(initialContent) ? initialContent : "12345678";
                     elem.BarcodeType = "CODE128";
                     elem.Width = 45.0;
                     elem.Height = 15.0;
-                    elem.HeaderName = "바코드 항목";
+                    elem.HeaderName = loc["UI_cd93fef8"];
                     break;
                 case ElementType.QR_CODE:
                     elem.Content = !string.IsNullOrEmpty(initialContent) ? initialContent : "https://example.com";
                     elem.BarcodeType = "QR_CODE";
                     elem.Width = 18.0;
                     elem.Height = 18.0;
-                    elem.HeaderName = "QR코드 항목";
+                    elem.HeaderName = loc["UI_be4889f7"];
                     break;
                 case ElementType.LINE:
                     elem.Width = 40.0;
@@ -124,8 +125,8 @@ namespace BarcodePrint.Model
                     elem.Width = 50.0;
                     elem.Height = 18.0;
                     elem.Alignment = "CENTER";
-                    elem.HeaderName = "표";
-                    elem.TableData = new string[][] { new[] { "항목", "내용" }, new[] { "품명", "" } };
+                    elem.HeaderName = loc["EdHeaderTable"];
+                    elem.TableData = new string[][] { new[] { loc["EdTableHeader1"], loc["EdTableHeader2"] }, new[] { loc["EdTableItem"], "" } };
                     elem.IsVariable = false;
                     break;
                 case ElementType.DATE_TIME:

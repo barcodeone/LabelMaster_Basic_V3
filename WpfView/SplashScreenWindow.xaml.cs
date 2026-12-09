@@ -15,7 +15,7 @@ namespace BarcodePrint.WpfView
                 if (ver != null)
                 {
                     string verStr = $"v{ver.Major}.{ver.Minor}.{ver.Build}";
-                    this.Title = $"라벨마스터 {verStr} 시작 중...";
+                    this.Title = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_019eea1d"], verStr);
                     if (TxtSplashVersion != null)
                     {
                         TxtSplashVersion.Text = verStr;
@@ -23,6 +23,28 @@ namespace BarcodePrint.WpfView
                 }
             }
             catch { }
+
+            Loaded += (s, e) =>
+            {
+                try
+                {
+                    if (SplashRingRotate != null)
+                    {
+                        var ringAnim = new System.Windows.Media.Animation.DoubleAnimation(0, 360, TimeSpan.FromMilliseconds(2200))
+                        {
+                            RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever
+                        };
+                        SplashRingRotate.BeginAnimation(System.Windows.Media.RotateTransform.AngleProperty, ringAnim);
+                    }
+                    if (LoadingProgressBar != null)
+                    {
+                        var progEase = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseInOut };
+                        var progAnim = new System.Windows.Media.Animation.DoubleAnimation(0, 100, TimeSpan.FromMilliseconds(3000)) { EasingFunction = progEase };
+                        LoadingProgressBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, progAnim);
+                    }
+                }
+                catch { }
+            };
         }
 
         private void InitializeComponentSafely()

@@ -32,7 +32,7 @@ namespace BarcodePrint.WpfView
             string title = TxtTitle.Text?.Trim() ?? "";
             if (string.IsNullOrEmpty(title))
             {
-                MessageBox.Show("규격 명칭을 입력해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_4e2f605d"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtTitle.Focus();
                 return;
             }
@@ -40,7 +40,7 @@ namespace BarcodePrint.WpfView
             if (!double.TryParse(TxtWidth.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double w) &&
                 !double.TryParse(TxtWidth.Text.Trim(), out w))
             {
-                MessageBox.Show("올바른 가로 너비(mm)를 입력해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_1b676c81"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtWidth.Focus();
                 return;
             }
@@ -48,21 +48,21 @@ namespace BarcodePrint.WpfView
             if (!double.TryParse(TxtHeight.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double h) &&
                 !double.TryParse(TxtHeight.Text.Trim(), out h))
             {
-                MessageBox.Show("올바른 세로 높이(mm)를 입력해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_7182dd60"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtHeight.Focus();
                 return;
             }
 
             if (w < 10 || w > 300)
             {
-                MessageBox.Show("가로 너비는 10mm ~ 300mm 사이로 설정해야 합니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_2b6cff03"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtWidth.Focus();
                 return;
             }
 
             if (h < 10 || h > 300)
             {
-                MessageBox.Show("세로 높이는 10mm ~ 300mm 사이로 설정해야 합니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_49f1fd31"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 TxtHeight.Focus();
                 return;
             }

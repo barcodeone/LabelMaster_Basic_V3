@@ -39,6 +39,18 @@ namespace BarcodePrint.Model.Addons
             }
             catch { }
 
+            // 드라이버 없이 Windows 블루투스 페어링으로 생성된 가상 COM(SPP) 프린터도 선택 가능하도록 포함
+            try
+            {
+                var btPrinters = UsbPrinterHelper.GetDriverlessBluetoothComPrinters();
+                foreach (var bt in btPrinters)
+                {
+                    if (!string.IsNullOrWhiteSpace(bt.Name) && !result.Contains(bt.Name))
+                        result.Add(bt.Name);
+                }
+            }
+            catch { }
+
             return result;
         }
 

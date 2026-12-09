@@ -230,7 +230,7 @@ namespace BarcodePrint.WpfView
             if (!double.TryParse(TxtWidth.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double w) || w <= 0 ||
                 !double.TryParse(TxtHeight.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double h) || h <= 0 || h > AppSettings.MAX_PAPER_HEIGHT)
             {
-                MessageBox.Show($"올바른 가로 및 세로 크기(1 ~ {AppSettings.MAX_PAPER_HEIGHT} mm)를 입력한 후 저장 버튼을 눌러주세요.", "입력 오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_ce153196"], AppSettings.MAX_PAPER_HEIGHT), BarcodePrint.Services.LocalizationService.Instance["Loc_b32945f4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -242,7 +242,7 @@ namespace BarcodePrint.WpfView
             bool exists = _customSizes.Any(item => Math.Abs(item.Width - w) < 0.05 && Math.Abs(item.Height - h) < 0.05);
             if (exists)
             {
-                MessageBox.Show($"이미 등록되어 있는 맞춤 규격입니다. ({w:0.#} x {h:0.#} mm)", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_faedb3ac"], w, h), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -250,12 +250,12 @@ namespace BarcodePrint.WpfView
             SaveCustomSizes();
             RenderCustomPresetChips();
 
-            MessageBox.Show($"규격 {w:0.#} x {h:0.#} mm가 '내가 저장한 맞춤 규격'에 등록되었습니다.", "저장 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b92b57fe"], w, h), BarcodePrint.Services.LocalizationService.Instance["UI_c5d94e34"], MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void RemoveCustomSize(double w, double h)
         {
-            var result = MessageBox.Show($"맞춤 규격 [{w:0.#} x {h:0.#} mm]을 목록에서 삭제하시겠습니까?", "규격 삭제 확인", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var result = MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3b75bbee"], w, h), BarcodePrint.Services.LocalizationService.Instance["Loc_41290efb"], MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (result == MessageBoxResult.Yes)
             {
                 _customSizes.RemoveAll(item => Math.Abs(item.Width - w) < 0.05 && Math.Abs(item.Height - h) < 0.05);
@@ -272,7 +272,7 @@ namespace BarcodePrint.WpfView
             if (!double.TryParse(TxtWidth.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double w) || w <= 0 ||
                 !double.TryParse(TxtHeight.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double h) || h <= 0 || h > AppSettings.MAX_PAPER_HEIGHT)
             {
-                MessageBox.Show($"올바른 가로 및 세로 크기(1 ~ {AppSettings.MAX_PAPER_HEIGHT} mm)를 입력해주세요.", "입력 오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8839f16f"], AppSettings.MAX_PAPER_HEIGHT), BarcodePrint.Services.LocalizationService.Instance["Loc_b32945f4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -329,7 +329,7 @@ namespace BarcodePrint.WpfView
                 if (!double.TryParse(TxtWidth.Text.Trim(), out double w) || w <= 0 ||
                     !double.TryParse(TxtHeight.Text.Trim(), out double h) || h <= 0)
                 {
-                    MessageBox.Show("올바른 가로 및 세로 크기(mm)를 입력해주세요.", "입력 오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c8585518"], BarcodePrint.Services.LocalizationService.Instance["Loc_b32945f4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 
@@ -494,17 +494,18 @@ namespace BarcodePrint.WpfView
                 BorderMiniaturePreview.Width = previewW;
                 BorderMiniaturePreview.Height = previewH;
 
+                var loc = BarcodePrint.Services.LocalizationService.Instance;
                 if (Math.Abs(w - h) < 2)
                 {
-                    TxtMiniatureRatioDesc.Text = "1:1 정사각형 라벨";
+                    TxtMiniatureRatioDesc.Text = loc["WizRatioSquare"];
                 }
                 else if (w > h)
                 {
-                    TxtMiniatureRatioDesc.Text = $"가로형 라벨 ({(w / h):0.#}:1)";
+                    TxtMiniatureRatioDesc.Text = string.Format(loc["WizRatioLandscapeFmt"], (w / h).ToString("0.#"));
                 }
                 else
                 {
-                    TxtMiniatureRatioDesc.Text = $"세로형 라벨 (1:{(h / w):0.#})";
+                    TxtMiniatureRatioDesc.Text = string.Format(loc["WizRatioPortraitFmt"], (h / w).ToString("0.#"));
                 }
 
                 if (TxtMultiLayoutSummary != null)
@@ -519,8 +520,8 @@ namespace BarcodePrint.WpfView
                     double totalW = ml + (cols * w) + (Math.Max(0, cols - 1) * cg) + mr;
                     double totalH = (rows * h) + (Math.Max(0, rows - 1) * rg);
                     TxtMultiLayoutSummary.Text = (cols > 1 || rows > 1 || ml > 0 || mr > 0)
-                        ? $"{cols}열 × {rows}행 · 전체 {totalW:0.#}×{totalH:0.#}mm"
-                        : "1열 × 1행 · 단일 라벨";
+                        ? string.Format(loc["WizMultiLabelFmt"], cols, rows, totalW.ToString("0.#"), totalH.ToString("0.#"))
+                        : loc["WizSingleLabel"];
 
                     if (CanvasMiniatureMultiPreview != null)
                     {
@@ -536,12 +537,13 @@ namespace BarcodePrint.WpfView
                             double offX = (CanvasMiniatureMultiPreview.Width - sheetW) / 2.0;
                             double offY = (CanvasMiniatureMultiPreview.Height - sheetH) / 2.0;
 
+                            bool isDarkTheme = BarcodePrint.Services.ThemeService.Instance.IsDarkTheme;
                             var sheetBg = new Border
                             {
                                 Width = sheetW,
                                 Height = sheetH,
-                                Background = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
-                                BorderBrush = new SolidColorBrush(Color.FromRgb(148, 163, 184)),
+                                Background = new SolidColorBrush(isDarkTheme ? Color.FromRgb(15, 23, 42) : Color.FromRgb(248, 250, 252)),
+                                BorderBrush = new SolidColorBrush(isDarkTheme ? Color.FromRgb(71, 85, 105) : Color.FromRgb(148, 163, 184)),
                                 BorderThickness = new Thickness(1),
                                 CornerRadius = new CornerRadius(2)
                             };
@@ -562,8 +564,8 @@ namespace BarcodePrint.WpfView
                                     {
                                         Width = cellW,
                                         Height = cellH,
-                                        Background = Brushes.White,
-                                        BorderBrush = new SolidColorBrush(isPrimary ? Color.FromRgb(37, 99, 235) : Color.FromRgb(148, 163, 184)),
+                                        Background = new SolidColorBrush(isDarkTheme ? Color.FromRgb(30, 41, 59) : Colors.White),
+                                        BorderBrush = new SolidColorBrush(isPrimary ? Color.FromRgb(59, 130, 246) : (isDarkTheme ? Color.FromRgb(71, 85, 105) : Color.FromRgb(148, 163, 184))),
                                         BorderThickness = new Thickness(isPrimary ? 1.5 : 1.0),
                                         CornerRadius = new CornerRadius(2)
                                     };
@@ -573,7 +575,7 @@ namespace BarcodePrint.WpfView
                                 }
                             }
 
-                            TxtMiniatureRatioDesc.Text = $"{cols}열 × {rows}행 ({totalW:0.#}×{totalH:0.#}mm)";
+                            TxtMiniatureRatioDesc.Text = string.Format(loc["WizMultiLabelFmt"], cols, rows, totalW.ToString("0.#"), totalH.ToString("0.#"));
                         }
                         else
                         {
@@ -594,15 +596,15 @@ namespace BarcodePrint.WpfView
         private void UpdateStepUi()
         {
             // 1. 헤더 텍스트 및 배지 변경
-            TxtStepBadge.Text = $"{_currentStep}단계 / 4";
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            TxtStepBadge.Text = string.Format(loc["WizStepBadgeFmt"], _currentStep);
             if (ProgressStepBar != null)
             {
                 ProgressStepBar.Value = _currentStep;
             }
             BtnPrev.Visibility = (_currentStep > 1) ? Visibility.Visible : Visibility.Collapsed;
             
-            // 텍스트 길이 축소: "완료 및 편집 시작 ✔" -> "편집 시작 ▶"
-            BtnNext.Content = (_currentStep == 4) ? "편집 시작 ▶" : "다음 단계 ▶";
+            BtnNext.Content = (_currentStep == 4) ? loc["WizStartEditBtn"] : loc["WizNextBtn"];
             if (BtnQuickFinish != null)
             {
                 BtnQuickFinish.Visibility = (_currentStep < 4) ? Visibility.Visible : Visibility.Collapsed;
@@ -623,28 +625,28 @@ namespace BarcodePrint.WpfView
             switch (_currentStep)
             {
                 case 1:
-                    TxtStepTitle.Text = "라벨 규격(사이즈) 선택";
-                    TxtStepDesc.Text = "출력할 라벨의 가로 및 세로 크기(mm)를 입력하세요.";
+                    TxtStepTitle.Text = loc["WizStep1Title"];
+                    TxtStepDesc.Text = loc["WizStep1Desc"];
                     break;
                 case 2:
-                    TxtStepTitle.Text = "용지 종류 선택";
-                    TxtStepDesc.Text = "프린터에 장착된 라벨 용지의 센서 감지 방식을 선택하세요.";
+                    TxtStepTitle.Text = loc["WizStep2Title"];
+                    TxtStepDesc.Text = loc["WizStep2Desc"];
                     break;
                 case 3:
-                    TxtStepTitle.Text = "인쇄 방향 선택";
-                    TxtStepDesc.Text = "라벨의 기본 회전각 및 인쇄 출력 방향을 선택하세요.";
+                    TxtStepTitle.Text = loc["WizStep3Title"];
+                    TxtStepDesc.Text = loc["WizStep3Desc"];
                     if (TxtOrientPortraitDimsDesc != null)
                     {
-                        TxtOrientPortraitDimsDesc.Text = $"• 크기: 가로 {SelectedWidth:0.#}mm × 세로 {SelectedHeight:0.#}mm";
+                        TxtOrientPortraitDimsDesc.Text = string.Format(loc["WizOrientPortraitFmt"], SelectedWidth.ToString("0.#"), SelectedHeight.ToString("0.#"));
                     }
                     if (TxtOrientLandscapeDimsDesc != null)
                     {
-                        TxtOrientLandscapeDimsDesc.Text = $"• 크기: 가로 {SelectedHeight:0.#}mm × 세로 {SelectedWidth:0.#}mm (회전 적용)";
+                        TxtOrientLandscapeDimsDesc.Text = string.Format(loc["WizOrientLandscapeFmt"], SelectedHeight.ToString("0.#"), SelectedWidth.ToString("0.#"));
                     }
                     break;
                 case 4:
-                    TxtStepTitle.Text = "인쇄 방식 및 리본 유무";
-                    TxtStepDesc.Text = "프린터 인쇄 헤드의 가열 방식(감열식 vs 잉크 리본 열전사)을 선택하세요.";
+                    TxtStepTitle.Text = loc["WizStep4Title"];
+                    TxtStepDesc.Text = loc["WizStep4Desc"];
                     break;
             }
         }

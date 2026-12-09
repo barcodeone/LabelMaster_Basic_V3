@@ -7,40 +7,10 @@ namespace BarcodePrint.WpfView
 {
     public partial class AboutWindow : Window
     {
-        private bool _isInitializingLanguage = false;
-
         public AboutWindow()
         {
             InitializeComponentSafely();
             LoadVersionInfo();
-            InitLanguageSelector();
-        }
-
-        private void InitLanguageSelector()
-        {
-            if (CmbLanguage == null) return;
-            _isInitializingLanguage = true;
-            try
-            {
-                string cur = BarcodePrint.Services.LocalizationService.Instance.CurrentLanguageCode;
-                CmbLanguage.SelectedValue = cur;
-            }
-            finally
-            {
-                _isInitializingLanguage = false;
-            }
-        }
-
-        private void OnLanguageSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
-        {
-            if (_isInitializingLanguage || CmbLanguage == null) return;
-            if (CmbLanguage.SelectedValue is string langCode && !string.IsNullOrEmpty(langCode))
-            {
-                BarcodePrint.Services.LocalizationService.Instance.SetLanguage(langCode);
-                var settings = BarcodePrint.Model.AppSettings.Default;
-                settings.LanguageCode = langCode;
-                settings.Save();
-            }
         }
 
         private void LoadVersionInfo()
@@ -101,7 +71,7 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"링크를 여는 중 오류가 발생했습니다: {ex.Message}", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3e96b623"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -113,29 +83,7 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"다운로드 링크를 여는 중 오류가 발생했습니다: {ex.Message}", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-        }
-
-        private void OnOpenInfoFolderClick(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                string infoDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Info");
-                if (!System.IO.Directory.Exists(infoDir))
-                {
-                    System.IO.Directory.CreateDirectory(infoDir);
-                }
-                Process.Start(new ProcessStartInfo
-                {
-                    FileName = "explorer.exe",
-                    Arguments = $"\"{infoDir}\"",
-                    UseShellExecute = true
-                });
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Info 폴더를 여는 중 오류가 발생했습니다: {ex.Message}", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_15a884a8"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 

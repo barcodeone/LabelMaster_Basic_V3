@@ -45,7 +45,7 @@ namespace BarcodePrint.Model.Addons.Ribbon
                 g.SmoothingMode = SmoothingMode.HighQuality;
                 g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
 
-                double topPx = Math.Max(0, model.TopMarginMm * pixelsPerMm);
+                double topPx = Math.Max(0, model.GetEffectiveTopMargin(isRightPhraseSide) * pixelsPerMm);
                 double botPx = Math.Max(0, model.BottomMarginMm * pixelsPerMm);
                 // 좌우 여백은 리본 폭의 최대 5% (기본 2.5mm) 이내로 제한해 인쇄 가능 폭을 최대한 넓게 확보
                 double effectiveSideMm = Math.Min(Math.Max(1.5, model.SideMarginMm), model.RibbonWidthMm * 0.05);
@@ -266,13 +266,14 @@ namespace BarcodePrint.Model.Addons.Ribbon
 
         private static Font CreateSafeFont(string familyName, float sizePx, FontStyle style)
         {
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             try
             {
-                return new Font(string.IsNullOrWhiteSpace(familyName) ? "궁서" : familyName, sizePx, style, GraphicsUnit.Pixel);
+                return new Font(string.IsNullOrWhiteSpace(familyName) ? loc.DefaultRibbonFontName : familyName, sizePx, style, GraphicsUnit.Pixel);
             }
             catch
             {
-                return new Font("맑은 고딕", sizePx, style, GraphicsUnit.Pixel);
+                return new Font(loc.DefaultUiFontName, sizePx, style, GraphicsUnit.Pixel);
             }
         }
     }

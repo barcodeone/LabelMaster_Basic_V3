@@ -211,7 +211,7 @@ namespace BarcodePrint.WpfView.Addons
             if (saveIfChanged && changed && movedCard != null)
             {
                 TouchPadBoardStore.Save(_boardData);
-                TxtStatusToast.Text = $"↔ '{movedCard.CardTitle}' 위치가 변경되었습니다. (ESC로 편집 종료)";
+                TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c27278e1"], TouchPadBoardStore.TranslateDefaultText(movedCard.CardTitle));
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(56, 189, 248));
             }
             RenderCardGrid();
@@ -222,7 +222,7 @@ namespace BarcodePrint.WpfView.Addons
             if (BtnEditMode != null && BtnEditMode.IsChecked == true)
             {
                 BtnEditMode.IsChecked = false;
-                TxtStatusToast.Text = "✅ 편집 모드가 종료되었습니다. (카드를 터치하면 즉시 인쇄됩니다)";
+                TxtStatusToast.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_9121d503"];
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
                 return true;
             }
@@ -234,7 +234,8 @@ namespace BarcodePrint.WpfView.Addons
             string printer = CboPrinters.SelectedItem?.ToString();
             if (string.IsNullOrWhiteSpace(printer))
             {
-                MessageBox.Show("먼저 상단에서 프린터를 선택해 주세요.", "프린터 필요", MessageBoxButton.OK, MessageBoxImage.Information);
+                var locErr = BarcodePrint.Services.LocalizationService.Instance;
+                MessageBox.Show(locErr["TouchMsgSelectPrinterFirst"], locErr["TouchMsgSelectPrinterTitle"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             if (_boardData.PrinterProfiles == null)
@@ -244,17 +245,149 @@ namespace BarcodePrint.WpfView.Addons
             if (TouchCardEditDialog.ShowPrinterProfileDialog(printer, _boardData.PrinterProfiles, ResolveOwnerWindow()))
             {
                 TouchPadBoardStore.Save(_boardData);
-                TxtStatusToast.Text = $"⚙️ '{printer}' 프린터 개별 설정이 저장되었습니다.";
+                TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["TouchToastPrinterSavedFmt"], printer);
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
             }
+        }
+
+        private void OnEditMacroFormatClick(object sender, RoutedEventArgs e)
+        {
+            var dlg = new Window
+            {
+                Title = "📅 날짜 · 시간 · 순번 양식 설정",
+                Width = 420,
+                SizeToContent = SizeToContent.Height,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Owner = ResolveOwnerWindow(),
+                ResizeMode = ResizeMode.NoResize,
+                Background = new SolidColorBrush(Color.FromRgb(248, 250, 252)),
+                FontFamily = BarcodePrint.Services.LocalizationService.Instance.DefaultUiFontFamily
+            };
+
+            var root = new StackPanel { Margin = new Thickness(18) };
+            root.Children.Add(new TextBlock
+            {
+                Text = "자동 날짜 · 시간 · 순번 표시 양식",
+                FontSize = 15,
+                FontWeight = FontWeights.Bold,
+                Foreground = new SolidColorBrush(Color.FromRgb(15, 23, 42)),
+                Margin = new Thickness(0, 0, 0, 12)
+            });
+
+            var dateOptions = new[]
+            {
+                new { Label = "2026-12-08 (yyyy-MM-dd)", Code = "yyyy-MM-dd" },
+                new { Label = "2026.12.08 (yyyy.MM.dd)", Code = "yyyy.MM.dd" },
+                new { Label = "26.12.08 (yy.MM.dd)", Code = "yy.MM.dd" },
+                new { Label = "12/08 (MM/dd)", Code = "MM/dd" },
+                new { Label = "2026년 12월 08일", Code = "yyyy년 MM월 dd일" }
+            };
+            var timeOptions = new[]
+            {
+                new { Label = "13:20 (24시간)", Code = "HH:mm" },
+                new { Label = "13:20:05 (초 포함)", Code = "HH:mm:ss" },
+                new { Label = "오후 1:20 (오전/오후)", Code = "tt h:mm" }
+            };
+            var serialOptions = new[]
+            {
+                new { Label = "3자리 (001, 002...)", Digits = 3 },
+                new { Label = "4자리 (0001, 0002...)", Digits = 4 },
+                new { Label = "자릿수 없음 (1, 2...)", Digits = 1 }
+            };
+
+            root.Children.Add(new TextBlock { Text = "날짜 양식", FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), Margin = new Thickness(0, 0, 0, 4) });
+            var cboDate = new ComboBox { ItemsSource = dateOptions, DisplayMemberPath = "Label", SelectedValuePath = "Code", Height = 30, FontSize = 12, Margin = new Thickness(0, 0, 0, 10) };
+            cboDate.SelectedValue = string.IsNullOrWhiteSpace(_boardData.DateFormat) ? "yyyy-MM-dd" : _boardData.DateFormat;
+            if (cboDate.SelectedIndex < 0) cboDate.SelectedIndex = 0;
+            root.Children.Add(cboDate);
+
+            root.Children.Add(new TextBlock { Text = "시간 양식", FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), Margin = new Thickness(0, 0, 0, 4) });
+            var cboTime = new ComboBox { ItemsSource = timeOptions, DisplayMemberPath = "Label", SelectedValuePath = "Code", Height = 30, FontSize = 12, Margin = new Thickness(0, 0, 0, 10) };
+            cboTime.SelectedValue = string.IsNullOrWhiteSpace(_boardData.TimeFormat) ? "HH:mm" : _boardData.TimeFormat;
+            if (cboTime.SelectedIndex < 0) cboTime.SelectedIndex = 0;
+            root.Children.Add(cboTime);
+
+            root.Children.Add(new TextBlock { Text = "순번 자릿수", FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(71, 85, 105)), Margin = new Thickness(0, 0, 0, 4) });
+            var cboSerial = new ComboBox { ItemsSource = serialOptions, DisplayMemberPath = "Label", SelectedValuePath = "Digits", Height = 30, FontSize = 12, Margin = new Thickness(0, 0, 0, 12) };
+            cboSerial.SelectedValue = (_boardData.SerialDigits >= 1 && _boardData.SerialDigits <= 6) ? _boardData.SerialDigits : 3;
+            if (cboSerial.SelectedIndex < 0) cboSerial.SelectedIndex = 0;
+            root.Children.Add(cboSerial);
+
+            var txtPreview = new TextBlock
+            {
+                FontSize = 12,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = new SolidColorBrush(Color.FromRgb(29, 78, 216)),
+                TextWrapping = TextWrapping.Wrap
+            };
+            var previewBox = new Border
+            {
+                Background = new SolidColorBrush(Color.FromRgb(239, 246, 255)),
+                BorderBrush = new SolidColorBrush(Color.FromRgb(191, 219, 254)),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(7),
+                Padding = new Thickness(10, 8, 10, 8),
+                Margin = new Thickness(0, 0, 0, 14),
+                Child = txtPreview
+            };
+            root.Children.Add(previewBox);
+
+            Action updateSample = () =>
+            {
+                string df = cboDate.SelectedValue as string ?? "yyyy-MM-dd";
+                string tf = cboTime.SelectedValue as string ?? "HH:mm";
+                int dg = cboSerial.SelectedValue is int d ? d : 3;
+                DateTime now = DateTime.Now;
+                txtPreview.Text = $"미리보기:  {now.ToString(df)}   {now.ToString(tf)}   #{1.ToString($"D{dg}")}";
+            };
+            cboDate.SelectionChanged += (s2, e2) => updateSample();
+            cboTime.SelectionChanged += (s2, e2) => updateSample();
+            cboSerial.SelectionChanged += (s2, e2) => updateSample();
+            updateSample();
+
+            var btnPanel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+            var btnCancel = new Button { Content = "취소", Width = 76, Height = 32, Margin = new Thickness(0, 0, 8, 0), Background = Brushes.White, BorderBrush = new SolidColorBrush(Color.FromRgb(203, 213, 225)), BorderThickness = new Thickness(1), Cursor = Cursors.Hand };
+            btnCancel.Click += (s2, e2) => { dlg.DialogResult = false; dlg.Close(); };
+            var btnSave = new Button { Content = "저장", Width = 84, Height = 32, Background = new SolidColorBrush(Color.FromRgb(37, 99, 235)), Foreground = Brushes.White, FontWeight = FontWeights.Bold, BorderThickness = new Thickness(0), Cursor = Cursors.Hand };
+            btnSave.Click += (s2, e2) =>
+            {
+                _boardData.DateFormat = cboDate.SelectedValue as string ?? "yyyy-MM-dd";
+                _boardData.TimeFormat = cboTime.SelectedValue as string ?? "HH:mm";
+                _boardData.SerialDigits = cboSerial.SelectedValue is int d ? d : 3;
+                TouchPadBoardStore.Save(_boardData);
+                RefreshSerialButtonText();
+                dlg.DialogResult = true;
+                dlg.Close();
+                TxtStatusToast.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_697b7dd1"];
+                TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
+            };
+            btnPanel.Children.Add(btnCancel);
+            btnPanel.Children.Add(btnSave);
+            root.Children.Add(btnPanel);
+
+            dlg.Content = root;
+            dlg.ShowDialog();
         }
 
         private void OnBoardMenuClick(object sender, RoutedEventArgs e)
         {
             if (BtnBoardMenu?.ContextMenu != null)
             {
-                BtnBoardMenu.ContextMenu.PlacementTarget = BtnBoardMenu;
-                BtnBoardMenu.ContextMenu.IsOpen = true;
+                var menu = BtnBoardMenu.ContextMenu;
+                menu.PlacementTarget = BtnBoardMenu;
+                menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Custom;
+                menu.CustomPopupPlacementCallback = (popupSize, targetSize, offset) =>
+                {
+                    double x = targetSize.Width - popupSize.Width;
+                    if (x > 0) x = 0;
+                    return new[]
+                    {
+                        new System.Windows.Controls.Primitives.CustomPopupPlacement(
+                            new System.Windows.Point(x, targetSize.Height + 2),
+                            System.Windows.Controls.Primitives.PopupPrimaryAxis.Horizontal)
+                    };
+                };
+                menu.IsOpen = true;
             }
         }
 
@@ -302,7 +435,8 @@ namespace BarcodePrint.WpfView.Addons
         {
             if (BtnResetSerial == null || _boardData == null) return;
             int nextSerial = TouchPadBoardStore.PeekNextDailySerial(_boardData);
-            BtnResetSerial.Content = $"🔄 일련번호 {nextSerial:D3}";
+            int digits = (_boardData.SerialDigits >= 1 && _boardData.SerialDigits <= 6) ? _boardData.SerialDigits : 3;
+            BtnResetSerial.Content = $"🔄 {BarcodePrint.Services.LocalizationService.Instance["TouchSerialLabel"]} {nextSerial.ToString($"D{digits}")}";
         }
 
         private Window ResolveOwnerWindow()
@@ -329,17 +463,28 @@ namespace BarcodePrint.WpfView.Addons
             return _licenseService.GetModuleState(AddonModuleType.QuickTouchPad).CanExecuteAction;
         }
 
-        private void LoadPrinters()
+        private bool _isLoadingPrinters = false;
+
+        private async void LoadPrinters()
         {
-            var printers = AddonPrintHelper.GetAvailablePrinters();
-            CboPrinters.ItemsSource = printers;
-            string pref = AddonPrintHelper.ResolvePreferredPrinter(printers);
-            if (!string.IsNullOrEmpty(pref)) CboPrinters.SelectedItem = pref;
+            _isLoadingPrinters = true;
+            try
+            {
+                var printers = await Task.Run(() => AddonPrintHelper.GetAvailablePrinters());
+                CboPrinters.ItemsSource = printers;
+                string pref = AddonPrintHelper.ResolvePreferredPrinter(printers);
+                if (!string.IsNullOrEmpty(pref)) CboPrinters.SelectedItem = pref;
+            }
+            catch { }
+            finally
+            {
+                _isLoadingPrinters = false;
+            }
         }
 
         private void OnPrinterSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_isInitializingUi) return;
+            if (_isInitializingUi || _isLoadingPrinters) return;
             AddonPrintHelper.SavePreferredPrinter(CboPrinters.SelectedItem?.ToString());
         }
 
@@ -427,8 +572,11 @@ namespace BarcodePrint.WpfView.Addons
                 Color hover = active ? Color.FromRgb(4, 120, 87) : Color.FromRgb(51, 65, 85);
                 Color border = active ? Color.FromRgb(16, 185, 129) : Color.FromRgb(51, 65, 85);
 
-                string label = $"{cat} ({count})";
-                string tip = cat == "전체" ? "전체 메뉴 보기" : $"클릭하여 '{cat}' 보기 · 우클릭하여 카테고리 수정/삭제";
+                string dispCat = cat == "전체"
+                    ? BarcodePrint.Services.LocalizationService.Instance["TouchAllCategory"]
+                    : TouchPadBoardStore.TranslateDefaultText(cat);
+                string label = $"{dispCat} ({count})";
+                string tip = cat == "전체" ? dispCat : $"클릭하여 '{dispCat}' 보기 · 우클릭하여 카테고리 수정/삭제";
                 var pill = CreatePillButton(label, bg, hover, border, Colors.White, () =>
                 {
                     _selectedCategory = cat;
@@ -441,7 +589,7 @@ namespace BarcodePrint.WpfView.Addons
 
             // + 카테고리 추가 버튼
             var addCatBtn = CreatePillButton(
-                "+ 카테고리",
+                BarcodePrint.Services.LocalizationService.Instance["TouchAddCategory"],
                 Color.FromRgb(15, 23, 42),
                 Color.FromRgb(30, 41, 59),
                 Color.FromRgb(71, 85, 105),
@@ -539,7 +687,7 @@ namespace BarcodePrint.WpfView.Addons
             string resultValue = null;
             var cancelBtn = new Button
             {
-                Content = "취소",
+                Content = BarcodePrint.Services.LocalizationService.Instance["BtnCancel"],
                 Width = 74,
                 Height = 32,
                 Margin = new Thickness(0, 0, 8, 0),
@@ -549,7 +697,7 @@ namespace BarcodePrint.WpfView.Addons
 
             var okBtn = new Button
             {
-                Content = "확인",
+                Content = BarcodePrint.Services.LocalizationService.Instance["BtnOk"],
                 Width = 84,
                 Height = 32,
                 IsDefault = true,
@@ -560,12 +708,12 @@ namespace BarcodePrint.WpfView.Addons
                 string val = tb.Text?.Trim();
                 if (string.IsNullOrWhiteSpace(val))
                 {
-                    MessageBox.Show("카테고리 이름을 입력해 주세요.", "확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_048f42e0"], BarcodePrint.Services.LocalizationService.Instance["BtnOk"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
                 if (val == "전체")
                 {
-                    MessageBox.Show("'전체'는 기본 탭 이름이므로 사용할 수 없습니다.", "확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e20677c0"], BarcodePrint.Services.LocalizationService.Instance["BtnOk"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
                 resultValue = val;
@@ -590,12 +738,13 @@ namespace BarcodePrint.WpfView.Addons
 
         private void PromptAddCategory()
         {
-            string newCat = ShowCategoryNamePrompt("새 카테고리 추가", "추가할 카테고리 이름을 입력하세요:");
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            string newCat = ShowCategoryNamePrompt(loc["TouchAddCatTitle"], loc["TouchAddCatPrompt"]);
             if (string.IsNullOrWhiteSpace(newCat)) return;
 
             if (_boardData.Categories.Any(c => string.Equals(c, newCat, StringComparison.OrdinalIgnoreCase)))
             {
-                MessageBox.Show($"'{newCat}' 카테고리는 이미 존재합니다.", "중복 확인", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_71c388f9"], newCat), BarcodePrint.Services.LocalizationService.Instance["Loc_691d065e"], MessageBoxButton.OK, MessageBoxImage.Information);
                 _selectedCategory = _boardData.Categories.First(c => string.Equals(c, newCat, StringComparison.OrdinalIgnoreCase));
                 BuildCategoryTabs();
                 RenderCardGrid();
@@ -607,7 +756,7 @@ namespace BarcodePrint.WpfView.Addons
             TouchPadBoardStore.Save(_boardData);
             BuildCategoryTabs();
             RenderCardGrid();
-            TxtStatusToast.Text = $"✅ '{newCat}' 카테고리가 추가되었습니다.";
+            TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2508224a"], newCat);
             TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
         }
 
@@ -615,7 +764,8 @@ namespace BarcodePrint.WpfView.Addons
         {
             if (string.IsNullOrWhiteSpace(oldCat) || oldCat == "전체") return;
 
-            string newCat = ShowCategoryNamePrompt("카테고리 이름 수정", $"'{oldCat}'의 새 카테고리 이름을 입력하세요:", oldCat);
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            string newCat = ShowCategoryNamePrompt(loc["TouchRenameCatTitle"], string.Format(loc["TouchRenameCatPromptFmt"], oldCat), oldCat);
             if (string.IsNullOrWhiteSpace(newCat) || newCat == oldCat) return;
 
             int idx = _boardData.Categories.IndexOf(oldCat);
@@ -651,7 +801,7 @@ namespace BarcodePrint.WpfView.Addons
             TouchPadBoardStore.Save(_boardData);
             BuildCategoryTabs();
             RenderCardGrid();
-            TxtStatusToast.Text = $"✎ 카테고리가 '{oldCat}' → '{newCat}'(으)로 변경되었습니다.";
+            TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3e96e2de"], oldCat, newCat);
             TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(96, 165, 250));
         }
 
@@ -725,7 +875,7 @@ namespace BarcodePrint.WpfView.Addons
             TouchPadBoardStore.Save(_boardData);
             BuildCategoryTabs();
             RenderCardGrid();
-            TxtStatusToast.Text = $"🗑 '{cat}' 카테고리가 삭제되었습니다.";
+            TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1d3c263d"], cat);
             TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(248, 113, 113));
         }
 
@@ -780,12 +930,12 @@ namespace BarcodePrint.WpfView.Addons
                     TouchPadBoardStore.Save(_boardData);
                 }
                 RenderCardGrid();
-                TxtStatusToast.Text = $"🎨 '{card.CardTitle}' 연결 라벨 디자인이 업데이트되었습니다.";
+                TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e823dbce"], card.CardTitle);
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"편집화면을 여는 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_e70904e6"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -795,7 +945,7 @@ namespace BarcodePrint.WpfView.Addons
             {
                 _boardData.PrinterProfiles = new Dictionary<string, TouchPrinterProfile>(StringComparer.OrdinalIgnoreCase);
             }
-            var dlg = new TouchCardEditDialog(card, _boardData.Categories, _selectedCategory, _boardData.PrinterProfiles, CboPrinters.SelectedItem?.ToString())
+            var dlg = new TouchCardEditDialog(card, _boardData.Categories, _selectedCategory, _boardData.PrinterProfiles, CboPrinters.SelectedItem?.ToString(), _boardData)
             {
                 Owner = ResolveOwnerWindow()
             };
@@ -804,7 +954,7 @@ namespace BarcodePrint.WpfView.Addons
                 if (dlg.IsDeleteRequested)
                 {
                     _boardData.Cards.Remove(card);
-                    TxtStatusToast.Text = $"🗑 '{card.CardTitle}' 메뉴가 삭제되었습니다.";
+                    TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1b95a6e5"], card.CardTitle);
                     TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(248, 113, 113));
                 }
                 else
@@ -815,7 +965,7 @@ namespace BarcodePrint.WpfView.Addons
                     {
                         _boardData.Categories.Add(dlg.Card.Category);
                     }
-                    TxtStatusToast.Text = $"✅ '{dlg.Card.CardTitle}' 메뉴 설정이 저장되었습니다.";
+                    TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b5f13230"], dlg.Card.CardTitle);
                     TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
                 }
                 TouchPadBoardStore.Save(_boardData);
@@ -846,7 +996,7 @@ namespace BarcodePrint.WpfView.Addons
             TouchPadBoardStore.Save(_boardData);
             BuildCategoryTabs();
             RenderCardGrid();
-            TxtStatusToast.Text = $"📋 '{card.CardTitle}' 메뉴가 복제되었습니다.";
+            TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_4a3d8ae7"], card.CardTitle);
             TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(96, 165, 250));
         }
 
@@ -863,7 +1013,7 @@ namespace BarcodePrint.WpfView.Addons
             TouchPadBoardStore.Save(_boardData);
             BuildCategoryTabs();
             RenderCardGrid();
-            TxtStatusToast.Text = $"🗑 '{card.CardTitle}' 메뉴가 삭제되었습니다.";
+            TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1b95a6e5"], card.CardTitle);
             TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(248, 113, 113));
         }
 
@@ -897,8 +1047,11 @@ namespace BarcodePrint.WpfView.Addons
                 (_selectedCategory == "전체" || c.Category == _selectedCategory) &&
                 (string.IsNullOrEmpty(query) ||
                  (c.CardTitle?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
+                 (TouchPadBoardStore.TranslateDefaultText(c.CardTitle)?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
                  (c.Category?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
+                 (TouchPadBoardStore.TranslateDefaultText(c.Category)?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
                  (c.PrintHeader?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
+                 (TouchPadBoardStore.TranslateDefaultText(c.PrintHeader)?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
                  (c.PrintBody?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) ||
                  (c.BarcodeValue?.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0))).ToList();
 
@@ -989,7 +1142,9 @@ namespace BarcodePrint.WpfView.Addons
                     HorizontalAlignment = HorizontalAlignment.Left,
                     Child = new TextBlock
                     {
-                        Text = string.IsNullOrWhiteSpace(card.Category) ? "일반" : card.Category,
+                        Text = string.IsNullOrWhiteSpace(card.Category)
+                            ? BarcodePrint.Services.LocalizationService.Instance["TouchCatGeneral"]
+                            : TouchPadBoardStore.TranslateDefaultText(card.Category),
                         FontSize = 10,
                         FontWeight = FontWeights.SemiBold,
                         Foreground = new SolidColorBrush(Color.FromArgb(235, 255, 255, 255))
@@ -1024,9 +1179,10 @@ namespace BarcodePrint.WpfView.Addons
 
                 // 중앙 타이틀 + 요약 미리보기
                 var contentStack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 4, 0, 2) };
+                string dispCardTitle = TouchPadBoardStore.TranslateDefaultText(card.CardTitle);
                 contentStack.Children.Add(new TextBlock
                 {
-                    Text = card.CardTitle,
+                    Text = dispCardTitle,
                     FontSize = 14.5,
                     FontWeight = FontWeights.Bold,
                     TextWrapping = TextWrapping.Wrap,
@@ -1035,9 +1191,11 @@ namespace BarcodePrint.WpfView.Addons
                     Foreground = Brushes.White
                 });
 
-                string previewLine = !string.IsNullOrWhiteSpace(card.PrintHeader)
-                    ? card.PrintHeader
-                    : (card.PrintBody ?? "").Replace("\r\n", " · ").Replace("\n", " · ");
+                string dispHeader = TouchPadBoardStore.TranslateDefaultText(card.PrintHeader);
+                string dispBody = TouchPadBoardStore.TranslateDefaultText(card.PrintBody);
+                string previewLine = !string.IsNullOrWhiteSpace(dispHeader)
+                    ? dispHeader
+                    : (dispBody ?? "").Replace("\r\n", " · ").Replace("\n", " · ");
                 if (!string.IsNullOrWhiteSpace(previewLine))
                 {
                     contentStack.Children.Add(new TextBlock
@@ -1053,12 +1211,13 @@ namespace BarcodePrint.WpfView.Addons
                 innerGrid.Children.Add(contentStack);
 
                 // 하단 용지 규격 & 전용 프린터 / 기본 매수
-                string copiesInfo = card.DefaultCopies > 1 ? $" · {card.DefaultCopies}장" : "";
+                var locCard = BarcodePrint.Services.LocalizationService.Instance;
+                string copiesInfo = card.DefaultCopies > 1 ? string.Format(locCard["TouchCardSheetsSuffixFmt"], card.DefaultCopies) : "";
                 string printerTag = !string.IsNullOrWhiteSpace(card.TargetPrinterName) ? $" · 🖨️{card.TargetPrinterName}" : "";
                 var footerTb = new TextBlock
                 {
                     Text = isEditMode
-                        ? $"{card.PaperWidthMm:0}×{card.PaperHeightMm:0}mm{copiesInfo} · 드래그 이동 · 클릭 수정"
+                        ? $"{card.PaperWidthMm:0}×{card.PaperHeightMm:0}mm{copiesInfo}{locCard["TouchCardEditHint"]}"
                         : $"{card.PaperWidthMm:0}×{card.PaperHeightMm:0}mm{copiesInfo}{printerTag}",
                     FontSize = 10.5,
                     TextTrimming = TextTrimming.CharacterEllipsis,
@@ -1141,7 +1300,7 @@ namespace BarcodePrint.WpfView.Addons
             };
             addStack.Children.Add(new TextBlock
             {
-                Text = "➕ 새 메뉴 추가",
+                Text = BarcodePrint.Services.LocalizationService.Instance["TouchAddNewMenu"],
                 FontSize = 14,
                 FontWeight = FontWeights.Bold,
                 Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153)),
@@ -1150,7 +1309,9 @@ namespace BarcodePrint.WpfView.Addons
             });
             addStack.Children.Add(new TextBlock
             {
-                Text = _selectedCategory == "전체" ? "새 원클릭 라벨 카드 생성" : $"'{_selectedCategory}'에 메뉴 추가",
+                Text = _selectedCategory == "전체"
+                    ? BarcodePrint.Services.LocalizationService.Instance["TouchAddNewMenuSub"]
+                    : string.Format(BarcodePrint.Services.LocalizationService.Instance["TouchAddToCatFmt"], _selectedCategory),
                 FontSize = 11,
                 Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184)),
                 HorizontalAlignment = HorizontalAlignment.Center
@@ -1207,7 +1368,7 @@ namespace BarcodePrint.WpfView.Addons
                 : CboPrinters.SelectedItem?.ToString();
             if (string.IsNullOrWhiteSpace(printer))
             {
-                MessageBox.Show("상단에서 프린터를 선택해 주세요.", "프린터 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e7138cfd"], BarcodePrint.Services.LocalizationService.Instance["TouchMsgSelectPrinterTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -1223,11 +1384,17 @@ namespace BarcodePrint.WpfView.Addons
             try
             {
                 int copies = ResolvePrintCopies(card);
+                Func<string, bool> containsSerialMacro = s =>
+                    !string.IsNullOrEmpty(s) && (
+                        s.Contains("{{일련번호}}") ||
+                        s.IndexOf("{{COUNT}}", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        s.IndexOf("{{SERIAL}}", StringComparison.OrdinalIgnoreCase) >= 0);
+
                 bool hasSerialMacro =
-                    (card.PrintHeader?.Contains("{{일련번호}}") == true) ||
-                    (card.PrintBody?.Contains("{{일련번호}}") == true) ||
-                    (card.PrintFooter?.Contains("{{일련번호}}") == true) ||
-                    (card.BarcodeValue?.Contains("{{일련번호}}") == true);
+                    containsSerialMacro(card.PrintHeader) ||
+                    containsSerialMacro(card.PrintBody) ||
+                    containsSerialMacro(card.PrintFooter) ||
+                    containsSerialMacro(card.BarcodeValue);
 
                 int dpi = (profile != null && profile.Dpi > 0) ? profile.Dpi : AddonPrintHelper.GetTargetPrinterDpi(printer);
                 bool isContinuous = profile?.IsContinuous ?? false;
@@ -1236,7 +1403,8 @@ namespace BarcodePrint.WpfView.Addons
                 double offX = profile?.OffsetXMm ?? 0.0;
                 double offY = profile?.OffsetYMm ?? 0.0;
 
-                TxtStatusToast.Text = $"⏳ '{card.CardTitle}' → [{printer}] {copies}매 전송 중...";
+                string displayCardTitle = TouchPadBoardStore.TranslateDefaultText(card.CardTitle);
+                TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8e6b9080"], displayCardTitle, printer, copies);
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(250, 204, 21));
 
                 string err = "";
@@ -1252,7 +1420,7 @@ namespace BarcodePrint.WpfView.Addons
                     {
                         foreach (int sNum in serials)
                         {
-                            using (var bmp = ApplyOffsetIfNeeded(TouchCardRenderEngine.RenderCardToBitmap(card, sNum, dpi), offX, offY, dpi))
+                            using (var bmp = ApplyOffsetIfNeeded(TouchCardRenderEngine.RenderCardToBitmap(card, sNum, dpi, _boardData), offX, offY, dpi))
                             {
                                 if (!AddonPrintHelper.PrintLabelBitmap(
                                     printer, bmp, card.PaperWidthMm, card.PaperHeightMm,
@@ -1271,7 +1439,7 @@ namespace BarcodePrint.WpfView.Addons
                     int serial = TouchPadBoardStore.NextDailySerial(_boardData);
                     ok = await Task.Run(() =>
                     {
-                        using (var bmp = ApplyOffsetIfNeeded(TouchCardRenderEngine.RenderCardToBitmap(card, serial, dpi), offX, offY, dpi))
+                        using (var bmp = ApplyOffsetIfNeeded(TouchCardRenderEngine.RenderCardToBitmap(card, serial, dpi, _boardData), offX, offY, dpi))
                         {
                             return AddonPrintHelper.PrintLabelBitmap(
                                 printer, bmp, card.PaperWidthMm, card.PaperHeightMm,
@@ -1287,12 +1455,12 @@ namespace BarcodePrint.WpfView.Addons
                 {
                     _licenseService.TryConsumeTicket(AddonModuleType.QuickTouchPad, out _);
                     RefreshLicenseBanner();
-                    TxtStatusToast.Text = $"✅ [{DateTime.Now:HH:mm:ss}] '{card.CardTitle}' ({printer}) {copies}매 출력 완료!";
+                    TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b45fd545"], DateTime.Now, displayCardTitle, printer, copies);
                     TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
                 }
                 else
                 {
-                    TxtStatusToast.Text = $"❌ 출력 실패: {err}";
+                    TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_91f7aedd"], err);
                     TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(248, 113, 113));
                 }
             }
@@ -1325,20 +1493,22 @@ namespace BarcodePrint.WpfView.Addons
 
         private void OnResetSerialClick(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("오늘의 일련번호 카운터를 001부터 시작하도록 초기화하시겠습니까?", "일련번호 초기화", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            if (MessageBox.Show(loc["TouchMsgResetSerialConfirm"], loc["TouchMsgResetSerialTitle"], MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 _boardData.SerialDateKey = DateTime.Now.ToString("yyyy-MM-dd");
                 _boardData.DailySerialCounter = 0;
                 TouchPadBoardStore.Save(_boardData);
                 RefreshSerialButtonText();
-                TxtStatusToast.Text = "🔄 오늘 일련번호가 001번으로 초기화되었습니다.";
+                TxtStatusToast.Text = loc["TouchToastSerialReset"];
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(96, 165, 250));
             }
         }
 
         private void OnRestoreDefaultsClick(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show("기본 샘플 메뉴 카드 8종과 기본 카테고리로 복원하시겠습니까?", "기본 샘플 복원", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            if (MessageBox.Show(loc["TouchMsgRestoreDefaultsConfirm"], loc["TouchMsgRestoreDefaultsTitle"], MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 _boardData = TouchPadBoardStore.CreateDefaultData();
                 TouchPadBoardStore.Save(_boardData);
@@ -1346,7 +1516,7 @@ namespace BarcodePrint.WpfView.Addons
                 RefreshSerialButtonText();
                 BuildCategoryTabs();
                 RenderCardGrid();
-                TxtStatusToast.Text = "↺ 기본 샘플 메뉴 8종이 복원되었습니다.";
+                TxtStatusToast.Text = loc["TouchToastDefaultsRestored"];
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
             }
         }
@@ -1375,7 +1545,7 @@ namespace BarcodePrint.WpfView.Addons
             RefreshSerialButtonText();
             BuildCategoryTabs();
             RenderCardGrid();
-            TxtStatusToast.Text = "↺ 터치 패드가 초기 상태로 완전히 초기화되었습니다.";
+            TxtStatusToast.Text = BarcodePrint.Services.LocalizationService.Instance["TouchToastAllReset"];
             TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(251, 191, 36));
         }
 
@@ -1383,7 +1553,7 @@ namespace BarcodePrint.WpfView.Addons
         {
             if (_boardData?.Cards == null || _boardData.Cards.Count == 0)
             {
-                MessageBox.Show("변경할 터치 메뉴 카드가 없습니다.", "안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c2ce4984"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -1513,7 +1683,7 @@ namespace BarcodePrint.WpfView.Addons
                 if (!double.TryParse(tbW.Text, out double wv) || wv < 15 || wv > 210 ||
                     !double.TryParse(tbH.Text, out double hv) || hv < 10 || hv > 300)
                 {
-                    MessageBox.Show("유효한 가로(15~210mm), 세로(10~300mm) 숫자를 입력해 주세요.", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_91fc4ecf"], BarcodePrint.Services.LocalizationService.Instance["Loc_d6c530f0"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
                 dlg.DialogResult = true;
@@ -1549,21 +1719,22 @@ namespace BarcodePrint.WpfView.Addons
             {
                 TouchPadBoardStore.Save(_boardData);
                 RenderCardGrid();
-                TxtStatusToast.Text = $"📐 총 {updated}개 카드의 용지 규격이 {newW:0}×{newH:0} mm로 일괄 변경되었습니다.";
+                TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_720a2076"], updated, newW, newH);
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
             }
             else
             {
-                TxtStatusToast.Text = "변경 대상 카드가 없습니다.";
+                TxtStatusToast.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_bf0e8b7c"];
             }
         }
 
         private void OnEditModeChanged(object sender, RoutedEventArgs e)
         {
             bool edit = BtnEditMode.IsChecked == true;
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             TxtStatusToast.Text = edit
-                ? "⚙️ 편집 모드: 카드 드래그로 순서 이동 · 클릭해 수정 · ESC 키로 종료"
-                : "카드를 터치하면 팝업 없이 즉시 인쇄됩니다. (우클릭 또는 ✎ 버튼으로 메뉴 편집)";
+                ? loc["TouchToastEditModeHint"]
+                : loc["UI_cf742819"];
             TxtStatusToast.Foreground = edit
                 ? new SolidColorBrush(Color.FromRgb(251, 191, 36))
                 : new SolidColorBrush(Color.FromRgb(52, 211, 153));
@@ -1576,7 +1747,7 @@ namespace BarcodePrint.WpfView.Addons
             {
                 _boardData.PrinterProfiles = new Dictionary<string, TouchPrinterProfile>(StringComparer.OrdinalIgnoreCase);
             }
-            var dlg = new TouchCardEditDialog(null, _boardData.Categories, _selectedCategory, _boardData.PrinterProfiles, CboPrinters.SelectedItem?.ToString())
+            var dlg = new TouchCardEditDialog(null, _boardData.Categories, _selectedCategory, _boardData.PrinterProfiles, CboPrinters.SelectedItem?.ToString(), _boardData)
             {
                 Owner = ResolveOwnerWindow()
             };
@@ -1591,7 +1762,7 @@ namespace BarcodePrint.WpfView.Addons
                 TouchPadBoardStore.Save(_boardData);
                 BuildCategoryTabs();
                 RenderCardGrid();
-                TxtStatusToast.Text = $"➕ '{dlg.Card.CardTitle}' 메뉴가 '{dlg.Card.Category}' 카테고리에 추가되었습니다.";
+                TxtStatusToast.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1cdada32"], TouchPadBoardStore.TranslateDefaultText(dlg.Card.CardTitle), TouchPadBoardStore.TranslateDefaultText(dlg.Card.Category));
                 TxtStatusToast.Foreground = new SolidColorBrush(Color.FromRgb(52, 211, 153));
             }
         }
@@ -1602,7 +1773,7 @@ namespace BarcodePrint.WpfView.Addons
             if (sfd.ShowDialog() == true)
             {
                 File.WriteAllText(sfd.FileName, JsonConvert.SerializeObject(_boardData, Formatting.Indented));
-                MessageBox.Show("터치 패드 설정이 저장되었습니다.", "내보내기 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_21a95007"], BarcodePrint.Services.LocalizationService.Instance["Loc_1ec962d6"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -1622,12 +1793,12 @@ namespace BarcodePrint.WpfView.Addons
                         RefreshSerialButtonText();
                         BuildCategoryTabs();
                         RenderCardGrid();
-                        MessageBox.Show($"{_boardData.Cards.Count}개의 메뉴 카드를 불러왔습니다.", "가져오기 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8294f45f"], _boardData.Cards.Count), BarcodePrint.Services.LocalizationService.Instance["Loc_4cd9a045"], MessageBoxButton.OK, MessageBoxImage.Information);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"가져오기 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_30f3519b"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }

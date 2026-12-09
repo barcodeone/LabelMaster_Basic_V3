@@ -93,10 +93,10 @@ namespace BarcodePrint.WpfView
                 MinHeight = 400;
 
                 var headerTitle = FindName("TxtHeaderTitle") as TextBlock;
-                if (headerTitle != null) headerTitle.Text = "📑 엑셀 데이터 가져오기 & 컬럼 매핑";
+                if (headerTitle != null) headerTitle.Text = BarcodePrint.Services.LocalizationService.Instance["UI_8f3ca67a"];
 
                 var headerSubtitle = FindName("TxtHeaderSubtitle") as TextBlock;
-                if (headerSubtitle != null) headerSubtitle.Text = "선택된 라벨 요소에 연동할 엑셀 컬럼을 콤보박스에서 선택해주세요.";
+                if (headerSubtitle != null) headerSubtitle.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_778b432d"];
 
                 var banner = FindName("PnlTargetElementBanner") as Border;
                 if (banner != null) banner.Visibility = Visibility.Visible;
@@ -109,7 +109,7 @@ namespace BarcodePrint.WpfView
                 }
 
                 var slotsTitle = FindName("TxtSlotsTitle") as TextBlock;
-                if (slotsTitle != null) slotsTitle.Text = "📋 선택된 요소 컬럼 매핑";
+                if (slotsTitle != null) slotsTitle.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_86ba0120"];
 
                 var batchBtns = FindName("PnlBatchButtons") as StackPanel;
                 if (batchBtns != null) batchBtns.Visibility = Visibility.Collapsed;
@@ -120,7 +120,7 @@ namespace BarcodePrint.WpfView
                 var btnConfirm = FindName("BtnConfirm") as Button;
                 if (btnConfirm != null)
                 {
-                    btnConfirm.Content = "✔️ 선택된 요소에 매핑 적용";
+                    btnConfirm.Content = BarcodePrint.Services.LocalizationService.Instance["Loc_1c067a5c"];
                     btnConfirm.Width = 190;
                 }
 
@@ -396,12 +396,12 @@ namespace BarcodePrint.WpfView
                     var opt = MappingSlots.FirstOrDefault()?.SelectedOption;
                     if (opt != null && opt.ExcelColumnIndex > 0)
                     {
-                        SelectedCountText.Text = $"연동 컬럼: {opt.DisplayText}";
+                        SelectedCountText.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f4e07348"], opt.DisplayText);
                         SelectedCountText.Foreground = (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFrom("#059669");
                     }
                     else
                     {
-                        SelectedCountText.Text = "연동 해제 (직접 입력값 유지)";
+                        SelectedCountText.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_e7d3038f"];
                         SelectedCountText.Foreground = System.Windows.Media.Brushes.Gray;
                     }
                 }
@@ -411,7 +411,7 @@ namespace BarcodePrint.WpfView
             int mappedCount = MappingSlots.Count(s => s.IsMapped);
             if (SelectedCountText != null)
             {
-                SelectedCountText.Text = $"매핑된 컬럼: {mappedCount}개 / 최대 8개";
+                SelectedCountText.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_dfb69d80"], mappedCount);
                 SelectedCountText.Foreground = mappedCount == 0
                     ? System.Windows.Media.Brushes.OrangeRed
                     : (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFrom("#059669");
@@ -437,7 +437,7 @@ namespace BarcodePrint.WpfView
             int mappedCount = MappingSlots.Count(s => s.IsMapped);
             if (mappedCount == 0)
             {
-                MessageBox.Show("최소 1개 이상의 항목에 엑셀 컬럼을 매핑해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_f8b30540"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 

@@ -138,7 +138,7 @@ namespace BarcodePrint.View
             this.labelTitle.Name = "labelTitle";
             this.labelTitle.Size = new Size(350, 40);
             this.labelTitle.TabIndex = 0;
-            this.labelTitle.Text = "위치 조절";
+            this.labelTitle.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_bf21a742"];
             this.labelTitle.TextAlign = ContentAlignment.MiddleLeft;
             this.labelTitle.Cursor = Cursors.SizeAll; // 드래그 커서 표시
             // labelTitle에도 드래그 이벤트 연결 (타이틀바 드래그 가능하도록)
@@ -198,7 +198,7 @@ namespace BarcodePrint.View
             this.MinimumSize = new Size(400, 600); // MainForm과 동일한 높이
             this.Name = "PositionAdjustmentForm";
             this.StartPosition = FormStartPosition.Manual;
-            this.Text = "위치 조절";
+            this.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_bf21a742"];
             this.TopMost = true; // 항상 최상단에 표시
             
             // 전체 폼에 드래그 이벤트 추가 (드래그 영역 확대)
@@ -801,7 +801,7 @@ namespace BarcodePrint.View
             // 라벨 텍스트 변경: 바코드면 "가로 폭", 텍스트면 "글자 크기"
             if (label_SizeText[idx] != null)
             {
-                label_SizeText[idx].Text = isBarcode ? "가로 폭" : "글자 크기";
+                label_SizeText[idx].Text = isBarcode ? BarcodePrint.Services.LocalizationService.Instance["Loc_856a60a1"] : BarcodePrint.Services.LocalizationService.Instance["UI_9c4a9b50"];
             }
 
             // 변경 사항 즉시 반영
@@ -1162,7 +1162,7 @@ namespace BarcodePrint.View
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"[위치조절 폼 저장 오류] {ex.Message}");
-                System.Windows.Forms.MessageBox.Show($"저장 중 오류가 발생했습니다: {ex.Message}", "저장 오류", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Windows.Forms.MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_9806b858"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_b782b0a3"], MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         

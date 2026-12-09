@@ -12,7 +12,7 @@ namespace BarcodePrint.Model
     public class LabelTemplateModel
     {
         public string TemplateId { get; set; } = Guid.NewGuid().ToString();
-        public string TemplateName { get; set; } = "신규 라벨 템플릿";
+        public string TemplateName { get; set; } = BarcodePrint.Services.LocalizationService.Instance["EditorDefaultTemplateName"];
         public double WidthMm { get; set; } = 70.0;
         public double HeightMm { get; set; } = 30.0;
         public int Dpi { get; set; } = 203;

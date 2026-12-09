@@ -114,16 +114,17 @@ namespace BarcodePrint.WpfView
         {
             if (string.IsNullOrEmpty(_pdfFilePath) || !File.Exists(_pdfFilePath))
             {
-                MessageBox.Show("지정된 PDF 파일을 찾을 수 없습니다.", "파일 오류", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_3979f470"], BarcodePrint.Services.LocalizationService.Instance["Loc_485dd01b"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            TxtPdfFileName.Text = $"파일명: {Path.GetFileName(_pdfFilePath)}";
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
+            TxtPdfFileName.Text = string.Format(loc["PdfFileNameFmt"], Path.GetFileName(_pdfFilePath));
 
             _totalPages = PdfRenderHelper.GetPdfPageCount(_pdfFilePath);
             if (_totalPages <= 0) _totalPages = 1;
 
-            TxtTotalPagesBadge.Text = $"총 {_totalPages}페이지";
+            TxtTotalPagesBadge.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfTotalPagesFmt"], _totalPages);
             _currentPageIndex = 0;
 
             if (TxtStartPage != null) TxtStartPage.Text = "1";
@@ -140,7 +141,7 @@ namespace BarcodePrint.WpfView
 
             BtnPrevPage.IsEnabled = _currentPageIndex > 0;
             BtnNextPage.IsEnabled = _currentPageIndex < _totalPages - 1;
-            TxtPageIndicator.Text = $"{_currentPageIndex + 1} / {_totalPages} 페이지";
+            TxtPageIndicator.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfPageIndicatorFmt"], _currentPageIndex + 1, _totalPages);
 
             int targetPage = _currentPageIndex;
             string pdfPath = _pdfFilePath;
@@ -168,27 +169,14 @@ namespace BarcodePrint.WpfView
 
                 if (_cachedPageBitmap != null)
                 {
-                    using (Bitmap displayBmp = (Bitmap)_cachedPageBitmap.Clone())
-                    {
-                        if (_rotationAngle != 0)
-                        {
-                            switch (_rotationAngle)
-                            {
-                                case 90: displayBmp.RotateFlip(RotateFlipType.Rotate90FlipNone); break;
-                                case 180: displayBmp.RotateFlip(RotateFlipType.Rotate180FlipNone); break;
-                                case 270: displayBmp.RotateFlip(RotateFlipType.Rotate270FlipNone); break;
-                            }
-                        }
-
-                        ImgPdfPreview.Source = ConvertBitmapToBitmapSource(displayBmp);
-                    }
+                    RenderCachedPreviewToImage();
                 }
 
-                TxtBottomStatus.Text = $"현재 {_currentPageIndex + 1}페이지 미리보기 로드 완료. (인쇄 크기: {_paperWidthMm}x{_paperHeightMm} mm)";
+                TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfPreviewLoadedFmt"], _currentPageIndex + 1, _paperWidthMm, _paperHeightMm);
             }
             catch (Exception ex)
             {
-                TxtBottomStatus.Text = $"미리보기 렌더링 오류: {ex.Message}";
+                TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfPreviewErrorFmt"], ex.Message);
             }
             finally
             {
@@ -196,6 +184,66 @@ namespace BarcodePrint.WpfView
                 {
                     PanelLoading.Visibility = Visibility.Collapsed;
                     ImgPdfPreview.Opacity = 1.0;
+                }
+            }
+        }
+
+        private static Bitmap ComposeLabelPreviewBitmap(Bitmap sourcePageBmp, double paperWMm, double paperHMm)
+        {
+            double safeW = paperWMm > 0 ? paperWMm : 100.0;
+            double safeH = paperHMm > 0 ? paperHMm : 100.0;
+            const int maxEdge = 800;
+            int canvasW, canvasH;
+            if (safeW >= safeH)
+            {
+                canvasW = maxEdge;
+                canvasH = Math.Max(40, (int)Math.Round(maxEdge * (safeH / safeW)));
+            }
+            else
+            {
+                canvasH = maxEdge;
+                canvasW = Math.Max(40, (int)Math.Round(maxEdge * (safeW / safeH)));
+            }
+
+            var previewBmp = new Bitmap(canvasW, canvasH, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var g = Graphics.FromImage(previewBmp))
+            {
+                g.Clear(Color.White);
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+                g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                g.DrawImage(sourcePageBmp, 0, 0, canvasW, canvasH);
+                using (var borderPen = new Pen(Color.FromArgb(203, 213, 225), 1f))
+                {
+                    g.DrawRectangle(borderPen, 0, 0, canvasW - 1, canvasH - 1);
+                }
+            }
+            return previewBmp;
+        }
+
+        private void RenderCachedPreviewToImage()
+        {
+            if (TxtPreviewPaperBadge != null)
+            {
+                TxtPreviewPaperBadge.Text = $"{_paperWidthMm:0.#} × {_paperHeightMm:0.#} mm";
+            }
+            if (_cachedPageBitmap == null) return;
+
+            using (Bitmap rotatedBmp = (Bitmap)_cachedPageBitmap.Clone())
+            {
+                if (_rotationAngle != 0)
+                {
+                    switch (_rotationAngle)
+                    {
+                        case 90: rotatedBmp.RotateFlip(RotateFlipType.Rotate90FlipNone); break;
+                        case 180: rotatedBmp.RotateFlip(RotateFlipType.Rotate180FlipNone); break;
+                        case 270: rotatedBmp.RotateFlip(RotateFlipType.Rotate270FlipNone); break;
+                    }
+                }
+
+                using (Bitmap composedBmp = ComposeLabelPreviewBitmap(rotatedBmp, _paperWidthMm, _paperHeightMm))
+                {
+                    ImgPdfPreview.Source = ConvertBitmapToBitmapSource(composedBmp);
                 }
             }
         }
@@ -272,6 +320,14 @@ namespace BarcodePrint.WpfView
         {
             if (double.TryParse(TxtPaperWidth?.Text, out double w) && w > 0) _paperWidthMm = w;
             if (double.TryParse(TxtPaperHeight?.Text, out double h) && h > 0) _paperHeightMm = h;
+            if (TxtPreviewPaperBadge != null)
+            {
+                TxtPreviewPaperBadge.Text = $"{_paperWidthMm:0.#} × {_paperHeightMm:0.#} mm";
+            }
+            if (_cachedPageBitmap != null)
+            {
+                RenderCachedPreviewToImage();
+            }
         }
 
         private void OnDecreaseWidthClick(object sender, RoutedEventArgs e)
@@ -355,19 +411,24 @@ namespace BarcodePrint.WpfView
                     Content = preset.Name,
                     Tag = idx,
                     Style = btnStyle,
-                    Height = 24,
-                    Padding = new Thickness(8, 0, 8, 0),
+                    Height = 26,
+                    Padding = new Thickness(9, 0, 9, 0),
                     FontSize = 11,
-                    Margin = new Thickness(0, 0, 4, 4),
+                    Margin = new Thickness(0, 0, 5, 5),
                     AllowDrop = true,
                     ToolTip = $"{preset.Name} ({preset.Width} x {preset.Height} mm) - 드래그하여 순서 변경 / 우클릭으로 수정·삭제"
                 };
 
                 if (isSelected)
                 {
-                    btn.Background = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#EFF6FF"));
-                    btn.BorderBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#2563EB"));
-                    btn.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#1D4ED8"));
+                    bool isDark = ThemeService.Instance.IsDarkTheme;
+                    btn.Background = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(isDark ? "#1E3A5F" : "#EFF6FF"));
+                    btn.BorderBrush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(isDark ? "#3B82F6" : "#2563EB"));
+                    btn.Foreground = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(isDark ? "#93C5FD" : "#1D4ED8"));
+                }
+                else
+                {
+                    ThemeService.Instance.RefreshElementTheme(btn);
                 }
 
                 btn.Click += (s, e) =>
@@ -377,7 +438,7 @@ namespace BarcodePrint.WpfView
                     _paperHeightMm = preset.Height;
                     TxtPaperWidth.Text = preset.Width.ToString("0.#");
                     TxtPaperHeight.Text = preset.Height.ToString("0.#");
-                    TxtBottomStatus.Text = $"용지 규격이 {preset.Width}x{preset.Height} mm로 설정되었습니다.";
+                    TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3def090f"], preset.Width, preset.Height);
                     RenderPresetChips();
                 };
 
@@ -445,19 +506,19 @@ namespace BarcodePrint.WpfView
             _paperPresets[_selectedPresetIndex] = new PdfPaperPresetItem(name, _paperWidthMm, _paperHeightMm);
             SavePaperPresets();
             RenderPresetChips();
-            TxtBottomStatus.Text = $"선택한 규격이 '{name}' ({_paperWidthMm}x{_paperHeightMm}mm)로 저장되었습니다.";
+            TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a0da506d"], name, _paperWidthMm, _paperHeightMm);
         }
 
         private void OnDeleteSelectedPresetClick(object sender, RoutedEventArgs e)
         {
             if (_selectedPresetIndex < 0 || _selectedPresetIndex >= _paperPresets.Count)
             {
-                MessageBox.Show("삭제할 용지 규격 칩을 먼저 선택해주세요.", "안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_3c7c8a14"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             if (_paperPresets.Count <= 1)
             {
-                MessageBox.Show("최소 1개 이상의 규격이 유지되어야 합니다.", "삭제 불가", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_a0a4766e"], BarcodePrint.Services.LocalizationService.Instance["Loc_0481cfe6"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             var target = _paperPresets[_selectedPresetIndex];
@@ -465,7 +526,7 @@ namespace BarcodePrint.WpfView
             _selectedPresetIndex = Math.Min(_selectedPresetIndex, _paperPresets.Count - 1);
             SavePaperPresets();
             RenderPresetChips();
-            TxtBottomStatus.Text = $"'{target.Name}' 규격이 삭제되었습니다.";
+            TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_681c86be"], target.Name);
         }
 
         private void OnAddCurrentPresetClick(object sender, RoutedEventArgs e)
@@ -476,7 +537,7 @@ namespace BarcodePrint.WpfView
             var existing = _paperPresets.FirstOrDefault(p => Math.Abs(p.Width - _paperWidthMm) < 0.1 && Math.Abs(p.Height - _paperHeightMm) < 0.1);
             if (existing != null)
             {
-                MessageBox.Show($"이미 '{existing.Name}' ({existing.Width}x{existing.Height}mm) 규격이 등록되어 있습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a2175f8f"], existing.Name, existing.Width, existing.Height), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -484,7 +545,7 @@ namespace BarcodePrint.WpfView
             SavePaperPresets();
             RenderPresetChips();
 
-            TxtBottomStatus.Text = $"자주 쓰는 규격에 '{name}' ({_paperWidthMm}x{_paperHeightMm}mm)이 추가되었습니다.";
+            TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_4eb54d39"], name, _paperWidthMm, _paperHeightMm);
         }
 
         private void OnManagePresetsClick(object sender, RoutedEventArgs e)
@@ -499,7 +560,7 @@ namespace BarcodePrint.WpfView
                 _paperPresets = dlg.ResultPresets;
                 SavePaperPresets();
                 RenderPresetChips();
-                TxtBottomStatus.Text = "자주 쓰는 용지 규격 목록이 업데이트되었습니다.";
+                TxtBottomStatus.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_1725bbc3"];
             }
         }
 
@@ -522,11 +583,11 @@ namespace BarcodePrint.WpfView
         {
             if (_paperPresets.Count <= 1)
             {
-                MessageBox.Show("최소 1개 이상의 규격이 유지되어야 합니다.", "삭제 불가", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_a0a4766e"], BarcodePrint.Services.LocalizationService.Instance["Loc_0481cfe6"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            if (MessageBox.Show($"'{item.Name}' ({item.Width}x{item.Height}mm) 규격을 삭제하시겠습니까?", "삭제 확인", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+            if (MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7601480e"], item.Name, item.Width, item.Height), BarcodePrint.Services.LocalizationService.Instance["Loc_f34c0dec"], MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 _paperPresets.Remove(item);
                 SavePaperPresets();
@@ -545,7 +606,7 @@ namespace BarcodePrint.WpfView
                     _paperHeightMm = h;
                     TxtPaperWidth.Text = w.ToString("0.#");
                     TxtPaperHeight.Text = h.ToString("0.#");
-                    TxtBottomStatus.Text = $"용지 규격이 {w}x{h} mm로 설정되었습니다.";
+                    TxtBottomStatus.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3def090f"], w, h);
                 }
             }
         }
@@ -563,8 +624,9 @@ namespace BarcodePrint.WpfView
         {
             if (BorderCustomRange == null) return;
             bool isCustom = RbCustomPages?.IsChecked == true;
+            BorderCustomRange.Visibility = isCustom ? Visibility.Visible : Visibility.Collapsed;
             BorderCustomRange.IsEnabled = isCustom;
-            BorderCustomRange.Opacity = isCustom ? 1.0 : 0.45;
+            BorderCustomRange.Opacity = 1.0;
         }
 
         private void OnDecreaseStartPageClick(object sender, RoutedEventArgs e)
@@ -671,7 +733,7 @@ namespace BarcodePrint.WpfView
 
             string rangeText = TxtCustomRange?.Text ?? "";
             var pages = ParsePageRanges(rangeText, _totalPages > 0 ? _totalPages : 9999);
-            TxtRangeSummary.Text = $"(총 {pages.Count}페이지)";
+            TxtRangeSummary.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfRangeSummaryFmt"], pages.Count);
         }
 
         #endregion
@@ -816,11 +878,12 @@ namespace BarcodePrint.WpfView
 
         private void OnImportToCanvasClick(object sender, RoutedEventArgs e)
         {
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             int targetDpi = PRINT_INFO_CLASS.PrinterInfo.printer_DPI > 0 ? (int)PRINT_INFO_CLASS.PrinterInfo.printer_DPI : 203;
             string tempPng = PdfRenderHelper.SavePageToTempPng(_pdfFilePath, _currentPageIndex, targetDpi);
             if (string.IsNullOrEmpty(tempPng) || !File.Exists(tempPng))
             {
-                MessageBox.Show("페이지 이미지를 추출하는 데 실패했습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(loc["PdfExtractImageFailed"], loc["MsgNoticeTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -832,16 +895,17 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show($"페이지 이미지가 저장되었습니다:\n{tempPng}", "가져오기 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(loc["PdfImageSavedFmt"], tempPng), loc["MsgNoticeTitle"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
         private async void OnDirectPrintClick(object sender, RoutedEventArgs e)
         {
+            var loc = BarcodePrint.Services.LocalizationService.Instance;
             string printerName = CboPrinters.SelectedItem?.ToString();
             if (string.IsNullOrEmpty(printerName))
             {
-                MessageBox.Show("출력할 프린터를 선택해주세요.", "프린터 선택 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(loc["PdfSelectPrinterMsg"], loc["MsgNoticeTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -860,20 +924,21 @@ namespace BarcodePrint.WpfView
                 targetPages = ParsePageRanges(TxtCustomRange?.Text ?? "", _totalPages);
                 if (targetPages.Count == 0)
                 {
-                    MessageBox.Show($"올바른 페이지 번호 또는 구간을 입력해주세요. (예: 1-3, 5 / 1 ~ {_totalPages})", "입력 확인", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(string.Format(loc["PdfInvalidRangeFmt"], _totalPages), loc["MsgNoticeTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
             }
 
             if (targetPages.Count == 0)
             {
-                MessageBox.Show("인쇄할 대상 페이지가 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(loc["PdfNoTargetPages"], loc["MsgNoticeTitle"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
             SaveGlobalPrintOptions();
             if (TxtCopies != null) TxtCopies.Text = _copies.ToString();
-            TxtBottomStatus.Text = $"총 {targetPages.Count}개 페이지를 '{printerName}' 프린터로 인쇄 중...";
+            var locPrint = BarcodePrint.Services.LocalizationService.Instance;
+            TxtBottomStatus.Text = string.Format(locPrint["PdfPrintingStatusFmt"], targetPages.Count, printerName);
             this.IsEnabled = false;
 
             try
@@ -889,13 +954,13 @@ namespace BarcodePrint.WpfView
                     ExecuteDirectPrint(printerName, pdfPath, targetPages, copies, rotation, paperW, paperH);
                 });
 
-                TxtBottomStatus.Text = $"인쇄 완료: 총 {targetPages.Count}페이지 x {copies}매 출력이 완료되었습니다.";
-                MessageBox.Show($"총 {targetPages.Count}페이지 x {_copies}매 인쇄 작업이 프린터로 전송되었습니다.", "인쇄 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                TxtBottomStatus.Text = string.Format(locPrint["PdfPrintDoneStatusFmt"], targetPages.Count, copies);
+                MessageBox.Show(string.Format(locPrint["PdfPrintDoneMsgFmt"], targetPages.Count, _copies), locPrint["MsgPrintCompleteTitle"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"인쇄 중 오류가 발생했습니다: {ex.Message}", "인쇄 오류", MessageBoxButton.OK, MessageBoxImage.Error);
-                TxtBottomStatus.Text = $"인쇄 실패: {ex.Message}";
+                TxtBottomStatus.Text = string.Format(locPrint["PdfPrintFailedStatusFmt"], ex.Message);
+                TroubleshootingGuideWindow.ShowPrintErrorWithGuidePrompt(ex.Message, this);
             }
             finally
             {

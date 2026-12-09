@@ -55,11 +55,12 @@ namespace BarcodePrint.WpfView
                 }
                 catch { }
 
-                this.Title = $"라벨마스터 - LabelMaster ({verStr})";
+                string appTitle = BarcodePrint.Services.LocalizationService.Instance["AppTitle"];
+                this.Title = $"{appTitle} ({verStr})";
 
                 if (TxtAppVersion != null)
                 {
-                    TxtAppVersion.Text = $"라벨마스터 {verStr}";
+                    TxtAppVersion.Text = $"{appTitle} {verStr}";
                 }
             }
             catch { }
@@ -68,6 +69,32 @@ namespace BarcodePrint.WpfView
             LoadSavedDocsInfo();
             LoadPresets();
             CheckCurrentPrinterStatus();
+            System.ComponentModel.PropertyChangedEventHandler themeHandler = (ts, te) =>
+            {
+                if (te.PropertyName == nameof(BarcodePrint.Services.ThemeService.IsDarkTheme))
+                {
+                    Dispatcher.BeginInvoke((Action)(() =>
+                    {
+                        ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false);
+                        ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true);
+                    }));
+                }
+            };
+            BarcodePrint.Services.ThemeService.Instance.PropertyChanged += themeHandler;
+            System.ComponentModel.PropertyChangedEventHandler langHandler = (ls, le) =>
+            {
+                Dispatcher.BeginInvoke((Action)(() =>
+                {
+                    ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false);
+                    ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true);
+                }));
+            };
+            BarcodePrint.Services.LocalizationService.Instance.PropertyChanged += langHandler;
+            this.Closed += (cs, ce) =>
+            {
+                BarcodePrint.Services.ThemeService.Instance.PropertyChanged -= themeHandler;
+                BarcodePrint.Services.LocalizationService.Instance.PropertyChanged -= langHandler;
+            };
             if (AppFeatureFlags.EnableAddonStudios)
             {
                 if (AddonStudioNavSection != null) AddonStudioNavSection.Visibility = Visibility.Visible;
@@ -142,6 +169,9 @@ namespace BarcodePrint.WpfView
         {
             try
             {
+                CloseHostedAddonIfAny(animateDashboardReturn: false, restoreDashboardUi: false);
+                SidebarWebBrowser?.Dispose();
+                QuickToolsWebBrowser?.Dispose();
                 _hwndSource?.RemoveHook(WndProcDeviceChange);
                 _dashboardStatusTimer?.Stop();
                 BarcodePrint.Model.PrinterOnlineDetector.IsAppExiting = true;
@@ -150,6 +180,15 @@ namespace BarcodePrint.WpfView
             }
             catch { }
             base.OnClosed(e);
+            try
+            {
+                if (Application.Current != null &&
+                    (ReferenceEquals(Application.Current.MainWindow, this) || Application.Current.Windows.Count == 0))
+                {
+                    Application.Current.Shutdown();
+                }
+            }
+            catch { }
         }
 
         private void StartDashboardPrinterMonitor()
@@ -215,11 +254,11 @@ namespace BarcodePrint.WpfView
                     if (!string.IsNullOrEmpty(savedPrinter))
                     {
                         TxtSidePrinterName.Text = savedPrinter;
-                        TxtSidePrinterStatusText.Text = "연결 상태 확인 중...";
+                        TxtSidePrinterStatusText.Text = BarcodePrint.Services.LocalizationService.Instance["UI_0309a18e"];
                     }
                     else
                     {
-                        TxtSidePrinterStatusText.Text = "확인 중...";
+                        TxtSidePrinterStatusText.Text = BarcodePrint.Services.LocalizationService.Instance["UI_0309a18e"];
                     }
                 }
 
@@ -340,8 +379,10 @@ namespace BarcodePrint.WpfView
                             : $"오프라인 프린터: {_detectedPrinterName}\n전원, 케이블 또는 블루투스 연결을 확인하세요.";
                     }
                     TxtSidePrinterName.Text = _detectedPrinterName;
-                    TxtSidePrinterPort.Text = $"포트: {_detectedPortName} ({_detectedConnType})";
-                    TxtSidePrinterStatusText.Text = isActuallyOnline ? "프린터 온라인" : "프린터 오프라인";
+                    TxtSidePrinterPort.Text = $"{BarcodePrint.Services.LocalizationService.Instance["RuntimePortPrefix"]}: {_detectedPortName} ({_detectedConnType})";
+                    TxtSidePrinterStatusText.Text = isActuallyOnline
+                        ? BarcodePrint.Services.LocalizationService.Instance["RuntimePrinterOnline"]
+                        : BarcodePrint.Services.LocalizationService.Instance["RuntimePrinterOffline"];
                     TxtSidePrinterStatusText.Foreground = new SolidColorBrush(statusColor);
                     }
                     else
@@ -352,11 +393,11 @@ namespace BarcodePrint.WpfView
                         _isPrinterOnline = false;
 
                         if (DotSidebarPrinter != null) DotSidebarPrinter.Fill = new SolidColorBrush(Color.FromRgb(239, 68, 68));
-                        if (BorderTopPrinterStatus != null) BorderTopPrinterStatus.ToolTip = "연결된 라벨 프린터가 없습니다.";
+                        if (BorderTopPrinterStatus != null) BorderTopPrinterStatus.ToolTip = BarcodePrint.Services.LocalizationService.Instance["Loc_a18bc8e7"];
 
-                        TxtSidePrinterName.Text = "연결된 라벨 프린터 없음";
-                        TxtSidePrinterPort.Text = "포트: -";
-                        TxtSidePrinterStatusText.Text = "프린터 미연결";
+                        TxtSidePrinterName.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_7221932c"];
+                        TxtSidePrinterPort.Text = BarcodePrint.Services.LocalizationService.Instance["UI_f64912d2"];
+                        TxtSidePrinterStatusText.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_0b965d57"];
                         TxtSidePrinterStatusText.Foreground = new SolidColorBrush(Color.FromRgb(239, 68, 68));
                     }
                 }
@@ -369,11 +410,11 @@ namespace BarcodePrint.WpfView
                     _isPrinterOnline = false;
 
                     if (DotSidebarPrinter != null) DotSidebarPrinter.Fill = new SolidColorBrush(Color.FromRgb(239, 68, 68));
-                    if (BorderTopPrinterStatus != null) BorderTopPrinterStatus.ToolTip = "연결된 라벨 프린터가 없거나 전원이 꺼져 있습니다.";
+                    if (BorderTopPrinterStatus != null) BorderTopPrinterStatus.ToolTip = BarcodePrint.Services.LocalizationService.Instance["Loc_ffe055d1"];
 
-                    TxtSidePrinterName.Text = "연결된 라벨 프린터 없음";
-                    TxtSidePrinterPort.Text = "포트: -";
-                    TxtSidePrinterStatusText.Text = "프린터 미연결";
+                    TxtSidePrinterName.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_7221932c"];
+                    TxtSidePrinterPort.Text = BarcodePrint.Services.LocalizationService.Instance["UI_f64912d2"];
+                    TxtSidePrinterStatusText.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_0b965d57"];
                     TxtSidePrinterStatusText.Foreground = new SolidColorBrush(Color.FromRgb(239, 68, 68));
                 }
             }
@@ -381,8 +422,8 @@ namespace BarcodePrint.WpfView
             {
                 _isPrinterOnline = false;
                 if (DotSidebarPrinter != null) DotSidebarPrinter.Fill = new SolidColorBrush(Color.FromRgb(245, 158, 11));
-                if (BorderTopPrinterStatus != null) BorderTopPrinterStatus.ToolTip = $"프린터 감지 오류: {ex.Message}";
-                TxtSidePrinterStatusText.Text = "프린터 상태 확인 불가";
+                if (BorderTopPrinterStatus != null) BorderTopPrinterStatus.ToolTip = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7fd6f437"], ex.Message);
+                TxtSidePrinterStatusText.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_13a68106"];
                 TxtSidePrinterStatusText.Foreground = new SolidColorBrush(Color.FromRgb(245, 158, 11));
                 Debug.WriteLine($"[StartWindow] CheckCurrentPrinterStatus Error: {ex.Message}");
             }
@@ -468,15 +509,16 @@ namespace BarcodePrint.WpfView
                         if (!string.IsNullOrEmpty(item.Title) &&
                             System.Text.RegularExpressions.Regex.IsMatch(item.Title, @"^라벨\s+\d+×\d+\s*mm$"))
                         {
-                            item.Title = $"라벨 {dispW}×{dispH} mm";
+                            item.Title = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_24ffd607"], dispW, dispH);
                         }
 
                         buttons[i].Visibility = Visibility.Visible;
-                        if (titles[i] != null) titles[i].Text = !string.IsNullOrEmpty(item.Title) ? item.Title : $"라벨 {dispW}×{dispH} mm";
+                        if (titles[i] != null) titles[i].Text = !string.IsNullOrEmpty(item.Title) ? item.Title : $"{BarcodePrint.Services.LocalizationService.Instance["RuntimeLabelPrefix"]} {dispW}×{dispH} mm";
                         if (sizes[i] != null) sizes[i].Text = $"{dispW}×{dispH} mm";
                         if (subtitles[i] != null)
                         {
-                            string meta = elemCount >= 0 ? $"요소 {elemCount}개 · {tplPaperType ?? "GAP"}" : (tplPaperType ?? "GAP");
+                            string elemFmt = BarcodePrint.Services.LocalizationService.Instance["RuntimeElementsFmt"];
+                            string meta = elemCount >= 0 ? $"{string.Format(elemFmt, elemCount)} · {tplPaperType ?? "GAP"}" : (tplPaperType ?? "GAP");
                             subtitles[i].Text = !string.IsNullOrEmpty(item.LastModified)
                                 ? $"{meta} · {item.LastModified}"
                                 : $"{meta} · 편집 이어서 하기";
@@ -529,7 +571,7 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"공식 홈페이지를 여는 중 오류가 발생했습니다: {ex.Message}", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_5c979911"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -557,7 +599,7 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"정품 소모품 몰 링크를 여는 중 오류가 발생했습니다: {ex.Message}", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_f613c3d8"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -582,14 +624,14 @@ namespace BarcodePrint.WpfView
         private async void OnRefreshPrinterClick(object sender, RoutedEventArgs e)
         {
             await CheckCurrentPrinterStatusAsync();
-            MessageBox.Show("프린터 연결 상태를 새로고침했습니다.", "프린터 상태", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_b4bdfb5c"], BarcodePrint.Services.LocalizationService.Instance["Loc_2cfb25dc"], MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void OnQuickFeedClick(object sender, RoutedEventArgs e)
         {
             if (!_isPrinterOnline || string.IsNullOrEmpty(_detectedPrinterName))
             {
-                MessageBox.Show("현재 온라인(연결됨) 상태인 라벨 프린터가 없습니다.\n프린터 전원 및 케이블 연결을 확인하세요.", "안내", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_8f053f2b"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -599,12 +641,12 @@ namespace BarcodePrint.WpfView
                 bool ok = PrinterHelper.SendStringToPrinter(_detectedPrinterName, "FORMFEED\r\n");
                 if (!ok)
                 {
-                    MessageBox.Show("피드 명령 전송에 실패했습니다. 프린터 오프라인 상태를 확인하세요.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_ebbc6d89"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"피드 명령 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2380f59c"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -612,7 +654,7 @@ namespace BarcodePrint.WpfView
         {
             if (!_isPrinterOnline || string.IsNullOrEmpty(_detectedPrinterName))
             {
-                MessageBox.Show("현재 온라인 상태인 라벨 프린터가 없습니다.", "안내", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_25dd8db8"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -622,12 +664,12 @@ namespace BarcodePrint.WpfView
                 bool ok = PrinterHelper.SendStringToPrinter(_detectedPrinterName, "HOME\r\n");
                 if (!ok)
                 {
-                    MessageBox.Show("홈 정렬 명령 전송에 실패했습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_82429649"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"홈 정렬 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_49f4fb87"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -635,7 +677,7 @@ namespace BarcodePrint.WpfView
         {
             if (!_isPrinterOnline || string.IsNullOrEmpty(_detectedPrinterName))
             {
-                MessageBox.Show("현재 온라인 상태인 라벨 프린터가 없습니다.", "안내", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_25dd8db8"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -646,16 +688,16 @@ namespace BarcodePrint.WpfView
                 bool ok = PrinterHelper.SendStringToPrinter(_detectedPrinterName, cmd);
                 if (ok)
                 {
-                    MessageBox.Show("센서 자동 측정 및 보정 명령이 전송되었습니다.\n프린터가 용지 1~2장을 급지하며 측정을 완료합니다.", "센서 측정", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_0de6ea01"], BarcodePrint.Services.LocalizationService.Instance["Loc_a3409825"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    MessageBox.Show("명령 전송에 실패했습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_e83c247d"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"센서 보정 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_2f9e7b98"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -663,11 +705,11 @@ namespace BarcodePrint.WpfView
         {
             if (!_isPrinterOnline || string.IsNullOrEmpty(_detectedPrinterName))
             {
-                MessageBox.Show("현재 온라인(연결됨) 상태인 라벨 프린터가 없습니다.\n프린터 전원 및 케이블 연결을 확인하세요.", "안내", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_8f053f2b"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            var res = MessageBox.Show($"[{_detectedPrinterName}] 프린터로 자체 하드웨어 진단(SELFTEST) 라벨을 인쇄하시겠습니까?\n프린터의 IP, 펌웨어 버전, 센서 전압 등이 인쇄됩니다.", "셀프 테스트 인쇄", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            var res = MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_992d613a"], _detectedPrinterName), BarcodePrint.Services.LocalizationService.Instance["Loc_d8493a55"], MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (res != MessageBoxResult.Yes) return;
 
             try
@@ -676,16 +718,16 @@ namespace BarcodePrint.WpfView
                 bool ok = PrinterHelper.SendStringToPrinter(_detectedPrinterName, "SELFTEST\r\n");
                 if (ok)
                 {
-                    MessageBox.Show("셀프 테스트 인쇄 명령이 전송되었습니다.", "셀프 테스트", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_d080b269"], BarcodePrint.Services.LocalizationService.Instance["Loc_4ed1c7b4"], MessageBoxButton.OK, MessageBoxImage.Information);
                 }
                 else
                 {
-                    MessageBox.Show("셀프 테스트 명령 전송에 실패했습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c6bda514"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"셀프 테스트 명령 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_ba9d7434"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -693,7 +735,7 @@ namespace BarcodePrint.WpfView
         {
             if (!_isPrinterOnline || string.IsNullOrEmpty(_detectedPrinterName))
             {
-                MessageBox.Show("현재 온라인 상태인 라벨 프린터가 없습니다.", "안내", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_25dd8db8"], BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -724,12 +766,12 @@ namespace BarcodePrint.WpfView
                 }
 
                 System.Windows.Input.Mouse.OverrideCursor = prevCursor;
-                MessageBox.Show(sb.ToString(), "프린터 상세 정보 (TSPL)", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(sb.ToString(), BarcodePrint.Services.LocalizationService.Instance["Loc_00566ab4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
             catch (Exception ex)
             {
                 System.Windows.Input.Mouse.OverrideCursor = prevCursor;
-                MessageBox.Show($"프린터 정보 조회 실패: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7110f177"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -778,6 +820,32 @@ namespace BarcodePrint.WpfView
             LoadRecentInfo();
             LoadSavedDocsInfo();
             CheckCurrentPrinterStatus();
+            System.ComponentModel.PropertyChangedEventHandler themeHandler = (ts, te) =>
+            {
+                if (te.PropertyName == nameof(BarcodePrint.Services.ThemeService.IsDarkTheme))
+                {
+                    Dispatcher.BeginInvoke((Action)(() =>
+                    {
+                        ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false);
+                        ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true);
+                    }));
+                }
+            };
+            BarcodePrint.Services.ThemeService.Instance.PropertyChanged += themeHandler;
+            System.ComponentModel.PropertyChangedEventHandler langHandler = (ls, le) =>
+            {
+                Dispatcher.BeginInvoke((Action)(() =>
+                {
+                    ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false);
+                    ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true);
+                }));
+            };
+            BarcodePrint.Services.LocalizationService.Instance.PropertyChanged += langHandler;
+            this.Closed += (cs, ce) =>
+            {
+                BarcodePrint.Services.ThemeService.Instance.PropertyChanged -= themeHandler;
+                BarcodePrint.Services.LocalizationService.Instance.PropertyChanged -= langHandler;
+            };
         }
 
         private void OnHeroStudioClick(object sender, MouseButtonEventArgs e)
@@ -836,7 +904,7 @@ namespace BarcodePrint.WpfView
                         buttons[i].Visibility = Visibility.Visible;
                         if (titles[i] != null) titles[i].Text = item.Title;
                         if (sizes[i] != null) sizes[i].Text = $"{item.Width}×{item.Height} mm";
-                        if (subs[i] != null) subs[i].Text = $"저장일: {item.LastModified}";
+                        if (subs[i] != null) subs[i].Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_13741cdc"], item.LastModified);
                         buttons[i].ToolTip = item.TemplateFilePath;
                     }
                     else
@@ -1048,7 +1116,47 @@ namespace BarcodePrint.WpfView
             wizard.Owner = this;
             wizard.ShowDialog();
             CheckCurrentPrinterStatus();
+            System.ComponentModel.PropertyChangedEventHandler themeHandler = (ts, te) =>
+            {
+                if (te.PropertyName == nameof(BarcodePrint.Services.ThemeService.IsDarkTheme))
+                {
+                    Dispatcher.BeginInvoke((Action)(() =>
+                    {
+                        ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false);
+                        ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true);
+                    }));
+                }
+            };
+            BarcodePrint.Services.ThemeService.Instance.PropertyChanged += themeHandler;
+            System.ComponentModel.PropertyChangedEventHandler langHandler = (ls, le) =>
+            {
+                Dispatcher.BeginInvoke((Action)(() =>
+                {
+                    ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false);
+                    ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true);
+                }));
+            };
+            BarcodePrint.Services.LocalizationService.Instance.PropertyChanged += langHandler;
+            this.Closed += (cs, ce) =>
+            {
+                BarcodePrint.Services.ThemeService.Instance.PropertyChanged -= themeHandler;
+                BarcodePrint.Services.LocalizationService.Instance.PropertyChanged -= langHandler;
+            };
             LoadRecentInfo();
+        }
+
+        private void OnProgramSettingsClick(object sender, RoutedEventArgs e)
+        {
+            var dlg = new ProgramSettingsWindow();
+            dlg.Owner = this;
+            dlg.ShowDialog();
+        }
+
+        private void OnTroubleshootingGuideClick(object sender, RoutedEventArgs e)
+        {
+            var dlg = new TroubleshootingGuideWindow();
+            dlg.Owner = this;
+            dlg.ShowDialog();
         }
 
         private void OnAboutClick(object sender, RoutedEventArgs e)
@@ -1118,7 +1226,7 @@ namespace BarcodePrint.WpfView
                 {
                     _detectedPrinterName = latestPrinter;
                     if (TxtSidePrinterName != null) TxtSidePrinterName.Text = latestPrinter;
-                    if (TxtSidePrinterStatusText != null) TxtSidePrinterStatusText.Text = "연결 상태 확인 중...";
+                    if (TxtSidePrinterStatusText != null) TxtSidePrinterStatusText.Text = BarcodePrint.Services.LocalizationService.Instance["UI_0309a18e"];
                 }
 
                 CheckCurrentPrinterStatus(force: true);
@@ -1126,7 +1234,7 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"프린터 설정 열기 오류: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_08de9673"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -1225,7 +1333,13 @@ namespace BarcodePrint.WpfView
 
                 if (SavedDocsSection != null && actualHeight > 0)
                 {
-                    SavedDocsSection.Visibility = actualHeight >= 590 ? Visibility.Visible : Visibility.Collapsed;
+                    bool isAddonActiveOrTransitioning = _activeHostedAddonWindow != null
+                        || (AddonHostBorder != null && AddonHostBorder.Visibility == Visibility.Visible)
+                        || (QuickToolsHtmlBorder != null && QuickToolsHtmlBorder.Visibility != Visibility.Visible);
+                    if (!isAddonActiveOrTransitioning)
+                    {
+                        SavedDocsSection.Visibility = actualHeight >= 590 ? Visibility.Visible : Visibility.Collapsed;
+                    }
                 }
             }
             catch (Exception ex)
@@ -1238,8 +1352,254 @@ namespace BarcodePrint.WpfView
         // 항상 고정된 원격 공지/배너 웹페이지 URL 및 파일명
         private const string FIXED_BANNER_URL = "https://pub-50e160c2ce5d41f6a4e2edcf7267f555.r2.dev/banner.html";
         private string _activeBannerBaseUrl = "";
+        private static readonly System.Net.Http.HttpClient _bannerProbeClient = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMilliseconds(2500) };
+        private bool _isMainBannerOffline = false;
+        private bool _isSidebarBannerOffline = false;
+        private int _mainBannerLoadSeq = 0;
+        private int _sidebarBannerLoadSeq = 0;
 
-        private void LoadQuickToolsHtml(bool forceReload = false)
+        private static async System.Threading.Tasks.Task<bool> ProbeBannerReachableAsync(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return false;
+            try
+            {
+                if (!System.Net.NetworkInformation.NetworkInterface.GetIsNetworkAvailable())
+                {
+                    return false;
+                }
+
+                using (var headReq = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Head, url))
+                using (var headRes = await _bannerProbeClient.SendAsync(headReq, System.Net.Http.HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
+                {
+                    if (headRes.IsSuccessStatusCode) return true;
+                    if (headRes.StatusCode != System.Net.HttpStatusCode.MethodNotAllowed &&
+                        headRes.StatusCode != System.Net.HttpStatusCode.NotImplemented)
+                    {
+                        return false;
+                    }
+                }
+
+                using (var getReq = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Get, url))
+                using (var getRes = await _bannerProbeClient.SendAsync(getReq, System.Net.Http.HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
+                {
+                    return getRes.IsSuccessStatusCode;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string GetLocalizedBannerString(string key, string fallback)
+        {
+            string val = BarcodePrint.Services.LocalizationService.Instance[key];
+            return string.IsNullOrWhiteSpace(val) ? fallback : val;
+        }
+
+        private static string BuildOfflineMainBannerHtml()
+        {
+            bool isDark = BarcodePrint.Services.ThemeService.Instance.IsDarkTheme;
+            string pageBg = isDark ? "#0F172A" : "#F8FAFC";
+            string cardBg = isDark
+                ? "linear-gradient(135deg, #162033 0%, #1E293B 100%)"
+                : "linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%)";
+            string cardBorder = isDark ? "#334155" : "#DBEAFE";
+            string iconBg = isDark ? "#1E3A5F" : "#DBEAFE";
+            string iconStroke = isDark ? "#38BDF8" : "#2563EB";
+            string titleColor = isDark ? "#F1F5F9" : "#0F172A";
+            string subColor = isDark ? "#94A3B8" : "#475569";
+            string badgeBg = isDark ? "#0F2942" : "#FFFFFF";
+            string badgeBorder = isDark ? "#1E40AF" : "#BFDBFE";
+            string badgeText = isDark ? "#7DD3FC" : "#1D4ED8";
+            string dotColor = isDark ? "#34D399" : "#10B981";
+
+            string badge = System.Net.WebUtility.HtmlEncode(GetLocalizedBannerString("OfflineBannerBadge", "Offline Ready"));
+            string title = System.Net.WebUtility.HtmlEncode(GetLocalizedBannerString("OfflineBannerMainTitle", "All label design & printing features work offline"));
+            string sub = System.Net.WebUtility.HtmlEncode(GetLocalizedBannerString("OfflineBannerMainSub", "USB, Network & Bluetooth printing, Excel batch print, and PDF print are ready without internet."));
+
+            return $@"<!DOCTYPE html>
+<html>
+<head>
+    <meta charset=""UTF-8"">
+    <meta http-equiv=""X-UA-Compatible"" content=""IE=edge"">
+    <style>
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        html, body {{
+            width: 100%; height: 100%; overflow: hidden;
+            background: {pageBg};
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            -webkit-user-select: none; user-select: none;
+        }}
+        .card {{
+            width: 100%; height: 100%;
+            display: table; table-layout: fixed;
+            border-radius: 12px;
+            background: {cardBg};
+            border: 1px solid {cardBorder};
+            padding: 0 20px;
+        }}
+        .cell {{ display: table-cell; vertical-align: middle; }}
+        .cell-icon {{ width: 58px; }}
+        .icon-box {{
+            width: 44px; height: 44px; border-radius: 11px;
+            background: {iconBg}; border: 1px solid {cardBorder};
+            text-align: center; line-height: 44px;
+        }}
+        .icon-box svg {{ vertical-align: middle; margin-top: -3px; }}
+        .cell-text {{ padding: 0 14px 0 4px; }}
+        .title {{
+            font-size: 14px; font-weight: 700; color: {titleColor};
+            line-height: 1.35; margin-bottom: 4px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }}
+        .sub {{
+            font-size: 11.5px; color: {subColor};
+            line-height: 1.45;
+            max-height: 34px; overflow: hidden;
+        }}
+        .cell-badge {{ width: 152px; text-align: right; }}
+        .badge {{
+            display: inline-block;
+            padding: 6px 12px; border-radius: 999px;
+            background: {badgeBg}; border: 1px solid {badgeBorder};
+            color: {badgeText}; font-size: 11px; font-weight: 700;
+            white-space: nowrap;
+        }}
+        .dot {{
+            display: inline-block; width: 7px; height: 7px;
+            border-radius: 50%; background: {dotColor};
+            margin-right: 6px; vertical-align: middle; margin-top: -1px;
+        }}
+    </style>
+</head>
+<body oncontextmenu=""return false;"">
+    <div class=""card"">
+        <div class=""cell cell-icon"">
+            <div class=""icon-box"">
+                <svg width=""22"" height=""22"" viewBox=""0 0 24 24"" fill=""none"" stroke=""{iconStroke}"" stroke-width=""2"" stroke-linecap=""round"" stroke-linejoin=""round"">
+                    <path d=""M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z""></path>
+                    <line x1=""7"" y1=""7"" x2=""7.01"" y2=""7""></line>
+                </svg>
+            </div>
+        </div>
+        <div class=""cell cell-text"">
+            <div class=""title"">{title}</div>
+            <div class=""sub"">{sub}</div>
+        </div>
+        <div class=""cell cell-badge"">
+            <span class=""badge""><span class=""dot""></span>{badge}</span>
+        </div>
+    </div>
+</body>
+</html>";
+        }
+
+        private static string BuildOfflineSidebarBannerHtml()
+        {
+            bool isDark = BarcodePrint.Services.ThemeService.Instance.IsDarkTheme;
+            string pageBg = isDark ? "#1E293B" : "#FFFFFF";
+            string cardBg = isDark
+                ? "linear-gradient(160deg, #162033 0%, #1E293B 100%)"
+                : "linear-gradient(160deg, #F8FAFC 0%, #EFF6FF 100%)";
+            string cardBorder = isDark ? "#334155" : "#DBEAFE";
+            string accentBar = isDark ? "#38BDF8" : "#2563EB";
+            string iconBg = isDark ? "#1E3A5F" : "#DBEAFE";
+            string titleColor = isDark ? "#F1F5F9" : "#0F172A";
+            string subColor = isDark ? "#94A3B8" : "#475569";
+            string tagBg = isDark ? "#0F2942" : "#FFFFFF";
+            string tagBorder = isDark ? "#334155" : "#BFDBFE";
+            string tagText = isDark ? "#7DD3FC" : "#1D4ED8";
+
+            string title = System.Net.WebUtility.HtmlEncode(GetLocalizedBannerString("OfflineSidebarTitle", "LabelMaster Studio"));
+            string sub = System.Net.WebUtility.HtmlEncode(GetLocalizedBannerString("OfflineSidebarSub", "Ready to print\neven without internet")).Replace("\n", "<br/>");
+            string tag = System.Net.WebUtility.HtmlEncode(GetLocalizedBannerString("OfflineSidebarTag", "TSPL · Excel · PDF"));
+
+            return $@"<!DOCTYPE html>
+<html>
+<head>
+    <meta charset=""UTF-8"">
+    <meta http-equiv=""X-UA-Compatible"" content=""IE=edge"">
+    <style>
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        html, body {{
+            width: 100%; height: 100%; overflow: hidden;
+            background: {pageBg};
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            -webkit-user-select: none; user-select: none;
+        }}
+        .card {{
+            width: 100%; height: 100%;
+            border-radius: 10px;
+            background: {cardBg};
+            border: 1px solid {cardBorder};
+            position: relative;
+            display: table; table-layout: fixed;
+        }}
+        .top-bar {{
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: {accentBar};
+        }}
+        .inner {{
+            display: table-cell; vertical-align: middle; text-align: center;
+            padding: 10px 12px 8px 12px;
+        }}
+        .icon-circle {{
+            width: 30px; height: 30px; border-radius: 8px;
+            background: {iconBg}; border: 1px solid {cardBorder};
+            margin: 0 auto 6px auto; line-height: 30px; text-align: center;
+        }}
+        .icon-circle svg {{ vertical-align: middle; margin-top: -2px; }}
+        .title {{
+            font-size: 12px; font-weight: 700; color: {titleColor};
+            margin-bottom: 4px;
+        }}
+        .sub {{
+            font-size: 10.5px; color: {subColor}; line-height: 1.38;
+            margin-bottom: 8px;
+        }}
+        .tag {{
+            display: inline-block; padding: 3px 9px; border-radius: 999px;
+            background: {tagBg}; border: 1px solid {tagBorder};
+            color: {tagText}; font-size: 10px; font-weight: 700;
+            letter-spacing: 0.2px;
+        }}
+    </style>
+</head>
+<body oncontextmenu=""return false;"">
+    <div class=""card"">
+        <div class=""top-bar""></div>
+        <div class=""inner"">
+            <div class=""icon-circle"">
+                <svg width=""16"" height=""16"" viewBox=""0 0 24 24"" fill=""none"" stroke=""{accentBar}"" stroke-width=""2.1"" stroke-linecap=""round"" stroke-linejoin=""round"">
+                    <path d=""M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z""></path>
+                    <line x1=""7"" y1=""7"" x2=""7.01"" y2=""7""></line>
+                </svg>
+            </div>
+            <div class=""title"">{title}</div>
+            <div class=""sub"">{sub}</div>
+            <span class=""tag"">{tag}</span>
+        </div>
+    </div>
+</body>
+</html>";
+        }
+
+        private void ShowOfflineQuickToolsBanner()
+        {
+            if (QuickToolsWebBrowser == null) return;
+            _isMainBannerOffline = true;
+            QuickToolsWebBrowser.NavigateToString(BuildOfflineMainBannerHtml());
+        }
+
+        private void ShowOfflineSidebarBanner()
+        {
+            if (SidebarWebBrowser == null) return;
+            _isSidebarBannerOffline = true;
+            SidebarWebBrowser.NavigateToString(BuildOfflineSidebarBannerHtml());
+        }
+
+        private async void LoadQuickToolsHtml(bool forceReload = false)
         {
             try
             {
@@ -1263,12 +1623,25 @@ namespace BarcodePrint.WpfView
                 {
                     fullUrl += (fullUrl.Contains("?") ? "&" : "?") + "t=" + DateTime.Now.Ticks;
                 }
-                QuickToolsWebBrowser.Navigate(new Uri(fullUrl));
-                return;
+
+                int seq = ++_mainBannerLoadSeq;
+                bool reachable = await ProbeBannerReachableAsync(fullUrl);
+                if (seq != _mainBannerLoadSeq || QuickToolsWebBrowser == null) return;
+
+                if (reachable)
+                {
+                    _isMainBannerOffline = false;
+                    QuickToolsWebBrowser.Navigate(new Uri(fullUrl));
+                }
+                else
+                {
+                    ShowOfflineQuickToolsBanner();
+                }
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"[StartWindow] LoadQuickToolsHtml Error: {ex.Message}");
+                ShowOfflineQuickToolsBanner();
             }
         }
 
@@ -1285,6 +1658,14 @@ namespace BarcodePrint.WpfView
                 if (e.Uri == null) return;
 
                 string uriStr = e.Uri.AbsoluteUri;
+
+                // 0. IE 오류 페이지(res://) 리다이렉트 차단 및 오프라인 안내 카드 전환
+                if (uriStr.StartsWith("res:", StringComparison.OrdinalIgnoreCase))
+                {
+                    e.Cancel = true;
+                    ShowOfflineQuickToolsBanner();
+                    return;
+                }
 
                 // 1. about:blank 허용
                 if (uriStr.StartsWith("about:", StringComparison.OrdinalIgnoreCase))
@@ -1324,17 +1705,7 @@ namespace BarcodePrint.WpfView
 
         private void OnQuickToolsWebBrowserLoadCompleted(object sender, System.Windows.Navigation.NavigationEventArgs e)
         {
-            try
-            {
-                // 스크롤바 비활성화
-                dynamic doc = QuickToolsWebBrowser.Document;
-                if (doc != null && doc.body != null && doc.body.style != null)
-                {
-                    doc.body.style.overflow = "hidden";
-                    doc.body.scroll = "no";
-                }
-            }
-            catch { }
+            ApplyBannerThemeToWebBrowser(QuickToolsWebBrowser, isSidebar: false, allowOfflineRedraw: false);
         }
 
         private void CreateDefaultQuickToolsHtml(string filePath)
@@ -1369,7 +1740,7 @@ namespace BarcodePrint.WpfView
         private const string FIXED_SIDEBAR_BANNER_URL = "https://pub-50e160c2ce5d41f6a4e2edcf7267f555.r2.dev/sidebar_banner.html";
         private string _activeSidebarBannerBaseUrl = "";
 
-        public void LoadSidebarHtml(bool forceReload = false)
+        public async void LoadSidebarHtml(bool forceReload = false)
         {
             try
             {
@@ -1393,11 +1764,25 @@ namespace BarcodePrint.WpfView
                 {
                     fullUrl += (fullUrl.Contains("?") ? "&" : "?") + "t=" + DateTime.Now.Ticks;
                 }
-                SidebarWebBrowser.Navigate(new Uri(fullUrl));
+
+                int seq = ++_sidebarBannerLoadSeq;
+                bool reachable = await ProbeBannerReachableAsync(fullUrl);
+                if (seq != _sidebarBannerLoadSeq || SidebarWebBrowser == null) return;
+
+                if (reachable)
+                {
+                    _isSidebarBannerOffline = false;
+                    SidebarWebBrowser.Navigate(new Uri(fullUrl));
+                }
+                else
+                {
+                    ShowOfflineSidebarBanner();
+                }
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"[StartWindow] LoadSidebarHtml Error: {ex.Message}");
+                ShowOfflineSidebarBanner();
             }
         }
 
@@ -1407,6 +1792,14 @@ namespace BarcodePrint.WpfView
             {
                 if (e.Uri == null) return;
                 string uriStr = e.Uri.AbsoluteUri;
+
+                // 0. IE 오류 페이지(res://) 리다이렉트 차단 및 오프라인 안내 카드 전환
+                if (uriStr.StartsWith("res:", StringComparison.OrdinalIgnoreCase))
+                {
+                    e.Cancel = true;
+                    ShowOfflineSidebarBanner();
+                    return;
+                }
 
                 // 1. about:blank 허용
                 if (uriStr.StartsWith("about:", StringComparison.OrdinalIgnoreCase)) return;
@@ -1443,14 +1836,91 @@ namespace BarcodePrint.WpfView
 
         private void OnSidebarWebBrowserLoadCompleted(object sender, System.Windows.Navigation.NavigationEventArgs e)
         {
+            ApplyBannerThemeToWebBrowser(SidebarWebBrowser, isSidebar: true, allowOfflineRedraw: false);
+        }
+
+        private void ApplyBannerThemeToWebBrowser(System.Windows.Controls.WebBrowser wb, bool isSidebar, bool allowOfflineRedraw = true)
+        {
+            if (wb == null) return;
             try
             {
-                dynamic doc = SidebarWebBrowser.Document;
-                if (doc != null && doc.body != null && doc.body.style != null)
+                bool isOffline = isSidebar ? _isSidebarBannerOffline : _isMainBannerOffline;
+                if (isOffline)
                 {
-                    doc.body.style.overflow = "hidden";
-                    doc.body.scroll = "no";
+                    if (allowOfflineRedraw)
+                    {
+                        wb.NavigateToString(isSidebar ? BuildOfflineSidebarBannerHtml() : BuildOfflineMainBannerHtml());
+                    }
+                    return;
                 }
+
+                dynamic doc = wb.Document;
+                if (doc == null || doc.body == null || doc.body.style == null) return;
+
+                doc.body.style.overflow = "hidden";
+                doc.body.scroll = "no";
+
+                bool isDark = BarcodePrint.Services.ThemeService.Instance.IsDarkTheme;
+                string pageBg = isDark ? (isSidebar ? "#1E293B" : "#0F172A") : (isSidebar ? "#FFFFFF" : "#F8FAFC");
+                string slotBg = isDark ? "#1E293B" : "#F1F5F9";
+                string slotBorder = isDark ? "#334155" : "#CBD5E1";
+                string slotText = isDark ? "#64748B" : "#94A3B8";
+                string adInquiry = (BarcodePrint.Services.LocalizationService.Instance["BannerAdInquiry"] ?? "Ad Inquiry").Replace("'", "\\'");
+                string sponsorSlot = (BarcodePrint.Services.LocalizationService.Instance["BannerSponsorSlot"] ?? "Sponsor").Replace("'", "\\'");
+
+                string js = $@"
+(function() {{
+    try {{
+        document.documentElement.style.background = '{pageBg}';
+        document.body.style.background = '{pageBg}';
+        var old = document.getElementById('lm-banner-theme');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var st = document.createElement('style');
+        st.id = 'lm-banner-theme';
+        st.type = 'text/css';
+        st.innerHTML = 'html, body {{ background: {pageBg} !important; }} ' +
+            '.lm-empty-slot {{ background: {slotBg} !important; border: 1px dashed {slotBorder} !important; color: {slotText} !important; box-shadow: none !important; }} ' +
+            '.lm-empty-slot * {{ color: {slotText} !important; }}';
+        (document.head || document.getElementsByTagName('head')[0] || document.body).appendChild(st);
+
+        // 이미지가 없는 빈 스폰서 슬롯/광고 문의 카드에 차분한 다크/뮤트 스타일 및 다국어 텍스트 적용
+        var nodes = document.querySelectorAll('div, a');
+        for (var i = 0; i < nodes.length; i++) {{
+            var el = nodes[i];
+            if (el.id === 'lm-sidebar-placeholder') continue;
+            var hasImg = el.querySelectorAll('img').length > 0;
+            var txt = (el.innerText || el.textContent || '').trim();
+            if (!hasImg && (txt.indexOf('광고') >= 0 || txt.indexOf('스폰서') >= 0 || el.className.indexOf('empty') >= 0 || el.className.indexOf('placeholder') >= 0)) {{
+                if (el.offsetWidth > 80 && el.offsetWidth < 460 && el.offsetHeight > 40) {{
+                    if (el.className.indexOf('lm-empty-slot') < 0) el.className += ' lm-empty-slot';
+                }}
+            }}
+        }}
+        var textWalk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        var tn;
+        while ((tn = textWalk.nextNode())) {{
+            if (!tn.nodeValue) continue;
+            if (tn.nodeValue.indexOf('광고 제휴 문의') >= 0) tn.nodeValue = tn.nodeValue.replace('광고 제휴 문의', '{adInquiry}');
+            if (tn.nodeValue.indexOf('스폰서 배너') >= 0) tn.nodeValue = tn.nodeValue.replace('스폰서 배너', '{sponsorSlot}');
+        }}
+
+        // 사이드바 배너가 완전히 비어있으면 테마에 어울리는 깔끔한 안내 카드 표시
+        {(isSidebar ? $@"
+        var hasAnyImg = document.images && document.images.length > 0;
+        var bodyTxt = (document.body.innerText || document.body.textContent || '').replace(/\s+/g, '');
+        if (!hasAnyImg && bodyTxt.length === 0) {{
+            var ph = document.getElementById('lm-sidebar-placeholder');
+            if (!ph) {{
+                ph = document.createElement('div');
+                ph.id = 'lm-sidebar-placeholder';
+                ph.innerHTML = '<div style=""font-size:18px;margin-bottom:6px;"">🏷️</div><div style=""font-size:12px;font-weight:700;margin-bottom:3px;"">LabelMaster Studio</div><div style=""font-size:10.5px;opacity:0.75;line-height:1.4;"">TSPL · Excel · PDF<br/>All-in-One Label Solution</div>';
+                document.body.appendChild(ph);
+            }}
+            ph.style.cssText = 'width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:12px;box-sizing:border-box;background:{slotBg};border:1px solid {slotBorder};color:{slotText};font-family:Malgun Gothic,sans-serif;';
+        }}" : "")}
+    }} catch (ex) {{}}
+}})();";
+                doc.parentWindow.execScript(js, "JavaScript");
             }
             catch { }
         }
@@ -1662,7 +2132,7 @@ namespace BarcodePrint.WpfView
             {
                 _presets = AppSettings.GetDefaultPresets();
                 SaveAndApplyPresets();
-                MessageBox.Show("기본 라벨 규격으로 복원되었습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c09d2c3b"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
@@ -1696,7 +2166,7 @@ namespace BarcodePrint.WpfView
         {
             var normalStyle = TryFindResource("SidebarNavItemStyle") as Style;
             var activeStyle = TryFindResource("SidebarActiveNavItemStyle") as Style;
-            Button[] navBtns = { BtnNavHome, BtnNavSplitter, BtnNavRibbon, BtnNavTouch };
+            Button[] navBtns = { BtnNavSplitter, BtnNavRibbon, BtnNavTouch };
             foreach (var btn in navBtns)
             {
                 if (btn == null) continue;
@@ -1742,7 +2212,44 @@ namespace BarcodePrint.WpfView
             target.BeginAnimation(UIElement.OpacityProperty, fadeAnim);
         }
 
-        private void CloseHostedAddonIfAny(bool animateDashboardReturn = false)
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+        private void SetWebBrowsersVisible(bool visible)
+        {
+            var vis = visible ? Visibility.Visible : Visibility.Collapsed;
+            int swCmd = visible ? 5 : 0; // SW_SHOW : SW_HIDE
+
+            if (SidebarBannerBorder != null)
+            {
+                SidebarBannerBorder.Visibility = vis;
+                SidebarBannerBorder.Width = visible ? 230 : 0;
+                SidebarBannerBorder.Height = visible ? 145 : 0;
+            }
+            if (QuickToolsHtmlBorder != null)
+            {
+                QuickToolsHtmlBorder.Visibility = visible ? Visibility.Visible : Visibility.Hidden;
+                QuickToolsHtmlBorder.MinHeight = 110;
+                QuickToolsHtmlBorder.Height = 120;
+            }
+
+            if (SidebarWebBrowser != null)
+            {
+                SidebarWebBrowser.Visibility = vis;
+                SidebarWebBrowser.Width = visible ? 230 : 0;
+                SidebarWebBrowser.Height = visible ? 145 : 0;
+                try { if (SidebarWebBrowser.Handle != IntPtr.Zero) ShowWindow(SidebarWebBrowser.Handle, swCmd); } catch { }
+            }
+            if (QuickToolsWebBrowser != null)
+            {
+                QuickToolsWebBrowser.Visibility = vis;
+                QuickToolsWebBrowser.MinHeight = visible ? 110 : 0;
+                QuickToolsWebBrowser.Height = visible ? 120 : 0;
+                try { if (QuickToolsWebBrowser.Handle != IntPtr.Zero) ShowWindow(QuickToolsWebBrowser.Handle, swCmd); } catch { }
+            }
+        }
+
+        private void CloseHostedAddonIfAny(bool animateDashboardReturn = false, bool restoreDashboardUi = true)
         {
             if (_activeHostedAddonWindow is FlowerRibbonWindow ribbonWin)
             {
@@ -1752,7 +2259,10 @@ namespace BarcodePrint.WpfView
             _activeHostedAddonWindow = null;
             if (AddonHostContent != null) AddonHostContent.Content = null;
             if (AddonHostBorder != null) AddonHostBorder.Visibility = Visibility.Collapsed;
-            if (QuickToolsHtmlBorder != null) QuickToolsHtmlBorder.Visibility = Visibility.Visible;
+
+            if (!restoreDashboardUi) return;
+
+            SetWebBrowsersVisible(true);
             if (MainDashboardScrollViewer != null) MainDashboardScrollViewer.Visibility = Visibility.Visible;
             if (SidebarBorder != null) SidebarBorder.Visibility = Visibility.Visible;
             if (SidebarColumn != null) SidebarColumn.Width = new GridLength(274);
@@ -1768,12 +2278,16 @@ namespace BarcodePrint.WpfView
         private void OnNavHomeClick(object sender, RoutedEventArgs e)
         {
             CloseHostedAddonIfAny(animateDashboardReturn: true);
-            SetActiveSidebarButton(BtnNavHome);
+            SetActiveSidebarButton(null);
             RefreshAddonBadges();
         }
 
-        private void OpenAddonWithAccessGate(AddonModuleType moduleType, Func<Window> windowFactory, Button navButton = null)
+        private bool _isTransitioningAddon = false;
+
+        private async void OpenAddonWithAccessGate(AddonModuleType moduleType, Func<Window> windowFactory, Button navButton = null)
         {
+            if (_isTransitioningAddon) return;
+
             var svc = StoreLicenseService.Instance;
             var preCheck = svc.GetModuleState(moduleType);
 
@@ -1799,40 +2313,165 @@ namespace BarcodePrint.WpfView
                 _defaultWindowTitle = this.Title;
             }
 
-            CloseHostedAddonIfAny();
-            var win = windowFactory();
-            _activeHostedAddonWindow = win;
-
-            if (win is BarcodeSplitterWindow bsWin) bsWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
-            else if (win is FlowerRibbonWindow frWin) frWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
-            else if (win is QuickTouchPadWindow qtWin) qtWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
-
-            if (win.Content is FrameworkElement fe && AddonHostContent != null && AddonHostBorder != null)
+            _isTransitioningAddon = true;
+            try
             {
-                foreach (System.Collections.DictionaryEntry entry in win.Resources)
+                string loadingTitle = BarcodePrint.Services.LocalizationService.Instance["UI_0a1ab0aa"];
+                string loadingIcon = "✨";
+                string bgResourcePath = null;
+                if (moduleType == AddonModuleType.BarcodeSplitter)
                 {
-                    if (!fe.Resources.Contains(entry.Key))
+                    loadingTitle = BarcodePrint.Services.LocalizationService.Instance["NavAddonSplitter"];
+                    loadingIcon = "✂️";
+                    bgResourcePath = "pack://application:,,,/Resources/addon_bg_splitter.jpg";
+                }
+                else if (moduleType == AddonModuleType.FlowerRibbon)
+                {
+                    loadingTitle = BarcodePrint.Services.LocalizationService.Instance["NavAddonRibbon"];
+                    loadingIcon = "🎀";
+                    bgResourcePath = "pack://application:,,,/Resources/addon_bg_ribbon.jpg";
+                }
+                else if (moduleType == AddonModuleType.QuickTouchPad)
+                {
+                    loadingTitle = BarcodePrint.Services.LocalizationService.Instance["NavAddonTouch"];
+                    loadingIcon = "⚡";
+                    bgResourcePath = "pack://application:,,,/Resources/addon_bg_touchpad.jpg";
+                }
+
+                if (ImgAddonLoadingBg != null)
+                {
+                    try
                     {
-                        fe.Resources.Add(entry.Key, entry.Value);
+                        ImgAddonLoadingBg.Source = !string.IsNullOrEmpty(bgResourcePath)
+                            ? new System.Windows.Media.Imaging.BitmapImage(new Uri(bgResourcePath, UriKind.Absolute))
+                            : null;
+                    }
+                    catch { ImgAddonLoadingBg.Source = null; }
+                }
+
+                if (TxtAddonLoadingTitle != null) TxtAddonLoadingTitle.Text = loadingTitle;
+                if (TxtAddonLoadingIcon != null) TxtAddonLoadingIcon.Text = loadingIcon;
+                if (AddonLoadingProgress != null) AddonLoadingProgress.Value = 0;
+
+                // Win32 WebBrowser HWND가 오버레이 위로 뚫고 나오지 않도록 부모 Border 및 WebBrowser를 숨긴 뒤 Render 패스 완료 대기
+                SetWebBrowsersVisible(false);
+                Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Render);
+                await System.Threading.Tasks.Task.Delay(30);
+
+                if (AddonLoadingOverlay != null)
+                {
+                    AddonLoadingOverlay.BeginAnimation(UIElement.OpacityProperty, null);
+                    AddonLoadingOverlay.Opacity = 1;
+                    AddonLoadingOverlay.Visibility = Visibility.Visible;
+                }
+                if (AddonLoadingCardScale != null)
+                {
+                    AddonLoadingCardScale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                    AddonLoadingCardScale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                    AddonLoadingCardScale.ScaleX = 1.0;
+                    AddonLoadingCardScale.ScaleY = 1.0;
+                }
+                if (AddonLoadingRingRotate != null)
+                {
+                    var ringAnim = new System.Windows.Media.Animation.DoubleAnimation(0, 360, TimeSpan.FromMilliseconds(2200))
+                    {
+                        RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever
+                    };
+                    AddonLoadingRingRotate.BeginAnimation(RotateTransform.AngleProperty, ringAnim);
+                }
+                if (AddonLoadingIconRotate != null)
+                {
+                    var rotAnim = new System.Windows.Media.Animation.DoubleAnimation(-10, 10, TimeSpan.FromMilliseconds(650))
+                    {
+                        AutoReverse = true,
+                        RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever
+                    };
+                    AddonLoadingIconRotate.BeginAnimation(RotateTransform.AngleProperty, rotAnim);
+                }
+                if (AddonLoadingProgress != null)
+                {
+                    var progAnim = new System.Windows.Media.Animation.DoubleAnimationUsingKeyFrames();
+                    progAnim.KeyFrames.Add(new System.Windows.Media.Animation.LinearDoubleKeyFrame(0, System.Windows.Media.Animation.KeyTime.FromTimeSpan(TimeSpan.Zero)));
+                    progAnim.KeyFrames.Add(new System.Windows.Media.Animation.EasingDoubleKeyFrame(
+                        88,
+                        System.Windows.Media.Animation.KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(3000)),
+                        new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }));
+                    progAnim.KeyFrames.Add(new System.Windows.Media.Animation.EasingDoubleKeyFrame(
+                        100,
+                        System.Windows.Media.Animation.KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(4000)),
+                        new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }));
+                    AddonLoadingProgress.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, progAnim);
+                }
+
+                await System.Threading.Tasks.Task.Delay(120);
+
+                CloseHostedAddonIfAny(animateDashboardReturn: false, restoreDashboardUi: false);
+                var win = windowFactory();
+                _activeHostedAddonWindow = win;
+
+                if (win is BarcodeSplitterWindow bsWin) bsWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+                else if (win is FlowerRibbonWindow frWin) frWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+                else if (win is QuickTouchPadWindow qtWin) qtWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+
+                await System.Threading.Tasks.Task.Delay(3880);
+
+                if (win.Content is FrameworkElement fe && AddonHostContent != null && AddonHostBorder != null)
+                {
+                    foreach (System.Collections.DictionaryEntry entry in win.Resources)
+                    {
+                        if (!fe.Resources.Contains(entry.Key))
+                        {
+                            fe.Resources.Add(entry.Key, entry.Value);
+                        }
+                    }
+                    win.Content = null;
+                    AddonHostContent.Content = fe;
+                    Dispatcher.BeginInvoke((Action)(() => BarcodePrint.Services.ThemeService.Instance.RefreshWindowTheme(this)),
+                        System.Windows.Threading.DispatcherPriority.Loaded);
+                    if (SidebarBorder != null) SidebarBorder.Visibility = Visibility.Collapsed;
+                    if (SidebarColumn != null) SidebarColumn.Width = new GridLength(0);
+                    if (QuickToolsHtmlBorder != null) QuickToolsHtmlBorder.Visibility = Visibility.Collapsed;
+                    if (MainDashboardScrollViewer != null) MainDashboardScrollViewer.Visibility = Visibility.Collapsed;
+                    AddonHostBorder.Visibility = Visibility.Visible;
+                    PlaySlideFadeTransition(AddonHostBorder, 42, 280);
+                    if (!string.IsNullOrWhiteSpace(win.Title)) this.Title = win.Title;
+                    if (navButton != null) SetActiveSidebarButton(navButton);
+
+                    // 로딩 애니메이션 종료 시에만 부드러운 페이드아웃 + 살짝 확대 효과 적용
+                    if (AddonLoadingOverlay != null && AddonLoadingOverlay.Visibility == Visibility.Visible)
+                    {
+                        var exitEase = new System.Windows.Media.Animation.CubicEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+                        var fadeOut = new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(280)) { EasingFunction = exitEase };
+                        AddonLoadingOverlay.BeginAnimation(UIElement.OpacityProperty, fadeOut);
+                        if (AddonLoadingCardScale != null)
+                        {
+                            var scaleOut = new System.Windows.Media.Animation.DoubleAnimation(1.0, 1.06, TimeSpan.FromMilliseconds(280)) { EasingFunction = exitEase };
+                            AddonLoadingCardScale.BeginAnimation(ScaleTransform.ScaleXProperty, scaleOut);
+                            AddonLoadingCardScale.BeginAnimation(ScaleTransform.ScaleYProperty, scaleOut);
+                        }
+                        await System.Threading.Tasks.Task.Delay(280);
                     }
                 }
-                win.Content = null;
-                AddonHostContent.Content = fe;
-                if (SidebarBorder != null) SidebarBorder.Visibility = Visibility.Collapsed;
-                if (SidebarColumn != null) SidebarColumn.Width = new GridLength(0);
-                if (QuickToolsHtmlBorder != null) QuickToolsHtmlBorder.Visibility = Visibility.Collapsed;
-                if (MainDashboardScrollViewer != null) MainDashboardScrollViewer.Visibility = Visibility.Collapsed;
-                AddonHostBorder.Visibility = Visibility.Visible;
-                PlaySlideFadeTransition(AddonHostBorder, 42, 240);
-                if (!string.IsNullOrWhiteSpace(win.Title)) this.Title = win.Title;
-                if (navButton != null) SetActiveSidebarButton(navButton);
+                else
+                {
+                    if (AddonLoadingOverlay != null) AddonLoadingOverlay.Visibility = Visibility.Collapsed;
+                    win.Owner = this;
+                    win.ShowDialog();
+                }
+                RefreshAddonBadges();
             }
-            else
+            finally
             {
-                win.Owner = this;
-                win.ShowDialog();
+                if (AddonLoadingRingRotate != null) AddonLoadingRingRotate.BeginAnimation(RotateTransform.AngleProperty, null);
+                if (AddonLoadingIconRotate != null) AddonLoadingIconRotate.BeginAnimation(RotateTransform.AngleProperty, null);
+                if (AddonLoadingProgress != null) AddonLoadingProgress.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, null);
+                if (AddonLoadingOverlay != null) AddonLoadingOverlay.Visibility = Visibility.Collapsed;
+                if (AddonHostBorder == null || AddonHostBorder.Visibility != Visibility.Visible)
+                {
+                    SetWebBrowsersVisible(true);
+                }
+                _isTransitioningAddon = false;
             }
-            RefreshAddonBadges();
         }
 
         private void OnOpenBarcodeSplitterClick(object sender, RoutedEventArgs e)

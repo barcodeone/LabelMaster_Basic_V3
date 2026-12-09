@@ -162,7 +162,8 @@ namespace BarcodePrint.WpfView
         private sealed class PaperSizePresetItem
         {
             public string Icon { get; set; }
-            public string Title { get; set; }
+            public string TitleKey { get; set; }
+            public string Title => BarcodePrint.Services.LocalizationService.Instance[TitleKey];
             public string Category { get; set; }
             public double WidthMm { get; set; }
             public double HeightMm { get; set; }
@@ -171,19 +172,19 @@ namespace BarcodePrint.WpfView
 
         private static readonly List<PaperSizePresetItem> AllPaperSizePresets = new List<PaperSizePresetItem>
         {
-            new PaperSizePresetItem { Icon = "🏷️", Title = "초소형 정사각형 · QR", Category = "BARCODE", WidthMm = 20, HeightMm = 20 },
-            new PaperSizePresetItem { Icon = "🏷️", Title = "소형 가로형 바코드", Category = "BARCODE", WidthMm = 40, HeightMm = 15 },
-            new PaperSizePresetItem { Icon = "📦", Title = "쿠팡 로켓그로스 표준", Category = "BARCODE", WidthMm = 40, HeightMm = 20 },
-            new PaperSizePresetItem { Icon = "🏷️", Title = "소형 상품 바코드", Category = "BARCODE", WidthMm = 40, HeightMm = 30 },
-            new PaperSizePresetItem { Icon = "🏷️", Title = "표준 상품 바코드 (범용)", Category = "BARCODE", WidthMm = 50, HeightMm = 30 },
-            new PaperSizePresetItem { Icon = "🥗", Title = "식품 · 유통기한 · 중형 상품", Category = "FOOD", WidthMm = 60, HeightMm = 40 },
-            new PaperSizePresetItem { Icon = "🥗", Title = "식품 원재료 · 성분표", Category = "FOOD", WidthMm = 70, HeightMm = 50 },
-            new PaperSizePresetItem { Icon = "🏪", Title = "가격표 · 창고 재고", Category = "FOOD", WidthMm = 80, HeightMm = 50 },
-            new PaperSizePresetItem { Icon = "📦", Title = "박스 · 출고 안내 라벨", Category = "SHIPPING", WidthMm = 100, HeightMm = 75 },
-            new PaperSizePresetItem { Icon = "📦", Title = "박스 · 중형 출고 라벨", Category = "SHIPPING", WidthMm = 100, HeightMm = 80 },
-            new PaperSizePresetItem { Icon = "📦", Title = "물류 박스 · 정사각형", Category = "SHIPPING", WidthMm = 100, HeightMm = 100 },
-            new PaperSizePresetItem { Icon = "🚚", Title = "국내 운송장 표준", Category = "SHIPPING", WidthMm = 100, HeightMm = 123 },
-            new PaperSizePresetItem { Icon = "🚚", Title = "택배 운송장 표준 (4×6)", Category = "SHIPPING", WidthMm = 100, HeightMm = 150 }
+            new PaperSizePresetItem { Icon = "🏷️", TitleKey = "PresetQrMini", Category = "BARCODE", WidthMm = 20, HeightMm = 20 },
+            new PaperSizePresetItem { Icon = "🏷️", TitleKey = "PresetBarcodeSmallH", Category = "BARCODE", WidthMm = 40, HeightMm = 15 },
+            new PaperSizePresetItem { Icon = "📦", TitleKey = "PresetCoupangStd", Category = "BARCODE", WidthMm = 40, HeightMm = 20 },
+            new PaperSizePresetItem { Icon = "🏷️", TitleKey = "PresetProductSmall", Category = "BARCODE", WidthMm = 40, HeightMm = 30 },
+            new PaperSizePresetItem { Icon = "🏷️", TitleKey = "PresetProductStd", Category = "BARCODE", WidthMm = 50, HeightMm = 30 },
+            new PaperSizePresetItem { Icon = "🥗", TitleKey = "PresetFoodMedium", Category = "FOOD", WidthMm = 60, HeightMm = 40 },
+            new PaperSizePresetItem { Icon = "🥗", TitleKey = "PresetFoodIngred", Category = "FOOD", WidthMm = 70, HeightMm = 50 },
+            new PaperSizePresetItem { Icon = "🏪", TitleKey = "PresetPriceStock", Category = "FOOD", WidthMm = 80, HeightMm = 50 },
+            new PaperSizePresetItem { Icon = "📦", TitleKey = "PresetBoxNotice", Category = "SHIPPING", WidthMm = 100, HeightMm = 75 },
+            new PaperSizePresetItem { Icon = "📦", TitleKey = "PresetBoxMedium", Category = "SHIPPING", WidthMm = 100, HeightMm = 80 },
+            new PaperSizePresetItem { Icon = "📦", TitleKey = "PresetLogisticsSquare", Category = "SHIPPING", WidthMm = 100, HeightMm = 100 },
+            new PaperSizePresetItem { Icon = "🚚", TitleKey = "PresetDomesticWaybill", Category = "SHIPPING", WidthMm = 100, HeightMm = 123 },
+            new PaperSizePresetItem { Icon = "🚚", TitleKey = "PresetShipping4x6", Category = "SHIPPING", WidthMm = 100, HeightMm = 150 }
         };
 
         private string _activePaperPresetCategory = "ALL";
@@ -361,8 +362,8 @@ namespace BarcodePrint.WpfView
             }
             if (BtnRegisterTouchPad != null && !string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath))
             {
-                BtnRegisterTouchPad.Content = "💾 저장 후 터치 완료";
-                BtnRegisterTouchPad.ToolTip = "편집한 서식을 저장하고 터치 메뉴 카드 설정으로 돌아갑니다.";
+                BtnRegisterTouchPad.Content = BarcodePrint.Services.LocalizationService.Instance["Loc_acd8b0c0"];
+                BtnRegisterTouchPad.ToolTip = BarcodePrint.Services.LocalizationService.Instance["Loc_4c6afe12"];
                 BtnRegisterTouchPad.Visibility = Visibility.Visible;
             }
         }
@@ -400,7 +401,7 @@ namespace BarcodePrint.WpfView
 
             if (ViewModel?.CurrentTemplate == null)
             {
-                MessageBox.Show("등록할 라벨 디자인이 없습니다.", "알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_b0a050e5"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -417,7 +418,7 @@ namespace BarcodePrint.WpfView
 
                 if (!SaveCurrentTemplateForTouchPad(lbmPath))
                 {
-                    MessageBox.Show("현재 라벨 서식을 저장하지 못했습니다.", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_4f53cb47"], BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
 
@@ -443,7 +444,7 @@ namespace BarcodePrint.WpfView
                         boardData.Categories.Add(dlg.Card.Category);
                     }
                     BarcodePrint.Model.Addons.TouchPad.TouchPadBoardStore.Save(boardData);
-                    ViewModel.StatusMessage = $"⚡ '{dlg.Card.CardTitle}' 메뉴가 터치 패드 [{dlg.Card.Category}] 카테고리에 등록되었습니다.";
+                    ViewModel.StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_9af3c3c7"], dlg.Card.CardTitle, dlg.Card.Category);
                     var goTouch = MessageBox.Show(
                         $"'{dlg.Card.CardTitle}' 버튼이 터치 원클릭 패드 [{dlg.Card.Category}] 카테고리에 등록되었습니다.\n\n지금 바로 원클릭 터치 패드 화면으로 이동할까요?",
                         "터치 패드 등록 완료",
@@ -457,6 +458,10 @@ namespace BarcodePrint.WpfView
                         AppSettings.Default?.SaveImmediate();
                         if (DashboardWindow != null)
                         {
+                            if (Application.Current != null)
+                            {
+                                Application.Current.MainWindow = DashboardWindow;
+                            }
                             WindowLocationHelper.SyncWindowBounds(this, DashboardWindow);
                             DashboardWindow.Show();
                             DashboardWindow.Activate();
@@ -474,8 +479,22 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"터치 패드 등록 중 오류가 발생했습니다: {ex.Message}", "오류", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c4ce4b03"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_08ffab5e"], MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+
+        private void OnProgramSettingsClick(object sender, RoutedEventArgs e)
+        {
+            var dlg = new ProgramSettingsWindow();
+            dlg.Owner = this;
+            dlg.ShowDialog();
+        }
+
+        private void OnTroubleshootingGuideClick(object sender, RoutedEventArgs e)
+        {
+            var dlg = new TroubleshootingGuideWindow();
+            dlg.Owner = this;
+            dlg.ShowDialog();
         }
 
         private void OnGoHomeClick(object sender, RoutedEventArgs e)
@@ -498,6 +517,10 @@ namespace BarcodePrint.WpfView
 
             if (DashboardWindow != null)
             {
+                if (Application.Current != null)
+                {
+                    Application.Current.MainWindow = DashboardWindow;
+                }
                 WindowLocationHelper.SyncWindowBounds(this, DashboardWindow);
                 DashboardWindow.Show();
                 DashboardWindow.Activate();
@@ -718,7 +741,7 @@ namespace BarcodePrint.WpfView
                 }
                 else
                 {
-                    ViewModel.StatusMessage = "최소 1개 이상의 페이지가 필요합니다.";
+                    ViewModel.StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_d2210158"];
                 }
                 e.Handled = true;
                 return;
@@ -1042,7 +1065,7 @@ namespace BarcodePrint.WpfView
                         }
                         else
                         {
-                            System.Windows.MessageBox.Show("지원되는 파일(이미지, PDF, 엑셀 *.xlsx/*.xls, 템플릿 *.lbm)을 드래그해 주세요.", "파일 형식 알림", MessageBoxButton.OK, MessageBoxImage.Information);
+                            System.Windows.MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_4c791c33"], BarcodePrint.Services.LocalizationService.Instance["Loc_b25e21ad"], MessageBoxButton.OK, MessageBoxImage.Information);
                         }
                     }
                     e.Handled = true;
@@ -1079,7 +1102,7 @@ namespace BarcodePrint.WpfView
                         if (ViewModel != null)
                         {
                             string headerText = ViewModel.GetHeaderByIndex(i);
-                            dg.Columns[colIdx].Header = !string.IsNullOrWhiteSpace(headerText) ? headerText : $"{i}열";
+                            dg.Columns[colIdx].Header = !string.IsNullOrWhiteSpace(headerText) ? headerText : string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a04bc956"], i);
                         }
                     }
                 }
@@ -1759,7 +1782,7 @@ namespace BarcodePrint.WpfView
 
                             var ghostLabel = new TextBlock
                             {
-                                Text = $"{r + 1}행 {c + 1}열 (자동 배치)",
+                                Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["EdAutoGridCellFmt"], r + 1, c + 1),
                                 FontSize = 10,
                                 Foreground = ghostStroke,
                                 IsHitTestVisible = false
@@ -2560,7 +2583,7 @@ namespace BarcodePrint.WpfView
                                 var bmp = GetCachedImageSource(elem.Content);
                                 if (bmp != null)
                                 {
-                                    var imgCtrl = new Image { Source = bmp, Stretch = Stretch.Uniform };
+                                    var imgCtrl = new Image { Source = bmp, Stretch = Stretch.Fill };
                                     imgBorder.Child = imgCtrl;
                                 }
                             }
@@ -2722,19 +2745,22 @@ namespace BarcodePrint.WpfView
                 IsHitTestVisible = false
             };
 
-            // 내부 선 그리기 (세로선 / 가로선)
+            // 내부 선 그리기 (세로선 / 가로선) - 외곽선 밖으로 삐져나오지 않도록 외곽선 두께 절반만큼 안쪽으로 제한
+            double lineInset = (outerStyle != "NONE" && outerStrokeW > 0) ? (outerStrokeW / 2.0) : 0.0;
             if (innerStyle != "NONE" && innerStrokeW > 0)
             {
                 var innerDash = ShapeGeometryHelper.GetStrokeDashArray(innerStyle);
                 double[] colRatios = GetTableColumnRatios(elem);
                 double curX = 0;
+                double yStart = lineInset;
+                double yEnd = Math.Max(lineInset, heightPx - lineInset);
                 for (int c = 1; c < cols; c++)
                 {
                     curX += colRatios[c - 1] * widthPx;
                     linesOverlay.Children.Add(new Line
                     {
-                        X1 = curX, Y1 = 0,
-                        X2 = curX, Y2 = heightPx,
+                        X1 = curX, Y1 = yStart,
+                        X2 = curX, Y2 = yEnd,
                         Stroke = Brushes.Black,
                         StrokeThickness = innerStrokeW,
                         StrokeDashArray = innerDash != null ? innerDash.Clone() : null
@@ -2743,13 +2769,15 @@ namespace BarcodePrint.WpfView
 
                 double[] rowRatios = GetTableRowRatios(elem);
                 double curY = 0;
+                double xStart = lineInset;
+                double xEnd = Math.Max(lineInset, widthPx - lineInset);
                 for (int r = 1; r < rows; r++)
                 {
                     curY += rowRatios[r - 1] * heightPx;
                     linesOverlay.Children.Add(new Line
                     {
-                        X1 = 0, Y1 = curY,
-                        X2 = widthPx, Y2 = curY,
+                        X1 = xStart, Y1 = curY,
+                        X2 = xEnd, Y2 = curY,
                         Stroke = Brushes.Black,
                         StrokeThickness = innerStrokeW,
                         StrokeDashArray = innerDash != null ? innerDash.Clone() : null
@@ -2757,22 +2785,21 @@ namespace BarcodePrint.WpfView
                 }
             }
 
-            // 외곽 테두리 그리기
+            // 외곽 테두리 그리기 (WPF Rectangle.Stroke는 Width/Height 경계 안쪽으로 그려지므로 (0,0) 기준 전체 크기 사용)
             if (outerStyle != "NONE" && outerStrokeW > 0)
             {
                 var outerDash = ShapeGeometryHelper.GetStrokeDashArray(outerStyle);
-                double halfO = outerStrokeW / 2.0;
                 var outerRect = new Rectangle
                 {
-                    Width = Math.Max(1.0, widthPx - outerStrokeW),
-                    Height = Math.Max(1.0, heightPx - outerStrokeW),
+                    Width = Math.Max(1.0, widthPx),
+                    Height = Math.Max(1.0, heightPx),
                     Stroke = isSelected ? Brushes.Blue : Brushes.Black,
                     StrokeThickness = outerStrokeW,
                     StrokeDashArray = outerDash != null ? outerDash.Clone() : null,
                     Fill = null
                 };
-                Canvas.SetLeft(outerRect, halfO);
-                Canvas.SetTop(outerRect, halfO);
+                Canvas.SetLeft(outerRect, 0);
+                Canvas.SetTop(outerRect, 0);
                 linesOverlay.Children.Add(outerRect);
             }
 
@@ -2849,9 +2876,10 @@ namespace BarcodePrint.WpfView
             string textToMeasure = ViewModel != null ? ViewModel.GetElementEffectiveContent(elem) : elem.Content;
             if (string.IsNullOrEmpty(textToMeasure))
             {
+                var locPh = BarcodePrint.Services.LocalizationService.Instance;
                 textToMeasure = (elem.Type == ElementType.TEXT)
-                    ? "텍스트 입력"
-                    : (!string.IsNullOrEmpty(elem.HeaderName) ? $"[{elem.HeaderName}]" : "텍스트");
+                    ? locPh["EditorTextPlaceholder"]
+                    : (!string.IsNullOrEmpty(elem.HeaderName) ? $"[{elem.HeaderName}]" : locPh["UI_b2b2efa7"]);
             }
             else if (elem.IncludeHeaderOnLabel && !string.IsNullOrEmpty(elem.HeaderName))
             {
@@ -3114,7 +3142,9 @@ namespace BarcodePrint.WpfView
             bool isEmptyTextPlaceholder = string.IsNullOrEmpty(displayVal) && !isBarcode && index != 99 && index != 101;
             if (string.IsNullOrEmpty(displayVal))
             {
-                string placeholder = (isBarcode || index == 99 || index == 101) ? $"[{headerName}]" : "텍스트 입력";
+                string placeholder = (isBarcode || index == 99 || index == 101)
+                    ? $"[{headerName}]"
+                    : BarcodePrint.Services.LocalizationService.Instance["EditorTextPlaceholder"];
                 displayVal = (isIncludeHeader && !isBarcode && index >= 0 && index != 99 && index != 101)
                     ? $"{headerName}: {placeholder}"
                     : placeholder;
@@ -5392,8 +5422,8 @@ namespace BarcodePrint.WpfView
                         RedrawInteractiveCanvas();
                     }
 
-                    // 드래그 조작 완료 후 백그라운드에서 변경된 설정 안전하게 자동 보존
-                    System.Threading.Tasks.Task.Run(() => ViewModel?.SaveSettingsSilently());
+                    // 드래그 조작 완료 후 변경된 설정 안전하게 자동 보존 (UI 스레드에서 호출해 크로스스레드 예외 방지)
+                    ViewModel?.SaveSettingsSilently();
                 }
             }
             catch (Exception ex)

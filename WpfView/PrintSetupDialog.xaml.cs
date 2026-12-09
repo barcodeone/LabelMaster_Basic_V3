@@ -73,11 +73,11 @@ namespace BarcodePrint.WpfView
             {
                 BorderExcelPrintRange.Visibility = Visibility.Visible;
                 int totalRows = _vm.Records.Count;
-                TxtExcelTotalInfo.Text = $"총 {totalRows}건 연동됨";
+                TxtExcelTotalInfo.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_3df66f65"], totalRows);
 
-                RbExcelAll.Content = $"전체 데이터 인쇄 (1 ~ {totalRows}행, 총 {totalRows}건)";
+                RbExcelAll.Content = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_217e0f7c"], totalRows, totalRows);
                 int curPreviewRow = _vm.CurrentPreviewIndex > 0 ? _vm.CurrentPreviewIndex : 1;
-                RbExcelCurrent.Content = $"현재 미리보기 페이지만 인쇄 (제 {curPreviewRow}행)";
+                RbExcelCurrent.Content = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_90b35c63"], curPreviewRow);
 
                 TxtRangeStart.Text = "1";
                 TxtRangeEnd.Text = totalRows.ToString();
@@ -92,9 +92,9 @@ namespace BarcodePrint.WpfView
             {
                 BorderTemplatePageRange.Visibility = Visibility.Visible;
                 int totalPages = _vm.TotalPageCount;
-                TxtTemplatePageTotalInfo.Text = $"총 {totalPages}페이지";
-                RbPageAll.Content = $"전체 페이지 인쇄 (1 ~ {totalPages}페이지, 총 {totalPages}장)";
-                RbPageCurrent.Content = $"현재 페이지만 인쇄 (제 {_vm.CurrentPageNumber}페이지)";
+                TxtTemplatePageTotalInfo.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["PdfTotalPagesFmt"], totalPages);
+                RbPageAll.Content = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1372687b"], totalPages, totalPages);
+                RbPageCurrent.Content = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_d685dde3"], _vm.CurrentPageNumber);
                 TxtPageRangeStart.Text = "1";
                 TxtPageRangeEnd.Text = totalPages.ToString();
             }
@@ -107,7 +107,7 @@ namespace BarcodePrint.WpfView
             if (_vm.IsMultiLabelLayout)
             {
                 BorderMultiLayoutInfo.Visibility = Visibility.Visible;
-                TxtMultiLayoutSummary.Text = $"{_vm.LabelColumns}열 × {_vm.LabelRows}행 · 전체 {_vm.GetTotalSheetWidthMm():0.#}×{_vm.GetTotalSheetHeightMm():0.#}mm";
+                TxtMultiLayoutSummary.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_dbb7b5b1"], _vm.LabelColumns, _vm.LabelRows, _vm.GetTotalSheetWidthMm(), _vm.GetTotalSheetHeightMm());
             }
             else
             {
@@ -143,20 +143,21 @@ namespace BarcodePrint.WpfView
             int speedIdx = (speed >= 2 && speed <= 8) ? speed - 2 : 2;
             CboSpeed.SelectedIndex = speedIdx;
 
+            var loc = Services.LocalizationService.Instance;
             CboDarkness.Items.Clear();
-            CboDarkness.Items.Add("1단계 (흐리게)");
+            CboDarkness.Items.Add(string.Format(loc["PrintDarknessLightFmt"], 1));
             for (int i = 2; i <= 14; i++)
             {
                 if (i == 8)
                 {
-                    CboDarkness.Items.Add("8단계 (표준)");
+                    CboDarkness.Items.Add(string.Format(loc["PrintDarknessStdFmt"], 8));
                 }
                 else
                 {
-                    CboDarkness.Items.Add($"{i}단계");
+                    CboDarkness.Items.Add(string.Format(loc["PrintDarknessLevelFmt"], i));
                 }
             }
-            CboDarkness.Items.Add("15단계 (진하게)");
+            CboDarkness.Items.Add(string.Format(loc["PrintDarknessDarkFmt"], 15));
 
             int dark = _vm.PrintDarkness;
             int darkIdx = (dark >= 1 && dark <= 15) ? dark - 1 : 7;
@@ -329,9 +330,10 @@ namespace BarcodePrint.WpfView
             _isAdvancedExpanded = !_isAdvancedExpanded;
             PanelAdvancedOptions.Visibility = _isAdvancedExpanded ? Visibility.Visible : Visibility.Collapsed;
             TxtToggleAdvancedArrow.Text = _isAdvancedExpanded ? "▼" : "▶";
+            var loc = Services.LocalizationService.Instance;
             TxtToggleAdvancedLabel.Text = _isAdvancedExpanded
-                ? "고급 인쇄 옵션 접기"
-                : "고급 인쇄 옵션 펼치기 (속도/농도/센서/오프셋)";
+                ? loc["PrintSetupAdvCollapse"]
+                : loc["PrintSetupAdvExpand"];
         }
 
         private void OnQuickFeedClick(object sender, RoutedEventArgs e)
@@ -342,7 +344,7 @@ namespace BarcodePrint.WpfView
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"급지 명령 중 오류가 발생했습니다: {ex.Message}", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7bc9a66c"], ex.Message), BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -356,7 +358,7 @@ namespace BarcodePrint.WpfView
             }
             else
             {
-                MessageBox.Show("출력할 프린터를 선택해 주세요.", "프린터 선택 필요", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_28058c60"], BarcodePrint.Services.LocalizationService.Instance["Loc_54125139"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -439,7 +441,7 @@ namespace BarcodePrint.WpfView
                         _vm.PrintSingleExcelRecord(rec, copies);
                         rec.Status = "인쇄 완료";
                         _vm.SaveHistoryRecords();
-                        _vm.StatusMessage = $"현재 행(제 {curIdx + 1}행) 라벨 {copies}매 인쇄 완료";
+                        _vm.StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_91546872"], curIdx + 1, copies);
                     }
                 }
                 else if (RbExcelRange.IsChecked == true)
@@ -458,7 +460,7 @@ namespace BarcodePrint.WpfView
                     var pageIndices = ParseSpecificPages(specText, _vm.Records.Count);
                     if (pageIndices.Count == 0)
                     {
-                        MessageBox.Show("인쇄할 올바른 페이지 번호를 입력해 주세요. (예: 1, 3, 5-8)", "페이지 입력 안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c653cd7e"], BarcodePrint.Services.LocalizationService.Instance["Loc_a4b06998"], MessageBoxButton.OK, MessageBoxImage.Information);
                         return;
                     }
 
@@ -482,7 +484,7 @@ namespace BarcodePrint.WpfView
                         }
                     }
                     _vm.SaveHistoryRecords();
-                    _vm.StatusMessage = $"지정 페이지 인쇄 완료: 총 {pageIndices.Count}개 중 {successCount}건 성공 (각 {copies}매)";
+                    _vm.StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_39a16a49"], pageIndices.Count, successCount, copies);
                 }
             }
             else if (_vm.HasMultiplePages)
@@ -508,7 +510,7 @@ namespace BarcodePrint.WpfView
                     targetIndices = ParseSpecificPages(TxtPageSpecific.Text?.Trim() ?? "", totalPages);
                     if (targetIndices.Count == 0)
                     {
-                        MessageBox.Show("인쇄할 올바른 페이지 번호를 입력해 주세요. (예: 1, 3, 5-8)", "페이지 입력 안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_c653cd7e"], BarcodePrint.Services.LocalizationService.Instance["Loc_a4b06998"], MessageBoxButton.OK, MessageBoxImage.Information);
                         return;
                     }
                 }

@@ -138,7 +138,7 @@ namespace BarcodePrint.ViewModel
             DateTimeOffsetX = 2; DateTimeOffsetY = Math.Max(2, (EffectivePaperHeight > 0 ? EffectivePaperHeight : PaperHeight) - 8);
 
             UpdatePreview();
-            StatusMessage = "라벨 레이아웃 위치가 기본값으로 초기화되었습니다.";
+            StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_6c7d7906"];
         }
 
         #region Preview Pagination Navigation Methods
@@ -294,7 +294,7 @@ namespace BarcodePrint.ViewModel
                 OnPropertyChanged(nameof(SelectedElementX));
                 OnPropertyChanged(nameof(SelectedElementY));
                 OnPropertyChanged(nameof(SelectedElementRotation));
-                StatusMessage = $"선택한 '{SelectedElement.HeaderName ?? "요소"}'의 위치(X: 2mm, Y: 2mm) 및 회전각도(0°)가 초기화되었습니다.";
+                StatusMessage = $"{SelectedElement.HeaderName ?? "Element"}: " + BarcodePrint.Services.LocalizationService.Instance["Loc_df1f6727"];
                 UpdatePreview();
                 return;
             }
@@ -310,7 +310,7 @@ namespace BarcodePrint.ViewModel
             Col7OffsetX = 2; Col7OffsetY = 26;
             Col8OffsetX = 2; Col8OffsetY = 30;
             DateTimeOffsetX = 2; DateTimeOffsetY = Math.Max(24, PaperHeight - 5);
-            StatusMessage = $"표 맞춤이 해제되고 라벨 기본 위치로 초기화되었습니다 (활성 컬럼: {ActiveColumnCount}개).";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_aa5c9942"], ActiveColumnCount);
             UpdatePreview();
         }
 
@@ -488,7 +488,7 @@ namespace BarcodePrint.ViewModel
                 // 표 상단 제목 정렬: 누적 오프셋을 0으로 리셋하여 정확한 기준 위치(좌/중/우)로 정렬
                 TableTitleAlign = align;
                 TableTitleOffsetX = 0;
-                StatusMessage = $"표 상단 제목이 {alignKor} 정렬로 변경되었습니다.";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_cb6b778c"], alignKor);
             }
             else if (SelectedItemIndex == 99)
             {
@@ -499,7 +499,7 @@ namespace BarcodePrint.ViewModel
                 if (align == "CENTER") targetX = Math.Max(1, (int)Math.Round((paperW - dtW) / 2.0));
                 else if (align == "RIGHT") targetX = Math.Max(1, (int)Math.Round(paperW - dtW - 2.0));
                 DateTimeOffsetX = targetX;
-                StatusMessage = $"날짜/시간 항목이 {alignKor} 정렬되었습니다.";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_b61752de"], alignKor);
             }
             else if (SelectedItemIndex == 101)
             {
@@ -510,21 +510,21 @@ namespace BarcodePrint.ViewModel
                 if (align == "CENTER") targetX = Math.Max(1, (int)Math.Round((paperW - serW) / 2.0));
                 else if (align == "RIGHT") targetX = Math.Max(1, (int)Math.Round(paperW - serW - 2.0));
                 SerialOffsetX = targetX;
-                StatusMessage = $"순번 항목이 {alignKor} 정렬되었습니다.";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_8255714a"], alignKor);
             }
             else if (SelectedItemIndex < 0 && SelectedItemIndex >= -8)
             {
                 // 특정 컬럼의 좌측 제목(헤더) 정렬 (표 모드)
                 int colNum = -SelectedItemIndex;
                 SetHeaderAlignByIndex(colNum, align);
-                StatusMessage = $"{colNum}번 컬럼의 [제목 셀]이 {alignKor} 정렬로 변경되었습니다.";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a5ab899e"], colNum, alignKor);
             }
             else if (SelectedItemIndex >= 0 && SelectedItemIndex < 8)
             {
                 // 특정 단일 컬럼 정렬
                 int colNum = SelectedItemIndex + 1;
                 AlignSingleColumn(colNum, align);
-                StatusMessage = $"{colNum}번 컬럼이 {alignKor} 정렬되었습니다.";
+                StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_7d8db3bf"], colNum, alignKor);
             }
             else
             {
@@ -537,7 +537,7 @@ namespace BarcodePrint.ViewModel
                     {
                         SetAlignByIndex(i, align);
                     }
-                    StatusMessage = $"표의 모든 항목이 {alignKor} 정렬로 변경되었습니다.";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_352515fb"], alignKor);
                 }
                 else
                 {
@@ -558,7 +558,7 @@ namespace BarcodePrint.ViewModel
                         DateTimeOffsetX = dtTargetX;
                     }
 
-                    StatusMessage = $"모든 항목이 항목별 개별 텍스트 기준 {alignKor} 정렬되었습니다.";
+                    StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_262f98f0"], alignKor);
                 }
             }
 
@@ -621,7 +621,7 @@ namespace BarcodePrint.ViewModel
 
             if (count <= 2)
             {
-                StatusMessage = "세로 균등 정렬은 3개 이상의 활성 컬럼이 있을 때 적용됩니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_b8dfd5a5"];
                 return;
             }
 
@@ -648,7 +648,7 @@ namespace BarcodePrint.ViewModel
                 SetOffsetYByIndex(colNum, Math.Max(0, (int)Math.Round(targetY)));
             }
 
-            StatusMessage = $"1번 컬럼(Y:{firstY}mm)과 {count}번 컬럼(Y:{lastY}mm) 사이 {count - 2}개 항목이 등간격({step:F1}mm)으로 정렬되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_d272968d"], firstY, count, lastY, count - 2, step);
             UpdatePreview();
         }
 
@@ -666,14 +666,14 @@ namespace BarcodePrint.ViewModel
             if (IsTableBorderEnabled && TableOrientation == 1)
             {
                 // 가로형 표 모드일 때: 가로 균등 분할
-                StatusMessage = "가로형 표의 각 열 너비가 균등 분할되었습니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_4e84066e"];
                 UpdatePreview();
                 return;
             }
 
             if (count <= 2)
             {
-                StatusMessage = "가로 균등 정렬은 3개 이상의 활성 컬럼이 있을 때 적용됩니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_7f644e3b"];
                 return;
             }
 
@@ -699,7 +699,7 @@ namespace BarcodePrint.ViewModel
                 SetOffsetXByIndex(colNum, Math.Max(0, (int)Math.Round(targetX)));
             }
 
-            StatusMessage = $"1번 컬럼(X:{firstX}mm)과 {count}번 컬럼(X:{lastX}mm) 사이 {count - 2}개 항목이 가로 등간격({step:F1}mm)으로 정렬되었습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_6489be1e"], firstX, count, lastX, count - 2, step);
             UpdatePreview();
         }
 
@@ -709,7 +709,7 @@ namespace BarcodePrint.ViewModel
             {
                 // 이미 표 모드가 켜져 있는 경우 -> 표 맞춤 해제 및 기본 배치로 복귀
                 IsTableBorderEnabled = false;
-                StatusMessage = "표 맞춤(격자)이 해제되었습니다.";
+                StatusMessage = BarcodePrint.Services.LocalizationService.Instance["Loc_3a7441d0"];
                 UpdatePreview();
                 return;
             }
@@ -788,7 +788,7 @@ namespace BarcodePrint.ViewModel
                 DateTimeOffsetY = totalH - 4;
             }
 
-            StatusMessage = $"바코드 행을 자동 제거하고 {textRowCount}개 텍스트 항목을 표 수직 중앙으로 정렬했습니다.";
+            StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_6478aecb"], textRowCount);
             UpdatePreview();
         }
 

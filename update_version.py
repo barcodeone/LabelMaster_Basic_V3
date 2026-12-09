@@ -1,3 +1,4 @@
+import glob
 import os
 import re
 import sys
@@ -106,6 +107,59 @@ def update_version(target_ver=None):
                     f.write(ab_code)
         except Exception as e:
             pass
+
+        # 5. Package.appxmanifest Version 동기화
+        try:
+            manifest_path = os.path.join(base_dir, "Packaging", "Package.appxmanifest")
+            if os.path.exists(manifest_path):
+                with open(manifest_path, 'r', encoding='utf-8') as f:
+                    mf_code = f.read()
+                mf_code = re.sub(
+                    r'(<Identity\b[^>]*\bVersion=")[^"]*(")',
+                    rf'\g<1>{four_part_ver}\2',
+                    mf_code,
+                    count=1,
+                )
+                with open(manifest_path, 'w', encoding='utf-8') as f:
+                    f.write(mf_code)
+                print(f"[+] Package.appxmanifest 동기화 완료: {four_part_ver}", flush=True)
+        except Exception as e:
+            print(f"[-] Package.appxmanifest 갱신 중 에러: {e}", flush=True)
+
+        # 6. LabelMaster_Setup.iss AppVersion 동기화
+        try:
+            iss_path = os.path.join(base_dir, "LabelMaster_Setup.iss")
+            if os.path.exists(iss_path):
+                with open(iss_path, 'r', encoding='utf-8') as f:
+                    iss_code = f.read()
+                iss_code = re.sub(
+                    r'(#define\s+AppVersion\s+")[^"]*(")',
+                    rf'\g<1>{short_ver}\2',
+                    iss_code,
+                    count=1,
+                )
+                with open(iss_path, 'w', encoding='utf-8') as f:
+                    f.write(iss_code)
+                print(f"[+] LabelMaster_Setup.iss 동기화 완료: {short_ver}", flush=True)
+        except Exception as e:
+            print(f"[-] LabelMaster_Setup.iss 갱신 중 에러: {e}", flush=True)
+
+        # 7. 다국어 Strings*.resx 내 v{old_ver} -> v{short_ver} 동기화
+        try:
+            resx_files = sorted(glob.glob(os.path.join(base_dir, "Localization", "Strings*.resx")))
+            escaped_old = re.escape(old_ver)
+            updated_resx = 0
+            for resx_path in resx_files:
+                with open(resx_path, 'r', encoding='utf-8') as f:
+                    resx_code = f.read()
+                new_resx_code, cnt = re.subn(rf'\bv{escaped_old}\b', f'v{short_ver}', resx_code)
+                if cnt > 0:
+                    with open(resx_path, 'w', encoding='utf-8') as f:
+                        f.write(new_resx_code)
+                    updated_resx += 1
+            print(f"[+] Strings*.resx 버전 동기화 완료: {updated_resx}/{len(resx_files)} files (v{old_ver} -> v{short_ver})", flush=True)
+        except Exception as e:
+            print(f"[-] Strings*.resx 갱신 중 에러: {e}", flush=True)
 
         return True
     except Exception as e:

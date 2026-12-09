@@ -53,51 +53,7 @@ namespace BarcodePrint.Model
         {
             if (string.IsNullOrEmpty(pdfPath) || !File.Exists(pdfPath)) return null;
 
-            // 1단계: 택배 송장 등 임베디드 이미지가 포함된 PDF인 경우 PdfPig로 무손실 고속 추출 시도
-            try
-            {
-                using (var document = PigPdfDocument.Open(pdfPath))
-                {
-                    if (pageIndex >= 0 && pageIndex < document.NumberOfPages)
-                    {
-                        var page = document.GetPage(pageIndex + 1); // PdfPig는 1-indexed
-                        var images = page.GetImages().ToList();
-
-                        if (images.Count > 0)
-                        {
-                            // 가장 큰 이미지(메인 송장 비트맵) 선택
-                            var mainImg = images.OrderByDescending(img => img.WidthInSamples * img.HeightInSamples).FirstOrDefault();
-                            if (mainImg != null)
-                            {
-                                if (mainImg.TryGetPng(out byte[] pngBytes) && pngBytes != null && pngBytes.Length > 0)
-                                {
-                                    using (var ms = new MemoryStream(pngBytes))
-                                    {
-                                        return new Bitmap(ms);
-                                    }
-                                }
-                                else if (mainImg.RawBytes.Length > 0)
-                                {
-                                    try
-                                    {
-                                        using (var ms = new MemoryStream(mainImg.RawBytes.ToArray()))
-                                        {
-                                            return new Bitmap(ms);
-                                        }
-                                    }
-                                    catch { }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"[PdfRenderHelper] PdfPig Extract Warning: {ex.Message}");
-            }
-
-            // 2단계: 임베디드 이미지가 없거나 벡터/텍스트 PDF인 경우 Windows 내장 Windows.Data.Pdf 래스터라이징 엔진 호출
+            // Windows 10/11 내장 Windows.Data.Pdf 엔진으로 전체 PDF 페이지(텍스트·표·다중 바코드·레이아웃 모두 포함)를 고해상도 래스터화
             try
             {
                 var winBmp = RenderWithWindowsNative(pdfPath, pageIndex, targetDpi);
@@ -108,7 +64,7 @@ namespace BarcodePrint.Model
                 Debug.WriteLine($"[PdfRenderHelper] Windows Native Render Warning: {ex.Message}");
             }
 
-            // 3단계: 최후의 Fallback (빈 안내 비트맵 생성)
+            // 렌더링 실패 시 안내 비트맵 반환 (일부 이미지만 잘라내는 오출력 방지)
             return CreateFallbackBitmap(pdfPath, pageIndex);
         }
 

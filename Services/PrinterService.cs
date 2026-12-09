@@ -112,6 +112,7 @@ namespace BarcodePrint.Services
         {
             string pName = printerName ?? printer?.Name ?? "";
             bool isBt = pName.StartsWith("[블루투스]", StringComparison.OrdinalIgnoreCase) ||
+                        pName.StartsWith("[BT]", StringComparison.OrdinalIgnoreCase) ||
                         pName.Contains("블루투스") ||
                         (printer != null && printer.Type.Equals("Bluetooth", StringComparison.OrdinalIgnoreCase));
             bool isLan = pName.StartsWith("[네트워크]", StringComparison.OrdinalIgnoreCase) ||
@@ -119,9 +120,22 @@ namespace BarcodePrint.Services
 
             if (isBt)
             {
+                // 0) 드라이버리스 [BT] 장치명 또는 PortName에 COMx가 명시되어 있으면 최우선 반환
+                if (printer != null && !string.IsNullOrEmpty(printer.PortName) && Regex.IsMatch(printer.PortName, @"^COM\d+$", RegexOptions.IgnoreCase))
+                {
+                    return printer.PortName.ToUpperInvariant();
+                }
+                var comInName = Regex.Match(pName, @"\b(COM\d+)\b", RegexOptions.IgnoreCase);
+                if (comInName.Success)
+                {
+                    string matchedCom = comInName.Groups[1].Value.ToUpperInvariant();
+                    if (printer != null) printer.PortName = matchedCom;
+                    return matchedCom;
+                }
+
                 // 1) 장치명 또는 MAC으로 레지스트리/WMI에서 실제 하드웨어 COM 포트 최우선 역조회 (오염된 캐시 자동 교정)
                 string rawDevName = printer?.FriendlyName ?? pName;
-                string cleanDevName = rawDevName.Replace("[블루투스]", "").Trim();
+                string cleanDevName = rawDevName.Replace("[블루투스]", "").Replace("[BT]", "").Trim();
                 string resolved = UsbPrinterHelper.GetBluetoothPortForDeviceName(cleanDevName);
                 if (string.IsNullOrEmpty(resolved) && cleanDevName != rawDevName)
                 {
@@ -333,7 +347,7 @@ namespace BarcodePrint.Services
 
                 if (!HasConnectedUsbPrinters() || !IsUsbPortConnected(portName, printerName))
                 {
-                    badgeText = "🔴 오프라인 (USB 케이블 미연결 / 전원 꺼짐)";
+                    badgeText = LocalizationService.Instance["PrinterBadgeUsbOffline"];
                     badgeColor = "#DC2626";
                     return;
                 }
@@ -351,7 +365,7 @@ namespace BarcodePrint.Services
             {
                 if (!OpenPrinter(printerName, out hPrinter, ref defaults))
                 {
-                    badgeText = "🔴 오프라인 (장치 없음)";
+                    badgeText = LocalizationService.Instance["PrinterBadgeNoDevice"];
                     badgeColor = "#D32F2F";
                     return;
                 }
@@ -360,7 +374,7 @@ namespace BarcodePrint.Services
                 GetPrinter(hPrinter, 2, IntPtr.Zero, 0, ref pcbNeeded);
                 if (pcbNeeded <= 0)
                 {
-                    badgeText = "🟢 정상 준비 (Ready)";
+                    badgeText = LocalizationService.Instance["PrinterBadgeReady"];
                     badgeColor = "#22C55E";
                     return;
                 }
@@ -385,7 +399,7 @@ namespace BarcodePrint.Services
                         // USB 프린터인데 실제 물리적 USB 포트가 연결되지 않은 경우 즉시 오프라인 처리
                         if (connType == "USB" && !isUsbPhysicallyOnline)
                         {
-                            badgeText = "🔴 오프라인 (USB 케이블 미연결 / 전원 꺼짐)";
+                            badgeText = LocalizationService.Instance["PrinterBadgeUsbOffline"];
                             badgeColor = "#DC2626";
                             return;
                         }
@@ -458,10 +472,52 @@ namespace BarcodePrint.Services
                 string portName = GetEffectivePrinterPort(info, printerName);
 
                 bool isBt = (printerName ?? "").StartsWith("[블루투스]", StringComparison.OrdinalIgnoreCase) ||
+                            (printerName ?? "").StartsWith("[BT]", StringComparison.OrdinalIgnoreCase) ||
                             (printerName ?? "").Contains("블루투스") ||
                             (info != null && info.Type.Equals("Bluetooth", StringComparison.OrdinalIgnoreCase));
+                bool isDriverlessBt = (printerName ?? "").StartsWith("[BT]", StringComparison.OrdinalIgnoreCase) ||
+                                      (printerName ?? "").StartsWith("[블루투스]", StringComparison.OrdinalIgnoreCase);
                 bool isLan = (printerName ?? "").StartsWith("[네트워크]", StringComparison.OrdinalIgnoreCase) ||
                              (info != null && info.Type.Equals("LAN", StringComparison.OrdinalIgnoreCase));
+
+                // 0차 시도: 드라이버리스 블루투스(COMx) 직접 전송 (스풀러 대기/오류 없이 즉시 전송)
+                if (isDriverlessBt && !string.IsNullOrEmpty(portName) && Regex.IsMatch(portName, @"COM\d+", RegexOptions.IgnoreCase))
+                {
+                    string btCom = Regex.Match(portName, @"COM\d+", RegexOptions.IgnoreCase).Value.ToUpper();
+                    try
+                    {
+                        using (var nativeStream = NativeSerialStream.Open(btCom))
+                        {
+                            if (nativeStream.IsOpen)
+                            {
+                                nativeStream.Write(tsplBytes, 0, tsplBytes.Length);
+                                return true;
+                            }
+                        }
+                    }
+                    catch { }
+
+                    try
+                    {
+                        using (var sp = new System.IO.Ports.SerialPort(btCom, 9600, System.IO.Ports.Parity.None, 8, System.IO.Ports.StopBits.One))
+                        {
+                            sp.ReadTimeout = 3000;
+                            sp.WriteTimeout = 3000;
+                            sp.DtrEnable = true;
+                            sp.RtsEnable = true;
+                            sp.Handshake = System.IO.Ports.Handshake.None;
+                            sp.Open();
+                            sp.Write(tsplBytes, 0, tsplBytes.Length);
+                            try { sp.BaseStream.Flush(); } catch { }
+                            return true;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        errorMessage = string.Format(LocalizationService.Instance["BtSerialSendFailedFmt"], btCom, ex.Message);
+                        return false;
+                    }
+                }
 
                 // 0차 시도: USB Direct (CreateFile) 또는 LAN TCP(9100) 직접 전송 (스풀러 대기/오프라인 플래그 우회)
                 if (!isBt && !isLan && IsUsbPortConnected(portName, printerName))
@@ -549,7 +605,7 @@ namespace BarcodePrint.Services
                     catch (Exception ex)
                     {
                         PrinterSerialLogger.WriteCommLog("BT-ERR", $"SerialPort 전송 예외 ({comPort}): {ex.Message}");
-                        errorMessage = $"블루투스 직렬 포트({comPort}) 전송 실패: {ex.Message}" + (!string.IsNullOrEmpty(nativeErrMsg) ? $" (파이프: {nativeErrMsg})" : "");
+                        errorMessage = string.Format(LocalizationService.Instance["BtSerialSendFailedFmt"], comPort, ex.Message) + (!string.IsNullOrEmpty(nativeErrMsg) ? $" (Pipe: {nativeErrMsg})" : "");
                         return false;
                     }
                 }

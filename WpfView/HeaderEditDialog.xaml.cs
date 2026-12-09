@@ -13,7 +13,7 @@ namespace BarcodePrint.WpfView
             InitializeComponentSafely();
             if (TxtPrompt != null)
             {
-                TxtPrompt.Text = $"[{colIndex}열]의 새 컬럼 헤더명을 입력해주세요:";
+                TxtPrompt.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c635219e"], colIndex);
             }
             if (TxtInput != null)
             {
@@ -65,7 +65,7 @@ namespace BarcodePrint.WpfView
             HeaderResult = TxtInput?.Text?.Trim() ?? "";
             if (string.IsNullOrWhiteSpace(HeaderResult))
             {
-                MessageBox.Show("헤더명을 입력해주세요.", "알림", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(BarcodePrint.Services.LocalizationService.Instance["Loc_b8d28100"], BarcodePrint.Services.LocalizationService.Instance["Loc_d3f1b4c4"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             DialogResult = true;

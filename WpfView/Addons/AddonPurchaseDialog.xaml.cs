@@ -62,46 +62,46 @@ namespace BarcodePrint.WpfView.Addons
 
             if (state.Status == AddonLicenseStatus.Purchased)
             {
-                TxtStatusChip.Text = "구매 완료";
+                TxtStatusChip.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_7665e6db"];
                 BannerBorder.Background = new SolidColorBrush(Color.FromRgb(236, 253, 245));
                 BannerBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(167, 243, 208));
-                TxtBannerTitle.Text = "🟢 이미 영구 라이선스를 보유하고 계십니다.";
+                TxtBannerTitle.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_5cc1f97d"];
                 TxtBannerTitle.Foreground = new SolidColorBrush(Color.FromRgb(6, 95, 70));
-                TxtBannerDesc.Text = "모든 기능을 횟수와 기간 제한 없이 사용하실 수 있습니다.";
+                TxtBannerDesc.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_d3591602"];
                 TxtBannerDesc.Foreground = new SolidColorBrush(Color.FromRgb(4, 120, 87));
                 BtnPurchase.IsEnabled = false;
-                BtnPurchase.Content = "✓ 이미 보유 중인 기능입니다";
+                BtnPurchase.Content = BarcodePrint.Services.LocalizationService.Instance["Loc_53cc9bb4"];
             }
             else if (state.Status == AddonLicenseStatus.DailyTicketExhausted)
             {
-                TxtStatusChip.Text = $"체험 D-{state.RemainingTrialDays} · 오늘 0/3회";
+                TxtStatusChip.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_87b03ca8"], state.RemainingTrialDays);
                 BannerBorder.Background = new SolidColorBrush(Color.FromRgb(255, 251, 235));
                 BannerBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(253, 230, 138));
-                TxtBannerTitle.Text = "⏳ 오늘 무료 체험 티켓(3회)을 모두 사용하셨습니다.";
+                TxtBannerTitle.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_15958fbf"];
                 TxtBannerTitle.Foreground = new SolidColorBrush(Color.FromRgb(146, 64, 14));
-                TxtBannerDesc.Text = $"내일 자정(00:00)에 티켓 3회가 다시 충전됩니다. (남은 체험 기간: {state.RemainingTrialDays}일)\n기다리지 않고 지금 바로 영구 소장 구매하시면 무제한으로 즉시 출력할 수 있습니다.";
+                TxtBannerDesc.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a1837156"], state.RemainingTrialDays);
                 TxtBannerDesc.Foreground = new SolidColorBrush(Color.FromRgb(180, 83, 9));
             }
             else if (state.Status == AddonLicenseStatus.TrialActive)
             {
-                TxtStatusChip.Text = $"체험 D-{state.RemainingTrialDays} · {state.RemainingTicketsToday}/3회";
+                TxtStatusChip.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_552a0ba1"], state.RemainingTrialDays, state.RemainingTicketsToday);
                 BannerBorder.Background = new SolidColorBrush(Color.FromRgb(239, 246, 255));
                 BannerBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(191, 219, 254));
-                TxtBannerTitle.Text = $"🎁 현재 7일 무료 체험 중입니다 (남은 일수: {state.RemainingTrialDays}일)";
+                TxtBannerTitle.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_c8faca64"], state.RemainingTrialDays);
                 TxtBannerTitle.Foreground = new SolidColorBrush(Color.FromRgb(30, 64, 175));
-                TxtBannerDesc.Text = $"오늘 남은 무료 티켓: {state.RemainingTicketsToday}/{state.DailyTicketLimit}회. 영구 구매 시 티켓 제한과 체험 만료 없이 평생 사용 가능합니다.";
+                TxtBannerDesc.Text = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_bded3015"], state.RemainingTicketsToday, state.DailyTicketLimit);
                 TxtBannerDesc.Foreground = new SolidColorBrush(Color.FromRgb(37, 99, 235));
             }
             else
             {
-                TxtStatusChip.Text = "체험 만료 · 잠김";
+                TxtStatusChip.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_61597d10"];
                 BannerBorder.Background = new SolidColorBrush(Color.FromRgb(254, 242, 242));
                 BannerBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(254, 202, 202));
                 TxtBannerTitle.Text = state.Status == AddonLicenseStatus.ClockTampered
                     ? "🔒 시스템 시간 변경이 감지되어 체험이 제한되었습니다."
                     : "🔒 7일 무료 체험 기간이 종료되었습니다.";
                 TxtBannerTitle.Foreground = new SolidColorBrush(Color.FromRgb(153, 27, 27));
-                TxtBannerDesc.Text = "체험 기간 만료 후에는 해당 스튜디오 진입이 차단됩니다.\nMicrosoft Store에서 단품으로 영구 잠금 해제하시면 바로 이어서 사용하실 수 있습니다.";
+                TxtBannerDesc.Text = BarcodePrint.Services.LocalizationService.Instance["Loc_d2f8196b"];
                 TxtBannerDesc.Foreground = new SolidColorBrush(Color.FromRgb(185, 28, 28));
             }
         }
@@ -109,21 +109,21 @@ namespace BarcodePrint.WpfView.Addons
         private async void OnPurchaseClick(object sender, RoutedEventArgs e)
         {
             BtnPurchase.IsEnabled = false;
-            BtnPurchase.Content = "⏳ Microsoft Store 결제창 연결 중...";
+            BtnPurchase.Content = BarcodePrint.Services.LocalizationService.Instance["Loc_33cda942"];
 
             var (success, message) = await _licenseService.PurchaseAddonAsync(_moduleType, this);
             if (success)
             {
                 PurchaseSucceeded = true;
-                MessageBox.Show(message, "구매 완료", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(message, BarcodePrint.Services.LocalizationService.Instance["Loc_7665e6db"], MessageBoxButton.OK, MessageBoxImage.Information);
                 DialogResult = true;
                 Close();
             }
             else
             {
-                MessageBox.Show(message, "안내", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(message, BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Information);
                 BtnPurchase.IsEnabled = true;
-                BtnPurchase.Content = "🛒 Microsoft Store에서 영구 구매하기";
+                BtnPurchase.Content = BarcodePrint.Services.LocalizationService.Instance["UI_9ccd61d9"];
                 BindModuleInfo();
             }
         }
@@ -133,7 +133,7 @@ namespace BarcodePrint.WpfView.Addons
             BtnRestore.IsEnabled = false;
             var (success, message) = await _licenseService.RestorePurchasesAsync();
             BtnRestore.IsEnabled = true;
-            MessageBox.Show(message, success ? "동기화 완료" : "안내", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(message, success ? BarcodePrint.Services.LocalizationService.Instance["Loc_6865fdda"] : BarcodePrint.Services.LocalizationService.Instance["Loc_9750ba73"], MessageBoxButton.OK, MessageBoxImage.Information);
             BindModuleInfo();
             if (_licenseService.GetModuleState(_moduleType).IsPurchased)
             {

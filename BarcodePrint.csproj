@@ -312,6 +312,8 @@
     <Compile Include="Services\DialogService.cs" />
     <Compile Include="Services\ITemplateService.cs" />
     <Compile Include="Services\LocalizationService.cs" />
+    <Compile Include="Services\ThemeService.cs" />
+    <Compile Include="Services\UiScaleService.cs" />
     <Compile Include="Services\TemplateService.cs" />
     <Compile Include="Services\IExcelService.cs" />
     <Compile Include="Services\ExcelService.cs" />
@@ -320,6 +322,7 @@
     <Compile Include="Services\NativeSerialStream.cs" />
     <Compile Include="ViewModel\ViewModelBase.cs" />
     <Compile Include="ViewModel\RelayCommand.cs" />
+    <Compile Include="ViewModel\BluetoothDiscoveryViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.Commands.cs" />
     <Compile Include="ViewModel\MainViewModel.Canvas.cs" />
@@ -389,6 +392,27 @@
     <Compile Include="WpfView\AboutWindow.xaml.cs">
       <DependentUpon>AboutWindow.xaml</DependentUpon>
     </Compile>
+    <Page Include="WpfView\TroubleshootingGuideWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\TroubleshootingGuideWindow.xaml.cs">
+      <DependentUpon>TroubleshootingGuideWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\ProgramSettingsWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\ProgramSettingsWindow.xaml.cs">
+      <DependentUpon>ProgramSettingsWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\RibbonFontManagerDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\RibbonFontManagerDialog.xaml.cs">
+      <DependentUpon>RibbonFontManagerDialog.xaml</DependentUpon>
+    </Compile>
     <Page Include="WpfView\SplashScreenWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -402,6 +426,13 @@
     </Page>
     <Compile Include="WpfView\ConnectionProgressWindow.xaml.cs">
       <DependentUpon>ConnectionProgressWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\BluetoothDiscoveryDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\BluetoothDiscoveryDialog.xaml.cs">
+      <DependentUpon>BluetoothDiscoveryDialog.xaml</DependentUpon>
     </Compile>
     <Page Include="WpfView\StartWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -522,6 +553,12 @@
     <EmbeddedResource Include="Localization\Strings.ja.resx" />
     <EmbeddedResource Include="Localization\Strings.zh.resx" />
     <EmbeddedResource Include="Localization\Strings.es.resx" />
+    <EmbeddedResource Include="Localization\Strings.vi.resx" />
+    <EmbeddedResource Include="Localization\Strings.pt.resx" />
+    <EmbeddedResource Include="Localization\Strings.id.resx" />
+    <EmbeddedResource Include="Localization\Strings.de.resx" />
+    <EmbeddedResource Include="Localization\Strings.fr.resx" />
+    <EmbeddedResource Include="Localization\Strings.ru.resx" />
     <None Include="app.manifest" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -542,6 +579,9 @@
     <Content Include="resource\LabelMaster_Logo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Resource Include="Resources\addon_bg_splitter.jpg" />
+    <Resource Include="Resources\addon_bg_ribbon.jpg" />
+    <Resource Include="Resources\addon_bg_touchpad.jpg" />
     <Content Include="XPrinterAuth.dll" />
     <None Include="resource\bg.png" />
     <None Include="resource\setBtn.png" />
