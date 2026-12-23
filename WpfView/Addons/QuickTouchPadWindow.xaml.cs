@@ -488,6 +488,16 @@ namespace BarcodePrint.WpfView.Addons
             AddonPrintHelper.SavePreferredPrinter(CboPrinters.SelectedItem?.ToString());
         }
 
+        private void OnOpenPrinterSettingsClick(object sender, RoutedEventArgs e)
+        {
+            string updated = AddonPrintHelper.OpenPrinterSettingsDialog(CboPrinters, CboPrinters.SelectedItem?.ToString());
+            if (!string.IsNullOrWhiteSpace(updated))
+            {
+                AddonPrintHelper.SavePreferredPrinter(updated);
+            }
+            LoadPrinters();
+        }
+
         private Border CreatePillButton(string text, Color bgColor, Color hoverColor, Color borderColor, Color fgColor, Action onClick, string toolTip = null, ContextMenu contextMenu = null, Thickness? margin = null, Thickness? padding = null)
         {
             var bdr = new Border

@@ -103,6 +103,19 @@ namespace BarcodePrint.Services
             return sheetNames;
         }
 
+        private static string GetCellDisplayString(IXLCell cell)
+        {
+            if (cell == null || cell.IsEmpty()) return "";
+            try
+            {
+                return cell.GetFormattedString() ?? "";
+            }
+            catch
+            {
+                try { return cell.GetString() ?? ""; } catch { return ""; }
+            }
+        }
+
         public List<string> GetSheetHeaders(string filePath, string sheetName)
         {
             var headers = new List<string>();
@@ -119,7 +132,7 @@ namespace BarcodePrint.Services
                             int lastColNumber = firstRow.LastCellUsed().Address.ColumnNumber;
                             for (int c = 1; c <= lastColNumber; c++)
                             {
-                                string text = firstRow.Cell(c).GetString().Trim();
+                                string text = GetCellDisplayString(firstRow.Cell(c)).Trim();
                                 headers.Add(string.IsNullOrWhiteSpace(text) ? $"열 {c}" : text);
                             }
                         }
@@ -169,7 +182,7 @@ namespace BarcodePrint.Services
                     var allSheetHeaders = new List<string>();
                     for (int c = 1; c <= lastColNumber; c++)
                     {
-                        string headerText = firstRow.Cell(c).GetString().Trim();
+                        string headerText = GetCellDisplayString(firstRow.Cell(c)).Trim();
                         allSheetHeaders.Add(string.IsNullOrWhiteSpace(headerText) ? $"열 {c}" : headerText);
                     }
 
@@ -208,10 +221,10 @@ namespace BarcodePrint.Services
                             IsChecked = false
                         };
 
-                        // 모든 열의 셀 값을 CellValues에 키(컬럼번호, 열문자, 헤더명)별로 보관
+                        // 모든 열의 셀 값을 엑셀 화면 표시 형식 그대로 CellValues에 키(컬럼번호, 열문자, 헤더명)별로 보관
                         for (int c = 1; c <= lastColNumber; c++)
                         {
-                            string cellVal = r.Cell(c).GetString();
+                            string cellVal = GetCellDisplayString(r.Cell(c));
                             string colLetter = GetColumnLetter(c);
                             string header = (c - 1 < allSheetHeaders.Count) ? allSheetHeaders[c - 1] : $"열 {c}";
 
@@ -229,7 +242,7 @@ namespace BarcodePrint.Services
                             for (int i = 0; i < selectedColIndices.Count; i++)
                             {
                                 int excelCol = selectedColIndices[i];
-                                string val = excelCol > 0 ? r.Cell(excelCol).GetString() : "";
+                                string val = excelCol > 0 ? GetCellDisplayString(r.Cell(excelCol)) : "";
                                 SetModelColumn(model, i + 1, val);
                             }
                         }
@@ -237,7 +250,7 @@ namespace BarcodePrint.Services
                         {
                             for (int c = 1; c <= lastColNumber; c++)
                             {
-                                SetModelColumn(model, c, r.Cell(c).GetString());
+                                SetModelColumn(model, c, GetCellDisplayString(r.Cell(c)));
                             }
                         }
 

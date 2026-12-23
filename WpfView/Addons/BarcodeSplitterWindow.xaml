@@ -378,6 +378,7 @@
                     <Button x:Name="BtnOpenGenerator" Content="{Binding [UI_59fc2144], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource HeaderGlassBtn}" Margin="0,0,10,0" Click="OnOpenGeneratorClick" ToolTip="{Binding [UI_d27f0680], Source={x:Static svc:LocalizationService.Instance}}"/>
                     <TextBlock Text="{Binding [UI_212ef36a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#CBD5E1" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <ComboBox x:Name="CboPrinters" Width="185" Height="28" VerticalContentAlignment="Center" SelectionChanged="OnPrinterSelectionChanged" DropDownOpened="OnPrinterComboDropDownOpened"/>
+                    <Button x:Name="BtnPrinterSettings" Content="⚙️" Style="{StaticResource HeaderGlassBtn}" Width="28" Height="28" Padding="0" Margin="6,0,0,0" Click="OnOpenPrinterSettingsClick" ToolTip="{Binding [TsBtnOpenPrinterSettings], Source={x:Static svc:LocalizationService.Instance}}"/>
                 </StackPanel>
             </Grid>
         </Border>

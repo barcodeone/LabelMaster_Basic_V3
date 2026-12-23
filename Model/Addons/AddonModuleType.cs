@@ -10,7 +10,8 @@ namespace BarcodePrint.Model.Addons
     {
         BarcodeSplitter = 0,
         FlowerRibbon = 1,
-        QuickTouchPad = 2
+        QuickTouchPad = 2,
+        ScanToPrint = 3
     }
 
     /// <summary>
@@ -113,6 +114,25 @@ namespace BarcodePrint.Model.Addons
                         "매장 POS·주방·물류 검수대 최적화 대형 컬러 카드 그리드(3×3 ~ 5×4)",
                         "{{오늘}}, {{+3일}}, {{+1개월}}, {{일련번호}} 실시간 동적 변수 자동 치환",
                         "간편 텍스트/바코드 카드 생성 및 기존 .lbm 템플릿 파일 원클릭 연결"
+                    }
+                },
+                [AddonModuleType.ScanToPrint] = new AddonModuleMetadata
+                {
+                    ModuleType = AddonModuleType.ScanToPrint,
+                    StoreAddonKey = "addon_scan_to_print",
+                    StoreProductId = "9N_SCAN_TO_PRINT",
+                    Icon = "📡",
+                    Title = "퀵 스캔 출력",
+                    Subtitle = "바코드 스캔 0.5초 자동 출력 · 엑셀 조회 매칭",
+                    Description = "바코드 스캐너로 스캔하는 즉시 동일 바코드를 복제 출력하거나, 연동된 엑셀 상품표에서 품명·가격·규격을 조회해 라벨을 자동 발행합니다.",
+                    AccentColorHex = "#7C3AED",
+                    AccentBgHex = "#F5F3FF",
+                    DefaultPriceText = "₩19,900 (영구 소장)",
+                    Highlights = new[]
+                    {
+                        "즉시 복제 출력 (CODE128·EAN13·QR·CODE39) 및 1회 스캔당 다중 매수 지원",
+                        "엑셀 상품 데이터 O(1) 고속 조회 매칭 (상품명·규격·가격 자동 인쇄)",
+                        "입력 포커스 자동 고정, 중복 스캔 경고 및 실시간 스캔 이력 엑셀 저장"
                     }
                 }
             };

@@ -268,6 +268,7 @@
     <Compile Include="Model\MultiColumnData.cs" />
     <Compile Include="Model\BarcodeSettings.cs" />
     <Compile Include="Model\BarcodeVisualHelper.cs" />
+    <Compile Include="Model\TextLayoutRenderHelper.cs" />
     <Compile Include="Model\ShapeGeometryHelper.cs" />
     <Compile Include="Model\NameCodePair.cs" />
     <Compile Include="Model\ExcelSettings.cs" />
@@ -304,6 +305,9 @@
     <Compile Include="Model\Addons\Ribbon\RibbonRenderEngine.cs" />
     <Compile Include="Model\Addons\TouchPad\TouchCardModels.cs" />
     <Compile Include="Model\Addons\TouchPad\TouchCardRenderEngine.cs" />
+    <Compile Include="Model\Addons\ScanPrint\ScanPrintConfig.cs" />
+    <Compile Include="Model\Addons\ScanPrint\ScanLookupEngine.cs" />
+    <Compile Include="Model\Addons\ScanPrint\ScanLabelRenderEngine.cs" />
     <Compile Include="Services\IStoreLicenseService.cs" />
     <Compile Include="Services\StoreLicenseService.cs" />
     <Compile Include="Services\CrashLogger.cs" />
@@ -312,6 +316,7 @@
     <Compile Include="Services\DialogService.cs" />
     <Compile Include="Services\ITemplateService.cs" />
     <Compile Include="Services\LocalizationService.cs" />
+    <Compile Include="Services\EmbeddedDocsService.cs" />
     <Compile Include="Services\ThemeService.cs" />
     <Compile Include="Services\UiScaleService.cs" />
     <Compile Include="Services\TemplateService.cs" />
@@ -533,6 +538,27 @@
     <Compile Include="WpfView\Addons\TouchCardEditDialog.xaml.cs">
       <DependentUpon>TouchCardEditDialog.xaml</DependentUpon>
     </Compile>
+    <Page Include="WpfView\Addons\ScanToPrintWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\ScanToPrintWindow.xaml.cs">
+      <DependentUpon>ScanToPrintWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\ScanPrintSettingsDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\ScanPrintSettingsDialog.xaml.cs">
+      <DependentUpon>ScanPrintSettingsDialog.xaml</DependentUpon>
+    </Compile>
+    <Page Include="WpfView\Addons\ScanPrintWizardDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="WpfView\Addons\ScanPrintWizardDialog.xaml.cs">
+      <DependentUpon>ScanPrintWizardDialog.xaml</DependentUpon>
+    </Compile>
     <Resource Include="resource\Logo_LM.jpg" />
 
     <Compile Include="Program.cs" />
@@ -548,17 +574,77 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Localization\Strings.resx" />
-    <EmbeddedResource Include="Localization\Strings.ko.resx" />
-    <EmbeddedResource Include="Localization\Strings.en.resx" />
-    <EmbeddedResource Include="Localization\Strings.ja.resx" />
-    <EmbeddedResource Include="Localization\Strings.zh.resx" />
-    <EmbeddedResource Include="Localization\Strings.es.resx" />
-    <EmbeddedResource Include="Localization\Strings.vi.resx" />
-    <EmbeddedResource Include="Localization\Strings.pt.resx" />
-    <EmbeddedResource Include="Localization\Strings.id.resx" />
-    <EmbeddedResource Include="Localization\Strings.de.resx" />
-    <EmbeddedResource Include="Localization\Strings.fr.resx" />
-    <EmbeddedResource Include="Localization\Strings.ru.resx" />
+    <EmbeddedResource Include="Localization\Strings.ko.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_ko.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.en.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_en.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.ja.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_ja.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.zh.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_zh.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.es.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_es.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.vi.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_vi.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.pt.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_pt.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.id.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_id.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.de.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_de.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.fr.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_fr.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Localization\Strings.ru.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>BarcodePrint.Localization.Strings_ru.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="사용자_매뉴얼.html">
+      <LogicalName>BarcodePrint.EmbeddedDocs.manual_ko.html</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="User_Manual_EN.html">
+      <LogicalName>BarcodePrint.EmbeddedDocs.manual_en.html</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="엑셀파일_사용_가이드.txt">
+      <LogicalName>BarcodePrint.EmbeddedDocs.excel_guide_ko.txt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Excel_Guide_EN.txt">
+      <LogicalName>BarcodePrint.EmbeddedDocs.excel_guide_en.txt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="README_사용자안내.txt">
+      <LogicalName>BarcodePrint.EmbeddedDocs.readme_ko.txt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="README_EN.txt">
+      <LogicalName>BarcodePrint.EmbeddedDocs.readme_en.txt</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="샘플_상품라벨_출력목록.xlsx">
+      <LogicalName>BarcodePrint.EmbeddedDocs.sample_ko.xlsx</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Sample_Product_Labels.xlsx">
+      <LogicalName>BarcodePrint.EmbeddedDocs.sample_en.xlsx</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LICENSES.txt">
+      <LogicalName>BarcodePrint.EmbeddedDocs.licenses.txt</LogicalName>
+    </EmbeddedResource>
     <None Include="app.manifest" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

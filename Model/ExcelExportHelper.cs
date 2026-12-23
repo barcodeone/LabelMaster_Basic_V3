@@ -135,6 +135,19 @@ namespace BarcodePrint.Model
         /// <summary>
         /// 엑셀 파일(.xlsx)을 열어서 컬럼명 목록 및 데이터 레코드들을 추출
         /// </summary>
+        private static string GetCellDisplayString(IXLCell cell)
+        {
+            if (cell == null || cell.IsEmpty()) return "";
+            try
+            {
+                return cell.GetFormattedString() ?? "";
+            }
+            catch
+            {
+                try { return cell.GetString() ?? ""; } catch { return ""; }
+            }
+        }
+
         public static bool ImportFromExcel(string filePath, out List<string> headers, out List<PrintRecordModel> records, out string errorMessage)
         {
             headers = new List<string>();
@@ -162,14 +175,14 @@ namespace BarcodePrint.Model
 
                     // 헤더 컬럼 구조 파악
                     int startDataCol = 1;
-                    string c1Text = firstRow.Cell(1).GetString().Trim();
+                    string c1Text = GetCellDisplayString(firstRow.Cell(1)).Trim();
                     bool hasIndexCol = c1Text.IndexOf("순번", StringComparison.OrdinalIgnoreCase) >= 0 || c1Text.Equals("No", StringComparison.OrdinalIgnoreCase);
                     if (hasIndexCol)
                     {
                         startDataCol = 2;
                     }
 
-                    string c2Text = firstRow.Cell(2).GetString().Trim();
+                    string c2Text = GetCellDisplayString(firstRow.Cell(2)).Trim();
                     bool isLegacySecondColTime = c2Text.IndexOf("시각", StringComparison.OrdinalIgnoreCase) >= 0 || c2Text.IndexOf("시간", StringComparison.OrdinalIgnoreCase) >= 0 || c2Text.IndexOf("Time", StringComparison.OrdinalIgnoreCase) >= 0;
                     if (hasIndexCol && isLegacySecondColTime)
                     {
@@ -183,7 +196,7 @@ namespace BarcodePrint.Model
 
                     for (int c = lastColUsed; c >= startDataCol; c--)
                     {
-                        string headerText = firstRow.Cell(c).GetString().Trim();
+                        string headerText = GetCellDisplayString(firstRow.Cell(c)).Trim();
                         if (foundTimeCol == -1 && (headerText.IndexOf("시간", StringComparison.OrdinalIgnoreCase) >= 0 || headerText.IndexOf("시각", StringComparison.OrdinalIgnoreCase) >= 0 || headerText.IndexOf("Date", StringComparison.OrdinalIgnoreCase) >= 0 || headerText.IndexOf("Time", StringComparison.OrdinalIgnoreCase) >= 0))
                         {
                             foundTimeCol = c;
@@ -198,7 +211,7 @@ namespace BarcodePrint.Model
 
                     for (int c = startDataCol; c <= endDataCol && headers.Count < 8; c++)
                     {
-                        string headerName = firstRow.Cell(c).GetString().Trim();
+                        string headerName = GetCellDisplayString(firstRow.Cell(c)).Trim();
                         if (string.IsNullOrEmpty(headerName)) headerName = $"항목 {headers.Count + 1}";
                         headers.Add(headerName);
                     }
@@ -215,19 +228,19 @@ namespace BarcodePrint.Model
                         string timestamp = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                         if (foundTimeCol > 0)
                         {
-                            string t = row.Cell(foundTimeCol).GetString().Trim();
+                            string t = GetCellDisplayString(row.Cell(foundTimeCol)).Trim();
                             if (!string.IsNullOrEmpty(t)) timestamp = t;
                         }
                         else if (isLegacySecondColTime)
                         {
-                            string t = row.Cell(2).GetString().Trim();
+                            string t = GetCellDisplayString(row.Cell(2)).Trim();
                             if (!string.IsNullOrEmpty(t)) timestamp = t;
                         }
 
                         string status = "완료";
                         if (foundStatusCol > 0)
                         {
-                            string s = row.Cell(foundStatusCol).GetString().Trim();
+                            string s = GetCellDisplayString(row.Cell(foundStatusCol)).Trim();
                             if (!string.IsNullOrEmpty(s)) status = s;
                         }
 
@@ -239,14 +252,14 @@ namespace BarcodePrint.Model
                         };
 
                         int hCount = headers.Count;
-                        if (hCount >= 1) record.Col1 = row.Cell(startDataCol + 0).GetString().Trim();
-                        if (hCount >= 2) record.Col2 = row.Cell(startDataCol + 1).GetString().Trim();
-                        if (hCount >= 3) record.Col3 = row.Cell(startDataCol + 2).GetString().Trim();
-                        if (hCount >= 4) record.Col4 = row.Cell(startDataCol + 3).GetString().Trim();
-                        if (hCount >= 5) record.Col5 = row.Cell(startDataCol + 4).GetString().Trim();
-                        if (hCount >= 6) record.Col6 = row.Cell(startDataCol + 5).GetString().Trim();
-                        if (hCount >= 7) record.Col7 = row.Cell(startDataCol + 6).GetString().Trim();
-                        if (hCount >= 8) record.Col8 = row.Cell(startDataCol + 7).GetString().Trim();
+                        if (hCount >= 1) record.Col1 = GetCellDisplayString(row.Cell(startDataCol + 0)).Trim();
+                        if (hCount >= 2) record.Col2 = GetCellDisplayString(row.Cell(startDataCol + 1)).Trim();
+                        if (hCount >= 3) record.Col3 = GetCellDisplayString(row.Cell(startDataCol + 2)).Trim();
+                        if (hCount >= 4) record.Col4 = GetCellDisplayString(row.Cell(startDataCol + 3)).Trim();
+                        if (hCount >= 5) record.Col5 = GetCellDisplayString(row.Cell(startDataCol + 4)).Trim();
+                        if (hCount >= 6) record.Col6 = GetCellDisplayString(row.Cell(startDataCol + 5)).Trim();
+                        if (hCount >= 7) record.Col7 = GetCellDisplayString(row.Cell(startDataCol + 6)).Trim();
+                        if (hCount >= 8) record.Col8 = GetCellDisplayString(row.Cell(startDataCol + 7)).Trim();
 
                         records.Add(record);
                     }

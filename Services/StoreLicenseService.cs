@@ -23,13 +23,13 @@ namespace BarcodePrint.Services
     /// </summary>
     public static class AppFeatureFlags
     {
-        public const bool EnableAddonStudios = true;
+        public const bool EnableAddonStudios = false;
 
         /// <summary>
         /// 테스트 기간 동안 애드온 체험 기간 만료 및 일일 횟수 제한을 해제합니다.
         /// Microsoft Store 정식 배포 시 false로 전환하세요.
         /// </summary>
-        public const bool BypassAddonLicenseForTesting = true;
+        public const bool BypassAddonLicenseForTesting = false;
     }
 
     /// <summary>

@@ -69,6 +69,8 @@ namespace BarcodePrint.ViewModel
 
         // 안드로이드 호환 자유 편집 요소 추가 / 삭제 커맨드
         public ICommand AddTextElementCommand { get; private set; }
+        public ICommand QuickAddExcelColumnCommand { get; private set; }
+        public ICommand AutoPlaceExcelColumnsCommand { get; private set; }
         public ICommand AddBarcodeElementCommand { get; private set; }
         public ICommand AddQrElementCommand { get; private set; }
         public ICommand AddLineElementCommand { get; private set; }
@@ -99,6 +101,8 @@ namespace BarcodePrint.ViewModel
         public ICommand StepWidthCommand { get; private set; }
         public ICommand StepHeightCommand { get; private set; }
         public ICommand StepFontSizeCommand { get; private set; }
+        public ICommand StepBarcodeTextFontSizeCommand { get; private set; }
+        public ICommand ResetBarcodeTextFontSizeCommand { get; private set; }
         public ICommand StepLineWidthCommand { get; private set; }
         public ICommand StepLetterSpacingCommand { get; private set; }
         public ICommand StepFontScaleXCommand { get; private set; }
@@ -311,6 +315,8 @@ namespace BarcodePrint.ViewModel
             AutoFitTableLayoutCommand = new RelayCommand(_ => ExecuteAutoFitTableLayout());
 
             AddTextElementCommand = new RelayCommand(_ => AddNewElement(ElementType.TEXT));
+            QuickAddExcelColumnCommand = new RelayCommand(p => QuickAddExcelColumnElement(p?.ToString()));
+            AutoPlaceExcelColumnsCommand = new RelayCommand(_ => AutoPlaceAllExcelColumns());
             AddBarcodeElementCommand = new RelayCommand(_ => AddNewElement(ElementType.BARCODE));
             AddQrElementCommand = new RelayCommand(_ => AddNewElement(ElementType.QR_CODE));
             AddLineElementCommand = new RelayCommand(p => AddNewElement(ElementType.LINE, p?.ToString()));
@@ -342,6 +348,8 @@ namespace BarcodePrint.ViewModel
             StepWidthCommand = new RelayCommand(p => StepSelectedElementWidth(ParseStepDelta(p)));
             StepHeightCommand = new RelayCommand(p => StepSelectedElementHeight(ParseStepDelta(p)));
             StepFontSizeCommand = new RelayCommand(p => StepSelectedElementFontSize(ParseStepDelta(p)));
+            StepBarcodeTextFontSizeCommand = new RelayCommand(p => StepSelectedElementBarcodeTextFontSize(ParseStepDelta(p)));
+            ResetBarcodeTextFontSizeCommand = new RelayCommand(_ => SelectedElementBarcodeTextFontSize = 0.0);
             StepLineWidthCommand = new RelayCommand(p => StepSelectedElementLineWidth(ParseStepDelta(p)));
             StepLetterSpacingCommand = new RelayCommand(p => StepSelectedElementLetterSpacing(ParseStepDelta(p)));
             StepFontScaleXCommand = new RelayCommand(p => StepSelectedElementFontScaleX(ParseStepDelta(p)));
@@ -359,7 +367,7 @@ namespace BarcodePrint.ViewModel
             UnlinkColumnExcelCommand = new RelayCommand(p => { if (p != null && int.TryParse(p.ToString(), out int col)) UnlinkColumnExcel(col); });
 
             IncreaseTableTitleSizeCommand = new RelayCommand(_ => { TableTitleSize = Math.Min(200, TableTitleSize + 1); });
-            DecreaseTableTitleSizeCommand = new RelayCommand(_ => { TableTitleSize = Math.Max(4, TableTitleSize - 1); });
+            DecreaseTableTitleSizeCommand = new RelayCommand(_ => { TableTitleSize = Math.Max(1, TableTitleSize - 1); });
             SetTableTitleAlignCommand = new RelayCommand(param => { if (param != null) TableTitleAlign = param.ToString(); });
 
             AutoDetectCommand = new RelayCommand(_ => ExecuteAutoDetectUsbPrinters());
@@ -501,14 +509,14 @@ namespace BarcodePrint.ViewModel
             IncreaseSerialStepCommand = new RelayCommand(_ => SerialStep = Math.Min(100, SerialStep + 1));
             DecreaseSerialStepCommand = new RelayCommand(_ => SerialStep = Math.Max(-100, SerialStep - 1));
             IncreaseSerialSizeCommand = new RelayCommand(_ => SerialSize = Math.Min(200, SerialSize + 1));
-            DecreaseSerialSizeCommand = new RelayCommand(_ => SerialSize = Math.Max(4, SerialSize - 1));
+            DecreaseSerialSizeCommand = new RelayCommand(_ => SerialSize = Math.Max(1, SerialSize - 1));
             IncreaseSerialOffsetXCommand = new RelayCommand(_ => SerialOffsetX = Math.Min(200, SerialOffsetX + 1));
             DecreaseSerialOffsetXCommand = new RelayCommand(_ => SerialOffsetX = Math.Max(0, SerialOffsetX - 1));
             IncreaseSerialOffsetYCommand = new RelayCommand(_ => SerialOffsetY = Math.Min(200, SerialOffsetY + 1));
             DecreaseSerialOffsetYCommand = new RelayCommand(_ => SerialOffsetY = Math.Max(0, SerialOffsetY - 1));
 
             IncreaseDateTimeSizeCommand = new RelayCommand(_ => DateTimeSize = Math.Min(200, DateTimeSize + 1));
-            DecreaseDateTimeSizeCommand = new RelayCommand(_ => DateTimeSize = Math.Max(4, DateTimeSize - 1));
+            DecreaseDateTimeSizeCommand = new RelayCommand(_ => DateTimeSize = Math.Max(1, DateTimeSize - 1));
             IncreaseDateTimeOffsetXCommand = new RelayCommand(_ => DateTimeOffsetX = Math.Min(200, DateTimeOffsetX + 1));
             DecreaseDateTimeOffsetXCommand = new RelayCommand(_ => DateTimeOffsetX = Math.Max(0, DateTimeOffsetX - 1));
             IncreaseDateTimeOffsetYCommand = new RelayCommand(_ => DateTimeOffsetY = Math.Min(200, DateTimeOffsetY + 1));
@@ -784,6 +792,11 @@ namespace BarcodePrint.ViewModel
         private bool _isReadingHardwareInfo = false;
         private System.Threading.CancellationTokenSource _hardwareInfoCts;
 
+        public void CancelHardwareInfoQuery()
+        {
+            try { _hardwareInfoCts?.Cancel(); } catch { }
+        }
+
         public async void ExecuteReadPrinterHardwareInfo(bool showLoadingPopup = true)
         {
             if (_isReadingHardwareInfo) return;
@@ -917,7 +930,12 @@ namespace BarcodePrint.ViewModel
                     bool isSpoolerOnline = false;
                     try
                     {
-                        isSpoolerOnline = PrinterOnlineDetector.CheckIsPrinterOnline(currentPrinter);
+                        var spoolerTask = System.Threading.Tasks.Task.Run(() => PrinterOnlineDetector.CheckIsPrinterOnline(currentPrinter), token);
+                        var spoolerDone = await System.Threading.Tasks.Task.WhenAny(spoolerTask, System.Threading.Tasks.Task.Delay(2000, token));
+                        if (spoolerDone == spoolerTask && !token.IsCancellationRequested)
+                        {
+                            isSpoolerOnline = await spoolerTask;
+                        }
                     }
                     catch { }
 

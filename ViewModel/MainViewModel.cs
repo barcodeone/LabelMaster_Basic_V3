@@ -314,7 +314,7 @@ namespace BarcodePrint.ViewModel
             {
                 if (_settings.DateTimeSize != value)
                 {
-                    _settings.DateTimeSize = Math.Max(4, Math.Min(200, value));
+                    _settings.DateTimeSize = Math.Max(1, Math.Min(200, value));
                     OnPropertyChanged();
                     _settings.Save();
                     UpdatePreview();
@@ -602,7 +602,7 @@ namespace BarcodePrint.ViewModel
             {
                 if (_settings.TableTitleSize != value)
                 {
-                    _settings.TableTitleSize = Math.Max(4, Math.Min(200, value));
+                    _settings.TableTitleSize = Math.Max(1, Math.Min(200, value));
                     OnPropertyChanged();
                     UpdatePreview();
                 }
@@ -932,7 +932,7 @@ namespace BarcodePrint.ViewModel
             {
                 if (_settings.SerialSize != value)
                 {
-                    _settings.SerialSize = Math.Max(4, Math.Min(200, value));
+                    _settings.SerialSize = Math.Max(1, Math.Min(200, value));
                     OnPropertyChanged();
                     _settings.Save();
                     UpdatePreview();
@@ -1113,11 +1113,22 @@ namespace BarcodePrint.ViewModel
 
         public string PaperType
         {
-            get => _settings.PaperType ?? "GAP";
+            get
+            {
+                string raw = _settings.PaperType;
+                if (string.IsNullOrEmpty(raw)) return "GAP";
+                if (string.Equals(raw, "BLACK_MARK", StringComparison.OrdinalIgnoreCase)) return "BLINE";
+                return raw;
+            }
             set
             {
-                _settings.PaperType = value;
-                PRINT_INFO_CLASS.PrinterInfo.PaperType = value;
+                string normalized = string.Equals(value, "BLACK_MARK", StringComparison.OrdinalIgnoreCase)
+                    ? "BLINE"
+                    : (string.IsNullOrEmpty(value) ? "GAP" : value);
+                _settings.PaperType = normalized;
+                PRINT_INFO_CLASS.PrinterInfo.PaperType = normalized == "BLINE"
+                    ? PAPER_TYPE.BLINE
+                    : (normalized == "CONTINUOUS" ? PAPER_TYPE.CONTINEUS : PAPER_TYPE.GAP);
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(IsBlineMode));
                 _settings.Save();
@@ -1800,14 +1811,14 @@ namespace BarcodePrint.ViewModel
         public bool DateTimeBold { get => _settings.DateTimeBold; set { _settings.DateTimeBold = value; OnPropertyChanged(); _settings.Save(); UpdatePreview(); } }
         public bool DateTimeItalic { get => _settings.DateTimeItalic; set { _settings.DateTimeItalic = value; OnPropertyChanged(); _settings.Save(); UpdatePreview(); } }
 
-        public int Col1Size { get => _settings.Col1Size; set { _settings.Col1Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col2Size { get => _settings.Col2Size; set { _settings.Col2Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col3Size { get => _settings.Col3Size; set { _settings.Col3Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col4Size { get => _settings.Col4Size; set { _settings.Col4Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col5Size { get => _settings.Col5Size; set { _settings.Col5Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col6Size { get => _settings.Col6Size; set { _settings.Col6Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col7Size { get => _settings.Col7Size; set { _settings.Col7Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
-        public int Col8Size { get => _settings.Col8Size; set { _settings.Col8Size = Math.Max(4, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col1Size { get => _settings.Col1Size; set { _settings.Col1Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col2Size { get => _settings.Col2Size; set { _settings.Col2Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col3Size { get => _settings.Col3Size; set { _settings.Col3Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col4Size { get => _settings.Col4Size; set { _settings.Col4Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col5Size { get => _settings.Col5Size; set { _settings.Col5Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col6Size { get => _settings.Col6Size; set { _settings.Col6Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col7Size { get => _settings.Col7Size; set { _settings.Col7Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
+        public int Col8Size { get => _settings.Col8Size; set { _settings.Col8Size = Math.Max(1, Math.Min(200, value)); OnPropertyChanged(); UpdatePreview(); } }
 
         #endregion
 
@@ -2031,32 +2042,20 @@ namespace BarcodePrint.ViewModel
 
             string key = norm(printerName);
 
-            // 1. 블루투스 프린터 포트 동기화
+            // 1. 블루투스 프린터 포트 동기화 (UI 스레드 WMI/레지스트리 블로킹 방지를 위해 캐시 즉시 반영 + 비동기 조회)
             if (printerName.StartsWith("[블루투스]", StringComparison.OrdinalIgnoreCase) || printerName.StartsWith("[BT]", StringComparison.OrdinalIgnoreCase) || printerName.Contains("블루투스") || IsFilterBt)
             {
                 var info = _cachedPrinters?.FirstOrDefault(p => norm(p.Name).Equals(key) || norm(p.FriendlyName).Equals(key));
 
                 string devName = info?.FriendlyName ?? printerName;
-                // 시스템 레지스트리/WMI에 매핑된 실제 하드웨어 COM 포트를 최우선 조회하여 오염된 캐시 자동 교정
-                string hardwarePort = null;
+                string infoAddress = info?.Address;
+                bool isUnpaired = printerName.Contains("(페어링 필요)") || (info != null && !info.IsPaired);
+
+                string resolvedPort = null;
                 var comInTitle = Regex.Match(printerName, @"\b(COM\d+)\b", RegexOptions.IgnoreCase);
                 if (comInTitle.Success)
                 {
-                    hardwarePort = comInTitle.Groups[1].Value.ToUpperInvariant();
-                }
-                else
-                {
-                    hardwarePort = UsbPrinterHelper.GetBluetoothPortForDeviceName(devName);
-                }
-                if (string.IsNullOrEmpty(hardwarePort) && info != null && !string.IsNullOrEmpty(info.Address) && !info.Address.StartsWith("COM", StringComparison.OrdinalIgnoreCase))
-                {
-                    hardwarePort = UsbPrinterHelper.FindComPortForBluetoothMac(info.Address);
-                }
-
-                string resolvedPort = null;
-                if (!string.IsNullOrEmpty(hardwarePort))
-                {
-                    resolvedPort = hardwarePort;
+                    resolvedPort = comInTitle.Groups[1].Value.ToUpperInvariant();
                 }
                 else if (info != null && !string.IsNullOrEmpty(info.PortName) && !info.PortName.StartsWith("USB", StringComparison.OrdinalIgnoreCase) && Regex.IsMatch(info.PortName, @"COM\d+", RegexOptions.IgnoreCase))
                 {
@@ -2080,7 +2079,7 @@ namespace BarcodePrint.ViewModel
                     }
                     BluetoothPortName = resolvedPort;
                 }
-                else if (printerName.Contains("(페어링 필요)") || (info != null && !info.IsPaired))
+                else if (isUnpaired)
                 {
                     BluetoothPortName = "미할당 (페어링 필요)";
                 }
@@ -2090,6 +2089,34 @@ namespace BarcodePrint.ViewModel
                     {
                         BluetoothPortName = "미할당 (페어링 필요)";
                     }
+
+                    // 페어링된 장치의 실제 COM 포트는 백그라운드에서 조회 후 UI 스레드로 반영
+                    Task.Run(() =>
+                    {
+                        if (PrinterOnlineDetector.IsAppExiting || UsbPrinterHelper.IsAppExiting) return;
+                        try
+                        {
+                            string hwPort = UsbPrinterHelper.GetBluetoothPortForDeviceName(devName);
+                            if (string.IsNullOrEmpty(hwPort) && !string.IsNullOrEmpty(infoAddress) && !infoAddress.StartsWith("COM", StringComparison.OrdinalIgnoreCase))
+                            {
+                                hwPort = UsbPrinterHelper.FindComPortForBluetoothMac(infoAddress);
+                            }
+                            if (!string.IsNullOrEmpty(hwPort))
+                            {
+                                Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
+                                {
+                                    if (!string.Equals(SelectedPrinterName, printerName, StringComparison.Ordinal)) return;
+                                    if (info != null)
+                                    {
+                                        info.PortName = hwPort;
+                                        info.Address = hwPort;
+                                    }
+                                    BluetoothPortName = hwPort;
+                                }));
+                            }
+                        }
+                        catch { }
+                    });
                 }
             }
             // 2. 네트워크 프린터 IP 주소 동기화
@@ -2361,6 +2388,7 @@ namespace BarcodePrint.ViewModel
         }
 
         private System.Windows.Threading.DispatcherTimer _realtimeStatusTimer;
+        private volatile bool _isCheckingUsbPresence = false;
 
         private void StartRealtimeStatusMonitoring()
         {
@@ -2375,9 +2403,25 @@ namespace BarcodePrint.ViewModel
                     {
                         CheckRealtimePrinterStatus();
                     }
-                    else if ((SelectedConnectionType == "ALL" || SelectedConnectionType == "USB") && PrinterService.HasConnectedUsbPrinters())
+                    else if ((SelectedConnectionType == "ALL" || SelectedConnectionType == "USB") && !_isCheckingUsbPresence)
                     {
-                        RefreshPrinters(true);
+                        _isCheckingUsbPresence = true;
+                        Task.Run(() =>
+                        {
+                            try
+                            {
+                                if (PrinterOnlineDetector.IsAppExiting || UsbPrinterHelper.IsAppExiting) return;
+                                if (PrinterService.HasConnectedUsbPrinters())
+                                {
+                                    Application.Current?.Dispatcher?.BeginInvoke(new Action(() => RefreshPrinters(true)));
+                                }
+                            }
+                            catch { }
+                            finally
+                            {
+                                _isCheckingUsbPresence = false;
+                            }
+                        });
                     }
                 };
                 _realtimeStatusTimer.Start();

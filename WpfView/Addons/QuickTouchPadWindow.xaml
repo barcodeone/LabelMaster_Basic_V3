@@ -167,12 +167,14 @@
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="{Binding [UI_cb7e5d4e], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,4,0"/>
                     <ComboBox x:Name="CboPrinters" Width="140" Height="30" Margin="0,0,4,0" VerticalContentAlignment="Center" SelectionChanged="OnPrinterSelectionChanged"/>
+                    <Button x:Name="BtnGlobalPrinterSettings" Content="🖨️" Style="{StaticResource DarkBtn}" Width="30" Height="30" Padding="0" Margin="0,0,4,0" Click="OnOpenPrinterSettingsClick" ToolTip="{Binding [TsBtnOpenPrinterSettings], Source={x:Static svc:LocalizationService.Instance}}"/>
                     <Button Content="⚙️" Style="{StaticResource DarkBtn}" Width="30" Height="30" Padding="0" Margin="0,0,6,0" Click="OnEditHeaderPrinterProfileClick" ToolTip="{Binding [UI_fe93f7f3], Source={x:Static svc:LocalizationService.Instance}}"/>
                     <Button x:Name="BtnAddCard" Content="{Binding [UI_9af82363], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource GreenPrimaryBtn}" Height="30" Padding="9,0" FontSize="11.5" Click="OnAddCardClick" Margin="0,0,5,0" ToolTip="{Binding [UI_b3921601], Source={x:Static svc:LocalizationService.Instance}}"/>
                     <ToggleButton x:Name="BtnEditMode" Content="{Binding [UI_0b1b4d88], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource EditModeToggleStyle}" Height="30" Padding="9,0" FontSize="11.5" Checked="OnEditModeChanged" Unchecked="OnEditModeChanged" Margin="0,0,5,0" ToolTip="{Binding [UI_0dd96d7e], Source={x:Static svc:LocalizationService.Instance}}"/>
                     <Button x:Name="BtnBoardMenu" Content="{Binding [UI_a38f0948], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource DarkBtn}" Height="30" Padding="9,0" FontSize="11.5" Click="OnBoardMenuClick" ToolTip="{Binding [UI_62320ede], Source={x:Static svc:LocalizationService.Instance}}">
                         <Button.ContextMenu>
                             <ContextMenu>
+                                <MenuItem Header="{Binding [TsBtnOpenPrinterSettings], Source={x:Static svc:LocalizationService.Instance}}" Click="OnOpenPrinterSettingsClick"/>
                                 <MenuItem Header="{Binding [UI_8d8ce103], Source={x:Static svc:LocalizationService.Instance}}" Click="OnEditHeaderPrinterProfileClick"/>
                                 <MenuItem Header="{Binding [UI_dbd0689e], Source={x:Static svc:LocalizationService.Instance}}" Click="OnEditMacroFormatClick"/>
                                 <MenuItem Header="{Binding [UI_fd8fdda7], Source={x:Static svc:LocalizationService.Instance}}" Click="OnBatchResizeCardsClick"/>

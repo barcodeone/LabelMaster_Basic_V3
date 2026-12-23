@@ -6,49 +6,66 @@
 <title>LabelMaster User Manual (EN)</title>
 <style>
   body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 32px 16px; line-height: 1.6; }
-  .container { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 36px 40px; box-shadow: 0 4px 24px rgba(15,23,42,.08); }
+  .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 36px 40px; box-shadow: 0 4px 24px rgba(15,23,42,.08); }
   h1 { color: #1d4ed8; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
-  h2 { color: #1e293b; margin-top: 28px; }
+  h2 { color: #1e293b; margin-top: 28px; font-size: 19px; }
   .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 700; padding: 3px 10px; border-radius: 999px; font-size: 13px; margin-left: 8px; }
   .card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 20px; margin: 14px 0; }
+  .note { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 18px; margin: 14px 0; color: #1e3a8a; }
   ul { padding-left: 20px; }
+  code { background: #e2e8f0; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
   footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>LabelMaster User Manual <span class="badge">v2.0.0</span></h1>
-  <p>All-in-One TSPL Thermal Label Design, Excel Batch Printing, PDF Quick Print, Barcode Auto Splitter, Flower Ribbon &amp; Quick TouchPad Studio.</p>
+  <h1>LabelMaster User Manual <span class="badge">v1.3.5</span></h1>
+  <p>TSPL Thermal &amp; Thermal-Transfer Label Design Studio, Excel Batch Printing, PDF Quick Print, and Driverless Bluetooth Utility for Windows 10/11.</p>
 
-  <h2>1. Getting Started</h2>
+  <h2>1. Getting Started &amp; Printer Connection</h2>
   <div class="card">
     <ul>
-      <li><strong>Install Printer Driver:</strong> Install your thermal label printer's official Windows driver before launching LabelMaster.</li>
-      <li><strong>Language &amp; Theme:</strong> Open <em>Program Settings</em> in the left sidebar to switch between 11 languages and Light/Dark themes at any time.</li>
-      <li><strong>Create New Label:</strong> Click <em>New Label</em> to set custom width/height (mm), multi-column layout, media sensor (Gap / Black Mark / Continuous), orientation, and print method (Direct Thermal / Thermal Transfer).</li>
+      <li><strong>USB / LAN Printers:</strong> Install your TSPL label printer's Windows driver before printing so it appears in the top printer selector.</li>
+      <li><strong>Driverless Bluetooth Pairing:</strong> Open <em>Printer Settings &gt; Bluetooth</em> and click <em>Scan Nearby Devices</em> to discover and pair Bluetooth TSPL printers directly—no separate vendor driver required.</li>
+      <li><strong>11 Languages &amp; Themes:</strong> Open <em>Program Settings</em> in the left sidebar to switch among 11 languages and Light/Dark themes.</li>
+      <li><strong>Built-in Troubleshooting:</strong> Use <em>Print Error Troubleshooting Guide</em> in the sidebar or <em>Tools</em> menu whenever labels shift, print faintly, or fail to feed.</li>
     </ul>
   </div>
 
-  <h2>2. Label Editor &amp; Excel Batch Printing</h2>
+  <h2>2. Creating Labels (Wizard &amp; Free Canvas Editor)</h2>
   <div class="card">
     <ul>
-      <li><strong>Tools Palette:</strong> Add Text, Barcode (1D), QR Code (2D), Table, Shapes, Lines, Images, PDF pages, Date/Time stamps, and auto-incrementing Counters.</li>
-      <li><strong>Excel Sync:</strong> Click <em>Load Excel</em> or drag an <code>.xlsx</code> file onto the window to map columns to elements and batch print all rows or custom ranges.</li>
+      <li><strong>New Label Wizard:</strong> Click <em>New Label</em> to configure custom dimensions (mm), multi-column/row sheets, media sensor (<code>GAP</code>, <code>BLINE</code> / Black Mark, <code>CONTINUOUS</code>), print orientation (0&deg;/90&deg;/180&deg;/270&deg;), and method (Direct Thermal / Thermal Transfer Ribbon).</li>
+      <li><strong>Design Elements:</strong> Insert Text, 1D Barcodes (CODE 128, EAN-13, CODE 39, ITF), 2D Barcodes (QR, DataMatrix, PDF417), Tables, Shapes/Lines, Images (independent width/height resizing), PDF pages, Date/Time stamps, and auto-incrementing Serial Counters.</li>
+      <li><strong>Templates (.lbm):</strong> Save and reopen reusable label templates anytime from the top toolbar or Home Dashboard.</li>
     </ul>
   </div>
 
-  <h2>3. Quick PDF Print &amp; Pro Add-ons</h2>
+  <h2>3. Excel Batch Printing &amp; Unlinking</h2>
   <div class="card">
     <ul>
-      <li><strong>PDF Document Print:</strong> Open any PDF invoice or label sheet, choose target label dimensions (mm), select printer in the top bar, and print full pages directly.</li>
-      <li><strong>Barcode Auto Splitter:</strong> Automatically detect and split A4 multi-barcode PDF sheets into individual thermal labels.</li>
-      <li><strong>Flower Ribbon Studio:</strong> Design and print dual wreath/bouquet ribbons with built-in phrases for 11 languages.</li>
-      <li><strong>Quick TouchPad:</strong> Create color-coded one-click label cards with automatic date, time, expiry, and daily serial macros (<code>{{TODAY}}</code>, <code>{{TIME}}</code>, <code>{{SERIAL}}</code>, <code>{{+3D}}</code>).</li>
+      <li><strong>Import Excel:</strong> Click <em>Data &gt; Import Excel</em>, use the right-panel <em>Excel</em> button, or drag and drop an <code>.xlsx</code> / <code>.xls</code> / <code>.csv</code> file onto the editor to map columns to elements.</li>
+      <li><strong>Sample Excel File:</strong> Download a ready-to-use sample spreadsheet anytime via <em>Data &gt; Download Sample Excel...</em>.</li>
+      <li><strong>Unlink Excel:</strong> Use <em>Data &gt; Unlink Excel</em> or the source unlink button in the panel when switching back to manual/static text input.</li>
     </ul>
+  </div>
+
+  <h2>4. Quick PDF Print &amp; Hardware Settings</h2>
+  <div class="card">
+    <ul>
+      <li><strong>PDF Document Print:</strong> Open PDF invoices or shipping labels, adjust target label width/height (mm) with real-time paper-size preview, select page ranges, and print directly in TSPL.</li>
+      <li><strong>Printer Detailed Settings:</strong> Configure speed, darkness (1-15), X/Y offsets (mm), gap/black-mark offset, and post-print actions (<code>DEFAULT</code>, <code>NONE</code>, <code>CUTTER</code>, <code>TEAR</code>, <code>PEEL</code>), or run calibration (<code>GAPDETECT</code>/<code>BLINEDETECT</code>), form feed, and self-test.</li>
+    </ul>
+  </div>
+
+  <h2>5. Optional PRO Add-on Studios (Microsoft Store Edition Only)</h2>
+  <div class="note">
+    Optional PRO Add-ons (<em>Barcode Auto Splitter</em>, <em>Flower Ribbon Studio</em>, <em>Quick TouchPad</em>, and <em>Quick Scan Print</em>) are available exclusively in the <strong>Microsoft Store</strong> edition via Microsoft Store in-app purchase. Free desktop/portable editions include all core label design, Excel batch, PDF print, and Bluetooth features above.
   </div>
 
   <footer>
-    Developer: ENDREAM Inc. | Support: endreaminc@gmail.com | Copyright &copy; 2026 ENDREAM Inc. All rights reserved.
+    Developer: ENDREAM Inc. | Download: https://xpix.co.kr/labelmaster/windows/download | Support: endreaminc@gmail.com<br>
+    Copyright &copy; 2026 ENDREAM Inc. All rights reserved.
   </footer>
 </div>
 </body>

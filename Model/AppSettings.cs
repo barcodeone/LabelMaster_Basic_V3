@@ -457,6 +457,8 @@ namespace BarcodePrint.Model
         public int PrinterOffsetX { get; set; } = 0; // 프린터 하드웨어 X 오프셋 (mm)
         public int PrinterOffsetY { get; set; } = 0; // 프린터 하드웨어 Y 오프셋 (mm)
         public int PrinterDpi { get; set; } = 0; // 수동 프린터 해상도 (0: 자동 감지, 203: 203 DPI, 300: 300 DPI)
+        public double PdfLastPaperWidthMm { get; set; } = 0.0; // PDF 바로 인쇄 마지막 사용 용지 너비 (mm)
+        public double PdfLastPaperHeightMm { get; set; } = 0.0; // PDF 바로 인쇄 마지막 사용 용지 높이 (mm)
         public int TearOffOffset { get; set; } = 0; // 절취/배출 위치 보정 오프셋 (mm)
 
         // 인쇄 후 동작 설정 (NONE: 없음, CUTTER: 절단, TEAR: 뜯어내기, PEEL: 잘라내기/박리, DEFAULT: 현재프린터설정사용)
@@ -705,7 +707,8 @@ namespace BarcodePrint.Model
                             this.LastPrice = loadedSettings.LastPrice ?? "";
                             this.LastBarcode = loadedSettings.LastBarcode ?? "";
                             this.LastOption = loadedSettings.LastOption ?? "";
-                            this.LastPrintCopies = loadedSettings.LastPrintCopies;
+                            // 인쇄 매수는 이전 대량 인쇄값이 남아 오출력되는 것을 방지하기 위해 앱 시작 시 항상 1매로 초기화
+                            this.LastPrintCopies = 1;
                             this.MultiColumnSettingsData = loadedSettings.MultiColumnSettingsData ?? "";
                             this.CurrentMode = loadedSettings.CurrentMode ?? "Manual";
                             this.HasRecentWork = loadedSettings.HasRecentWork;
@@ -952,12 +955,15 @@ namespace BarcodePrint.Model
                             this.GapHeight = loadedSettings.GapHeight > 0 ? loadedSettings.GapHeight : 2;
                             this.BlineOffset = loadedSettings.BlineOffset;
                             this.IsRibbon = loadedSettings.IsRibbon;
-                            this.PrintCopies = loadedSettings.PrintCopies > 0 ? loadedSettings.PrintCopies : 1;
-                            this.SinglePrintCopies = loadedSettings.SinglePrintCopies > 0 ? loadedSettings.SinglePrintCopies : 1;
-                            this.ExcelPrintCopies = loadedSettings.ExcelPrintCopies > 0 ? loadedSettings.ExcelPrintCopies : 1;
+                            // 인쇄 매수는 이전 대량 인쇄값이 남아 오출력되는 것을 방지하기 위해 앱 시작 시 항상 1매로 초기화
+                            this.PrintCopies = 1;
+                            this.SinglePrintCopies = 1;
+                            this.ExcelPrintCopies = 1;
                             this.PrinterOffsetX = loadedSettings.PrinterOffsetX;
                             this.PrinterOffsetY = loadedSettings.PrinterOffsetY;
                             this.PrinterDpi = (loadedSettings.PrinterDpi == 203 || loadedSettings.PrinterDpi == 300) ? loadedSettings.PrinterDpi : 0;
+                            this.PdfLastPaperWidthMm = (loadedSettings.PdfLastPaperWidthMm >= 10 && loadedSettings.PdfLastPaperWidthMm <= 300) ? loadedSettings.PdfLastPaperWidthMm : 0.0;
+                            this.PdfLastPaperHeightMm = (loadedSettings.PdfLastPaperHeightMm >= 10 && loadedSettings.PdfLastPaperHeightMm <= 500) ? loadedSettings.PdfLastPaperHeightMm : 0.0;
                             this.TearOffOffset = loadedSettings.TearOffOffset;
                             this.PostPrintAction = loadedSettings.PostPrintAction ?? "DEFAULT";
                             this.PostPrintCutTrigger = loadedSettings.PostPrintCutTrigger ?? "EVERY_PAGE";

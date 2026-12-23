@@ -54,7 +54,7 @@ namespace BarcodePrint.WpfView
             // 1. 프린터 목록 로드 및 현재 선택 프린터 동기화
             LoadPrintersIntoCombo();
 
-            // 2. 인쇄 매수 초기화
+            // 2. 인쇄 매수 초기화 (현재 세션의 마지막 인쇄 매수 유지)
             int defaultCopies = Math.Max(1, _vm.SinglePrintCopies);
             TxtCopies.Text = defaultCopies.ToString();
 
@@ -114,9 +114,9 @@ namespace BarcodePrint.WpfView
                 BorderMultiLayoutInfo.Visibility = Visibility.Collapsed;
             }
 
-            // 5. 인쇄 방식 & 센서 유형 초기화
+            // 5. 인쇄 방식 & 센서 유형 & 인쇄 후 동작 초기화
             CboPrintMethod.SelectedIndex = _vm.IsRibbon ? 1 : 0;
-            if (_vm.PaperType == "BLINE")
+            if (_vm.PaperType == "BLINE" || string.Equals(_vm.PaperType, "BLACK_MARK", StringComparison.OrdinalIgnoreCase))
             {
                 CboPaperSensor.SelectedIndex = 1;
             }
@@ -127,6 +127,21 @@ namespace BarcodePrint.WpfView
             else
             {
                 CboPaperSensor.SelectedIndex = 0;
+            }
+
+            if (CboPostPrintAction != null)
+            {
+                string postAct = _vm.PostPrintAction ?? "DEFAULT";
+                int postIdx = 0;
+                for (int i = 0; i < CboPostPrintAction.Items.Count; i++)
+                {
+                    if ((CboPostPrintAction.Items[i] as System.Windows.Controls.ComboBoxItem)?.Tag?.ToString() == postAct)
+                    {
+                        postIdx = i;
+                        break;
+                    }
+                }
+                CboPostPrintAction.SelectedIndex = postIdx;
             }
 
             // 6. 고급 옵션 목록 채우기 (속도 & 농도)
@@ -164,8 +179,8 @@ namespace BarcodePrint.WpfView
             CboDarkness.SelectedIndex = darkIdx;
 
             // 7. 용지 간격 / 피드 오프셋 / 수동 DPI / XY 오프셋
-            TxtGapHeight.Text = _vm.GapHeight.ToString();
-            TxtFeedOffset.Text = "0.0";
+            TxtGapHeight.Text = _vm.GapHeight.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            TxtFeedOffset.Text = _vm.BlineOffset.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
             CboPrinterDpi.SelectedIndex = _vm.PrinterDpi == 203 ? 1 : (_vm.PrinterDpi == 300 ? 2 : 0);
             TxtOffsetX.Text = _vm.PrinterOffsetX.ToString();
             TxtOffsetY.Text = _vm.PrinterOffsetY.ToString();
@@ -395,7 +410,7 @@ namespace BarcodePrint.WpfView
                 _vm.LabelRotationAngle = rot;
             }
 
-            // 3. 인쇄 방식 및 센서 유형 적용
+            // 3. 인쇄 방식, 센서 유형 및 인쇄 후 동작 적용
             if (CboPrintMethod.SelectedIndex >= 0)
             {
                 _vm.IsRibbon = (CboPrintMethod.SelectedIndex == 1);
@@ -409,11 +424,19 @@ namespace BarcodePrint.WpfView
                     case 2: _vm.PaperType = "CONTINUOUS"; break;
                 }
             }
-
-            // 4. 용지 갭, 수동 DPI 및 XY 오프셋 적용
-            if (int.TryParse(TxtGapHeight.Text, out int gapVal))
+            if (CboPostPrintAction?.SelectedItem is System.Windows.Controls.ComboBoxItem postActionItem && postActionItem.Tag != null)
             {
-                _vm.GapHeight = gapVal;
+                _vm.PostPrintAction = postActionItem.Tag.ToString();
+            }
+
+            // 4. 용지 갭, 피드 오프셋, 수동 DPI 및 XY 오프셋 적용
+            if (double.TryParse(TxtGapHeight.Text?.Trim(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double gapVal))
+            {
+                _vm.GapHeight = Math.Max(0, (int)Math.Round(gapVal));
+            }
+            if (double.TryParse(TxtFeedOffset.Text?.Trim(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double feedOff))
+            {
+                _vm.BlineOffset = Math.Max(-30.0, Math.Min(30.0, Math.Round(feedOff, 1)));
             }
             if (CboPrinterDpi.SelectedIndex == 1) _vm.PrinterDpi = 203;
             else if (CboPrinterDpi.SelectedIndex == 2) _vm.PrinterDpi = 300;

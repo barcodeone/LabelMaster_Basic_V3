@@ -18,20 +18,24 @@ Unsupported Formats: .xlsm (macro-enabled), .xlsb, .xltx, .xlt
 
 2. Recommended Excel Table Structure
 --------------------------------------------------------------------------------
-| Barcode   | Product Name     | Spec   | Price | Origin | Note    | Qty |
-|-----------|------------------|--------|-------|--------|---------|-----|
-| 880123456 | Sample Coffee    | 500g   | 12000 | Korea  | Fresh   | 1   |
-| 880654321 | Organic GreenTea | 250g   | 18500 | Japan  | Organic | 2   |
+| Barcode       | Product Name     | Spec   | Price | Origin | Note    | Qty |
+|---------------|------------------|--------|-------|--------|---------|-----|
+| 8801234567890 | Sample Coffee    | 500g   | 12000 | Korea  | Fresh   | 1   |
+| 8806543210987 | Organic GreenTea | 250g   | 18500 | Japan  | Organic | 2   |
 
 - Row 1 MUST contain column headers.
 - Row 2 and below contain your label data rows.
 - Enter numbers only in price columns (currency formatting can be toggled in the
   LabelMaster element inspector).
+- You can download a sample file anytime via [Data > Download Sample Excel...].
 
-3. How to Load an Excel File
+3. How to Load & Unlink an Excel File
 --------------------------------------------------------------------------------
-Method 1: Click [Load Excel] in the right panel and select your .xlsx file.
-Method 2: Drag and drop your .xlsx file directly onto the LabelMaster window.
+Method 1: Click [Data > Import Excel] in the top menu or the [Excel] button in
+          the right-hand element inspector panel.
+Method 2: Drag and drop your .xlsx file directly onto the LabelMaster editor.
+Unlinking: Click [Data > Unlink Excel] or the unlink button in the data source
+           box to detach the Excel file cleanly.
 
 4. Troubleshooting
 --------------------------------------------------------------------------------

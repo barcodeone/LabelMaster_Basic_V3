@@ -359,6 +359,18 @@
                                 </ComboBox>
                             </DockPanel>
 
+                            <!-- 3-1. 인쇄 후 작업 (기본/없음/절단/뜯어내기/잘라내기) -->
+                            <DockPanel Margin="0,0,0,8">
+                                <TextBlock Text="{Binding [UI_21dd8e83], Source={x:Static svc:LocalizationService.Instance}}" MinWidth="115" Margin="0,0,8,0" FontSize="12" FontWeight="SemiBold" Foreground="#475569" VerticalAlignment="Center"/>
+                                <ComboBox x:Name="CboPostPrintAction" Height="30" FontSize="12" VerticalContentAlignment="Center" SelectedIndex="0">
+                                    <ComboBoxItem Content="{Binding [UI_2a8ee2b2], Source={x:Static svc:LocalizationService.Instance}}" Tag="DEFAULT"/>
+                                    <ComboBoxItem Content="{Binding [UI_83dcba97], Source={x:Static svc:LocalizationService.Instance}}" Tag="NONE"/>
+                                    <ComboBoxItem Content="{Binding [UI_4e7adfc0], Source={x:Static svc:LocalizationService.Instance}}" Tag="CUTTER"/>
+                                    <ComboBoxItem Content="{Binding [UI_e9787a68], Source={x:Static svc:LocalizationService.Instance}}" Tag="TEAR"/>
+                                    <ComboBoxItem Content="{Binding [UI_3f11eb1c], Source={x:Static svc:LocalizationService.Instance}}" Tag="PEEL"/>
+                                </ComboBox>
+                            </DockPanel>
+
                             <!-- 4. 갭 높이 & 오프셋 -->
                             <Grid Margin="0,0,0,10">
                                 <Grid.ColumnDefinitions>

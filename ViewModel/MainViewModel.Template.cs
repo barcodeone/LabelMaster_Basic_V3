@@ -99,6 +99,7 @@ namespace BarcodePrint.ViewModel
             OnPropertyChanged(nameof(SelectedElementHeight));
             OnPropertyChanged(nameof(SelectedElementShowBarcodeText));
             OnPropertyChanged(nameof(SelectedElementBarcodeTextPosition));
+            OnPropertyChanged(nameof(SelectedElementBarcodeTextFontSize));
             OnPropertyChanged(nameof(SelectedElementIsFilled));
             OnPropertyChanged(nameof(SelectedElementLineWidth));
             OnPropertyChanged(nameof(IsSelectedElementShape));
@@ -273,6 +274,9 @@ namespace BarcodePrint.ViewModel
             }
         }
 
+        private ObservableCollection<NameCodePair> _quickAddExcelColumnOptions = new ObservableCollection<NameCodePair>();
+        public ObservableCollection<NameCodePair> QuickAddExcelColumnOptions => _quickAddExcelColumnOptions;
+
         public void RebuildAvailableExcelColumnOptions()
         {
             if (_availableExcelColumnOptions == null)
@@ -280,6 +284,7 @@ namespace BarcodePrint.ViewModel
                 _availableExcelColumnOptions = new ObservableCollection<NameCodePair>();
             }
             _availableExcelColumnOptions.Clear();
+            _quickAddExcelColumnOptions.Clear();
             _availableExcelColumnOptions.Add(new NameCodePair("0", BarcodePrint.Services.LocalizationService.Instance["EdDirectInputOpt"]));
 
             // 실제 엑셀 파일이 로드되었을 때만 해당 엑셀 시트의 컬럼 옵션 제공
@@ -291,14 +296,90 @@ namespace BarcodePrint.ViewModel
                     string colLetter = BarcodePrint.Services.ExcelService.GetColumnLetter(i + 1);
                     string colTag = string.Format(BarcodePrint.Services.LocalizationService.Instance["EdExcelColFmt"], colLetter);
                     string name = string.IsNullOrWhiteSpace(header) ? colTag : $"{colTag} {header}";
-                    _availableExcelColumnOptions.Add(new NameCodePair((i + 1).ToString(), name));
+                    var pair = new NameCodePair((i + 1).ToString(), name);
+                    _availableExcelColumnOptions.Add(pair);
+                    _quickAddExcelColumnOptions.Add(pair);
                 }
             }
 
+            OnPropertyChanged(nameof(QuickAddExcelColumnOptions));
             OnPropertyChanged(nameof(SelectedElementExcelColumn));
             for (int i = 1; i <= 8; i++)
             {
                 OnPropertyChanged($"Col{i}ExcelColumn");
+            }
+        }
+
+        /// <summary>
+        /// 엑셀 연동 카드에서 특정 열 칩 클릭 시 텍스트(또는 바코드) 개체를 즉시 생성하고 해당 엑셀 열에 자동 연결합니다.
+        /// </summary>
+        public void QuickAddExcelColumnElement(string colCode)
+        {
+            if (!IsExcelFileLoaded || string.IsNullOrWhiteSpace(colCode) || colCode == "0") return;
+
+            string headerName = "";
+            if (int.TryParse(colCode, out int colIdx) && _loadedExcelHeaders != null && colIdx >= 1 && colIdx <= _loadedExcelHeaders.Count)
+            {
+                headerName = _loadedExcelHeaders[colIdx - 1] ?? "";
+            }
+
+            bool isBarcodeHeader = !string.IsNullOrWhiteSpace(headerName) &&
+                (headerName.IndexOf("바코드", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                 headerName.IndexOf("barcode", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            AddNewElement(isBarcodeHeader ? ElementType.BARCODE : ElementType.TEXT);
+            if (SelectedElement != null)
+            {
+                if (!string.IsNullOrWhiteSpace(headerName))
+                {
+                    SelectedElement.HeaderName = headerName;
+                }
+                SelectedElementExcelColumn = colCode;
+                ResetTextAutoHeight(SelectedElement);
+                UpdatePreview();
+                OnPropertyChanged(nameof(SelectedElementHeight));
+                StatusMessage = string.IsNullOrWhiteSpace(headerName)
+                    ? $"엑셀 {colCode}열이 라벨에 추가 및 연결되었습니다."
+                    : $"엑셀 [{headerName}] 열이 라벨에 추가 및 연결되었습니다.";
+            }
+        }
+
+        /// <summary>
+        /// 아직 라벨에 연결되지 않은 엑셀 열들을 라벨 캔버스에 한 번에 자동 배치 및 연결합니다.
+        /// </summary>
+        public void AutoPlaceAllExcelColumns()
+        {
+            if (!IsExcelFileLoaded || _loadedExcelHeaders == null || _loadedExcelHeaders.Count == 0) return;
+
+            var linkedCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (CurrentTemplate?.Elements != null)
+            {
+                foreach (var el in CurrentTemplate.Elements)
+                {
+                    if (el != null && !string.IsNullOrWhiteSpace(el.DataSourceColumn) && el.DataSourceColumn != "0")
+                    {
+                        linkedCols.Add(GetNormalizedColumnIndex(el.DataSourceColumn));
+                    }
+                }
+            }
+
+            int addedCount = 0;
+            for (int i = 0; i < _loadedExcelHeaders.Count; i++)
+            {
+                string colCode = (i + 1).ToString();
+                if (linkedCols.Contains(colCode)) continue;
+
+                QuickAddExcelColumnElement(colCode);
+                addedCount++;
+            }
+
+            if (addedCount > 0)
+            {
+                StatusMessage = $"엑셀 {addedCount}개 열이 라벨에 자동 배치 및 연결되었습니다.";
+            }
+            else
+            {
+                StatusMessage = "모든 엑셀 열이 이미 라벨에 연결되어 있습니다.";
             }
         }
 
@@ -533,6 +614,14 @@ namespace BarcodePrint.ViewModel
             }
         }
 
+        private void ResetTextAutoHeight(TemplateElement elem)
+        {
+            if (elem != null && (elem.Type == ElementType.TEXT || elem.Type == ElementType.DATE_TIME))
+            {
+                elem.Height = 0.0;
+            }
+        }
+
         public double SelectedElementWidth
         {
             get => SelectedElement?.Width ?? 10;
@@ -541,9 +630,11 @@ namespace BarcodePrint.ViewModel
                 if (SelectedElement != null && Math.Abs(SelectedElement.Width - value) > 0.01)
                 {
                     SelectedElement.Width = Math.Max(2, value);
+                    ResetTextAutoHeight(SelectedElement);
                     OnPropertyChanged();
                     SyncElementToLegacyColumn(SelectedElement);
                     UpdatePreview();
+                    OnPropertyChanged(nameof(SelectedElementHeight));
                 }
             }
         }
@@ -555,7 +646,8 @@ namespace BarcodePrint.ViewModel
             {
                 if (SelectedElement != null && Math.Abs(SelectedElement.Height - value) > 0.01)
                 {
-                    SelectedElement.Height = Math.Max(2, value);
+                    double minH = SelectedElement.Type == ElementType.LINE ? 0.5 : 1.0;
+                    SelectedElement.Height = Math.Max(minH, value);
                     OnPropertyChanged();
                     UpdatePreview();
                 }
@@ -632,6 +724,39 @@ namespace BarcodePrint.ViewModel
                     SyncElementToLegacyColumn(SelectedElement);
                     UpdatePreview();
                 }
+            }
+        }
+
+        public double SelectedElementBarcodeTextFontSize
+        {
+            get => SelectedElement?.BarcodeTextFontSize ?? 0.0;
+            set
+            {
+                if (SelectedElement != null)
+                {
+                    double clamped = value <= 0 ? 0.0 : Math.Max(1.0, Math.Min(60.0, Math.Round(value, 1)));
+                    if (Math.Abs(SelectedElement.BarcodeTextFontSize - clamped) > 0.01)
+                    {
+                        SelectedElement.BarcodeTextFontSize = clamped;
+                        OnPropertyChanged();
+                        UpdatePreview();
+                    }
+                }
+            }
+        }
+
+        public void StepSelectedElementBarcodeTextFontSize(double delta)
+        {
+            if (SelectedElement == null || !IsSelectedElementBarcode) return;
+            double cur = SelectedElement.BarcodeTextFontSize;
+            if (cur <= 0)
+            {
+                SelectedElementBarcodeTextFontSize = delta > 0 ? 9.0 : 7.0;
+            }
+            else
+            {
+                double next = Math.Round(cur + delta, 1);
+                SelectedElementBarcodeTextFontSize = next <= 0 ? 0.0 : Math.Max(1.0, Math.Min(60.0, next));
             }
         }
 
@@ -729,7 +854,7 @@ namespace BarcodePrint.ViewModel
         public void StepSelectedElementFontSize(double delta)
         {
             if (SelectedElement == null || !IsSelectedElementTextOrTable) return;
-            SelectedElementFontSize = Math.Max(4.0, Math.Min(200.0, Math.Round(SelectedElement.FontSize + delta)));
+            SelectedElementFontSize = Math.Max(1.0, Math.Min(200.0, Math.Round(SelectedElement.FontSize + delta, 1)));
         }
 
         public void StepSelectedElementLineWidth(double delta)
@@ -992,7 +1117,7 @@ namespace BarcodePrint.ViewModel
             get => _tableTargetFontSize;
             set
             {
-                double sz = Math.Max(5.0, Math.Min(40.0, value));
+                double sz = Math.Max(1.0, Math.Min(40.0, value));
                 if (Math.Abs(_tableTargetFontSize - sz) > 0.01)
                 {
                     _tableTargetFontSize = sz;
@@ -1051,7 +1176,7 @@ namespace BarcodePrint.ViewModel
 
         public void StepTableTargetFontSize(double delta)
         {
-            TableTargetFontSize = Math.Max(5.0, Math.Min(40.0, TableTargetFontSize + delta));
+            TableTargetFontSize = Math.Max(1.0, Math.Min(40.0, TableTargetFontSize + delta));
         }
 
         public void ApplyTableRowFont()
@@ -1255,10 +1380,12 @@ namespace BarcodePrint.ViewModel
                 if (SelectedElement != null && SelectedElement.Content != value)
                 {
                     SelectedElement.Content = value;
+                    ResetTextAutoHeight(SelectedElement);
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(SelectedElementEffectivePreviewText));
                     SyncElementToLegacyColumn(SelectedElement);
                     UpdatePreview();
+                    OnPropertyChanged(nameof(SelectedElementHeight));
                 }
             }
         }
@@ -1567,11 +1694,11 @@ namespace BarcodePrint.ViewModel
             {
                 if (SelectedElement != null)
                 {
-                    double clamped = Math.Max(4, Math.Min(200, value));
+                    double clamped = Math.Max(1.0, Math.Min(200.0, value));
                     if (SelectedElement.Type == ElementType.TABLE)
                     {
                         SelectedElement.SetAllCellsFontSize(clamped);
-                        TableTargetFontSize = Math.Max(5.0, Math.Min(40.0, clamped));
+                        TableTargetFontSize = Math.Max(1.0, Math.Min(40.0, clamped));
                         OnPropertyChanged();
                         RefreshTableCellPreviews();
                         UpdatePreview();
@@ -1579,9 +1706,11 @@ namespace BarcodePrint.ViewModel
                     else if (SelectedElement.FontSize != clamped)
                     {
                         SelectedElement.FontSize = clamped;
+                        ResetTextAutoHeight(SelectedElement);
                         OnPropertyChanged();
                         SyncElementToLegacyColumn(SelectedElement);
                         UpdatePreview();
+                        OnPropertyChanged(nameof(SelectedElementHeight));
                     }
                 }
             }
@@ -1614,9 +1743,11 @@ namespace BarcodePrint.ViewModel
                     else
                     {
                         SelectedElement.FontName = value;
+                        ResetTextAutoHeight(SelectedElement);
                         OnPropertyChanged();
                         SyncElementToLegacyColumn(SelectedElement);
                         UpdatePreview();
+                        OnPropertyChanged(nameof(SelectedElementHeight));
                     }
                 }
             }
@@ -1640,9 +1771,11 @@ namespace BarcodePrint.ViewModel
                     else if (SelectedElement.IsBold != value)
                     {
                         SelectedElement.IsBold = value;
+                        ResetTextAutoHeight(SelectedElement);
                         OnPropertyChanged();
                         SyncElementToLegacyColumn(SelectedElement);
                         UpdatePreview();
+                        OnPropertyChanged(nameof(SelectedElementHeight));
                     }
                 }
             }
@@ -1656,9 +1789,11 @@ namespace BarcodePrint.ViewModel
                 if (SelectedElement != null && SelectedElement.IsItalic != value)
                 {
                     SelectedElement.IsItalic = value;
+                    ResetTextAutoHeight(SelectedElement);
                     OnPropertyChanged();
                     SyncElementToLegacyColumn(SelectedElement);
                     UpdatePreview();
+                    OnPropertyChanged(nameof(SelectedElementHeight));
                 }
             }
         }
@@ -1686,9 +1821,11 @@ namespace BarcodePrint.ViewModel
                 if (SelectedElement != null && SelectedElement.IsVertical != value)
                 {
                     SelectedElement.IsVertical = value;
+                    ResetTextAutoHeight(SelectedElement);
                     OnPropertyChanged();
                     SyncElementToLegacyColumn(SelectedElement);
                     UpdatePreview();
+                    OnPropertyChanged(nameof(SelectedElementHeight));
                 }
             }
         }
@@ -1731,8 +1868,10 @@ namespace BarcodePrint.ViewModel
                 if (SelectedElement != null && Math.Abs(SelectedElement.LetterSpacing - value) > 0.001)
                 {
                     SelectedElement.LetterSpacing = Math.Round(value, 2);
+                    ResetTextAutoHeight(SelectedElement);
                     OnPropertyChanged();
                     UpdatePreview();
+                    OnPropertyChanged(nameof(SelectedElementHeight));
                 }
             }
         }
@@ -1748,8 +1887,10 @@ namespace BarcodePrint.ViewModel
                     if (Math.Abs(SelectedElement.FontScaleX - ratio) > 0.001)
                     {
                         SelectedElement.FontScaleX = ratio;
+                        ResetTextAutoHeight(SelectedElement);
                         OnPropertyChanged();
                         UpdatePreview();
+                        OnPropertyChanged(nameof(SelectedElementHeight));
                     }
                 }
             }
@@ -1763,8 +1904,10 @@ namespace BarcodePrint.ViewModel
                 if (SelectedElement != null && Math.Abs(SelectedElement.LineSpacing - value) > 0.001)
                 {
                     SelectedElement.LineSpacing = Math.Round(value, 2);
+                    ResetTextAutoHeight(SelectedElement);
                     OnPropertyChanged();
                     UpdatePreview();
+                    OnPropertyChanged(nameof(SelectedElementHeight));
                 }
             }
         }
@@ -1839,7 +1982,7 @@ namespace BarcodePrint.ViewModel
         #region 자유 편집 요소 추가 / 삭제 명령
 
         public void ApplyWizardSetup(double width, double height, string paperType, int rotation,
-            int labelColumns = 1, int labelRows = 1, double marginLeft = 0.0, double marginRight = 0.0, double columnGap = 2.0, double rowGap = 2.0)
+            int labelColumns = 1, int labelRows = 1, double marginLeft = 0.0, double marginRight = 0.0, double columnGap = 2.0, double rowGap = 2.0, bool? useRibbon = null)
         {
             if (OpenTabs.Count > 0 && _activeTab != null)
             {
@@ -1848,6 +1991,10 @@ namespace BarcodePrint.ViewModel
 
             // 새 문서 생성 시 기존 엑셀 파일 및 컬럼 연동 정보 완전 초기화
             ExecuteUnlinkExcel();
+
+            string normalizedPaperType = string.Equals(paperType, "BLACK_MARK", StringComparison.OrdinalIgnoreCase)
+                ? "BLINE"
+                : paperType;
 
             int wInt = (int)Math.Round(width);
             int hInt = (int)Math.Round(height);
@@ -1864,9 +2011,13 @@ namespace BarcodePrint.ViewModel
             PageMarginBottomMm = 0.0;
             ColumnGapMm = Math.Max(0.0, columnGap);
             RowGapMm = Math.Max(0.0, rowGap);
-            if (!string.IsNullOrEmpty(paperType))
+            if (!string.IsNullOrEmpty(normalizedPaperType))
             {
-                PaperType = paperType;
+                PaperType = normalizedPaperType;
+            }
+            if (useRibbon.HasValue)
+            {
+                IsRibbon = useRibbon.Value;
             }
 
             _currentTemplateFilePath = "";
@@ -1879,7 +2030,7 @@ namespace BarcodePrint.ViewModel
                 WidthMm = width,
                 HeightMm = height,
                 Rotation = rotation,
-                PaperType = paperType ?? "GAP"
+                PaperType = normalizedPaperType ?? "GAP"
             };
 
             // 기본 텍스트 요소 1개 스마트 중앙 배치 (회전 방향을 반영한 유효 용지 크기 기준, 너비 0 = 텍스트 실제 길이에 자동 일치)
@@ -1936,7 +2087,7 @@ namespace BarcodePrint.ViewModel
 
             // 생성 직후 스냅샷 파일 저장 및 최근 작업 내역 등록
             string snapshotPath = SaveCurrentTemplateSnapshot();
-            _settings.AddRecentWork(_currentRecentTitle, wInt, hInt, paperType ?? "GAP", rotation, snapshotPath);
+            _settings.AddRecentWork(_currentRecentTitle, wInt, hInt, normalizedPaperType ?? "GAP", rotation, snapshotPath);
 
             _undoStack.Clear();
             _redoStack.Clear();
@@ -2068,13 +2219,14 @@ namespace BarcodePrint.ViewModel
                     SelectedElement = null;
                 }
 
-                // 템플릿에 연동된 엑셀 파일이 존재하면 자동 복원, 없으면 직접 입력 미리보기(Index=0)로 설정
+                // 템플릿에 연동된 엑셀 파일이 존재하면 자동 복원, 없으면 이전 엑셀 연동을 해제하고 직접 입력 미리보기(Index=0)로 설정
                 if (!string.IsNullOrEmpty(loaded.ExcelFilePath) && System.IO.File.Exists(loaded.ExcelFilePath))
                 {
                     TryRestoreExcelFromTemplate(loaded.ExcelFilePath);
                 }
                 else
                 {
+                    ExecuteUnlinkExcel();
                     CurrentPreviewIndex = 0;
                 }
             }

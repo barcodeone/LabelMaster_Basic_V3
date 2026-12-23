@@ -390,7 +390,11 @@ namespace BarcodePrint.ViewModel
                     }
                     else
                     {
-                        target = BarcodePrint.Model.Addons.AddonPrintHelper.ResolvePreferredPrinter(AvailablePrinters.ToList());
+                        target = AvailablePrinters.FirstOrDefault(BarcodePrint.Model.Addons.AddonPrintHelper.IsXprinterName)
+                            ?? AvailablePrinters.FirstOrDefault(p =>
+                                p.IndexOf("4B", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                                p.IndexOf("Label", StringComparison.OrdinalIgnoreCase) >= 0)
+                            ?? AvailablePrinters[0];
                     }
 
                     // 콤보박스(TargetPrinterName)와 내부 상태(SelectedPrinterName)를 확실하게 동기화
@@ -416,13 +420,9 @@ namespace BarcodePrint.ViewModel
                     PrinterStatusColor = "#D32F2F";
                     IsCurrentPrinterAuthorized = false;
 
-                    if (IsFilterBt)
+                    if (IsFilterBt && string.IsNullOrEmpty(BluetoothPortName))
                     {
-                        var activeComs = UsbPrinterHelper.GetAvailableComPorts();
-                        if (string.IsNullOrEmpty(BluetoothPortName) || !activeComs.Contains(BluetoothPortName, StringComparer.OrdinalIgnoreCase))
-                        {
-                            BluetoothPortName = "-";
-                        }
+                        BluetoothPortName = "-";
                     }
                 }
 
@@ -622,6 +622,32 @@ namespace BarcodePrint.ViewModel
                 text = ConvertToVerticalText(text);
             }
 
+            if (Math.Abs(letterSpacing) > 0.001)
+            {
+                TextLayoutRenderHelper.DrawSpacedText(
+                    dc,
+                    text,
+                    fontSizeMm,
+                    offsetXMm * dotsPerMm,
+                    offsetYMm * dotsPerMm,
+                    dotsPerMm,
+                    brush,
+                    fontName,
+                    isBold,
+                    isItalic,
+                    cellWidthMm,
+                    align,
+                    cellHeightMm,
+                    cellPaddingMm,
+                    isUnderline,
+                    fontScaleX,
+                    lineSpacing,
+                    letterSpacing,
+                    isMirrored,
+                    isInverse);
+                return;
+            }
+
             // 화면 96 DPI(1mm = 3.779527559px, FontSize = size * 1.35) 대비 인쇄 해상도(1mm = dotsPerMm px) 1:1 완벽 비례 환산
             double scale = dotsPerMm / (96.0 / 25.4);
             double leftPx = offsetXMm * dotsPerMm;
@@ -662,7 +688,7 @@ namespace BarcodePrint.ViewModel
                 CultureInfo.CurrentCulture,
                 FlowDirection.LeftToRight,
                 new Typeface(new System.Windows.Media.FontFamily(familyName), style, weight, FontStretches.Normal),
-                Math.Max(6, targetPxSize),
+                Math.Max(1.0, targetPxSize),
                 brush,
                 1.0);
 
@@ -673,7 +699,7 @@ namespace BarcodePrint.ViewModel
 
             if (effLineSpacing > 0 && Math.Abs(effLineSpacing - 1.0) > 0.001)
             {
-                ft.LineHeight = Math.Max(6, targetPxSize) * effLineSpacing;
+                ft.LineHeight = Math.Max(1.0, targetPxSize) * effLineSpacing;
             }
 
             TextAlignment targetAlignment = TextAlignment.Left;
@@ -687,14 +713,7 @@ namespace BarcodePrint.ViewModel
             }
             ft.TextAlignment = targetAlignment;
 
-            if (cellHeightMm > 0)
-            {
-                double cellHeightPx = cellHeightMm * dotsPerMm;
-                topPx += Math.Max(0, (cellHeightPx - ft.Height) / 2.0);
-            }
-
             double renderOriginX = leftPx;
-            bool pushedAutoFit = false;
 
             if (cellWidthMm > 0)
             {
@@ -706,59 +725,19 @@ namespace BarcodePrint.ViewModel
                 double naturalWidthPx = ft.Width;
                 bool hasExplicitNewline = text.Contains("\n") || text.Contains("\r");
 
-                // [한 줄 인쇄 시 마지막 글자 줄바꿈 원천 차단]
-                // 1) 텍스트에 명시적 줄바꿈(\n, \r)이 없는 단일행 텍스트
-                // 2) 자연 너비가 콘텐츠 가용 너비 이하이거나,
-                //    화면-인쇄 DPI 변환/폰트 힌팅 오차 범위(약 1.5글자 너비 이내) 내에서 약간 초과하는 경우
-                double charTolerancePx = Math.Max(targetPxSize * 1.5, 20.0 * scale);
-                bool shouldForceSingleLine = !hasExplicitNewline && (naturalWidthPx <= contentWidthPx + charTolerancePx);
+                // 편집 캔버스(MeasureTextDimensions: 2px 오차 허용)와 동일한 기준으로 줄바꿈/단일행 판정
+                double dpiTolerancePx = 2.0 * scale;
+                bool shouldKeepSingleLine = !hasExplicitNewline && (naturalWidthPx <= contentWidthPx + dpiTolerancePx);
 
-                if (shouldForceSingleLine)
+                if (shouldKeepSingleLine)
                 {
-                    if (naturalWidthPx > contentWidthPx)
-                    {
-                        // 콘텐츠 가용 폭보다 약간 큰 경우:
-                        // 글자를 다음 줄로 넘기지 않고, 가로 배율(ScaleTransform)을 미세 조정하여
-                        // 상자 너비 안에 100% 한 줄로 쏙 들어가도록 맞춤(Fit)
-                        double autoFitScaleX = contentWidthPx / naturalWidthPx;
-                        if (autoFitScaleX >= 0.75) // 최대 25% 이내의 미세 축소인 경우 1:1 박스 내 수용
-                        {
-                            double scaleOriginX = leftPx + padPx;
-                            if (targetAlignment == TextAlignment.Center)
-                            {
-                                scaleOriginX = leftPx + (cellWidthPx / 2.0);
-                            }
-                            else if (targetAlignment == TextAlignment.Right)
-                            {
-                                scaleOriginX = leftPx + cellWidthPx - padPx;
-                            }
-
-                            dc.PushTransform(new ScaleTransform(autoFitScaleX, 1.0, scaleOriginX, topPx));
-                            pushedAutoFit = true;
-                            ft.MaxTextWidth = naturalWidthPx + 4.0; // 줄바꿈 원천 방지
-                        }
-                        else
-                        {
-                            // 축소율이 큰 경우에도 단일행 텍스트는 줄바꿈되지 않도록 여유 폭 부여
-                            ft.MaxTextWidth = naturalWidthPx + 4.0;
-                        }
-                    }
-                    else
-                    {
-                        // 완전히 들어가는 경우:
-                        // 부동소수점 오차나 힌팅 오차로 인해 마지막 글자가 줄바꿈되는 것을 방지하기 위해
-                        // MaxTextWidth를 여유 있게 부여
-                        ft.MaxTextWidth = Math.Max(contentWidthPx, naturalWidthPx + 4.0);
-                    }
-
-                    renderOriginX = leftPx + padPx;
+                    ft.MaxTextWidth = Math.Max(contentWidthPx, naturalWidthPx + 4.0);
                 }
                 else
                 {
-                    // 명시적 줄바꿈이 있거나 여러 줄로 표시되어야 하는 긴 텍스트
                     ft.MaxTextWidth = contentWidthPx;
-                    renderOriginX = leftPx + padPx;
                 }
+                renderOriginX = leftPx + padPx;
             }
             else
             {
@@ -786,100 +765,16 @@ namespace BarcodePrint.ViewModel
                 dc.DrawRectangle(System.Windows.Media.Brushes.Black, null, new Rect(leftPx, topPx, bgWPx, bgHPx));
             }
 
-            if (Math.Abs(letterSpacing) > 0.001)
+            // 수직 중앙 정렬은 MaxTextWidth 적용 후 줄바꿈된 최종 높이를 기준으로 계산
+            double textTopPx = topPx;
+            if (cellHeightMm > 0)
             {
-                // 자간(em 단위) 반영 렌더링
-                string[] lines = text.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
-                double currentY = topPx;
-                double lineHeightPx = (effLineSpacing > 0) ? (Math.Max(6, targetPxSize) * effLineSpacing * 1.2) : (targetPxSize * 1.2);
-                double extraCharSpacingPx = targetPxSize * letterSpacing;
-
-                double maxLineWidthPx = 0;
-                if (lines.Length > 1 && (targetAlignment == TextAlignment.Center || targetAlignment == TextAlignment.Right))
-                {
-                    foreach (var l in lines)
-                    {
-                        if (!string.IsNullOrEmpty(l))
-                        {
-                            var ftM = new FormattedText(l, CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
-                                new Typeface(new System.Windows.Media.FontFamily(familyName), style, weight, FontStretches.Normal),
-                                Math.Max(6, targetPxSize), brush, 1.0);
-                            double lw = ftM.Width + Math.Max(0, l.Length - 1) * extraCharSpacingPx;
-                            if (lw > maxLineWidthPx) maxLineWidthPx = lw;
-                        }
-                    }
-                }
-
-                foreach (string line in lines)
-                {
-                    if (string.IsNullOrEmpty(line))
-                    {
-                        currentY += lineHeightPx;
-                        continue;
-                    }
-
-                    double totalLineWidthPx = 0;
-                    var charFts = new List<FormattedText>();
-                    for (int ci = 0; ci < line.Length; ci++)
-                    {
-                        var ftChar = new FormattedText(
-                            line[ci].ToString(),
-                            CultureInfo.CurrentCulture,
-                            FlowDirection.LeftToRight,
-                            new Typeface(new System.Windows.Media.FontFamily(familyName), style, weight, FontStretches.Normal),
-                            Math.Max(6, targetPxSize),
-                            brush,
-                            1.0);
-                        if (isUnderline) ftChar.SetTextDecorations(TextDecorations.Underline);
-                        charFts.Add(ftChar);
-                        totalLineWidthPx += ftChar.Width;
-                        if (ci < line.Length - 1) totalLineWidthPx += extraCharSpacingPx;
-                    }
-
-                    double lineStartXPx = leftPx;
-                    if (cellWidthMm > 0)
-                    {
-                        double cellWPx = (cellWidthMm * dotsPerMm) / effScaleX;
-                        if (targetAlignment == TextAlignment.Center)
-                        {
-                            lineStartXPx = leftPx + Math.Max(0, (cellWPx - totalLineWidthPx) / 2.0);
-                        }
-                        else if (targetAlignment == TextAlignment.Right)
-                        {
-                            lineStartXPx = leftPx + Math.Max(0, cellWPx - totalLineWidthPx - ((cellPaddingMm * dotsPerMm) / effScaleX));
-                        }
-                    }
-                    else if (maxLineWidthPx > 0)
-                    {
-                        if (targetAlignment == TextAlignment.Center)
-                        {
-                            lineStartXPx = leftPx + Math.Max(0, (maxLineWidthPx - totalLineWidthPx) / 2.0);
-                        }
-                        else if (targetAlignment == TextAlignment.Right)
-                        {
-                            lineStartXPx = leftPx + Math.Max(0, maxLineWidthPx - totalLineWidthPx);
-                        }
-                    }
-
-                    double curCharX = lineStartXPx;
-                    for (int ci = 0; ci < charFts.Count; ci++)
-                    {
-                        dc.DrawText(charFts[ci], new System.Windows.Point(curCharX, currentY));
-                        curCharX += charFts[ci].Width + extraCharSpacingPx;
-                    }
-
-                    currentY += lineHeightPx;
-                }
-            }
-            else
-            {
-                dc.DrawText(ft, new System.Windows.Point(renderOriginX, topPx));
+                double cellHeightPx = cellHeightMm * dotsPerMm;
+                textTopPx = topPx + Math.Max(0, (cellHeightPx - ft.Height) / 2.0);
             }
 
-            if (pushedAutoFit)
-            {
-                dc.Pop();
-            }
+            dc.DrawText(ft, new System.Windows.Point(renderOriginX, textTopPx));
+
             if (pushedScale)
             {
                 dc.Pop();
@@ -1270,7 +1165,7 @@ namespace BarcodePrint.ViewModel
 
                         try
                         {
-                            BarcodeVisualHelper.RenderBarcodeOnDc(dc, val, bType, size, offX, offY, dotsPerMm, showBText, textPos, wMm, hMm);
+                            BarcodeVisualHelper.RenderBarcodeOnDc(dc, val, bType, size, offX, offY, dotsPerMm, showBText, textPos, wMm, hMm, elem?.BarcodeTextFontSize ?? 0.0);
                         }
                         finally
                         {
@@ -1562,7 +1457,7 @@ namespace BarcodePrint.ViewModel
                         }
                         if (!string.IsNullOrWhiteSpace(barcodeContent))
                         {
-                            BarcodeVisualHelper.RenderBarcodeOnDc(dc, barcodeContent, elem.BarcodeType, elem.FontSize, elem.X, elem.Y, dotsPerMm, elem.ShowBarcodeText, elem.BarcodeTextPosition, elem.Width, elem.Height);
+                            BarcodeVisualHelper.RenderBarcodeOnDc(dc, barcodeContent, elem.BarcodeType, elem.FontSize, elem.X, elem.Y, dotsPerMm, elem.ShowBarcodeText, elem.BarcodeTextPosition, elem.Width, elem.Height, elem.BarcodeTextFontSize);
                         }
                         break;
 
@@ -1595,7 +1490,7 @@ namespace BarcodePrint.ViewModel
                         if (!string.IsNullOrWhiteSpace(textContent))
                         {
                             double effWidth = elem.Width;
-                            if (effWidth <= 0 && (elem.Alignment == "CENTER" || elem.Alignment == "RIGHT"))
+                            if (effWidth <= 0 && Math.Abs(elem.LetterSpacing) <= 0.001 && (elem.Alignment == "CENTER" || elem.Alignment == "RIGHT"))
                             {
                                 effWidth = CalculateExactTextWidthMm(textContent, elem.FontName, (int)Math.Round(elem.FontSize > 0 ? elem.FontSize : 10.0), elem.IsBold, elem.IsItalic);
                             }
@@ -1992,16 +1887,18 @@ namespace BarcodePrint.ViewModel
             PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed = PrintSpeed;
             PRINT_INFO_CLASS.PrinterInfo.nDarkness = PrintDarkness;
             PRINT_INFO_CLASS.PrinterInfo.nGAP = GapHeight;
+            PRINT_INFO_CLASS.PrinterInfo.BlineOffset = BlineOffset;
             PRINT_INFO_CLASS.PrinterInfo.bRibbon = IsRibbon;
             int prevOffsetX = PRINT_INFO_CLASS.PrinterInfo.offset_X;
             int prevOffsetY = PRINT_INFO_CLASS.PrinterInfo.offset_Y;
             PRINT_INFO_CLASS.PrinterInfo.offset_X = PrinterOffsetX;
             PRINT_INFO_CLASS.PrinterInfo.offset_Y = PrinterOffsetY;
             PRINT_INFO_CLASS.PrinterInfo.bPaperRotated = IsRotated;
-            PRINT_INFO_CLASS.PrinterInfo.PaperType = PaperType == "BLINE" ? PAPER_TYPE.BLINE : (PaperType == "CONTINUOUS" ? PAPER_TYPE.CONTINEUS : PAPER_TYPE.GAP);
+            string pType = PaperType;
+            PRINT_INFO_CLASS.PrinterInfo.PaperType = (pType == "BLINE" || pType == "BLACK_MARK") ? PAPER_TYPE.BLINE : (pType == "CONTINUOUS" ? PAPER_TYPE.CONTINEUS : PAPER_TYPE.GAP);
 
             string extraCmdsStr = null;
-            if (PostPrintAction != "NONE" || PostPrintOffset != 0 || LimitFeedMm > 0)
+            if (PostPrintAction != "DEFAULT" || PostPrintOffset != 0 || LimitFeedMm > 0)
             {
                 var extraCmds = new StringBuilder();
                 if (PostPrintOffset != 0) extraCmds.Append($"OFFSET {PostPrintOffset} mm\r\n");
@@ -2068,6 +1965,8 @@ namespace BarcodePrint.ViewModel
                 _dialogService.ShowWarning(BarcodePrint.Services.LocalizationService.Instance["Loc_79e67b3a"], BarcodePrint.Services.LocalizationService.Instance["Loc_53d8f047"]);
                 return false;
             }
+
+            BarcodePrint.Services.PrinterService.SyncGlobalPrinterDpi(SelectedPrinterName);
 
             int cols = Math.Max(1, LabelColumns);
             int rows = Math.Max(1, LabelRows);

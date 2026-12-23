@@ -863,7 +863,7 @@ namespace BarcodePrint.WpfView
                 var mainWindow = new WpfMainWindow(
                     wizard.SelectedWidth, wizard.SelectedHeight, wizard.SelectedPaperType, wizard.SelectedRotation,
                     wizard.SelectedColumns, wizard.SelectedRows, wizard.SelectedMarginLeft, wizard.SelectedMarginRight,
-                    wizard.SelectedColumnGap, wizard.SelectedRowGap);
+                    wizard.SelectedColumnGap, wizard.SelectedRowGap, wizard.SelectedUseRibbon);
                 NavigateToEditor(mainWindow);
             }
             else
@@ -1150,6 +1150,11 @@ namespace BarcodePrint.WpfView
             var dlg = new ProgramSettingsWindow();
             dlg.Owner = this;
             dlg.ShowDialog();
+        }
+
+        private void OnUserManualClick(object sender, RoutedEventArgs e)
+        {
+            BarcodePrint.Services.EmbeddedDocsService.OpenUserManual();
         }
 
         private void OnTroubleshootingGuideClick(object sender, RoutedEventArgs e)
@@ -2152,10 +2157,12 @@ namespace BarcodePrint.WpfView
                 var s1 = svc.GetModuleState(AddonModuleType.BarcodeSplitter);
                 var s2 = svc.GetModuleState(AddonModuleType.FlowerRibbon);
                 var s3 = svc.GetModuleState(AddonModuleType.QuickTouchPad);
+                var s4 = svc.GetModuleState(AddonModuleType.ScanToPrint);
 
                 if (TxtSideBadgeSplitter != null) TxtSideBadgeSplitter.Text = s1.ShortBadgeText;
                 if (TxtSideBadgeRibbon != null) TxtSideBadgeRibbon.Text = s2.ShortBadgeText;
                 if (TxtSideBadgeTouch != null) TxtSideBadgeTouch.Text = s3.ShortBadgeText;
+                if (TxtSideBadgeScanPrint != null) TxtSideBadgeScanPrint.Text = s4.ShortBadgeText;
             }
             catch { }
         }
@@ -2166,7 +2173,7 @@ namespace BarcodePrint.WpfView
         {
             var normalStyle = TryFindResource("SidebarNavItemStyle") as Style;
             var activeStyle = TryFindResource("SidebarActiveNavItemStyle") as Style;
-            Button[] navBtns = { BtnNavSplitter, BtnNavRibbon, BtnNavTouch };
+            Button[] navBtns = { BtnNavSplitter, BtnNavRibbon, BtnNavTouch, BtnNavScanPrint };
             foreach (var btn in navBtns)
             {
                 if (btn == null) continue;
@@ -2337,6 +2344,12 @@ namespace BarcodePrint.WpfView
                     loadingIcon = "⚡";
                     bgResourcePath = "pack://application:,,,/Resources/addon_bg_touchpad.jpg";
                 }
+                else if (moduleType == AddonModuleType.ScanToPrint)
+                {
+                    loadingTitle = BarcodePrint.Services.LocalizationService.Instance["NavAddonScanPrint"];
+                    loadingIcon = "📡";
+                    bgResourcePath = "pack://application:,,,/Resources/addon_bg_splitter.jpg";
+                }
 
                 if (ImgAddonLoadingBg != null)
                 {
@@ -2412,6 +2425,7 @@ namespace BarcodePrint.WpfView
                 if (win is BarcodeSplitterWindow bsWin) bsWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
                 else if (win is FlowerRibbonWindow frWin) frWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
                 else if (win is QuickTouchPadWindow qtWin) qtWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
+                else if (win is ScanToPrintWindow spWin) spWin.BackToDashboardRequested += () => OnNavHomeClick(null, null);
 
                 await System.Threading.Tasks.Task.Delay(3880);
 
@@ -2492,6 +2506,11 @@ namespace BarcodePrint.WpfView
         private void OnOpenQuickTouchPadClick(object sender, RoutedEventArgs e)
         {
             OpenAddonWithAccessGate(AddonModuleType.QuickTouchPad, () => new QuickTouchPadWindow(), BtnNavTouch);
+        }
+
+        private void OnOpenScanToPrintClick(object sender, RoutedEventArgs e)
+        {
+            OpenAddonWithAccessGate(AddonModuleType.ScanToPrint, () => new ScanToPrintWindow(), BtnNavScanPrint);
         }
 
         #endregion

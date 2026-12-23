@@ -1,60 +1,119 @@
 ================================================================================
-LabelMaster Basic v2 - 프로그램 라이선스 및 오픈소스 고지 (License Notice)
+LabelMaster - Software License & Open Source Notice (English / 한국어)
 ================================================================================
 
-[ 프로그램 기본 정보 ]
-- 프로그램명: 라벨마스터 스튜디오 (LabelMaster Studio)
-- 버전 (Version): v1.0
-- 개발 및 공급: 이엔드림 주식회사 (Endream Inc)
-- 고객지원 문의: endreaminc@gmail.com
-- 최신버전 다운로드 링크: https://xpix.co.kr/labelmaster/windows/download
+[Application Information / 프로그램 기본 정보]
+- Product / 제품명: LabelMaster (라벨마스터)
+- Version / 버전: v1.3.5
+- Developer / 개발 및 공급: ENDREAM Inc. (이엔드림 주식회사)
+- Support / 고객지원 문의: endreaminc@gmail.com
+- Download / 최신버전 다운로드: https://xpix.co.kr/labelmaster/windows/download
+
+================================================================================
+[ENGLISH] 1. Software License & Intellectual Property
+================================================================================
+All copyrights and intellectual property rights to this software belong to
+ENDREAM Inc. and are protected by applicable copyright laws and international
+treaties.
+
+- Core features of LabelMaster are provided under ENDREAM Inc.'s service
+  policy. Optional PRO Add-on Studios (available in the Microsoft Store
+  edition) are licensed separately via Microsoft Store in-app purchase.
+- Reverse engineering, decompiling, disassembly, unauthorized modification,
+  binary tampering, cracking, or unauthorized commercial redistribution of this
+  software without prior written permission from ENDREAM Inc. is strictly
+  prohibited.
+- Violations may result in civil and criminal liability under applicable laws.
 
 --------------------------------------------------------------------------------
-1. 소프트웨어 라이선스 및 지식재산권 보호 조항 (Intellectual Property & Terms)
+[ENGLISH] 2. Third-Party Open Source Libraries
 --------------------------------------------------------------------------------
-본 소프트웨어의 저작권 및 일체의 지식재산권은 '이엔드림 주식회사'에 귀속되며, 
-저작권법 및 컴퓨터프로그램 보호법 등 관련 법률의 보호를 받습니다.
-
-- 본 소프트웨어는 당사의 서비스 정책에 따라 제공되며, 추후 운영 정책에 따라 
-  일부 또는 전체 기능이 유료 라이선스로 전환될 수 있습니다.
-- 당사의 사전 서면 승인 없는 소스 코드의 역컴파일(Decompile), 리버스 엔지니어링,
-  바이너리 변조, 불법 크랙 생성, 임의 코드 수정 및 상업적 무단 재배포 행위를 엄격히 금지합니다.
-- 불법 복제 및 변조 적발 시 관련 법령에 따라 예고 없이 민·형사상 법적 책임과 
-  손해배상 청구가 이루어질 수 있습니다.
-
---------------------------------------------------------------------------------
-2. 사용된 오픈소스 라이브러리 (Open Source Licenses)
---------------------------------------------------------------------------------
-본 소프트웨어는 안정적인 기능 제공을 위해 상업적 이용이 허가된 아래의
-오픈소스 라이브러리를 준수하여 사용하고 있습니다.
+This software complies with and includes the following open-source libraries:
 
 1. ClosedXML (MIT License)
    - Copyright (c) 2016 ClosedXML
    - https://github.com/ClosedXML/ClosedXML
-   - 엑셀(.xlsx) 파일 데이터 고속 읽기/쓰기 처리
+   - High-speed Excel (.xlsx) reading and writing
 
 2. DocumentFormat.OpenXml (MIT License)
    - Copyright (c) Microsoft Corporation
    - https://github.com/OfficeDev/Open-XML-SDK
-   - Office Open XML 스프레드시트 표준 규격 지원
+   - Office Open XML spreadsheet standard support
 
 3. ZXing.Net (Apache License 2.0)
    - Copyright (C) 2012 ZXing.Net Authors
    - https://github.com/micjahn/ZXing.Net
-   - 1차원(Code128, EAN13 등) 및 2차원(QR Code) 바코드 고정밀 렌더링
+   - 1D (Code128, EAN-13, Code39, ITF) and 2D (QR Code, DataMatrix, PDF417) barcodes
 
 4. Costura.Fody (MIT License)
    - Copyright (c) Simon Cropp and contributors
    - https://github.com/Fody/Costura
+   - Embedding dependent assemblies cleanly
+
+5. UglyToad.PdfPig (Apache License 2.0)
+   - Copyright (c) UglyToad / Eliot Jones and contributors
+   - https://github.com/UglyToad/PdfPig
+   - PDF text, vector, and document layout parsing
+
+6. Argon (MIT License)
+   - Copyright (c) James Newton-King, Simon Cropp and contributors
+   - https://github.com/VerifyTests/Argon
+   - Fast JSON serialization and deserialization
+
+7. SixLabors.Fonts (Apache License 2.0)
+   - Copyright (c) Six Labors and contributors
+   - https://github.com/SixLabors/Fonts
+   - Cross-platform font parsing and metrics
+
+8. MaterialSkin / MetroFramework (MIT License)
+   - Copyright (c) Ignace Maes / Jens Thiel and contributors
+   - Modern desktop UI controls
+
+--------------------------------------------------------------------------------
+[한국어] 1. 소프트웨어 라이선스 및 지식재산권 보호 조항
+--------------------------------------------------------------------------------
+본 소프트웨어의 저작권 및 일체의 지식재산권은 '이엔드림 주식회사(ENDREAM Inc.)'에
+귀속되며, 저작권법 및 관련 법률의 보호를 받습니다.
+
+- LabelMaster 기본 기능은 당사 서비스 정책에 따라 무료로 제공되며, 선택형 PRO
+  애드온 스튜디오(Microsoft Store 에디션 전용)는 Microsoft Store 인앱 결제를
+  통해 별도 라이선스로 제공됩니다.
+- 당사의 사전 서면 승인 없는 소스 코드의 역컴파일(Decompile), 리버스 엔지니어링,
+  바이너리 변조, 불법 크랙 생성, 임의 코드 수정 및 무단 상업적 재배포 행위를
+  엄격히 금지합니다.
+- 불법 복제 및 변조 적발 시 관련 법령에 따라 민·형사상 법적 책임과 손해배상
+  청구가 이루어질 수 있습니다.
+
+--------------------------------------------------------------------------------
+[한국어] 2. 사용된 오픈소스 라이브러리 고지
+--------------------------------------------------------------------------------
+본 소프트웨어는 상업적 이용이 허가된 아래의 오픈소스 라이브러리를 라이선스
+규정을 준수하여 사용하고 있습니다.
+
+1. ClosedXML (MIT License) — https://github.com/ClosedXML/ClosedXML
+   - 엑셀(.xlsx) 파일 고속 읽기/쓰기 처리
+2. DocumentFormat.OpenXml (MIT License) — https://github.com/OfficeDev/Open-XML-SDK
+   - Office Open XML 스프레드시트 표준 규격 지원
+3. ZXing.Net (Apache License 2.0) — https://github.com/micjahn/ZXing.Net
+   - 1차원 및 2차원(QR Code 등) 바코드 고정밀 렌더링
+4. Costura.Fody (MIT License) — https://github.com/Fody/Costura
    - 종속 DLL 단일 어셈블리 임베딩
+5. UglyToad.PdfPig (Apache License 2.0) — https://github.com/UglyToad/PdfPig
+   - PDF 문서 텍스트 및 벡터 파싱
+6. Argon (MIT License) — https://github.com/VerifyTests/Argon
+   - 고속 JSON 직렬화 및 역직렬화
+7. SixLabors.Fonts (Apache License 2.0) — https://github.com/SixLabors/Fonts
+   - 서체 파싱 및 텍스트 레이아웃 메트릭 계산
+8. MaterialSkin / MetroFramework (MIT License)
+   - 데스크톱 UI 컨트롤 구성
 
 --------------------------------------------------------------------------------
-3. 기술 지원 및 고객 문의 (Technical Support & Inquiries)
+3. Support & Hardware Compatibility / 고객지원 및 지원 하드웨어
 --------------------------------------------------------------------------------
-- 개발/공급: 이엔드림 주식회사 (Endream Inc)
-- 고객지원 문의: endreaminc@gmail.com
-- 최신버전 다운로드 링크: https://xpix.co.kr/labelmaster/windows/download
-- 지원 하드웨어: TSPL 라벨 프린터 전 기종 (DT237BT, XP-370, XP-375 등 일부 모델은 일부 기능이 제한될 수 있습니다)
+- Supported OS / 지원 OS: Windows 10 / 11 (32/64-bit)
+- Hardware / 지원 하드웨어: TSPL / TSPL-EZ compatible thermal & thermal-transfer
+  label printers (USB / LAN / Bluetooth, including driverless Bluetooth SPP)
+  TSPL 프로토콜 호환 열전사·감열 라벨 프린터 전 기종 (USB / LAN / 블루투스)
 
-Copyright (c) 2026 이엔드림 주식회사 (Endream Inc). All rights reserved.
+Copyright (c) 2026 ENDREAM Inc. All rights reserved.
 ================================================================================

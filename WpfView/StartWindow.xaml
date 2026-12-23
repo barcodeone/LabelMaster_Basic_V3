@@ -357,6 +357,16 @@
                                     </StackPanel>
                                 </DockPanel>
                             </Button>
+
+                            <Button x:Name="BtnNavScanPrint" Style="{StaticResource SidebarNavItemStyle}" Click="OnOpenScanToPrintClick">
+                                <DockPanel Width="202">
+                                    <TextBlock x:Name="TxtSideBadgeScanPrint" DockPanel.Dock="Right" Text="{Binding [UI_ab62a0fd], Source={x:Static svc:LocalizationService.Instance}}" FontSize="10" FontWeight="Bold" Foreground="#7C3AED" VerticalAlignment="Center"/>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="📡" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding [NavAddonScanPrint], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Button>
                         </StackPanel>
 
                         <Separator Background="#F1F5F9" Margin="4,4,4,4"/>
@@ -367,6 +377,14 @@
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="🔧" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="{Binding [NavProgramSettings], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <!-- 5.7. 사용자 매뉴얼 -->
+                        <Button Style="{StaticResource SidebarNavItemStyle}" Click="OnUserManualClick">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="📖" FontSize="15" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding [NavUserManual], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13.5" FontWeight="Medium" Foreground="{StaticResource TextMainBrush}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
 

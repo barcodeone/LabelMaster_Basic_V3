@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using BarcodePrint.Model;
 
 namespace BarcodePrint.WpfView
@@ -92,6 +93,78 @@ namespace BarcodePrint.WpfView
                 }
             }
             catch { }
+
+            FocusStep1WidthInput();
+        }
+
+        private void FocusStep1WidthInput()
+        {
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (_currentStep == 1 && TxtWidth != null && TxtWidth.IsVisible)
+                {
+                    TxtWidth.Focus();
+                    Keyboard.Focus(TxtWidth);
+                    TxtWidth.SelectAll();
+                }
+            }), DispatcherPriority.Input);
+        }
+
+        private void FocusStepRadioControl(RadioButton target)
+        {
+            if (target == null) return;
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (target.IsVisible)
+                {
+                    target.Focus();
+                    Keyboard.Focus(target);
+                }
+            }), DispatcherPriority.Input);
+        }
+
+        private void OnDimensionTextBoxGotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            if (sender is TextBox tb && Mouse.LeftButton == MouseButtonState.Released)
+            {
+                tb.SelectAll();
+            }
+        }
+
+        private void OnDimensionInputPreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Tab) return;
+
+            bool isShift = (Keyboard.Modifiers & ModifierKeys.Shift) == ModifierKeys.Shift;
+            if (sender == TxtWidth && !isShift)
+            {
+                e.Handled = true;
+                if (TxtHeight != null)
+                {
+                    TxtHeight.Focus();
+                    Keyboard.Focus(TxtHeight);
+                    TxtHeight.SelectAll();
+                }
+            }
+            else if (sender == TxtHeight && isShift)
+            {
+                e.Handled = true;
+                if (TxtWidth != null)
+                {
+                    TxtWidth.Focus();
+                    Keyboard.Focus(TxtWidth);
+                    TxtWidth.SelectAll();
+                }
+            }
+            else if (sender == TxtHeight && !isShift)
+            {
+                e.Handled = true;
+                if (BtnNext != null)
+                {
+                    BtnNext.Focus();
+                    Keyboard.Focus(BtnNext);
+                }
+            }
         }
 
         private void LoadCustomSizes()
@@ -201,6 +274,7 @@ namespace BarcodePrint.WpfView
                 var btnDel = new Button
                 {
                     Content = "✕",
+                    IsTabStop = false,
                     FontSize = 10.5,
                     FontWeight = FontWeights.Bold,
                     Foreground = new SolidColorBrush(Color.FromRgb(148, 163, 184)),
@@ -282,7 +356,7 @@ namespace BarcodePrint.WpfView
 
             // 2단계 (용지 종류): 현재 선택값 반영 (기본: GAP)
             if (RbPaperGap != null && RbPaperGap.IsChecked == true) SelectedPaperType = "GAP";
-            else if (RbPaperBlackMark != null && RbPaperBlackMark.IsChecked == true) SelectedPaperType = "BLACK_MARK";
+            else if (RbPaperBlackMark != null && RbPaperBlackMark.IsChecked == true) SelectedPaperType = "BLINE";
             else if (RbPaperContinuous != null && RbPaperContinuous.IsChecked == true) SelectedPaperType = "CONTINUOUS";
             else SelectedPaperType = "GAP";
 
@@ -340,7 +414,7 @@ namespace BarcodePrint.WpfView
             else if (_currentStep == 2)
             {
                 if (RbPaperGap.IsChecked == true) SelectedPaperType = "GAP";
-                else if (RbPaperBlackMark.IsChecked == true) SelectedPaperType = "BLACK_MARK";
+                else if (RbPaperBlackMark.IsChecked == true) SelectedPaperType = "BLINE";
                 else if (RbPaperContinuous.IsChecked == true) SelectedPaperType = "CONTINUOUS";
             }
             else if (_currentStep == 3)
@@ -627,10 +701,17 @@ namespace BarcodePrint.WpfView
                 case 1:
                     TxtStepTitle.Text = loc["WizStep1Title"];
                     TxtStepDesc.Text = loc["WizStep1Desc"];
+                    FocusStep1WidthInput();
                     break;
                 case 2:
                     TxtStepTitle.Text = loc["WizStep2Title"];
                     TxtStepDesc.Text = loc["WizStep2Desc"];
+                    if (RbPaperBlackMark != null && RbPaperBlackMark.IsChecked == true)
+                        FocusStepRadioControl(RbPaperBlackMark);
+                    else if (RbPaperContinuous != null && RbPaperContinuous.IsChecked == true)
+                        FocusStepRadioControl(RbPaperContinuous);
+                    else
+                        FocusStepRadioControl(RbPaperGap);
                     break;
                 case 3:
                     TxtStepTitle.Text = loc["WizStep3Title"];
@@ -643,10 +724,12 @@ namespace BarcodePrint.WpfView
                     {
                         TxtOrientLandscapeDimsDesc.Text = string.Format(loc["WizOrientLandscapeFmt"], SelectedHeight.ToString("0.#"), SelectedWidth.ToString("0.#"));
                     }
+                    FocusStepRadioControl((RbOrientLandscape != null && RbOrientLandscape.IsChecked == true) ? RbOrientLandscape : RbOrientPortrait);
                     break;
                 case 4:
                     TxtStepTitle.Text = loc["WizStep4Title"];
                     TxtStepDesc.Text = loc["WizStep4Desc"];
+                    FocusStepRadioControl((RbMethodThermalTransfer != null && RbMethodThermalTransfer.IsChecked == true) ? RbMethodThermalTransfer : RbMethodDirectThermal);
                     break;
             }
         }

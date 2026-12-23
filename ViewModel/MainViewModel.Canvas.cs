@@ -103,17 +103,17 @@ namespace BarcodePrint.ViewModel
         {
             switch (itemIndex)
             {
-                case 1: Col1Size = Math.Max(4, Math.Min(200, Col1Size + delta)); break;
-                case 2: Col2Size = Math.Max(4, Math.Min(200, Col2Size + delta)); break;
-                case 3: Col3Size = Math.Max(4, Math.Min(200, Col3Size + delta)); break;
-                case 4: Col4Size = Math.Max(4, Math.Min(200, Col4Size + delta)); break;
-                case 5: Col5Size = Math.Max(4, Math.Min(200, Col5Size + delta)); break;
-                case 6: Col6Size = Math.Max(4, Math.Min(200, Col6Size + delta)); break;
-                case 7: Col7Size = Math.Max(4, Math.Min(200, Col7Size + delta)); break;
-                case 8: Col8Size = Math.Max(4, Math.Min(200, Col8Size + delta)); break;
-                case 99: DateTimeSize = Math.Max(4, Math.Min(200, DateTimeSize + delta)); break;
-                case 100: TableTitleSize = Math.Max(4, Math.Min(200, TableTitleSize + delta)); break;
-                case 101: SerialSize = Math.Max(4, Math.Min(200, SerialSize + delta)); break;
+                case 1: Col1Size = Math.Max(1, Math.Min(200, Col1Size + delta)); break;
+                case 2: Col2Size = Math.Max(1, Math.Min(200, Col2Size + delta)); break;
+                case 3: Col3Size = Math.Max(1, Math.Min(200, Col3Size + delta)); break;
+                case 4: Col4Size = Math.Max(1, Math.Min(200, Col4Size + delta)); break;
+                case 5: Col5Size = Math.Max(1, Math.Min(200, Col5Size + delta)); break;
+                case 6: Col6Size = Math.Max(1, Math.Min(200, Col6Size + delta)); break;
+                case 7: Col7Size = Math.Max(1, Math.Min(200, Col7Size + delta)); break;
+                case 8: Col8Size = Math.Max(1, Math.Min(200, Col8Size + delta)); break;
+                case 99: DateTimeSize = Math.Max(1, Math.Min(200, DateTimeSize + delta)); break;
+                case 100: TableTitleSize = Math.Max(1, Math.Min(200, TableTitleSize + delta)); break;
+                case 101: SerialSize = Math.Max(1, Math.Min(200, SerialSize + delta)); break;
             }
         }
 
@@ -331,7 +331,7 @@ namespace BarcodePrint.ViewModel
                     System.Globalization.CultureInfo.CurrentCulture,
                     FlowDirection.LeftToRight,
                     new System.Windows.Media.Typeface(new System.Windows.Media.FontFamily(family), style, weight, FontStretches.Normal),
-                    Math.Max(8, targetPxSize),
+                    Math.Max(1.0, targetPxSize),
                     System.Windows.Media.Brushes.Black,
                     1.0);
 

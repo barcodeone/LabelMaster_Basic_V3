@@ -82,7 +82,7 @@ namespace BarcodePrint.Model
             get => _cellFontSize;
             set
             {
-                double sz = Math.Max(5.0, Math.Min(40.0, value));
+                double sz = Math.Max(1.0, Math.Min(40.0, value));
                 if (Math.Abs(_cellFontSize - sz) > 0.01)
                 {
                     _cellFontSize = sz;

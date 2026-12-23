@@ -283,6 +283,7 @@
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock Text="{Binding [UI_212ef36a], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#FBCFE8" VerticalAlignment="Center" Margin="0,0,6,0"/>
                     <ComboBox x:Name="CboPrinters" Width="210" Height="28" VerticalContentAlignment="Center" SelectionChanged="OnPrinterSelectionChanged"/>
+                    <Button x:Name="BtnPrinterSettings" Content="⚙️" Style="{StaticResource HeaderGlassBtn}" Width="28" Height="28" Padding="0" Margin="6,0,0,0" Click="OnOpenPrinterSettingsClick" ToolTip="{Binding [TsBtnOpenPrinterSettings], Source={x:Static svc:LocalizationService.Instance}}"/>
                 </StackPanel>
             </Grid>
         </Border>

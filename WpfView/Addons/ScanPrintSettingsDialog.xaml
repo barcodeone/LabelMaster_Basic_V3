@@ -1,0 +1,281 @@
+<Window x:Class="BarcodePrint.WpfView.Addons.ScanPrintSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:svc="clr-namespace:BarcodePrint.Services"
+        Title="{Binding [ScanPrintSettingsTitle], Source={x:Static svc:LocalizationService.Instance}}"
+        Width="520" Height="600"
+        MinWidth="460" MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#0B1120"
+        Foreground="#F8FAFC"
+        FontFamily="{Binding DefaultUiFontFamily, Source={x:Static svc:LocalizationService.Instance}}">
+
+    <Window.Resources>
+        <Style x:Key="DarkBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#334155"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="VioletPrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#7C3AED"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#8B5CF6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PresetChipBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#7C3AED"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#0F172A"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#A78BFA"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#8B5CF6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="58"/>
+        </Grid.RowDefinitions>
+
+        <!-- 헤더 -->
+        <Border Grid.Row="0" Background="#111827" BorderBrush="#4C1D95" BorderThickness="0,0,0,1" Padding="18,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="⚙ " FontSize="16" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding [ScanPrintSettingsTitle], Source={x:Static svc:LocalizationService.Instance}}" FontSize="15" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 스크롤 본문 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="16,14">
+            <StackPanel>
+
+                <!-- 섹션 1: 용지 규격 관리 -->
+                <Border Background="#111827" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [ScanPrintPaperSection], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="Bold" Foreground="#F1F5F9" Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column="0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding [ScanPrintWidth], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="1" x:Name="TxtPaperWidth" Style="{StaticResource DarkTextBoxStyle}" Height="32" FontWeight="Bold" TextAlignment="Center" TextChanged="OnTextSettingChanged"/>
+                            </Grid>
+                            <Grid Grid.Column="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding [ScanPrintHeight], Source={x:Static svc:LocalizationService.Instance}}" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox Grid.Column="1" x:Name="TxtPaperHeight" Style="{StaticResource DarkTextBoxStyle}" Height="32" FontWeight="Bold" TextAlignment="Center" TextChanged="OnTextSettingChanged"/>
+                            </Grid>
+                        </Grid>
+
+                        <WrapPanel x:Name="PanelPaperPresets" Margin="0,0,0,6"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Content="{Binding [ScanPrintPresetAdd], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource DarkBtn}" Height="28" FontSize="11.5" Click="OnAddPresetClick"/>
+                            <Button Grid.Column="2" Content="{Binding [ScanPrintPresetUpdate], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource DarkBtn}" Height="28" FontSize="11.5" Click="OnUpdatePresetClick"/>
+                            <Button Grid.Column="4" Content="{Binding [ScanPrintPresetDelete], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource DarkBtn}" Height="28" FontSize="11.5" Foreground="#FCA5A5" Click="OnDeletePresetClick"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- 섹션 2: 바코드 크기 및 세부 표시 (+ 엑셀 열 매핑) -->
+                <Border Background="#111827" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [ScanPrintDetailBarcodeSection], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="Bold" Foreground="#F1F5F9" Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding [ScanPrintBarcodeWidth], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="-" Style="{StaticResource DarkBtn}" Height="32" Padding="0" Click="OnDecreaseBarcodeWidthClick"/>
+                                    <TextBox Grid.Column="1" x:Name="TxtBarcodeWidth" Style="{StaticResource DarkTextBoxStyle}" Height="32" Margin="4,0" FontWeight="Bold" TextAlignment="Center" TextChanged="OnTextSettingChanged"/>
+                                    <Button Grid.Column="2" Content="+" Style="{StaticResource DarkBtn}" Height="32" Padding="0" Click="OnIncreaseBarcodeWidthClick"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="{Binding [ScanPrintBarcodeHeight], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="-" Style="{StaticResource DarkBtn}" Height="32" Padding="0" Click="OnDecreaseBarcodeHeightClick"/>
+                                    <TextBox Grid.Column="1" x:Name="TxtBarcodeHeight" Style="{StaticResource DarkTextBoxStyle}" Height="32" Margin="4,0" FontWeight="Bold" TextAlignment="Center" TextChanged="OnTextSettingChanged"/>
+                                    <Button Grid.Column="2" Content="+" Style="{StaticResource DarkBtn}" Height="32" Padding="0" Click="OnIncreaseBarcodeHeightClick"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="170"/>
+                            </Grid.ColumnDefinitions>
+                            <CheckBox Grid.Column="0" x:Name="ChkShowHumanText" Content="{Binding [ScanPrintShowText], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#E2E8F0" FontSize="12.5" VerticalAlignment="Center" Checked="OnCheckboxSettingChanged" Unchecked="OnCheckboxSettingChanged"/>
+                            <StackPanel Grid.Column="1" x:Name="PanelBarcodeTextSize">
+                                <TextBlock Text="{Binding [ScanPrintBarcodeTextSize], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="30"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="30"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" Content="-" Style="{StaticResource DarkBtn}" Height="32" Padding="0" Click="OnDecreaseBarcodeTextSizeClick"/>
+                                    <TextBox Grid.Column="1" x:Name="TxtBarcodeTextSize" Style="{StaticResource DarkTextBoxStyle}" Height="32" Margin="4,0" FontWeight="Bold" TextAlignment="Center" TextChanged="OnTextSettingChanged"/>
+                                    <Button Grid.Column="2" Content="+" Style="{StaticResource DarkBtn}" Height="32" Padding="0" Click="OnIncreaseBarcodeTextSizeClick"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel x:Name="PanelExcelColumns" Margin="0,12,0,0" Visibility="Collapsed">
+                            <Border Height="1" Background="#1E293B" Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding [ScanPrintTitleColumn], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="CboTitleColumn" Height="30" Margin="0,0,0,8" SelectionChanged="OnExcelColumnSelectionChanged"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding [ScanPrintSubColumn], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="CboSubColumn" Height="30" SelectionChanged="OnExcelColumnSelectionChanged"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{Binding [ScanPrintPriceColumn], Source={x:Static svc:LocalizationService.Instance}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="CboPriceColumn" Height="30" SelectionChanged="OnExcelColumnSelectionChanged"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 섹션 3: 현장 자동화 옵션 (단일 세로 배치 - 겹침 없음) -->
+                <Border Background="#111827" BorderBrush="#1E293B" BorderThickness="1" CornerRadius="10" Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [ScanPrintAutoSection], Source={x:Static svc:LocalizationService.Instance}}" FontSize="13" FontWeight="Bold" Foreground="#F1F5F9" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="ChkAutoPrint" Content="{Binding [ScanPrintAutoPrint], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#E2E8F0" FontSize="12.5" Margin="0,0,0,10" Checked="OnCheckboxSettingChanged" Unchecked="OnCheckboxSettingChanged"/>
+                        <CheckBox x:Name="ChkAutoFocus" Content="{Binding [ScanPrintAutoFocus], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#E2E8F0" FontSize="12.5" Margin="0,0,0,10" Checked="OnCheckboxSettingChanged" Unchecked="OnCheckboxSettingChanged"/>
+                        <CheckBox x:Name="ChkDupWarn" Content="{Binding [ScanPrintDupWarn], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#E2E8F0" FontSize="12.5" Margin="0,0,0,10" Checked="OnCheckboxSettingChanged" Unchecked="OnCheckboxSettingChanged"/>
+                        <CheckBox x:Name="ChkBeep" Content="{Binding [ScanPrintBeep], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#E2E8F0" FontSize="12.5" Margin="0,0,0,10" Checked="OnCheckboxSettingChanged" Unchecked="OnCheckboxSettingChanged"/>
+                        <CheckBox x:Name="ChkFallbackCopy" Content="{Binding [ScanPrintNotFoundFallback], Source={x:Static svc:LocalizationService.Instance}}" Foreground="#E2E8F0" FontSize="12.5" Checked="OnCheckboxSettingChanged" Unchecked="OnCheckboxSettingChanged"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 하단 버튼 -->
+        <Border Grid.Row="2" Background="#111827" BorderBrush="#1E293B" BorderThickness="0,1,0,0" Padding="16,0">
+            <Button Content="{Binding [ScanPrintBtnCloseSettings], Source={x:Static svc:LocalizationService.Instance}}" Style="{StaticResource VioletPrimaryBtn}" Height="36" Width="160" HorizontalAlignment="Right" VerticalAlignment="Center" Click="OnCloseClick"/>
+        </Border>
+    </Grid>
+</Window>

@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "2.0.0"
+  #define AppVersion "1.3.5"
 #endif
 
 [Setup]
@@ -36,13 +36,25 @@ Name: "vietnamese"; MessagesFile: "Packaging\InnoLanguages\Vietnamese.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
+[InstallDelete]
+; 구버전 설치에 남아있던 외부 Lang 폴더 자동 정리 (다국어 리소스 EXE 내부 통합)
+Type: filesandordirs; Name: "{app}\Lang"
+
 [Files]
-Source: "bin\LabelMaster\*"; DestDir: "{app}"; Excludes: "Docs,Docs\*"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "bin\LabelMaster\Docs\ko\*"; DestDir: "{app}\Docs"; Flags: ignoreversion recursesubdirs createallsubdirs; Languages: korean
-Source: "bin\LabelMaster\Docs\en\*"; DestDir: "{app}\Docs"; Flags: ignoreversion recursesubdirs createallsubdirs; Languages: english japanese chinesesimplified german spanish french indonesian portuguese russian vietnamese
+Source: "bin\LabelMaster\*"; DestDir: "{app}"; Excludes: "사용자_매뉴얼.pdf,샘플_상품라벨_출력목록.xlsx,User_Manual_EN.html,Sample_Product_Labels.xlsx"; Flags: ignoreversion recursesubdirs createallsubdirs
+; 한국어 설치 시 한국어 매뉴얼 및 엑셀 샘플 배포
+Source: "사용자_매뉴얼.pdf"; DestDir: "{app}"; Languages: korean; Flags: ignoreversion
+Source: "샘플_상품라벨_출력목록.xlsx"; DestDir: "{app}"; Languages: korean; Flags: ignoreversion
+; 해외 언어 설치 시 영문 매뉴얼 및 엑셀 샘플 배포
+Source: "User_Manual_EN.html"; DestDir: "{app}"; Languages: not korean; Flags: ignoreversion
+Source: "Sample_Product_Labels.xlsx"; DestDir: "{app}"; Languages: not korean; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\LabelMaster"; Filename: "{app}\LabelMaster.exe"
+Name: "{group}\사용자 매뉴얼 (PDF)"; Filename: "{app}\사용자_매뉴얼.pdf"; Languages: korean
+Name: "{group}\엑셀 샘플 파일"; Filename: "{app}\샘플_상품라벨_출력목록.xlsx"; Languages: korean
+Name: "{group}\User Manual"; Filename: "{app}\User_Manual_EN.html"; Languages: not korean
+Name: "{group}\Excel Sample File"; Filename: "{app}\Sample_Product_Labels.xlsx"; Languages: not korean
 Name: "{group}\{cm:UninstallProgram,LabelMaster}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\LabelMaster"; Filename: "{app}\LabelMaster.exe"; Tasks: desktopicon
 

@@ -111,7 +111,7 @@ namespace BarcodePrint.WpfView
             };
             _autoSaveTimer.Tick += (s, e) =>
             {
-                if (IsLoaded && !_isReturningToDashboard)
+                if (IsLoaded && !_isReturningToDashboard && string.IsNullOrWhiteSpace(TouchPadEditTargetLbmPath))
                 {
                     ViewModel?.SaveSettingsSilently(immediate: false);
                 }
@@ -337,15 +337,15 @@ namespace BarcodePrint.WpfView
         }
 
         public WpfMainWindow(double width, double height, string paperType, int rotation,
-            int labelColumns = 1, int labelRows = 1, double marginLeft = 0.0, double marginRight = 0.0, double columnGap = 2.0, double rowGap = 2.0) : this()
+            int labelColumns = 1, int labelRows = 1, double marginLeft = 0.0, double marginRight = 0.0, double columnGap = 2.0, double rowGap = 2.0, bool? useRibbon = null) : this()
         {
             if (ViewModel != null)
             {
-                ViewModel.ApplyWizardSetup(width, height, paperType, rotation, labelColumns, labelRows, marginLeft, marginRight, columnGap, rowGap);
+                ViewModel.ApplyWizardSetup(width, height, paperType, rotation, labelColumns, labelRows, marginLeft, marginRight, columnGap, rowGap, useRibbon);
             }
             else
             {
-                Loaded += (s, e) => ViewModel?.ApplyWizardSetup(width, height, paperType, rotation, labelColumns, labelRows, marginLeft, marginRight, columnGap, rowGap);
+                Loaded += (s, e) => ViewModel?.ApplyWizardSetup(width, height, paperType, rotation, labelColumns, labelRows, marginLeft, marginRight, columnGap, rowGap, useRibbon);
             }
         }
 
@@ -353,6 +353,11 @@ namespace BarcodePrint.WpfView
         /// 터치 원클릭 패드 카드 설정에서 '편집화면에서 디자인/수정'으로 열린 경우 자동 저장할 대상 .lbm 경로
         /// </summary>
         public string TouchPadEditTargetLbmPath { get; set; }
+
+        /// <summary>
+        /// 퀵 스캔 출력 등에서 모달 편집 시 .lbm 내부에 ExcelFilePath가 고착되지 않도록 저장 직전에 제거할지 여부
+        /// </summary>
+        public bool StripExcelPathOnModalSave { get; set; }
 
         public void LoadTemplateFileForTouchPad(string lbmPath)
         {
@@ -368,6 +373,25 @@ namespace BarcodePrint.WpfView
             }
         }
 
+        public void LoadTemplateFileForScanPrint(string lbmPath, string excelFilePath)
+        {
+            StripExcelPathOnModalSave = true;
+            if (!string.IsNullOrWhiteSpace(lbmPath) && System.IO.File.Exists(lbmPath))
+            {
+                ViewModel?.LoadTemplateFromFile(lbmPath);
+            }
+            if (!string.IsNullOrWhiteSpace(excelFilePath) && System.IO.File.Exists(excelFilePath))
+            {
+                ViewModel?.TryRestoreExcelFromTemplate(excelFilePath);
+            }
+            if (BtnRegisterTouchPad != null)
+            {
+                BtnRegisterTouchPad.Content = BarcodePrint.Services.LocalizationService.Instance["ScanPrintSaveAndReturn"];
+                BtnRegisterTouchPad.ToolTip = BarcodePrint.Services.LocalizationService.Instance["ScanPrintSaveAndReturnTip"];
+                BtnRegisterTouchPad.Visibility = Visibility.Visible;
+            }
+        }
+
         private bool SaveCurrentTemplateForTouchPad(string targetLbmPath)
         {
             if (string.IsNullOrWhiteSpace(targetLbmPath) || ViewModel?.CurrentTemplate == null) return false;
@@ -378,8 +402,28 @@ namespace BarcodePrint.WpfView
                 {
                     System.IO.Directory.CreateDirectory(dir);
                 }
-                var svc = new BarcodePrint.Services.TemplateService();
-                return svc.ExportTemplateModel(ViewModel.CurrentTemplate, targetLbmPath, out _);
+                ViewModel.SyncViewModelToCurrentTemplate();
+                var tpl = ViewModel.CurrentTemplate;
+                string prevExcelPath = tpl.ExcelFilePath;
+                string prevExcelName = tpl.ExcelFileName;
+                if (StripExcelPathOnModalSave)
+                {
+                    tpl.ExcelFilePath = null;
+                    tpl.ExcelFileName = null;
+                }
+                try
+                {
+                    var svc = new BarcodePrint.Services.TemplateService();
+                    return svc.ExportTemplateModel(tpl, targetLbmPath, out _);
+                }
+                finally
+                {
+                    if (StripExcelPathOnModalSave)
+                    {
+                        tpl.ExcelFilePath = prevExcelPath;
+                        tpl.ExcelFileName = prevExcelName;
+                    }
+                }
             }
             catch
             {
@@ -488,6 +532,21 @@ namespace BarcodePrint.WpfView
             var dlg = new ProgramSettingsWindow();
             dlg.Owner = this;
             dlg.ShowDialog();
+        }
+
+        private void OnUserManualClick(object sender, RoutedEventArgs e)
+        {
+            BarcodePrint.Services.EmbeddedDocsService.OpenUserManual();
+        }
+
+        private void OnExcelGuideClick(object sender, RoutedEventArgs e)
+        {
+            BarcodePrint.Services.EmbeddedDocsService.OpenExcelGuide();
+        }
+
+        private void OnDownloadSampleExcelClick(object sender, RoutedEventArgs e)
+        {
+            BarcodePrint.Services.EmbeddedDocsService.SaveSampleExcel(this);
         }
 
         private void OnTroubleshootingGuideClick(object sender, RoutedEventArgs e)
@@ -892,7 +951,7 @@ namespace BarcodePrint.WpfView
                 ViewModel?.ApplyWizardSetup(
                     wizard.SelectedWidth, wizard.SelectedHeight, wizard.SelectedPaperType, wizard.SelectedRotation,
                     wizard.SelectedColumns, wizard.SelectedRows, wizard.SelectedMarginLeft, wizard.SelectedMarginRight,
-                    wizard.SelectedColumnGap, wizard.SelectedRowGap);
+                    wizard.SelectedColumnGap, wizard.SelectedRowGap, wizard.SelectedUseRibbon);
                 RedrawInteractiveCanvas();
             }
         }
@@ -1092,16 +1151,22 @@ namespace BarcodePrint.WpfView
                 var dg = (FindName("ExcelDataGrid") as DataGrid) ?? (FindName("MainDataGrid") as DataGrid);
                 if (dg == null || dg.Columns.Count < 10) return;
 
+                bool useExcelHeaders = ViewModel != null && ViewModel.IsExcelFileLoaded &&
+                                       ViewModel.LoadedExcelHeaders != null && ViewModel.LoadedExcelHeaders.Count > 0;
+                int effectiveCount = useExcelHeaders ? ViewModel.LoadedExcelHeaders.Count : activeCount;
+
                 // 1. 기본 1~8열 가시성 및 헤더 갱신
                 for (int i = 1; i <= 8; i++)
                 {
                     int colIdx = i + 1; // [0]=선택, [1]=순번, [2]=Col1, [3]=Col2, ..., [9]=Col8
                     if (colIdx < dg.Columns.Count)
                     {
-                        dg.Columns[colIdx].Visibility = (i <= activeCount) ? Visibility.Visible : Visibility.Collapsed;
+                        dg.Columns[colIdx].Visibility = (i <= effectiveCount) ? Visibility.Visible : Visibility.Collapsed;
                         if (ViewModel != null)
                         {
-                            string headerText = ViewModel.GetHeaderByIndex(i);
+                            string headerText = useExcelHeaders
+                                ? (i <= ViewModel.LoadedExcelHeaders.Count ? ViewModel.LoadedExcelHeaders[i - 1] : "")
+                                : ViewModel.GetHeaderByIndex(i);
                             dg.Columns[colIdx].Header = !string.IsNullOrWhiteSpace(headerText) ? headerText : string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_a04bc956"], i);
                         }
                     }
@@ -1112,19 +1177,21 @@ namespace BarcodePrint.WpfView
                 {
                     if (dg.Columns[c] is DataGridTextColumn dgc && dgc.SortMemberPath != null && dgc.SortMemberPath.StartsWith("COL_"))
                     {
-                        if (int.TryParse(dgc.SortMemberPath.Substring(4), out int cIdx) && cIdx > activeCount)
+                        if (int.TryParse(dgc.SortMemberPath.Substring(4), out int cIdx) && cIdx > effectiveCount)
                         {
                             dg.Columns.RemoveAt(c);
                         }
                     }
                 }
 
-                for (int i = 9; i <= activeCount; i++)
+                for (int i = 9; i <= effectiveCount; i++)
                 {
                     int targetColIndex = i;
                     string colKey = $"COL_{targetColIndex}";
                     var existingCol = dg.Columns.OfType<DataGridTextColumn>().FirstOrDefault(c => c.SortMemberPath == colKey);
-                    string headerText = ViewModel != null ? ViewModel.GetHeaderByIndex(targetColIndex) : $"{targetColIndex}열";
+                    string headerText = useExcelHeaders
+                        ? (i <= ViewModel.LoadedExcelHeaders.Count ? ViewModel.LoadedExcelHeaders[i - 1] : $"{targetColIndex}열")
+                        : (ViewModel != null ? ViewModel.GetHeaderByIndex(targetColIndex) : $"{targetColIndex}열");
                     if (string.IsNullOrWhiteSpace(headerText)) headerText = $"{targetColIndex}열";
 
                     if (existingCol == null)
@@ -2697,43 +2764,70 @@ namespace BarcodePrint.WpfView
 
                     var style = elem.GetCellResolvedStyle(r, c);
                     string cellFontName = string.IsNullOrWhiteSpace(style.FontName) ? (string.IsNullOrWhiteSpace(elem.FontName) ? "맑은 고딕" : elem.FontName) : style.FontName;
-                    double cellFontSizePx = (style.FontSize > 0 ? style.FontSize : 9.0) * 1.35;
+                    double cellFontSizePt = style.FontSize > 0 ? style.FontSize : 9.0;
+                    double cellFontSizePx = cellFontSizePt * 1.35;
 
-                    var tb = new TextBlock
+                    if (Math.Abs(elem.LetterSpacing) > 0.001 && !string.IsNullOrEmpty(cellText))
                     {
-                        Text = cellText ?? "",
-                        FontFamily = new FontFamily(cellFontName),
-                        FontSize = cellFontSizePx,
-                        FontWeight = style.IsBold ? FontWeights.Bold : FontWeights.Normal,
-                        FontStyle = elem.IsItalic ? FontStyles.Italic : FontStyles.Normal,
-                        VerticalAlignment = VerticalAlignment.Center,
-                        Margin = new Thickness(Math.Max(2, elem.CellPadding * MM_TO_PX)),
-                        TextWrapping = TextWrapping.Wrap,
-                        TextTrimming = TextTrimming.None
-                    };
-
-                    if (elem.IsUnderline)
-                    {
-                        tb.TextDecorations = TextDecorations.Underline;
+                        cellBorder.Child = new SpacedTextElement
+                        {
+                            Text = cellText,
+                            FontName = cellFontName,
+                            FontSizePt = cellFontSizePt,
+                            IsBold = style.IsBold,
+                            IsItalic = elem.IsItalic,
+                            IsUnderline = elem.IsUnderline,
+                            Foreground = Brushes.Black,
+                            Alignment = style.Alignment ?? "CENTER",
+                            FontScaleX = elem.FontScaleX,
+                            LineSpacing = elem.LineSpacing,
+                            LetterSpacing = elem.LetterSpacing,
+                            CellPaddingMm = Math.Max(0.5, elem.CellPadding),
+                            UseActualWidthAsFixed = true,
+                            HorizontalAlignment = HorizontalAlignment.Stretch,
+                            VerticalAlignment = VerticalAlignment.Stretch
+                        };
                     }
-
-                    switch ((style.Alignment ?? "CENTER").ToUpperInvariant())
+                    else
                     {
-                        case "LEFT":
-                            tb.HorizontalAlignment = HorizontalAlignment.Left;
-                            tb.TextAlignment = TextAlignment.Left;
-                            break;
-                        case "RIGHT":
-                            tb.HorizontalAlignment = HorizontalAlignment.Right;
-                            tb.TextAlignment = TextAlignment.Right;
-                            break;
-                        default:
-                            tb.HorizontalAlignment = HorizontalAlignment.Center;
-                            tb.TextAlignment = TextAlignment.Center;
-                            break;
-                    }
+                        double cellPadX = Math.Max(2.0, elem.CellPadding * MM_TO_PX);
+                        var tb = new TextBlock
+                        {
+                            Text = cellText ?? "",
+                            FontFamily = new FontFamily(cellFontName),
+                            FontSize = cellFontSizePx,
+                            FontWeight = style.IsBold ? FontWeights.Bold : FontWeights.Normal,
+                            FontStyle = elem.IsItalic ? FontStyles.Italic : FontStyles.Normal,
+                            VerticalAlignment = VerticalAlignment.Center,
+                            Margin = new Thickness(cellPadX, 0, cellPadX, 0),
+                            Padding = new Thickness(0),
+                            TextWrapping = TextWrapping.Wrap,
+                            TextTrimming = TextTrimming.None
+                        };
 
-                    cellBorder.Child = tb;
+                        if (elem.IsUnderline)
+                        {
+                            tb.TextDecorations = TextDecorations.Underline;
+                        }
+
+                        switch ((style.Alignment ?? "CENTER").ToUpperInvariant())
+                        {
+                            case "LEFT":
+                                tb.HorizontalAlignment = HorizontalAlignment.Left;
+                                tb.TextAlignment = TextAlignment.Left;
+                                break;
+                            case "RIGHT":
+                                tb.HorizontalAlignment = HorizontalAlignment.Right;
+                                tb.TextAlignment = TextAlignment.Right;
+                                break;
+                            default:
+                                tb.HorizontalAlignment = HorizontalAlignment.Center;
+                                tb.TextAlignment = TextAlignment.Center;
+                                break;
+                        }
+
+                        cellBorder.Child = tb;
+                    }
                     grid.Children.Add(cellBorder);
                 }
             }
@@ -2876,16 +2970,23 @@ namespace BarcodePrint.WpfView
             string textToMeasure = ViewModel != null ? ViewModel.GetElementEffectiveContent(elem) : elem.Content;
             if (string.IsNullOrEmpty(textToMeasure))
             {
-                var locPh = BarcodePrint.Services.LocalizationService.Instance;
-                textToMeasure = (elem.Type == ElementType.TEXT)
-                    ? locPh["EditorTextPlaceholder"]
-                    : (!string.IsNullOrEmpty(elem.HeaderName) ? $"[{elem.HeaderName}]" : locPh["UI_b2b2efa7"]);
+                if (elem.Type == ElementType.TEXT)
+                {
+                    textToMeasure = (elem.IncludeHeaderOnLabel && !string.IsNullOrEmpty(elem.HeaderName))
+                        ? $"{elem.HeaderName}: "
+                        : "";
+                }
+                else
+                {
+                    var locPh = BarcodePrint.Services.LocalizationService.Instance;
+                    textToMeasure = !string.IsNullOrEmpty(elem.HeaderName) ? $"[{elem.HeaderName}]" : locPh["UI_b2b2efa7"];
+                }
             }
             else if (elem.IncludeHeaderOnLabel && !string.IsNullOrEmpty(elem.HeaderName))
             {
                 textToMeasure = $"{elem.HeaderName}: {textToMeasure}";
             }
-            if (elem.IsPriceFormat)
+            if (elem.IsPriceFormat && !string.IsNullOrEmpty(textToMeasure))
             {
                 textToMeasure = PriceFormatHelper.FormatPrice(textToMeasure, true);
             }
@@ -2893,7 +2994,7 @@ namespace BarcodePrint.WpfView
             {
                 textToMeasure = $"🕒 {textToMeasure}";
             }
-            if (elem.IsVertical)
+            if (elem.IsVertical && !string.IsNullOrEmpty(textToMeasure))
             {
                 textToMeasure = MainViewModel.ConvertToVerticalText(textToMeasure);
             }
@@ -2923,13 +3024,65 @@ namespace BarcodePrint.WpfView
 
             var typeface = GetCachedTypeface(family, style, weight);
 
+            if (string.IsNullOrEmpty(textToMeasure))
+            {
+                var ftEmpty = new FormattedText(
+                    " ",
+                    System.Globalization.CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight,
+                    typeface,
+                    Math.Max(1.0, fontSizePx),
+                    Brushes.Black,
+                    1.0);
+                double emptyMinCharWPx = ((fontSizePx * 1.1) * scaleX) + (padX * 2);
+                isWrapped = false;
+                finalWidthPx = (requestedWidthMm > 0) ? Math.Max(emptyMinCharWPx, requestedWidthMm * MM_TO_PX) : Math.Max(emptyMinCharWPx, 24.0);
+                finalHeightPx = (ftEmpty.Height * lineSpacing) + (padY * 2);
+
+                if (_textMeasureCache.Count > 500) _textMeasureCache.Clear();
+                _textMeasureCache[measureCacheKey] = new CachedTextMeasurement
+                {
+                    WidthPx = finalWidthPx,
+                    HeightPx = finalHeightPx,
+                    Padding = padding,
+                    IsWrapped = isWrapped
+                };
+                return;
+            }
+
+            if (Math.Abs(letterSpacing) > 0.001)
+            {
+                TextLayoutRenderHelper.MeasureSpacedText(
+                    textToMeasure,
+                    typeface,
+                    fontSizePx,
+                    scaleX,
+                    lineSpacing,
+                    letterSpacing,
+                    requestedWidthMm,
+                    MM_TO_PX,
+                    out finalWidthPx,
+                    out finalHeightPx,
+                    out isWrapped);
+
+                if (_textMeasureCache.Count > 500) _textMeasureCache.Clear();
+                _textMeasureCache[measureCacheKey] = new CachedTextMeasurement
+                {
+                    WidthPx = finalWidthPx,
+                    HeightPx = finalHeightPx,
+                    Padding = padding,
+                    IsWrapped = isWrapped
+                };
+                return;
+            }
+
             // 1. 단일행 기준 텍스트 전체 크기 측정
             var ftSingle = new FormattedText(
                 textToMeasure,
                 System.Globalization.CultureInfo.CurrentCulture,
                 FlowDirection.LeftToRight,
                 typeface,
-                Math.Max(8, fontSizePx),
+                Math.Max(1.0, fontSizePx),
                 Brushes.Black,
                 1.0);
 
@@ -2955,22 +3108,23 @@ namespace BarcodePrint.WpfView
                 if (reqWPx < singleLineTotalWPx - 2.0 || hasExplicitNewline)
                 {
                     isWrapped = true;
+                    double safeFontPx = Math.Max(1.0, fontSizePx);
                     var ftWrap = new FormattedText(
                         textToMeasure,
                         System.Globalization.CultureInfo.CurrentCulture,
                         FlowDirection.LeftToRight,
                         typeface,
-                        Math.Max(8, fontSizePx),
+                        safeFontPx,
                         Brushes.Black,
                         1.0);
                     ftWrap.MaxTextWidth = Math.Max(10.0, reqWPx - (padX * 2));
                     if (lineSpacing > 0 && Math.Abs(lineSpacing - 1.0) > 0.001)
                     {
-                        ftWrap.LineHeight = Math.Max(8, fontSizePx) * lineSpacing;
+                        ftWrap.LineHeight = safeFontPx * lineSpacing;
                     }
 
                     finalWidthPx = reqWPx;
-                    finalHeightPx = (ftWrap.Height * (lineSpacing > 1.0 ? 1.0 : lineSpacing)) + (padY * 2);
+                    finalHeightPx = ftWrap.Height + (padY * 2);
                 }
                 else
                 {
@@ -3138,16 +3292,21 @@ namespace BarcodePrint.WpfView
             double left = xMm * MM_TO_PX;
             double top = yMm * MM_TO_PX;
 
-            string displayVal = isPrice ? PriceFormatHelper.FormatPrice(rawText, true) : rawText;
-            bool isEmptyTextPlaceholder = string.IsNullOrEmpty(displayVal) && !isBarcode && index != 99 && index != 101;
+            string displayVal = (isPrice && !string.IsNullOrEmpty(rawText)) ? PriceFormatHelper.FormatPrice(rawText, true) : (rawText ?? "");
             if (string.IsNullOrEmpty(displayVal))
             {
-                string placeholder = (isBarcode || index == 99 || index == 101)
-                    ? $"[{headerName}]"
-                    : BarcodePrint.Services.LocalizationService.Instance["EditorTextPlaceholder"];
-                displayVal = (isIncludeHeader && !isBarcode && index >= 0 && index != 99 && index != 101)
-                    ? $"{headerName}: {placeholder}"
-                    : placeholder;
+                if (isBarcode || index == 99 || index == 101)
+                {
+                    displayVal = $"[{headerName}]";
+                }
+                else if (isIncludeHeader && !string.IsNullOrEmpty(headerName) && index >= 0)
+                {
+                    displayVal = $"{headerName}: ";
+                }
+                else
+                {
+                    displayVal = "";
+                }
             }
             else if (isIncludeHeader && !isBarcode && index >= 0 && index != 99 && index != 101)
             {
@@ -3247,7 +3406,8 @@ namespace BarcodePrint.WpfView
                     showBarcodeText, 
                     itemWPx, 
                     itemHPx,
-                    textPos);
+                    textPos,
+                    elem?.BarcodeTextFontSize ?? 0.0);
                 container.Child = barcodeVisual;
             }
             else
@@ -3263,67 +3423,63 @@ namespace BarcodePrint.WpfView
 
                 var textFg = (elem != null && elem.IsInverse)
                     ? Brushes.White
-                    : (isEmptyTextPlaceholder ? new SolidColorBrush(Color.FromRgb(148, 163, 184)) : ((index == 99) ? Brushes.DarkBlue : ((index == 101) ? Brushes.DarkGreen : Brushes.Black)));
-                var textBlock = new TextBlock
-                {
-                    FontFamily = new FontFamily(string.IsNullOrWhiteSpace(fontName) ? "맑은 고딕" : fontName),
-                    FontSize = effectiveFontSizePt * 1.35,
-                    Foreground = textFg,
-                    FontWeight = isBold ? FontWeights.Bold : FontWeights.Normal,
-                    FontStyle = isItalic ? FontStyles.Italic : FontStyles.Normal,
-                    TextDecorations = (elem != null && elem.IsUnderline) ? TextDecorations.Underline : null,
-                    TextAlignment = textAlignment,
-                    TextWrapping = isWrapped ? TextWrapping.Wrap : TextWrapping.NoWrap,
-                    HorizontalAlignment = HorizontalAlignment.Stretch,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    IsHitTestVisible = false
-                };
-
-                if (Math.Abs(lineSpacing - 1.0) > 0.001)
-                {
-                    textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
-                    textBlock.LineHeight = effectiveFontSizePt * 1.35 * lineSpacing;
-                }
-
-                if (Math.Abs(scaleX - 1.0) > 0.001)
-                {
-                    textBlock.LayoutTransform = new ScaleTransform(scaleX, 1.0);
-                }
+                    : ((index == 99) ? Brushes.DarkBlue : ((index == 101) ? Brushes.DarkGreen : Brushes.Black));
 
                 if (Math.Abs(letterSpacing) > 0.001 && !string.IsNullOrEmpty(renderedText))
                 {
-                    textBlock.Inlines.Clear();
-                    double spacePx = (effectiveFontSizePt * 1.35) * letterSpacing;
-                    for (int ci = 0; ci < renderedText.Length; ci++)
+                    double fixedWMm = (elem != null && elem.Width > 0) ? elem.Width : widthMm;
+                    var spacedVisual = new SpacedTextElement
                     {
-                        char c = renderedText[ci];
-                        if (c == '\r') continue;
-                        if (c == '\n')
-                        {
-                            textBlock.Inlines.Add(new LineBreak());
-                            continue;
-                        }
-                        textBlock.Inlines.Add(new Run(c.ToString()));
-                        if (ci < renderedText.Length - 1 && renderedText[ci + 1] != '\n' && renderedText[ci + 1] != '\r')
-                        {
-                            if (spacePx > 0)
-                            {
-                                textBlock.Inlines.Add(new InlineUIContainer(new Border
-                                {
-                                    Width = spacePx,
-                                    Height = 1,
-                                    IsHitTestVisible = false
-                                }));
-                            }
-                        }
-                    }
+                        Text = renderedText,
+                        FontName = string.IsNullOrWhiteSpace(fontName) ? "맑은 고딕" : fontName,
+                        FontSizePt = effectiveFontSizePt,
+                        IsBold = isBold,
+                        IsItalic = isItalic,
+                        IsUnderline = (elem != null && elem.IsUnderline),
+                        Foreground = textFg,
+                        Alignment = align,
+                        FontScaleX = scaleX,
+                        LineSpacing = lineSpacing,
+                        LetterSpacing = letterSpacing,
+                        CellPaddingMm = cellPaddingMm,
+                        FixedWidthMm = fixedWMm,
+                        UseActualWidthAsFixed = false,
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                        VerticalAlignment = VerticalAlignment.Stretch
+                    };
+                    container.Child = spacedVisual;
                 }
                 else
                 {
-                    textBlock.Text = renderedText;
-                }
+                    var textBlock = new TextBlock
+                    {
+                        FontFamily = new FontFamily(string.IsNullOrWhiteSpace(fontName) ? "맑은 고딕" : fontName),
+                        FontSize = effectiveFontSizePt * 1.35,
+                        Foreground = textFg,
+                        FontWeight = isBold ? FontWeights.Bold : FontWeights.Normal,
+                        FontStyle = isItalic ? FontStyles.Italic : FontStyles.Normal,
+                        TextDecorations = (elem != null && elem.IsUnderline) ? TextDecorations.Underline : null,
+                        TextAlignment = textAlignment,
+                        TextWrapping = isWrapped ? TextWrapping.Wrap : TextWrapping.NoWrap,
+                        HorizontalAlignment = HorizontalAlignment.Stretch,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        IsHitTestVisible = false
+                    };
 
-                container.Child = textBlock;
+                    if (Math.Abs(lineSpacing - 1.0) > 0.001)
+                    {
+                        textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
+                        textBlock.LineHeight = effectiveFontSizePt * 1.35 * lineSpacing;
+                    }
+
+                    if (Math.Abs(scaleX - 1.0) > 0.001)
+                    {
+                        textBlock.LayoutTransform = new ScaleTransform(scaleX, 1.0);
+                    }
+
+                    textBlock.Text = renderedText;
+                    container.Child = textBlock;
+                }
             }
 
             if (elem != null && (elem.IsMirrored || elem.Rotation != 0))
@@ -4796,7 +4952,7 @@ namespace BarcodePrint.WpfView
                                     else if (_currentDragMode == TableDragMode.ResizeElementSW) delta = -(localDx - localDy) / 2.0;
 
                                     double scale = Math.Max(0.2, (_startElemW + delta) / Math.Max(1.0, _startElemW));
-                                    double newFont = Math.Max(5.0, Math.Min(120.0, Math.Round(baseFont * scale, 1)));
+                                    double newFont = Math.Max(1.0, Math.Min(120.0, Math.Round(baseFont * scale, 1)));
                                     elem.FontSize = newFont;
                                     if (ViewModel != null)
                                     {
@@ -4824,10 +4980,10 @@ namespace BarcodePrint.WpfView
                                     double deltaX = (_currentDragMode == TableDragMode.ResizeElementE) ? localDx : -localDx;
                                     newW = Math.Max(MIN_SIZE, Math.Round(_startElemW + deltaX, 1));
 
-                                    // 줄바꿈에 따른 필요 높이 계산
+                                    // 줄바꿈에 따른 필요 높이 계산 (가로 확장으로 줄 수가 줄어들면 높이도 여백 없이 자동 축소)
                                     MeasureTextDimensions(elem, newW, out double wPx, out double hPx, out _, out bool isWrapped);
                                     double textHMm = Math.Round(hPx / MM_TO_PX, 1);
-                                    newH = Math.Max(textHMm, _startElemH);
+                                    newH = textHMm;
                                 }
                             }
                             else

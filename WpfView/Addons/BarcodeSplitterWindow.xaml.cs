@@ -199,6 +199,16 @@ namespace BarcodePrint.WpfView.Addons
             AddonPrintHelper.SavePreferredPrinter(CboPrinters.SelectedItem?.ToString());
         }
 
+        private void OnOpenPrinterSettingsClick(object sender, RoutedEventArgs e)
+        {
+            string updated = AddonPrintHelper.OpenPrinterSettingsDialog(CboPrinters, CboPrinters.SelectedItem?.ToString());
+            if (!string.IsNullOrWhiteSpace(updated))
+            {
+                AddonPrintHelper.SavePreferredPrinter(updated);
+            }
+            LoadPrinters();
+        }
+
         private void OnPrinterComboDropDownOpened(object sender, EventArgs e)
         {
             if (!(sender is ComboBox combo)) return;

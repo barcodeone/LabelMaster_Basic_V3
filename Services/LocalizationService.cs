@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
+using System.IO;
+using System.Reflection;
 using System.Resources;
 using System.Threading;
 
@@ -18,14 +20,80 @@ namespace BarcodePrint.Services
         public static LocalizationService Instance => _instance.Value;
 
         private readonly ResourceManager _resourceManager;
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, ResourceManager> _embeddedLangManagers =
+            new System.Collections.Concurrent.ConcurrentDictionary<string, ResourceManager>(StringComparer.OrdinalIgnoreCase);
         private CultureInfo _currentCulture;
+        private static bool _satelliteResolverRegistered;
 
         public event PropertyChangedEventHandler PropertyChanged;
 
         private LocalizationService()
         {
+            RegisterLangFolderResolver();
             _resourceManager = new ResourceManager("BarcodePrint.Localization.Strings", typeof(LocalizationService).Assembly);
             _currentCulture = new CultureInfo("ko");
+        }
+
+        private ResourceManager GetEmbeddedLangResourceManager(string langCode)
+        {
+            if (string.IsNullOrWhiteSpace(langCode)) return null;
+            return _embeddedLangManagers.GetOrAdd(langCode, code =>
+            {
+                string baseName = $"BarcodePrint.Localization.Strings_{code}";
+                string resName = baseName + ".resources";
+                var asm = typeof(LocalizationService).Assembly;
+                if (asm.GetManifestResourceInfo(resName) != null)
+                {
+                    return new ResourceManager(baseName, asm);
+                }
+                return null;
+            });
+        }
+
+        private static void RegisterLangFolderResolver()
+        {
+            if (_satelliteResolverRegistered) return;
+            _satelliteResolverRegistered = true;
+
+            AppDomain.CurrentDomain.AssemblyResolve += (sender, args) =>
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(args?.Name)) return null;
+                    string expectedName = typeof(LocalizationService).Assembly.GetName().Name + ".resources";
+                    var reqName = new AssemblyName(args.Name);
+                    if (!string.Equals(reqName.Name, expectedName, StringComparison.OrdinalIgnoreCase))
+                        return null;
+
+                    string culture = reqName.CultureName;
+                    if (string.IsNullOrEmpty(culture))
+                        return null;
+
+                    string asmLoc = typeof(LocalizationService).Assembly.Location;
+                    string asmDir = !string.IsNullOrEmpty(asmLoc) ? Path.GetDirectoryName(asmLoc) : null;
+                    string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                    string shortCulture = culture.Contains("-") ? culture.Split('-')[0] : null;
+                    string dllName = expectedName + ".dll";
+
+                    var searchDirs = new[] { asmDir, baseDir };
+                    foreach (string root in searchDirs)
+                    {
+                        if (string.IsNullOrEmpty(root)) continue;
+                        string candidate = Path.Combine(root, "Lang", culture, dllName);
+                        if (File.Exists(candidate))
+                            return Assembly.LoadFrom(candidate);
+
+                        if (!string.IsNullOrEmpty(shortCulture))
+                        {
+                            string fallback = Path.Combine(root, "Lang", shortCulture, dllName);
+                            if (File.Exists(fallback))
+                                return Assembly.LoadFrom(fallback);
+                        }
+                    }
+                }
+                catch { }
+                return null;
+            };
         }
 
         public string CurrentLanguageCode { get; private set; } = "ko";
@@ -103,6 +171,16 @@ namespace BarcodePrint.Services
             if (string.IsNullOrEmpty(key)) return string.Empty;
             try
             {
+                // 1. 실행파일(EXE) 내부 통합 언어 리소스 우선 조회 (외부 Lang 폴더 불필요)
+                var langRm = GetEmbeddedLangResourceManager(CurrentLanguageCode);
+                if (langRm != null)
+                {
+                    string embeddedVal = langRm.GetString(key, CultureInfo.InvariantCulture);
+                    if (!string.IsNullOrEmpty(embeddedVal))
+                        return embeddedVal;
+                }
+
+                // 2. 기본 리소스 및 위성 어셈블리 폴백
                 string val = _resourceManager.GetString(key, _currentCulture);
                 return !string.IsNullOrEmpty(val) ? val : key;
             }

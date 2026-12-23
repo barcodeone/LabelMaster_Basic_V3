@@ -38,6 +38,7 @@ namespace BarcodePrint.Model
         public string BarcodeType { get; set; } = "CODE128"; // CODE128, QR_CODE, EAN13, CODE39 등
         public string BarcodeTextPosition { get; set; } = "BELOW"; // BELOW, ABOVE, NONE
         public bool ShowBarcodeText { get; set; } = true;
+        public double BarcodeTextFontSize { get; set; } = 0.0; // 0 = 자동, > 0 = 사용자 지정 텍스트 크기(pt)
 
         // [★ 기존 텍스트 입력창 연동 핵심 속성]
         public bool IsVariable { get; set; } = true;    // 우측 직접 입력 패널에 표시할 가변 항목인지 여부
@@ -209,7 +210,7 @@ namespace BarcodePrint.Model
 
         public void SetAllCellsFontSize(double fontSize)
         {
-            double sz = Math.Max(4.0, Math.Min(200.0, fontSize));
+            double sz = Math.Max(1.0, Math.Min(200.0, fontSize));
             this.FontSize = sz;
             if (TableCellStyles == null || TableCellStyles.Count == 0) return;
 

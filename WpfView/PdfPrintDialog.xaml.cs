@@ -33,15 +33,19 @@ namespace BarcodePrint.WpfView
 
         private List<PdfPaperPresetItem> _paperPresets = new List<PdfPaperPresetItem>();
         private bool _isUpdatingRangeText = false;
-        private bool _isSyncingPdfPrintOptions = false;
+        private bool _isSyncingPdfPrintOptions = true;
 
         public PdfPrintDialog(string pdfFilePath, double defaultWidth = 100.0, double defaultHeight = 100.0, Action<string, double, double> importCallback = null)
         {
+            _isSyncingPdfPrintOptions = true;
             InitializeComponentSafely();
 
             _pdfFilePath = pdfFilePath;
-            _paperWidthMm = defaultWidth > 0 ? defaultWidth : 100.0;
-            _paperHeightMm = defaultHeight > 0 ? defaultHeight : 100.0;
+            var savedSettings = AppSettings.Default;
+            double savedW = savedSettings?.PdfLastPaperWidthMm ?? 0;
+            double savedH = savedSettings?.PdfLastPaperHeightMm ?? 0;
+            _paperWidthMm = savedW >= 10 ? savedW : (defaultWidth > 0 ? defaultWidth : 100.0);
+            _paperHeightMm = savedH >= 10 ? savedH : (defaultHeight > 0 ? defaultHeight : 100.0);
             _importToCanvasCallback = importCallback;
 
             TxtPaperWidth.Text = _paperWidthMm.ToString("0.#");
@@ -77,25 +81,42 @@ namespace BarcodePrint.WpfView
                     CboPrinters.Items.Add(printer);
                 }
 
-                // Xprinter 우선 선택
+                // 마지막 선택 프린터 최우선 → Xprinter → Windows 기본 프린터 순으로 선택
+                string lastSavedPrinter = AppSettings.Default?.LastSelectedPrinterName ?? "";
                 var settings = new PrinterSettings();
                 string defaultPrinter = settings.PrinterName;
-                int selectedIdx = 0;
+                int selectedIdx = -1;
 
-                for (int i = 0; i < CboPrinters.Items.Count; i++)
+                if (!string.IsNullOrWhiteSpace(lastSavedPrinter))
                 {
-                    string p = CboPrinters.Items[i].ToString();
-                    if (p.IndexOf("XP", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        p.IndexOf("4B", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        p.IndexOf("Label", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        p.IndexOf("Xprinter", StringComparison.OrdinalIgnoreCase) >= 0)
+                    for (int i = 0; i < CboPrinters.Items.Count; i++)
                     {
-                        selectedIdx = i;
-                        break;
+                        if (string.Equals(CboPrinters.Items[i].ToString(), lastSavedPrinter, StringComparison.OrdinalIgnoreCase))
+                        {
+                            selectedIdx = i;
+                            break;
+                        }
                     }
-                    if (p.Equals(defaultPrinter, StringComparison.OrdinalIgnoreCase))
+                }
+
+                if (selectedIdx < 0)
+                {
+                    selectedIdx = 0;
+                    for (int i = 0; i < CboPrinters.Items.Count; i++)
                     {
-                        selectedIdx = i;
+                        string p = CboPrinters.Items[i].ToString();
+                        if (p.IndexOf("XP", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            p.IndexOf("4B", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            p.IndexOf("Label", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            p.IndexOf("Xprinter", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            selectedIdx = i;
+                            break;
+                        }
+                        if (p.Equals(defaultPrinter, StringComparison.OrdinalIgnoreCase))
+                        {
+                            selectedIdx = i;
+                        }
                     }
                 }
 
@@ -798,6 +819,16 @@ namespace BarcodePrint.WpfView
                 {
                     CboPdfPrinterDpi.SelectedIndex = s.PrinterDpi == 203 ? 1 : (s.PrinterDpi == 300 ? 2 : 0);
                 }
+                if (CboPdfPrintSpeed != null)
+                {
+                    int clampedSpeed = Math.Max(2, Math.Min(8, s.PrintSpeed > 0 ? s.PrintSpeed : 4));
+                    CboPdfPrintSpeed.SelectedIndex = clampedSpeed - 2;
+                }
+                if (CboPdfPrintDarkness != null)
+                {
+                    int clampedDark = Math.Max(1, Math.Min(15, s.PrintDarkness > 0 ? s.PrintDarkness : 8));
+                    CboPdfPrintDarkness.SelectedIndex = clampedDark - 1;
+                }
                 if (TxtPdfOffsetX != null) TxtPdfOffsetX.Text = s.PrinterOffsetX.ToString();
                 if (TxtPdfOffsetY != null) TxtPdfOffsetY.Text = s.PrinterOffsetY.ToString();
             }
@@ -828,6 +859,14 @@ namespace BarcodePrint.WpfView
             {
                 s.PrinterDpi = (dpiVal == 203 || dpiVal == 300) ? dpiVal : 0;
             }
+            if (CboPdfPrintSpeed != null && CboPdfPrintSpeed.SelectedItem is ComboBoxItem speedItem && int.TryParse(speedItem.Tag?.ToString(), out int speedVal))
+            {
+                s.PrintSpeed = Math.Max(2, Math.Min(8, speedVal));
+            }
+            if (CboPdfPrintDarkness != null && CboPdfPrintDarkness.SelectedItem is ComboBoxItem darkItem && int.TryParse(darkItem.Tag?.ToString(), out int darkVal))
+            {
+                s.PrintDarkness = Math.Max(1, Math.Min(15, darkVal));
+            }
             if (TxtPdfOffsetX != null)
             {
                 if (int.TryParse(TxtPdfOffsetX.Text?.Trim(), out int offX))
@@ -843,6 +882,17 @@ namespace BarcodePrint.WpfView
                     s.PrinterOffsetY = Math.Max(-50, Math.Min(50, offY));
                 }
                 TxtPdfOffsetY.Text = s.PrinterOffsetY.ToString();
+            }
+
+            if (_paperWidthMm >= 10 && _paperWidthMm <= 300)
+                s.PdfLastPaperWidthMm = _paperWidthMm;
+            if (_paperHeightMm >= 10 && _paperHeightMm <= 500)
+                s.PdfLastPaperHeightMm = _paperHeightMm;
+            if (CboPrinters?.SelectedItem != null)
+            {
+                string selPrinter = CboPrinters.SelectedItem.ToString();
+                if (!string.IsNullOrWhiteSpace(selPrinter))
+                    s.LastSelectedPrinterName = selPrinter;
             }
 
             s.Save();
@@ -1172,6 +1222,11 @@ namespace BarcodePrint.WpfView
 
         protected override void OnClosed(EventArgs e)
         {
+            try
+            {
+                SaveGlobalPrintOptions();
+            }
+            catch { }
             base.OnClosed(e);
             _cachedPageBitmap?.Dispose();
             _cachedPageBitmap = null;

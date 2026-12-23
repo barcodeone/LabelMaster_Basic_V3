@@ -642,6 +642,46 @@ namespace BarcodePrint.Services
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> _detectedPrinterDpiCache
             = new System.Collections.Concurrent.ConcurrentDictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
+        private static string NormalizePrinterCacheKey(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return "";
+            return name
+                .Replace("[블루투스]", "")
+                .Replace("[네트워크]", "")
+                .Replace("[USB]", "")
+                .Replace("[BT]", "")
+                .Replace("(페어링 필요)", "")
+                .Replace("(가상포트 연결 필요)", "")
+                .Replace("-", "")
+                .Replace(" ", "")
+                .Trim()
+                .ToUpperInvariant();
+        }
+
+        private static int TryQueryPrinterDpiFromWmi(string printerName)
+        {
+            if (string.IsNullOrWhiteSpace(printerName)) return 0;
+            try
+            {
+                string escaped = printerName.Replace("\\", "\\\\").Replace("'", "\\'");
+                using (var searcher = new System.Management.ManagementObjectSearcher(
+                    $"SELECT HorizontalResolution, VerticalResolution FROM Win32_Printer WHERE Name = '{escaped}'"))
+                using (var results = searcher.Get())
+                {
+                    foreach (System.Management.ManagementObject obj in results)
+                    {
+                        int hRes = obj["HorizontalResolution"] != null ? Convert.ToInt32(obj["HorizontalResolution"]) : 0;
+                        int vRes = obj["VerticalResolution"] != null ? Convert.ToInt32(obj["VerticalResolution"]) : 0;
+                        int dpi = hRes >= 150 && hRes <= 1200 ? hRes : (vRes >= 150 && vRes <= 1200 ? vRes : 0);
+                        if (dpi >= 150 && dpi <= 1200)
+                            return dpi;
+                    }
+                }
+            }
+            catch { }
+            return 0;
+        }
+
         public static int ResolvePrinterDpi(string printerName, Dictionary<string, string> hardwareDetails = null)
         {
             int manualDpi = AppSettings.Default?.PrinterDpi ?? 0;
@@ -650,6 +690,8 @@ namespace BarcodePrint.Services
                 return manualDpi;
             }
 
+            string normKey = NormalizePrinterCacheKey(printerName);
+
             if (hardwareDetails != null)
             {
                 if ((hardwareDetails.TryGetValue("해상도", out string dpiStr) || hardwareDetails.TryGetValue("DPI", out dpiStr)) &&
@@ -657,19 +699,36 @@ namespace BarcodePrint.Services
                     parsed >= 150 && parsed <= 1200)
                 {
                     if (!string.IsNullOrWhiteSpace(printerName)) _detectedPrinterDpiCache[printerName] = parsed;
+                    if (!string.IsNullOrWhiteSpace(normKey)) _detectedPrinterDpiCache[normKey] = parsed;
                     return parsed;
                 }
             }
 
-            if (!string.IsNullOrWhiteSpace(printerName) && _detectedPrinterDpiCache.TryGetValue(printerName, out int cachedDpi) && cachedDpi >= 150 && cachedDpi <= 1200)
+            if (!string.IsNullOrWhiteSpace(printerName))
             {
-                return cachedDpi;
+                if (_detectedPrinterDpiCache.TryGetValue(printerName, out int cachedDpi) && cachedDpi >= 150 && cachedDpi <= 1200)
+                    return cachedDpi;
+
+                if (!string.IsNullOrWhiteSpace(normKey) && _detectedPrinterDpiCache.TryGetValue(normKey, out int normCachedDpi) && normCachedDpi >= 150 && normCachedDpi <= 1200)
+                    return normCachedDpi;
+
+                // WMI(Win32_Printer)는 별도 프로세스 서비스 조회이므로 구형 드라이버 AccessViolationException 없이 안전하게 DPI 확인 가능
+                int wmiDpi = TryQueryPrinterDpiFromWmi(printerName);
+                if (wmiDpi >= 150 && wmiDpi <= 1200)
+                {
+                    _detectedPrinterDpiCache[printerName] = wmiDpi;
+                    if (!string.IsNullOrWhiteSpace(normKey)) _detectedPrinterDpiCache[normKey] = wmiDpi;
+                    return wmiDpi;
+                }
             }
 
-            // 주의: PrinterSettings.DefaultPageSettings.PrinterResolution / PrinterResolutions 호출은
-            // 일부 구형/비표준 프린터 드라이버 DLL 내부에서 AccessViolationException(0xc0000005)을 유발해
-            // 편집화면 진입 시 앱이 무음 강제 종료될 수 있으므로 호출하지 않음.
-            // (실제 300 DPI 프린터는 TSPL 직접 통신 캐시 또는 사용자 설정 DPI로 적용)
+            // 이미 TSPL 양방향 통신 등으로 정상 인식된 전역 DPI(예: 300)가 있으면 203으로 덮어쓰지 않고 유지
+            int globalDpi = (int)Math.Round(PRINT_INFO_CLASS.PrinterInfo.printer_DPI);
+            if (globalDpi >= 150 && globalDpi <= 1200)
+            {
+                return globalDpi;
+            }
+
             return 203;
         }
 
@@ -942,6 +1001,8 @@ namespace BarcodePrint.Services
             {
                 details["해상도"] = tsplDpi.ToString();
                 _detectedPrinterDpiCache[printerName] = tsplDpi;
+                string normCacheKey = NormalizePrinterCacheKey(printerName);
+                if (!string.IsNullOrWhiteSpace(normCacheKey)) _detectedPrinterDpiCache[normCacheKey] = tsplDpi;
                 PRINT_INFO_CLASS.PrinterInfo.printer_DPI = tsplDpi;
             }
             else

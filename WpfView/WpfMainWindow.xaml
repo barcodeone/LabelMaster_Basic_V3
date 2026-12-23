@@ -938,12 +938,16 @@
                     <MenuItem Header="{Binding [MenuData], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
                         <MenuItem Header="{Binding [MenuDataImportExcel], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ImportFromExcelCommand}"/>
                         <MenuItem Header="{Binding [MenuDataUnlinkExcel], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding UnlinkExcelCommand}"/>
+                        <Separator/>
+                        <MenuItem Header="{Binding [MenuDataDownloadSampleExcel], Source={x:Static svc:LocalizationService.Instance}}" Click="OnDownloadSampleExcelClick"/>
+                        <MenuItem Header="{Binding [MenuToolsExcelGuide], Source={x:Static svc:LocalizationService.Instance}}" Click="OnExcelGuideClick"/>
                     </MenuItem>
                     <MenuItem Header="{Binding [MenuTools], Source={x:Static svc:LocalizationService.Instance}}" Padding="8,3">
                         <MenuItem Header="{Binding [MenuToolsPrinter], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding OpenPrinterSettingsCommand}"/>
                         <MenuItem Header="{Binding [MenuToolsPrint], Source={x:Static svc:LocalizationService.Instance}}" InputGestureText="Ctrl+P" Command="{Binding PrintCommand}"/>
                         <Separator/>
                         <MenuItem Header="{Binding [MenuToolsProgramSettings], Source={x:Static svc:LocalizationService.Instance}}" Click="OnProgramSettingsClick"/>
+                        <MenuItem Header="{Binding [NavUserManual], Source={x:Static svc:LocalizationService.Instance}}" Click="OnUserManualClick"/>
                         <MenuItem Header="{Binding [NavTroubleshootingGuide], Source={x:Static svc:LocalizationService.Instance}}" Click="OnTroubleshootingGuideClick"/>
                     </MenuItem>
                 </Menu>
@@ -1982,6 +1986,50 @@
                         <!-- 1-A. 모던 속성 인스펙터 (요소 선택 시 활성화) -->
                         <ScrollViewer Visibility="{Binding HasSelectedElement, Converter={StaticResource BooleanToVisibilityConverter}}" VerticalScrollBarVisibility="Auto">
                             <StackPanel Margin="7,6">
+                                <!-- 0. 공통 위치 및 크기 (mm) 직접 입력 카드 - 텍스트·도형·표·선·바코드·QR·이미지 모든 개체 지원 -->
+                                <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.2" CornerRadius="8" Padding="9,7" Margin="0,0,0,7">
+                                    <StackPanel>
+                                        <TextBlock Text="📐 위치 / 크기 (mm)" FontWeight="Bold" FontSize="11.5" Foreground="#475569" Margin="0,0,0,6"/>
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <DockPanel Grid.Column="0">
+                                                <TextBlock DockPanel.Dock="Left" Text="X" Width="18" FontSize="11.5" FontWeight="Bold" Foreground="#475569" VerticalAlignment="Center"/>
+                                                <Button DockPanel.Dock="Left" Content="-" Command="{Binding StepXCommand}" CommandParameter="-0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <Button DockPanel.Dock="Right" Content="+" Command="{Binding StepXCommand}" CommandParameter="0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <TextBox Text="{Binding SelectedElementX, UpdateSourceTrigger=PropertyChanged, StringFormat='{}{0:0.#}'}" Height="24" Margin="2,0" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </DockPanel>
+                                            <DockPanel Grid.Column="2">
+                                                <TextBlock DockPanel.Dock="Left" Text="Y" Width="18" FontSize="11.5" FontWeight="Bold" Foreground="#475569" VerticalAlignment="Center"/>
+                                                <Button DockPanel.Dock="Left" Content="-" Command="{Binding StepYCommand}" CommandParameter="-0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <Button DockPanel.Dock="Right" Content="+" Command="{Binding StepYCommand}" CommandParameter="0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <TextBox Text="{Binding SelectedElementY, UpdateSourceTrigger=PropertyChanged, StringFormat='{}{0:0.#}'}" Height="24" Margin="2,0" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </DockPanel>
+                                        </Grid>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="6"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <DockPanel Grid.Column="0">
+                                                <TextBlock DockPanel.Dock="Left" Text="W" Width="18" FontSize="11.5" FontWeight="Bold" Foreground="#475569" VerticalAlignment="Center"/>
+                                                <Button DockPanel.Dock="Left" Content="-" Command="{Binding StepWidthCommand}" CommandParameter="-0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <Button DockPanel.Dock="Right" Content="+" Command="{Binding StepWidthCommand}" CommandParameter="0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <TextBox Text="{Binding SelectedElementWidth, UpdateSourceTrigger=PropertyChanged, StringFormat='{}{0:0.#}'}" Height="24" Margin="2,0" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </DockPanel>
+                                            <DockPanel Grid.Column="2">
+                                                <TextBlock DockPanel.Dock="Left" Text="H" Width="18" FontSize="11.5" FontWeight="Bold" Foreground="#475569" VerticalAlignment="Center"/>
+                                                <Button DockPanel.Dock="Left" Content="-" Command="{Binding StepHeightCommand}" CommandParameter="-0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <Button DockPanel.Dock="Right" Content="+" Command="{Binding StepHeightCommand}" CommandParameter="0.5" Style="{StaticResource MiniStepBtnStyle}" Width="20" Height="24"/>
+                                                <TextBox Text="{Binding SelectedElementHeight, UpdateSourceTrigger=PropertyChanged, StringFormat='{}{0:0.#}'}" Height="24" Margin="2,0" FontSize="11.5" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"/>
+                                            </DockPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
                                 <!-- 1. 내용 (Content) - 텍스트, 바코드, QR코드, 일시 요소일 때만 표시 -->
                                 <Border Visibility="{Binding IsSelectedElementContentEditable, Converter={StaticResource BooleanToVisibilityConverter}}" Background="#EFF6FF" BorderBrush="#3B82F6" BorderThickness="1.5" CornerRadius="8" Padding="8,7" Margin="0,0,0,7">
                                     <StackPanel>
@@ -2243,6 +2291,14 @@
                                                       DisplayMemberPath="Name" 
                                                       Height="28" FontSize="12" VerticalContentAlignment="Center"/>
                                         </DockPanel>
+                                        <DockPanel Margin="0,0,0,4">
+                                            <TextBlock Text="글자크기" Width="55" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                            <Button DockPanel.Dock="Right" Content="자동" Command="{Binding ResetBarcodeTextFontSizeCommand}" Style="{StaticResource MiniStepBtnStyle}" Height="26" Padding="7,0" Margin="4,0,0,0" FontSize="11" ToolTip="바코드/QR 크기에 맞춰 글자 크기 자동 조절 (0)"/>
+                                            <Button DockPanel.Dock="Left" Content="-" Command="{Binding StepBarcodeTextFontSizeCommand}" CommandParameter="-1" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="26"/>
+                                            <Button DockPanel.Dock="Right" Content="+" Command="{Binding StepBarcodeTextFontSizeCommand}" CommandParameter="1" Style="{StaticResource MiniStepBtnStyle}" Width="24" Height="26"/>
+                                            <TextBox Text="{Binding SelectedElementBarcodeTextFontSize, UpdateSourceTrigger=PropertyChanged, StringFormat='{}{0:0.#}'}" Height="26" Margin="3,0" FontSize="12" FontWeight="Bold" VerticalContentAlignment="Center" HorizontalContentAlignment="Center" ToolTip="0 입력 시 자동 크기, 1~60 pt 직접 지정 가능"/>
+                                        </DockPanel>
+                                        <TextBlock Text="※ 0은 자동 크기, 1 이상 입력 시 텍스트 크기만 별도 조절" FontSize="10" Foreground="#64748B" Margin="55,0,0,0"/>
                                     </StackPanel>
                                 </Border>
 
@@ -3034,6 +3090,28 @@
                                                     <TextBlock Text="{Binding LoadedExcelFileName, StringFormat='📄 {0}'}" FontSize="11.5" FontWeight="Bold" Foreground="#15803D" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="190"/>
                                                     <Button Content="{Binding [UI_b5a74a31], Source={x:Static svc:LocalizationService.Instance}}" Command="{Binding ImportFromExcelCommand}" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="6,0" FontSize="10.5" HorizontalAlignment="Right" ToolTip="{Binding [UI_3645296c], Source={x:Static svc:LocalizationService.Instance}}"/>
                                                 </DockPanel>
+                                            </Border>
+
+                                            <!-- 엑셀 열 원클릭 라벨 추가 & 자동 연결 가이드 카드 -->
+                                            <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="8,7" Margin="0,0,0,8">
+                                                <StackPanel>
+                                                    <DockPanel Margin="0,0,0,5">
+                                                        <Button DockPanel.Dock="Right" Content="✨ 전체 자동 배치" Command="{Binding AutoPlaceExcelColumnsCommand}" Style="{StaticResource MiniStepBtnStyle}" Height="22" Padding="7,0" FontSize="10.5" FontWeight="Bold" Foreground="#1D4ED8" Background="White" BorderBrush="#93C5FD" ToolTip="연결되지 않은 엑셀 열을 라벨에 한 번에 자동 배치합니다."/>
+                                                        <TextBlock Text="💡 열을 클릭하면 라벨에 자동 추가·연결됩니다" FontSize="10.5" FontWeight="SemiBold" Foreground="#1E40AF" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,6,0"/>
+                                                    </DockPanel>
+                                                    <ItemsControl ItemsSource="{Binding QuickAddExcelColumnOptions}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <WrapPanel Orientation="Horizontal"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Button Content="{Binding Name, StringFormat='+ {0}'}" Command="{Binding DataContext.QuickAddExcelColumnCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Code}" Style="{StaticResource MiniStepBtnStyle}" Height="23" Padding="7,0" Margin="0,0,4,4" FontSize="10.5" Foreground="#1E3A8A" Background="White" BorderBrush="#93C5FD" ToolTip="클릭하면 이 엑셀 열이 연결된 개체가 라벨에 바로 추가됩니다."/>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
                                             </Border>
 
                                             <!-- 실시간 데이터 행 탐색기 (◀ 1 / 45 ▶) -->

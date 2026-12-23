@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  
   <xs:schema id="root">
     <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xs:element name="root" ns1:IsDataSet="true">
@@ -395,7 +394,7 @@ Scannez le QR code</value>
     <value>Code QR</value>
   </data>
   <data name="UI_89fdf825" xml:space="preserve">
-    <value>LabelMaster - LabelMaster (v2.0.0)</value>
+    <value>LabelMaster - LabelMaster (v1.3.5)</value>
   </data>
   <data name="MenuFileSave" xml:space="preserve">
     <value>Enregistrer</value>
@@ -1473,7 +1472,7 @@ Voulez-vous les enregistrer ?</value>
     <value>1. Informations de base sur le bouton tactile</value>
   </data>
   <data name="UI_ad4a4f54" xml:space="preserve">
-    <value>Labelmaster v2.0.0</value>
+    <value>Labelmaster v1.3.5</value>
   </data>
   <data name="UI_9b6856a4" xml:space="preserve">
     <value>Aperçu du tarif des étiquettes en temps réel</value>
@@ -3857,89 +3856,2179 @@ Voulez-vous les enregistrer ?</value>
   <data name="UI_f9bfdb15" xml:space="preserve">
     <value>Lors de l'impression, l'heure est automatiquement convertie à l'heure actuelle (par exemple 13h05).</value>
   </data>
-<data name="PdfFileNameFmt" xml:space="preserve"><value>Fichier : {0}</value></data><data name="PdfTotalPagesFmt" xml:space="preserve"><value>Total {0} pages</value></data><data name="PdfPageIndicatorFmt" xml:space="preserve"><value>{0} / {1} pages</value></data><data name="PdfPreviewLoadedFmt" xml:space="preserve"><value>Aperçu page {0} chargé. (Taille : {1}x{2} mm)</value></data><data name="PdfRangeSummaryFmt" xml:space="preserve"><value>({0} pages)</value></data><data name="PdfPrintingStatusFmt" xml:space="preserve"><value>Impression de {0} page(s) sur '{1}'...</value></data><data name="PdfPrintDoneStatusFmt" xml:space="preserve"><value>Impression terminée : {0} page(s) × {1} copies.</value></data><data name="PdfPrintDoneMsgFmt" xml:space="preserve"><value>{0} page(s) × {1} copies envoyées à l'imprimante.</value></data><data name="EditorDefaultTemplateName" xml:space="preserve"><value>Nouveau modèle d'étiquette</value></data><data name="EditorTextPlaceholder" xml:space="preserve"><value>Saisir le texte</value></data><data name="EditorImageAddedStatusFmt" xml:space="preserve"><value>Image ajoutée à l'étiquette au ratio d'origine : {0}</value></data><data name="PdfExtractImageFailed" xml:space="preserve"><value>Échec de l'extraction de l'image de la page.</value></data><data name="PdfImageSavedFmt" xml:space="preserve"><value>Image de la page enregistrée :
-{0}</value></data><data name="PdfInvalidRangeFmt" xml:space="preserve"><value>Veuillez saisir un numéro ou une plage de pages valide. (ex. 1-3, 5 / 1 ~ {0})</value></data><data name="PdfNoTargetPages" xml:space="preserve"><value>Aucune page à imprimer.</value></data><data name="PdfSelectPrinterMsg" xml:space="preserve"><value>Veuillez sélectionner une imprimante.</value></data><data name="PdfPreviewErrorFmt" xml:space="preserve"><value>Erreur de rendu de l'aperçu : {0}</value></data><data name="PdfPrintErrorFmt" xml:space="preserve"><value>Erreur lors de l'impression : {0}</value></data><data name="PdfPrintFailedStatusFmt" xml:space="preserve"><value>Échec de l'impression : {0}</value></data><data name="Loc_bd402f8f" xml:space="preserve"><value>🎨 Conception d'étiquettes et éditeur de format d'article - LabelMaster</value></data><data name="Loc_d33c2ace" xml:space="preserve"><value>🎨 Conception d'étiquettes et éditeur de format d'article</value></data><data name="Loc_ebe3d1b2" xml:space="preserve"><value>Faites pivoter l'étiquette de 90 degrés (0° / 90° / 180° / 270°)</value></data><data name="Loc_3ce7882c" xml:space="preserve"><value>📁 Charger le modèle</value></data><data name="Loc_5f300a05" xml:space="preserve"><value>💾 Enregistrer le modèle</value></data><data name="Loc_a3ff23b8" xml:space="preserve"><value>🔤 Paramètres de police, de taille et de code-barres/format pour chaque article</value></data><data name="Loc_2c07120c" xml:space="preserve"><value>➕ Ajouter une colonne</value></data><data name="Loc_4d7efd67" xml:space="preserve"><value>Ajouter de nouveaux éléments (colonnes) (maximum 8)</value></data><data name="Loc_736bbdaa" xml:space="preserve"><value>➖ Supprimer la colonne</value></data><data name="Loc_ba4db137" xml:space="preserve"><value>Supprimer le dernier élément (colonne) (au moins 1)</value></data><data name="Loc_ce66d1db" xml:space="preserve"><value>Colonne 1 Nom de l'élément</value></data><data name="Loc_40a8ca1f" xml:space="preserve"><value>inclinaison</value></data><data name="Loc_cc8ceed0" xml:space="preserve"><value>Hauteur de rangée :</value></data><data name="Loc_91f29f18" xml:space="preserve"><value>0 est une division égale automatique</value></data><data name="Loc_663db080" xml:space="preserve"><value>💰 Montant (₩)</value></data><data name="Loc_0abff972" xml:space="preserve"><value>Applique automatiquement les symboles virgule à 3 chiffres (,) et won coréen (₩) aux nombres.</value></data><data name="Loc_b9ba1f83" xml:space="preserve"><value>🏷️ Code-barres</value></data><data name="Loc_a903de06" xml:space="preserve"><value>Imprimez l'article sous forme de code-barres 1D/2D.</value></data><data name="Loc_c6ac7e2e" xml:space="preserve"><value>Sélectionnez le format du code-barres</value></data><data name="Loc_b8d10690" xml:space="preserve"><value>S'il faut imprimer du texte lisible (HRI) au bas du code-barres</value></data><data name="Loc_04c00f77" xml:space="preserve"><value>Colonne 2 Nom de l'élément</value></data><data name="Loc_a069708f" xml:space="preserve"><value>Nom de l'élément sur 3 colonnes</value></data><data name="Loc_ffaa582f" xml:space="preserve"><value>Colonne 4 Nom de l'élément</value></data><data name="Loc_6d5ad604" xml:space="preserve"><value>Colonne 5 Nom de l'élément</value></data><data name="Loc_f1d20d1e" xml:space="preserve"><value>Colonne 6 Nom de l'élément</value></data><data name="Loc_d3d190b7" xml:space="preserve"><value>Colonne 7 Nom de l'élément</value></data><data name="Loc_bb05cb09" xml:space="preserve"><value>Colonne 8 Nom de l'élément</value></data><data name="Loc_c1fbc53e" xml:space="preserve"><value>⚙️ Conception supplémentaire et paramètres de formatage détaillés</value></data><data name="Loc_66b523ab" xml:space="preserve"><value>(Appliquer le tableau, le titre du haut, le numéro séquentiel, le format date/heure)</value></data><data name="Loc_64fb95aa" xml:space="preserve"><value>📐 Appliquer le tableau</value></data><data name="Loc_f054be14" xml:space="preserve"><value>⚖️ Divisez uniformément l'espacement des tables</value></data><data name="Loc_11121903" xml:space="preserve"><value>Initialisez la hauteur de toutes les lignes pour qu'elle soit divisée également par le même rapport</value></data><data name="Loc_b34f0bfb" xml:space="preserve"><value>Direction :</value></data><data name="Loc_e8285e3f" xml:space="preserve"><value>Vertical (à gauche de l'en-tête)</value></data><data name="Loc_32940d27" xml:space="preserve"><value>Chaque élément est empilé dans une rangée, avec l'en-tête à gauche</value></data><data name="Loc_55e5b29b" xml:space="preserve"><value>Horizontal (haut de l'en-tête)</value></data><data name="Loc_6e3e39bd" xml:space="preserve"><value>Chaque élément est disposé côte à côte dans une colonne, avec l'en-tête en haut.</value></data><data name="Loc_76cc95a7" xml:space="preserve"><value>Formulaire :</value></data><data name="Loc_4699b8f2" xml:space="preserve"><value>grille complète</value></data><data name="Loc_d9a79705" xml:space="preserve"><value>boîte extérieure</value></data><data name="Loc_62cdb8f2" xml:space="preserve"><value>Lignes horizontales uniquement</value></data><data name="Loc_0ccb2c1c" xml:space="preserve"><value>Épaisseur :</value></data><data name="Loc_4a6b8e6f" xml:space="preserve"><value>🏷️ Imprimer le titre en haut du tableau</value></data><data name="Loc_d7cd6424" xml:space="preserve"><value>diviseur de titre</value></data><data name="Loc_a4651045" xml:space="preserve"><value>Nom du titre :</value></data><data name="Loc_b7cdbd91" xml:space="preserve"><value>Police :</value></data><data name="Loc_abef48fc" xml:space="preserve"><value>Taille :</value></data><data name="Loc_7342edb2" xml:space="preserve"><value>Trier par :</value></data><data name="Loc_20b205dd" xml:space="preserve"><value>à gauche</value></data><data name="Loc_65fb39b9" xml:space="preserve"><value>à droite</value></data><data name="Loc_b1699b00" xml:space="preserve"><value>🔢 Impression du numéro de série</value></data><data name="Loc_2afc2ed8" xml:space="preserve"><value>Formulaire :</value></data><data name="Loc_e437cab4" xml:space="preserve"><value>augmenter(+)</value></data><data name="Loc_96586461" xml:space="preserve"><value>diminuer(-)</value></data><data name="Loc_d1dc3759" xml:space="preserve"><value>🕒 Imprimer la date/l'heure</value></data><data name="Loc_a469d88f" xml:space="preserve"><value>préfixe:</value></data><data name="Loc_7031196e" xml:space="preserve"><value>Phrases à ajouter avant la date (ex : date : , date de fabrication : , laisser vide, etc.)</value></data><data name="Loc_f6e24d34" xml:space="preserve"><value>AAAA-MM-JJ (par défaut)</value></data><data name="Loc_904b5fdf" xml:space="preserve"><value>Jour JJ, MM, Année AAAA</value></data><data name="Loc_2844aa6d" xml:space="preserve"><value>AAAAMMJJ (chiffres uniquement)</value></data><data name="Loc_e9820834" xml:space="preserve"><value>HH:mm:ss (heures uniquement)</value></data><data name="Loc_02982b4d" xml:space="preserve"><value>💡 Le format et la conception du tableau/code-barres définis ici sont automatiquement appliqués à l'impression principale (feuille simple et Excel) en temps réel.</value></data><data name="Loc_92a22d4b" xml:space="preserve"><value>Démarrage du programme...</value></data><data name="Loc_6c7d7906" xml:space="preserve"><value>La position de disposition de l'étiquette a été réinitialisée par défaut.</value></data><data name="Loc_df1f6727" xml:space="preserve"><value>La position de } (X : 2 mm, Y : 2 mm) et l'angle de rotation (0°) ont été initialisés.</value></data><data name="Loc_aa5c9942" xml:space="preserve"><value>L'alignement du tableau a été désactivé et les étiquettes ont été réinitialisées aux positions par défaut (colonnes actives : {0}).</value></data><data name="Loc_cb6b778c" xml:space="preserve"><value>Le titre en haut du tableau a été modifié pour Trier {0}.</value></data><data name="Loc_b61752de" xml:space="preserve"><value>Les entrées de date/heure sont triées par {0}.</value></data><data name="Loc_8255714a" xml:space="preserve"><value>Les éléments du numéro de séquence sont triés par {0}.</value></data><data name="Loc_a5ab899e" xml:space="preserve"><value>[Cellule titre] dans la colonne {0} a été remplacé par le tri {1}.</value></data><data name="Loc_7d8db3bf" xml:space="preserve"><value>La colonne {0} est triée {1}.</value></data><data name="Loc_352515fb" xml:space="preserve"><value>Toutes les entrées du tableau ont été modifiées en tri {0}.</value></data><data name="Loc_262f98f0" xml:space="preserve"><value>Tous les éléments sont triés par texte individuel par élément.</value></data><data name="Loc_b8dfd5a5" xml:space="preserve"><value>Même l’alignement vertical s’applique lorsqu’il y a trois colonnes actives ou plus.</value></data><data name="Loc_d272968d" xml:space="preserve"><value>Les éléments {3} entre la colonne 1 (Y :{0}mm) et la colonne {1} (Y :{2}mm) sont alignés à intervalles égaux ({4:F1}mm).</value></data><data name="Loc_4e84066e" xml:space="preserve"><value>La largeur de chaque colonne du tableau horizontal est répartie uniformément.</value></data><data name="Loc_7f644e3b" xml:space="preserve"><value>L'alignement horizontal uniforme s'applique lorsqu'il y a trois colonnes actives ou plus.</value></data><data name="Loc_6489be1e" xml:space="preserve"><value>Les éléments {3} entre la colonne 1 (X :{0}mm) et la colonne {1} (X :{2}mm) sont disposés à espacement horizontal égal ({4:F1}mm).</value></data><data name="Loc_3a7441d0" xml:space="preserve"><value>L’alignement du tableau (grille) est désactivé.</value></data><data name="Loc_6478aecb" xml:space="preserve"><value>Lignes de codes-barres automatiquement supprimées et éléments de texte {0} alignés au centre vertical du tableau.</value></data><data name="Loc_c9db1a65" xml:space="preserve"><value>Aucune imprimante n'a été sélectionnée, seuls les paramètres du PC ont été enregistrés.</value></data><data name="Loc_9750ba73" xml:space="preserve"><value>Informations</value></data><data name="Loc_46ac607e" xml:space="preserve"><value>Des paramètres détaillés (longueur d'impression maximale, sensibilité du capteur, décalage) ont été appliqués à l'imprimante.</value></data><data name="Loc_96a1a223" xml:space="preserve"><value>Candidature complétée</value></data><data name="Loc_663307ae" xml:space="preserve"><value>Les paramètres ont été enregistrés, mais l'envoi à l'imprimante a échoué.
-({0})</value></data><data name="Loc_18578b4c" xml:space="preserve"><value>échec de la transmission</value></data><data name="Loc_5572ee8e" xml:space="preserve"><value>Veuillez sélectionner l'imprimante cible à laquelle vous souhaitez vous connecter.</value></data><data name="Loc_54125139" xml:space="preserve"><value>Nécessite la sélection d'une imprimante</value></data><data name="Loc_4a6d079f" xml:space="preserve"><value>Connexion au port COM virtuel</value></data><data name="Loc_fc1857d5" xml:space="preserve"><value>Appairage Bluetooth en cours</value></data><data name="Loc_1434f70d" xml:space="preserve"><value>⏳ [{0}] Connexion à Bluetooth et création d'un port COM virtuel...</value></data><data name="Loc_5403dc30" xml:space="preserve"><value>
+  <data name="PdfFileNameFmt" xml:space="preserve">
+    <value>Fichier : {0}</value>
+  </data>
+  <data name="PdfTotalPagesFmt" xml:space="preserve">
+    <value>Total {0} pages</value>
+  </data>
+  <data name="PdfPageIndicatorFmt" xml:space="preserve">
+    <value>{0} / {1} pages</value>
+  </data>
+  <data name="PdfPreviewLoadedFmt" xml:space="preserve">
+    <value>Aperçu page {0} chargé. (Taille : {1}x{2} mm)</value>
+  </data>
+  <data name="PdfRangeSummaryFmt" xml:space="preserve">
+    <value>({0} pages)</value>
+  </data>
+  <data name="PdfPrintingStatusFmt" xml:space="preserve">
+    <value>Impression de {0} page(s) sur '{1}'...</value>
+  </data>
+  <data name="PdfPrintDoneStatusFmt" xml:space="preserve">
+    <value>Impression terminée : {0} page(s) × {1} copies.</value>
+  </data>
+  <data name="PdfPrintDoneMsgFmt" xml:space="preserve">
+    <value>{0} page(s) × {1} copies envoyées à l'imprimante.</value>
+  </data>
+  <data name="EditorDefaultTemplateName" xml:space="preserve">
+    <value>Nouveau modèle d'étiquette</value>
+  </data>
+  <data name="EditorTextPlaceholder" xml:space="preserve">
+    <value>Saisir le texte</value>
+  </data>
+  <data name="EditorImageAddedStatusFmt" xml:space="preserve">
+    <value>Image ajoutée à l'étiquette au ratio d'origine : {0}</value>
+  </data>
+  <data name="PdfExtractImageFailed" xml:space="preserve">
+    <value>Échec de l'extraction de l'image de la page.</value>
+  </data>
+  <data name="PdfImageSavedFmt" xml:space="preserve">
+    <value>Image de la page enregistrée :
+{0}</value>
+  </data>
+  <data name="PdfInvalidRangeFmt" xml:space="preserve">
+    <value>Veuillez saisir un numéro ou une plage de pages valide. (ex. 1-3, 5 / 1 ~ {0})</value>
+  </data>
+  <data name="PdfNoTargetPages" xml:space="preserve">
+    <value>Aucune page à imprimer.</value>
+  </data>
+  <data name="PdfSelectPrinterMsg" xml:space="preserve">
+    <value>Veuillez sélectionner une imprimante.</value>
+  </data>
+  <data name="PdfPreviewErrorFmt" xml:space="preserve">
+    <value>Erreur de rendu de l'aperçu : {0}</value>
+  </data>
+  <data name="PdfPrintErrorFmt" xml:space="preserve">
+    <value>Erreur lors de l'impression : {0}</value>
+  </data>
+  <data name="PdfPrintFailedStatusFmt" xml:space="preserve">
+    <value>Échec de l'impression : {0}</value>
+  </data>
+  <data name="Loc_bd402f8f" xml:space="preserve">
+    <value>🎨 Conception d'étiquettes et éditeur de format d'article - LabelMaster</value>
+  </data>
+  <data name="Loc_d33c2ace" xml:space="preserve">
+    <value>🎨 Conception d'étiquettes et éditeur de format d'article</value>
+  </data>
+  <data name="Loc_ebe3d1b2" xml:space="preserve">
+    <value>Faites pivoter l'étiquette de 90 degrés (0° / 90° / 180° / 270°)</value>
+  </data>
+  <data name="Loc_3ce7882c" xml:space="preserve">
+    <value>📁 Charger le modèle</value>
+  </data>
+  <data name="Loc_5f300a05" xml:space="preserve">
+    <value>💾 Enregistrer le modèle</value>
+  </data>
+  <data name="Loc_a3ff23b8" xml:space="preserve">
+    <value>🔤 Paramètres de police, de taille et de code-barres/format pour chaque article</value>
+  </data>
+  <data name="Loc_2c07120c" xml:space="preserve">
+    <value>➕ Ajouter une colonne</value>
+  </data>
+  <data name="Loc_4d7efd67" xml:space="preserve">
+    <value>Ajouter de nouveaux éléments (colonnes) (maximum 8)</value>
+  </data>
+  <data name="Loc_736bbdaa" xml:space="preserve">
+    <value>➖ Supprimer la colonne</value>
+  </data>
+  <data name="Loc_ba4db137" xml:space="preserve">
+    <value>Supprimer le dernier élément (colonne) (au moins 1)</value>
+  </data>
+  <data name="Loc_ce66d1db" xml:space="preserve">
+    <value>Colonne 1 Nom de l'élément</value>
+  </data>
+  <data name="Loc_40a8ca1f" xml:space="preserve">
+    <value>inclinaison</value>
+  </data>
+  <data name="Loc_cc8ceed0" xml:space="preserve">
+    <value>Hauteur de rangée :</value>
+  </data>
+  <data name="Loc_91f29f18" xml:space="preserve">
+    <value>0 est une division égale automatique</value>
+  </data>
+  <data name="Loc_663db080" xml:space="preserve">
+    <value>💰 Montant (₩)</value>
+  </data>
+  <data name="Loc_0abff972" xml:space="preserve">
+    <value>Applique automatiquement les symboles virgule à 3 chiffres (,) et won coréen (₩) aux nombres.</value>
+  </data>
+  <data name="Loc_b9ba1f83" xml:space="preserve">
+    <value>🏷️ Code-barres</value>
+  </data>
+  <data name="Loc_a903de06" xml:space="preserve">
+    <value>Imprimez l'article sous forme de code-barres 1D/2D.</value>
+  </data>
+  <data name="Loc_c6ac7e2e" xml:space="preserve">
+    <value>Sélectionnez le format du code-barres</value>
+  </data>
+  <data name="Loc_b8d10690" xml:space="preserve">
+    <value>S'il faut imprimer du texte lisible (HRI) au bas du code-barres</value>
+  </data>
+  <data name="Loc_04c00f77" xml:space="preserve">
+    <value>Colonne 2 Nom de l'élément</value>
+  </data>
+  <data name="Loc_a069708f" xml:space="preserve">
+    <value>Nom de l'élément sur 3 colonnes</value>
+  </data>
+  <data name="Loc_ffaa582f" xml:space="preserve">
+    <value>Colonne 4 Nom de l'élément</value>
+  </data>
+  <data name="Loc_6d5ad604" xml:space="preserve">
+    <value>Colonne 5 Nom de l'élément</value>
+  </data>
+  <data name="Loc_f1d20d1e" xml:space="preserve">
+    <value>Colonne 6 Nom de l'élément</value>
+  </data>
+  <data name="Loc_d3d190b7" xml:space="preserve">
+    <value>Colonne 7 Nom de l'élément</value>
+  </data>
+  <data name="Loc_bb05cb09" xml:space="preserve">
+    <value>Colonne 8 Nom de l'élément</value>
+  </data>
+  <data name="Loc_c1fbc53e" xml:space="preserve">
+    <value>⚙️ Conception supplémentaire et paramètres de formatage détaillés</value>
+  </data>
+  <data name="Loc_66b523ab" xml:space="preserve">
+    <value>(Appliquer le tableau, le titre du haut, le numéro séquentiel, le format date/heure)</value>
+  </data>
+  <data name="Loc_64fb95aa" xml:space="preserve">
+    <value>📐 Appliquer le tableau</value>
+  </data>
+  <data name="Loc_f054be14" xml:space="preserve">
+    <value>⚖️ Divisez uniformément l'espacement des tables</value>
+  </data>
+  <data name="Loc_11121903" xml:space="preserve">
+    <value>Initialisez la hauteur de toutes les lignes pour qu'elle soit divisée également par le même rapport</value>
+  </data>
+  <data name="Loc_b34f0bfb" xml:space="preserve">
+    <value>Direction :</value>
+  </data>
+  <data name="Loc_e8285e3f" xml:space="preserve">
+    <value>Vertical (à gauche de l'en-tête)</value>
+  </data>
+  <data name="Loc_32940d27" xml:space="preserve">
+    <value>Chaque élément est empilé dans une rangée, avec l'en-tête à gauche</value>
+  </data>
+  <data name="Loc_55e5b29b" xml:space="preserve">
+    <value>Horizontal (haut de l'en-tête)</value>
+  </data>
+  <data name="Loc_6e3e39bd" xml:space="preserve">
+    <value>Chaque élément est disposé côte à côte dans une colonne, avec l'en-tête en haut.</value>
+  </data>
+  <data name="Loc_76cc95a7" xml:space="preserve">
+    <value>Formulaire :</value>
+  </data>
+  <data name="Loc_4699b8f2" xml:space="preserve">
+    <value>grille complète</value>
+  </data>
+  <data name="Loc_d9a79705" xml:space="preserve">
+    <value>boîte extérieure</value>
+  </data>
+  <data name="Loc_62cdb8f2" xml:space="preserve">
+    <value>Lignes horizontales uniquement</value>
+  </data>
+  <data name="Loc_0ccb2c1c" xml:space="preserve">
+    <value>Épaisseur :</value>
+  </data>
+  <data name="Loc_4a6b8e6f" xml:space="preserve">
+    <value>🏷️ Imprimer le titre en haut du tableau</value>
+  </data>
+  <data name="Loc_d7cd6424" xml:space="preserve">
+    <value>diviseur de titre</value>
+  </data>
+  <data name="Loc_a4651045" xml:space="preserve">
+    <value>Nom du titre :</value>
+  </data>
+  <data name="Loc_b7cdbd91" xml:space="preserve">
+    <value>Police :</value>
+  </data>
+  <data name="Loc_abef48fc" xml:space="preserve">
+    <value>Taille :</value>
+  </data>
+  <data name="Loc_7342edb2" xml:space="preserve">
+    <value>Trier par :</value>
+  </data>
+  <data name="Loc_20b205dd" xml:space="preserve">
+    <value>à gauche</value>
+  </data>
+  <data name="Loc_65fb39b9" xml:space="preserve">
+    <value>à droite</value>
+  </data>
+  <data name="Loc_b1699b00" xml:space="preserve">
+    <value>🔢 Impression du numéro de série</value>
+  </data>
+  <data name="Loc_2afc2ed8" xml:space="preserve">
+    <value>Formulaire :</value>
+  </data>
+  <data name="Loc_e437cab4" xml:space="preserve">
+    <value>augmenter(+)</value>
+  </data>
+  <data name="Loc_96586461" xml:space="preserve">
+    <value>diminuer(-)</value>
+  </data>
+  <data name="Loc_d1dc3759" xml:space="preserve">
+    <value>🕒 Imprimer la date/l'heure</value>
+  </data>
+  <data name="Loc_a469d88f" xml:space="preserve">
+    <value>préfixe:</value>
+  </data>
+  <data name="Loc_7031196e" xml:space="preserve">
+    <value>Phrases à ajouter avant la date (ex : date : , date de fabrication : , laisser vide, etc.)</value>
+  </data>
+  <data name="Loc_f6e24d34" xml:space="preserve">
+    <value>AAAA-MM-JJ (par défaut)</value>
+  </data>
+  <data name="Loc_904b5fdf" xml:space="preserve">
+    <value>Jour JJ, MM, Année AAAA</value>
+  </data>
+  <data name="Loc_2844aa6d" xml:space="preserve">
+    <value>AAAAMMJJ (chiffres uniquement)</value>
+  </data>
+  <data name="Loc_e9820834" xml:space="preserve">
+    <value>HH:mm:ss (heures uniquement)</value>
+  </data>
+  <data name="Loc_02982b4d" xml:space="preserve">
+    <value>💡 Le format et la conception du tableau/code-barres définis ici sont automatiquement appliqués à l'impression principale (feuille simple et Excel) en temps réel.</value>
+  </data>
+  <data name="Loc_92a22d4b" xml:space="preserve">
+    <value>Démarrage du programme...</value>
+  </data>
+  <data name="Loc_6c7d7906" xml:space="preserve">
+    <value>La position de disposition de l'étiquette a été réinitialisée par défaut.</value>
+  </data>
+  <data name="Loc_df1f6727" xml:space="preserve">
+    <value>La position de } (X : 2 mm, Y : 2 mm) et l'angle de rotation (0°) ont été initialisés.</value>
+  </data>
+  <data name="Loc_aa5c9942" xml:space="preserve">
+    <value>L'alignement du tableau a été désactivé et les étiquettes ont été réinitialisées aux positions par défaut (colonnes actives : {0}).</value>
+  </data>
+  <data name="Loc_cb6b778c" xml:space="preserve">
+    <value>Le titre en haut du tableau a été modifié pour Trier {0}.</value>
+  </data>
+  <data name="Loc_b61752de" xml:space="preserve">
+    <value>Les entrées de date/heure sont triées par {0}.</value>
+  </data>
+  <data name="Loc_8255714a" xml:space="preserve">
+    <value>Les éléments du numéro de séquence sont triés par {0}.</value>
+  </data>
+  <data name="Loc_a5ab899e" xml:space="preserve">
+    <value>[Cellule titre] dans la colonne {0} a été remplacé par le tri {1}.</value>
+  </data>
+  <data name="Loc_7d8db3bf" xml:space="preserve">
+    <value>La colonne {0} est triée {1}.</value>
+  </data>
+  <data name="Loc_352515fb" xml:space="preserve">
+    <value>Toutes les entrées du tableau ont été modifiées en tri {0}.</value>
+  </data>
+  <data name="Loc_262f98f0" xml:space="preserve">
+    <value>Tous les éléments sont triés par texte individuel par élément.</value>
+  </data>
+  <data name="Loc_b8dfd5a5" xml:space="preserve">
+    <value>Même l’alignement vertical s’applique lorsqu’il y a trois colonnes actives ou plus.</value>
+  </data>
+  <data name="Loc_d272968d" xml:space="preserve">
+    <value>Les éléments {3} entre la colonne 1 (Y :{0}mm) et la colonne {1} (Y :{2}mm) sont alignés à intervalles égaux ({4:F1}mm).</value>
+  </data>
+  <data name="Loc_4e84066e" xml:space="preserve">
+    <value>La largeur de chaque colonne du tableau horizontal est répartie uniformément.</value>
+  </data>
+  <data name="Loc_7f644e3b" xml:space="preserve">
+    <value>L'alignement horizontal uniforme s'applique lorsqu'il y a trois colonnes actives ou plus.</value>
+  </data>
+  <data name="Loc_6489be1e" xml:space="preserve">
+    <value>Les éléments {3} entre la colonne 1 (X :{0}mm) et la colonne {1} (X :{2}mm) sont disposés à espacement horizontal égal ({4:F1}mm).</value>
+  </data>
+  <data name="Loc_3a7441d0" xml:space="preserve">
+    <value>L’alignement du tableau (grille) est désactivé.</value>
+  </data>
+  <data name="Loc_6478aecb" xml:space="preserve">
+    <value>Lignes de codes-barres automatiquement supprimées et éléments de texte {0} alignés au centre vertical du tableau.</value>
+  </data>
+  <data name="Loc_c9db1a65" xml:space="preserve">
+    <value>Aucune imprimante n'a été sélectionnée, seuls les paramètres du PC ont été enregistrés.</value>
+  </data>
+  <data name="Loc_9750ba73" xml:space="preserve">
+    <value>Informations</value>
+  </data>
+  <data name="Loc_46ac607e" xml:space="preserve">
+    <value>Des paramètres détaillés (longueur d'impression maximale, sensibilité du capteur, décalage) ont été appliqués à l'imprimante.</value>
+  </data>
+  <data name="Loc_96a1a223" xml:space="preserve">
+    <value>Candidature complétée</value>
+  </data>
+  <data name="Loc_663307ae" xml:space="preserve">
+    <value>Les paramètres ont été enregistrés, mais l'envoi à l'imprimante a échoué.
+({0})</value>
+  </data>
+  <data name="Loc_18578b4c" xml:space="preserve">
+    <value>échec de la transmission</value>
+  </data>
+  <data name="Loc_5572ee8e" xml:space="preserve">
+    <value>Veuillez sélectionner l'imprimante cible à laquelle vous souhaitez vous connecter.</value>
+  </data>
+  <data name="Loc_54125139" xml:space="preserve">
+    <value>Nécessite la sélection d'une imprimante</value>
+  </data>
+  <data name="Loc_4a6d079f" xml:space="preserve">
+    <value>Connexion au port COM virtuel</value>
+  </data>
+  <data name="Loc_fc1857d5" xml:space="preserve">
+    <value>Appairage Bluetooth en cours</value>
+  </data>
+  <data name="Loc_1434f70d" xml:space="preserve">
+    <value>⏳ [{0}] Connexion à Bluetooth et création d'un port COM virtuel...</value>
+  </data>
+  <data name="Loc_5403dc30" xml:space="preserve">
+    <value>
 
-Démarre la vérification de la connexion et la requête d'informations sur le matériel.</value></data><data name="Loc_215ee46b" xml:space="preserve"><value>Connexion terminée</value></data><data name="Loc_4d071b56" xml:space="preserve"><value>Appairage terminé</value></data><data name="Loc_687fa9ce" xml:space="preserve"><value>La connexion a échoué</value></data><data name="Loc_f0a5f266" xml:space="preserve"><value>Aucun port série (COM) valide n'est attribué à l'imprimante Bluetooth [{0}] sélectionnée.
+Démarre la vérification de la connexion et la requête d'informations sur le matériel.</value>
+  </data>
+  <data name="Loc_215ee46b" xml:space="preserve">
+    <value>Connexion terminée</value>
+  </data>
+  <data name="Loc_4d071b56" xml:space="preserve">
+    <value>Appairage terminé</value>
+  </data>
+  <data name="Loc_687fa9ce" xml:space="preserve">
+    <value>La connexion a échoué</value>
+  </data>
+  <data name="Loc_f0a5f266" xml:space="preserve">
+    <value>Aucun port série (COM) valide n'est attribué à l'imprimante Bluetooth [{0}] sélectionnée.
 
-Tout d'abord, cliquez sur [Rechercher des appareils Bluetooth] pour mettre à jour le port.</value></data><data name="Loc_6c9b0d20" xml:space="preserve"><value>Port COM non attribué</value></data><data name="Loc_833da6ca" xml:space="preserve"><value>🔍 Imprimante USB détectée : [{0}]</value></data><data name="Loc_c171b185" xml:space="preserve"><value>L'imprimante USB connectée [{0}] a été automatiquement détectée et sélectionnée.</value></data><data name="Loc_edc0ac3c" xml:space="preserve"><value>Détection automatique de l'imprimante USB</value></data><data name="Loc_b51741f5" xml:space="preserve"><value>⚠️ Aucune imprimante USB connectée trouvée.</value></data><data name="Loc_0f48bb04" xml:space="preserve"><value>Une imprimante USB connectée est introuvable. Veuillez vérifier le câble et l'alimentation.</value></data><data name="Loc_fe5bad31" xml:space="preserve"><value>Détection d'imprimante USB</value></data><data name="Loc_69c482ff" xml:space="preserve"><value>Erreur de détection USB : {0}</value></data><data name="Loc_2e91333a" xml:space="preserve"><value>Une erreur s'est produite lors de la détection de l'imprimante USB : {0}</value></data><data name="Loc_08ffab5e" xml:space="preserve"><value>erreur</value></data><data name="Loc_7e12de4f" xml:space="preserve"><value>🌐 Recherche de Xprinter sur le réseau local (même bande)...</value></data><data name="Loc_dc1a16cf" xml:space="preserve"><value>🌐 Recherche d'imprimante réseau {0} terminée ! [{1}]</value></data><data name="Loc_8322f9a0" xml:space="preserve"><value>{0} Xprinter trouvé sur le réseau !
+Tout d'abord, cliquez sur [Rechercher des appareils Bluetooth] pour mettre à jour le port.</value>
+  </data>
+  <data name="Loc_6c9b0d20" xml:space="preserve">
+    <value>Port COM non attribué</value>
+  </data>
+  <data name="Loc_833da6ca" xml:space="preserve">
+    <value>🔍 Imprimante USB détectée : [{0}]</value>
+  </data>
+  <data name="Loc_c171b185" xml:space="preserve">
+    <value>L'imprimante USB connectée [{0}] a été automatiquement détectée et sélectionnée.</value>
+  </data>
+  <data name="Loc_edc0ac3c" xml:space="preserve">
+    <value>Détection automatique de l'imprimante USB</value>
+  </data>
+  <data name="Loc_b51741f5" xml:space="preserve">
+    <value>⚠️ Aucune imprimante USB connectée trouvée.</value>
+  </data>
+  <data name="Loc_0f48bb04" xml:space="preserve">
+    <value>Une imprimante USB connectée est introuvable. Veuillez vérifier le câble et l'alimentation.</value>
+  </data>
+  <data name="Loc_fe5bad31" xml:space="preserve">
+    <value>Détection d'imprimante USB</value>
+  </data>
+  <data name="Loc_69c482ff" xml:space="preserve">
+    <value>Erreur de détection USB : {0}</value>
+  </data>
+  <data name="Loc_2e91333a" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la détection de l'imprimante USB : {0}</value>
+  </data>
+  <data name="Loc_08ffab5e" xml:space="preserve">
+    <value>erreur</value>
+  </data>
+  <data name="Loc_7e12de4f" xml:space="preserve">
+    <value>🌐 Recherche de Xprinter sur le réseau local (même bande)...</value>
+  </data>
+  <data name="Loc_dc1a16cf" xml:space="preserve">
+    <value>🌐 Recherche d'imprimante réseau {0} terminée ! [{1}]</value>
+  </data>
+  <data name="Loc_8322f9a0" xml:space="preserve">
+    <value>{0} Xprinter trouvé sur le réseau !
 
 Premier appareil de recherche : {1}
-Série/MAC : {2}</value></data><data name="Loc_fb36c81c" xml:space="preserve"><value>Recherche d'imprimante réseau terminée</value></data><data name="Loc_5a16adc5" xml:space="preserve"><value>⚠️Aucun Xprinter réseau trouvé.</value></data><data name="Loc_92c9bcc7" xml:space="preserve"><value>Aucun Xprinter n'a été trouvé en réponse sur la bande réseau actuelle.
-Veuillez vérifier l'alimentation de l'imprimante et l'état de la connexion réseau.</value></data><data name="Loc_9b69a2be" xml:space="preserve"><value>Résultats de recherche sur le réseau</value></data><data name="Loc_aca92229" xml:space="preserve"><value>Erreur de découverte du réseau : {0}</value></data><data name="Loc_473ed1c3" xml:space="preserve"><value>Veuillez saisir l'adresse IP de l'imprimante pour tester.</value></data><data name="Loc_3bd23330" xml:space="preserve"><value>Nécessite la saisie de l'adresse IP</value></data><data name="Loc_96b01e6f" xml:space="preserve"><value>🌐 [{0}:{1}] Test de communication...</value></data><data name="Loc_33bf138f" xml:space="preserve"><value>🟢 Communication imprimante réseau réussie ! (Série : {0})</value></data><data name="Loc_8c796df6" xml:space="preserve"><value>Communication avec l'imprimante réseau réussie !
+Série/MAC : {2}</value>
+  </data>
+  <data name="Loc_fb36c81c" xml:space="preserve">
+    <value>Recherche d'imprimante réseau terminée</value>
+  </data>
+  <data name="Loc_5a16adc5" xml:space="preserve">
+    <value>⚠️Aucun Xprinter réseau trouvé.</value>
+  </data>
+  <data name="Loc_92c9bcc7" xml:space="preserve">
+    <value>Aucun Xprinter n'a été trouvé en réponse sur la bande réseau actuelle.
+Veuillez vérifier l'alimentation de l'imprimante et l'état de la connexion réseau.</value>
+  </data>
+  <data name="Loc_9b69a2be" xml:space="preserve">
+    <value>Résultats de recherche sur le réseau</value>
+  </data>
+  <data name="Loc_aca92229" xml:space="preserve">
+    <value>Erreur de découverte du réseau : {0}</value>
+  </data>
+  <data name="Loc_473ed1c3" xml:space="preserve">
+    <value>Veuillez saisir l'adresse IP de l'imprimante pour tester.</value>
+  </data>
+  <data name="Loc_3bd23330" xml:space="preserve">
+    <value>Nécessite la saisie de l'adresse IP</value>
+  </data>
+  <data name="Loc_96b01e6f" xml:space="preserve">
+    <value>🌐 [{0}:{1}] Test de communication...</value>
+  </data>
+  <data name="Loc_33bf138f" xml:space="preserve">
+    <value>🟢 Communication imprimante réseau réussie ! (Série : {0})</value>
+  </data>
+  <data name="Loc_8c796df6" xml:space="preserve">
+    <value>Communication avec l'imprimante réseau réussie !
 
 Adresse IP : {0}:{1}
 Série/informations entrantes : {2}
 
-L'imprimante a été automatiquement sélectionnée comme destination d'impression actuelle.</value></data><data name="Loc_14a49300" xml:space="preserve"><value>Test de communication TCP/IP réussi</value></data><data name="Loc_75f0ddda" xml:space="preserve"><value>🔴 [{0}:{1}] Pas de réponse</value></data><data name="Loc_a9d002e7" xml:space="preserve"><value>La connexion [{0}:{1}] a échoué.
-Veuillez vérifier l'adresse IP et l'état d'alimentation/du réseau de l'imprimante.</value></data><data name="Loc_b6b9df8b" xml:space="preserve"><value>Échec de la communication TCP/IP</value></data><data name="Loc_d0e270c6" xml:space="preserve"><value>Erreur de test de communication : {0}</value></data><data name="Loc_8ab93596" xml:space="preserve"><value>Veuillez sélectionner le port COM Bluetooth que vous souhaitez tester.</value></data><data name="Loc_2ffd1b6f" xml:space="preserve"><value>Sélection du port COM requise</value></data><data name="Loc_c9052dc8" xml:space="preserve"><value>📶 [{0}] Vérification de la communication Bluetooth...</value></data><data name="Loc_5d07faa5" xml:space="preserve"><value>🟢 [{0}] Communication Bluetooth réussie ! (Statut : {1})</value></data><data name="Loc_fc0dc951" xml:space="preserve"><value>Vérification de la communication de l'imprimante Bluetooth réussie !
+L'imprimante a été automatiquement sélectionnée comme destination d'impression actuelle.</value>
+  </data>
+  <data name="Loc_14a49300" xml:space="preserve">
+    <value>Test de communication TCP/IP réussi</value>
+  </data>
+  <data name="Loc_75f0ddda" xml:space="preserve">
+    <value>🔴 [{0}:{1}] Pas de réponse</value>
+  </data>
+  <data name="Loc_a9d002e7" xml:space="preserve">
+    <value>La connexion [{0}:{1}] a échoué.
+Veuillez vérifier l'adresse IP et l'état d'alimentation/du réseau de l'imprimante.</value>
+  </data>
+  <data name="Loc_b6b9df8b" xml:space="preserve">
+    <value>Échec de la communication TCP/IP</value>
+  </data>
+  <data name="Loc_d0e270c6" xml:space="preserve">
+    <value>Erreur de test de communication : {0}</value>
+  </data>
+  <data name="Loc_8ab93596" xml:space="preserve">
+    <value>Veuillez sélectionner le port COM Bluetooth que vous souhaitez tester.</value>
+  </data>
+  <data name="Loc_2ffd1b6f" xml:space="preserve">
+    <value>Sélection du port COM requise</value>
+  </data>
+  <data name="Loc_c9052dc8" xml:space="preserve">
+    <value>📶 [{0}] Vérification de la communication Bluetooth...</value>
+  </data>
+  <data name="Loc_5d07faa5" xml:space="preserve">
+    <value>🟢 [{0}] Communication Bluetooth réussie ! (Statut : {1})</value>
+  </data>
+  <data name="Loc_fc0dc951" xml:space="preserve">
+    <value>Vérification de la communication de l'imprimante Bluetooth réussie !
 
 • Nom du périphérique : {0}
 • Port COM : {1}
 • État/Réponse : {2}
 
-L'imprimante est automatiquement sélectionnée comme destination d'impression actuelle.</value></data><data name="Loc_a169b0e7" xml:space="preserve"><value>Vérifiez la connexion Bluetooth</value></data><data name="Loc_cf60bc5e" xml:space="preserve"><value>🔴 [{0}] Pas de réponse</value></data><data name="Loc_0689af2d" xml:space="preserve"><value>[{0}] La vérification de la connexion a échoué.
+L'imprimante est automatiquement sélectionnée comme destination d'impression actuelle.</value>
+  </data>
+  <data name="Loc_a169b0e7" xml:space="preserve">
+    <value>Vérifiez la connexion Bluetooth</value>
+  </data>
+  <data name="Loc_cf60bc5e" xml:space="preserve">
+    <value>🔴 [{0}] Pas de réponse</value>
+  </data>
+  <data name="Loc_0689af2d" xml:space="preserve">
+    <value>[{0}] La vérification de la connexion a échoué.
 
 Vérifiez :
 1. Assurez-vous que l'imprimante est allumée
 2. Vérifiez l'état du couplage Bluetooth dans les paramètres Windows
-3. Assurez-vous que le numéro du port COM virtuel sortant est correct</value></data><data name="Loc_283054ac" xml:space="preserve"><value>La connexion Bluetooth a échoué</value></data><data name="Loc_203a3da8" xml:space="preserve"><value>Erreur de vérification de la communication : {0}</value></data><data name="Loc_e1e04a4a" xml:space="preserve"><value>Les paramètres Bluetooth de Windows ne peuvent pas être ouverts : {0}</value></data><data name="Loc_857c7227" xml:space="preserve"><value>Les paramètres COM Bluetooth de Windows ne peuvent pas être ouverts : {0}</value></data><data name="Loc_f7eef904" xml:space="preserve"><value>📶 Recherche de ports série (COM) Bluetooth enregistrés et d'imprimantes...</value></data><data name="Loc_599a5329" xml:space="preserve"><value>📶 Recherche du pilote Bluetooth de l'imprimante {0} terminée. Sélectionnez votre imprimante dans la liste.</value></data><data name="Loc_0f0a4ecc" xml:space="preserve"><value>Nous avons trouvé des imprimantes d'étiquettes Bluetooth {0} enregistrées avec Windows !
+3. Assurez-vous que le numéro du port COM virtuel sortant est correct</value>
+  </data>
+  <data name="Loc_283054ac" xml:space="preserve">
+    <value>La connexion Bluetooth a échoué</value>
+  </data>
+  <data name="Loc_203a3da8" xml:space="preserve">
+    <value>Erreur de vérification de la communication : {0}</value>
+  </data>
+  <data name="Loc_e1e04a4a" xml:space="preserve">
+    <value>Les paramètres Bluetooth de Windows ne peuvent pas être ouverts : {0}</value>
+  </data>
+  <data name="Loc_857c7227" xml:space="preserve">
+    <value>Les paramètres COM Bluetooth de Windows ne peuvent pas être ouverts : {0}</value>
+  </data>
+  <data name="Loc_f7eef904" xml:space="preserve">
+    <value>📶 Recherche de ports série (COM) Bluetooth enregistrés et d'imprimantes...</value>
+  </data>
+  <data name="Loc_599a5329" xml:space="preserve">
+    <value>📶 Recherche du pilote Bluetooth de l'imprimante {0} terminée. Sélectionnez votre imprimante dans la liste.</value>
+  </data>
+  <data name="Loc_0f0a4ecc" xml:space="preserve">
+    <value>Nous avons trouvé des imprimantes d'étiquettes Bluetooth {0} enregistrées avec Windows !
 
 {1}
 
-Sélectionnez une imprimante dans la liste à utiliser.</value></data><data name="Loc_1c64929c" xml:space="preserve"><value>Recherche Bluetooth terminée</value></data><data name="Loc_ec37b942" xml:space="preserve"><value>⚠️ Aucun pilote d'imprimante Bluetooth n'est installé sous Windows.</value></data><data name="Loc_879986c7" xml:space="preserve"><value>Je n'ai pas trouvé de pilote d'imprimante d'étiquettes Bluetooth installé sur Windows.
+Sélectionnez une imprimante dans la liste à utiliser.</value>
+  </data>
+  <data name="Loc_1c64929c" xml:space="preserve">
+    <value>Recherche Bluetooth terminée</value>
+  </data>
+  <data name="Loc_ec37b942" xml:space="preserve">
+    <value>⚠️ Aucun pilote d'imprimante Bluetooth n'est installé sous Windows.</value>
+  </data>
+  <data name="Loc_879986c7" xml:space="preserve">
+    <value>Je n'ai pas trouvé de pilote d'imprimante d'étiquettes Bluetooth installé sur Windows.
 
-Pour utiliser une imprimante d'étiquettes Bluetooth, installez d'abord le pilote du fabricant (Xprinter) et connectez le port au port COM Bluetooth correspondant.</value></data><data name="Loc_effe45e6" xml:space="preserve"><value>Résultats de la recherche de pilotes Bluetooth</value></data><data name="Loc_c60d61d3" xml:space="preserve"><value>Erreur de recherche Bluetooth : {0}</value></data><data name="Loc_f7499936" xml:space="preserve"><value>Une nouvelle ligne [No.{0}] a été ajoutée. Entrez directement dans la grille.</value></data><data name="Loc_f33da1ff" xml:space="preserve"><value>Tous les fichiers de paramètres ont été enregistrés avec succès.</value></data><data name="Loc_75bf16bf" xml:space="preserve"><value>Échec de l'enregistrement des paramètres : {0}</value></data><data name="Loc_6cd59389" xml:space="preserve"><value>Modèle enregistré : {0}</value></data><data name="Loc_ce9e937c" xml:space="preserve"><value>Le fichier de modèle d'étiquette a été enregistré.
+Pour utiliser une imprimante d'étiquettes Bluetooth, installez d'abord le pilote du fabricant (Xprinter) et connectez le port au port COM Bluetooth correspondant.</value>
+  </data>
+  <data name="Loc_effe45e6" xml:space="preserve">
+    <value>Résultats de la recherche de pilotes Bluetooth</value>
+  </data>
+  <data name="Loc_c60d61d3" xml:space="preserve">
+    <value>Erreur de recherche Bluetooth : {0}</value>
+  </data>
+  <data name="Loc_f7499936" xml:space="preserve">
+    <value>Une nouvelle ligne [No.{0}] a été ajoutée. Entrez directement dans la grille.</value>
+  </data>
+  <data name="Loc_f33da1ff" xml:space="preserve">
+    <value>Tous les fichiers de paramètres ont été enregistrés avec succès.</value>
+  </data>
+  <data name="Loc_75bf16bf" xml:space="preserve">
+    <value>Échec de l'enregistrement des paramètres : {0}</value>
+  </data>
+  <data name="Loc_6cd59389" xml:space="preserve">
+    <value>Modèle enregistré : {0}</value>
+  </data>
+  <data name="Loc_ce9e937c" xml:space="preserve">
+    <value>Le fichier de modèle d'étiquette a été enregistré.
 
-Chemin : {0}</value></data><data name="Loc_1a00cfe8" xml:space="preserve"><value>Modèle enregistré</value></data><data name="Loc_1bd7141d" xml:space="preserve"><value>Échec de l'enregistrement du modèle : {0}</value></data><data name="Loc_f8b2f2d1" xml:space="preserve"><value>Le modèle d'étiquette a été chargé avec succès.
+Chemin : {0}</value>
+  </data>
+  <data name="Loc_1a00cfe8" xml:space="preserve">
+    <value>Modèle enregistré</value>
+  </data>
+  <data name="Loc_1bd7141d" xml:space="preserve">
+    <value>Échec de l'enregistrement du modèle : {0}</value>
+  </data>
+  <data name="Loc_f8b2f2d1" xml:space="preserve">
+    <value>Le modèle d'étiquette a été chargé avec succès.
 
-Nom du fichier : {0}</value></data><data name="Loc_a0e49f16" xml:space="preserve"><value>Chargement du modèle terminé</value></data><data name="Loc_cee50396" xml:space="preserve"><value>Échec du chargement du modèle : {0}</value></data><data name="Loc_bf03bcc1" xml:space="preserve"><value>Au moins 1 colonne doit être conservée.</value></data><data name="Loc_d3f1b4c4" xml:space="preserve"><value>notification</value></data><data name="Loc_8dfd2e15" xml:space="preserve"><value>Voulez-vous supprimer [{0} colonne '{1}'] ? Lorsque
-est supprimé, les colonnes arrière sont automatiquement triées vers l'avant.</value></data><data name="Loc_078f3d61" xml:space="preserve"><value>Supprimer la désignation de la colonne</value></data><data name="Loc_8d08b506" xml:space="preserve"><value>[{0} colonne '{1}'] a été supprimée. (Colonnes restantes : {2})</value></data><data name="Loc_8a801cdb" xml:space="preserve"><value>[La colonne {0}] a été déplacée vers la position {1}.</value></data><data name="Loc_d38f89e0" xml:space="preserve"><value>[La colonne {0}] a été déplacée vers la position {1}.</value></data><data name="Loc_ed81208e" xml:space="preserve"><value>Article{0}</value></data><data name="Loc_8170d801" xml:space="preserve"><value>[La colonne {0} ('{1}')] a été ajoutée.</value></data><data name="Loc_750d6665" xml:space="preserve"><value>Il n’y a aucun enregistrement d’impression à enregistrer dans Excel.</value></data><data name="Loc_755cde50" xml:space="preserve"><value>Fichier Excel enregistré : {0}</value></data><data name="Loc_d69c51aa" xml:space="preserve"><value>Le fichier Excel a été enregistré avec succès.</value></data><data name="Loc_4f8e308f" xml:space="preserve"><value>fait</value></data><data name="Loc_cd9a8030" xml:space="preserve"><value>Échec de l'enregistrement du fichier Excel : {0}</value></data><data name="Loc_aac45a94" xml:space="preserve"><value>Échec de l'enregistrement Excel : {0}</value></data><data name="Loc_48070091" xml:space="preserve"><value>Le fichier Excel spécifié est introuvable :
-{0}</value></data><data name="Loc_9bf2846f" xml:space="preserve"><value>Aucun fichier</value></data><data name="Loc_1aca34be" xml:space="preserve"><value>Excel chargé avec succès : {0} (total {1} lignes, {2} colonnes)</value></data><data name="Loc_2feedd5c" xml:space="preserve"><value>Au total, {0} données et {1} colonnes ont été chargées avec succès à partir du fichier Excel.
-Après avoir cliqué sur chaque élément, connectez chaque colonne Excel souhaitée dans « Source de données » à droite.</value></data><data name="Loc_f3ee49ec" xml:space="preserve"><value>Chargement Excel terminé</value></data><data name="Loc_c4ac0735" xml:space="preserve"><value>Échec du chargement d'Excel : {0}</value></data><data name="Loc_92b0bf5c" xml:space="preserve"><value>Échec de l'ouverture du fichier Excel : {0}</value></data><data name="Loc_2d7cd13a" xml:space="preserve"><value>Aucune donnée valide n'a été trouvée dans le fichier de sauvegarde sélectionné.</value></data><data name="Loc_3f4532c8" xml:space="preserve"><value>la récupération a échoué</value></data><data name="Loc_46dac41a" xml:space="preserve"><value>Récupération de sauvegarde terminée : {0} (cas {1})</value></data><data name="Loc_226748d0" xml:space="preserve"><value>Au total, {1} données ont été récupérées avec succès à partir du fichier de sauvegarde ({0}).</value></data><data name="Loc_1d55d103" xml:space="preserve"><value>Échec de la récupération de sauvegarde : {0}</value></data><data name="Loc_3d9f64dd" xml:space="preserve"><value>Une erreur s'est produite lors de la restauration de la sauvegarde :
-{0}</value></data><data name="Loc_bab949b5" xml:space="preserve"><value>Cochez ou cliquez sur la case correspondant aux lignes d'enregistrement que vous souhaitez copier et ajouter.</value></data><data name="Loc_6b314b75" xml:space="preserve"><value>📋 Un total de {0} copies des données de la ligne sélectionnée ont été ajoutées directement sous la ligne d'origine. (Quantité : {1} chacun)</value></data><data name="Loc_4814acb6" xml:space="preserve"><value>📋 [No.{0}] Les données de la ligne ont été copiées et ajoutées directement ci-dessous.</value></data><data name="Loc_65ca82e0" xml:space="preserve"><value>Veuillez d'abord sélectionner ou cocher la ligne d'enregistrement que vous souhaitez supprimer.</value></data><data name="Loc_63843da2" xml:space="preserve"><value>Confirmer la suppression de l'historique</value></data><data name="Loc_33021208" xml:space="preserve"><value>Il n'y a aucun enregistrement à réinitialiser.</value></data><data name="Loc_84a1b00b" xml:space="preserve"><value>Voulez-vous supprimer tout l’historique d’impression et de saisie dans DataGrid ?
-(les fichiers historiques enregistrés sont également initialisés)</value></data><data name="Loc_ed64aa6f" xml:space="preserve"><value>Réinitialiser tout l'historique</value></data><data name="Loc_37061219" xml:space="preserve"><value>Tous les enregistrements ont été réinitialisés.</value></data><data name="Loc_a65f261e" xml:space="preserve"><value>Aucune imprimante n'est connectée.</value></data><data name="Loc_8dbf4e52" xml:space="preserve"><value>Voulez-vous réinitialiser tous les paramètres d'usine de votre imprimante ?
+Nom du fichier : {0}</value>
+  </data>
+  <data name="Loc_a0e49f16" xml:space="preserve">
+    <value>Chargement du modèle terminé</value>
+  </data>
+  <data name="Loc_cee50396" xml:space="preserve">
+    <value>Échec du chargement du modèle : {0}</value>
+  </data>
+  <data name="Loc_bf03bcc1" xml:space="preserve">
+    <value>Au moins 1 colonne doit être conservée.</value>
+  </data>
+  <data name="Loc_d3f1b4c4" xml:space="preserve">
+    <value>notification</value>
+  </data>
+  <data name="Loc_8dfd2e15" xml:space="preserve">
+    <value>Voulez-vous supprimer [{0} colonne '{1}'] ? Lorsque
+est supprimé, les colonnes arrière sont automatiquement triées vers l'avant.</value>
+  </data>
+  <data name="Loc_078f3d61" xml:space="preserve">
+    <value>Supprimer la désignation de la colonne</value>
+  </data>
+  <data name="Loc_8d08b506" xml:space="preserve">
+    <value>[{0} colonne '{1}'] a été supprimée. (Colonnes restantes : {2})</value>
+  </data>
+  <data name="Loc_8a801cdb" xml:space="preserve">
+    <value>[La colonne {0}] a été déplacée vers la position {1}.</value>
+  </data>
+  <data name="Loc_d38f89e0" xml:space="preserve">
+    <value>[La colonne {0}] a été déplacée vers la position {1}.</value>
+  </data>
+  <data name="Loc_ed81208e" xml:space="preserve">
+    <value>Article{0}</value>
+  </data>
+  <data name="Loc_8170d801" xml:space="preserve">
+    <value>[La colonne {0} ('{1}')] a été ajoutée.</value>
+  </data>
+  <data name="Loc_750d6665" xml:space="preserve">
+    <value>Il n’y a aucun enregistrement d’impression à enregistrer dans Excel.</value>
+  </data>
+  <data name="Loc_755cde50" xml:space="preserve">
+    <value>Fichier Excel enregistré : {0}</value>
+  </data>
+  <data name="Loc_d69c51aa" xml:space="preserve">
+    <value>Le fichier Excel a été enregistré avec succès.</value>
+  </data>
+  <data name="Loc_4f8e308f" xml:space="preserve">
+    <value>fait</value>
+  </data>
+  <data name="Loc_cd9a8030" xml:space="preserve">
+    <value>Échec de l'enregistrement du fichier Excel : {0}</value>
+  </data>
+  <data name="Loc_aac45a94" xml:space="preserve">
+    <value>Échec de l'enregistrement Excel : {0}</value>
+  </data>
+  <data name="Loc_48070091" xml:space="preserve">
+    <value>Le fichier Excel spécifié est introuvable :
+{0}</value>
+  </data>
+  <data name="Loc_9bf2846f" xml:space="preserve">
+    <value>Aucun fichier</value>
+  </data>
+  <data name="Loc_1aca34be" xml:space="preserve">
+    <value>Excel chargé avec succès : {0} (total {1} lignes, {2} colonnes)</value>
+  </data>
+  <data name="Loc_2feedd5c" xml:space="preserve">
+    <value>Au total, {0} données et {1} colonnes ont été chargées avec succès à partir du fichier Excel.
+Après avoir cliqué sur chaque élément, connectez chaque colonne Excel souhaitée dans « Source de données » à droite.</value>
+  </data>
+  <data name="Loc_f3ee49ec" xml:space="preserve">
+    <value>Chargement Excel terminé</value>
+  </data>
+  <data name="Loc_c4ac0735" xml:space="preserve">
+    <value>Échec du chargement d'Excel : {0}</value>
+  </data>
+  <data name="Loc_92b0bf5c" xml:space="preserve">
+    <value>Échec de l'ouverture du fichier Excel : {0}</value>
+  </data>
+  <data name="Loc_2d7cd13a" xml:space="preserve">
+    <value>Aucune donnée valide n'a été trouvée dans le fichier de sauvegarde sélectionné.</value>
+  </data>
+  <data name="Loc_3f4532c8" xml:space="preserve">
+    <value>la récupération a échoué</value>
+  </data>
+  <data name="Loc_46dac41a" xml:space="preserve">
+    <value>Récupération de sauvegarde terminée : {0} (cas {1})</value>
+  </data>
+  <data name="Loc_226748d0" xml:space="preserve">
+    <value>Au total, {1} données ont été récupérées avec succès à partir du fichier de sauvegarde ({0}).</value>
+  </data>
+  <data name="Loc_1d55d103" xml:space="preserve">
+    <value>Échec de la récupération de sauvegarde : {0}</value>
+  </data>
+  <data name="Loc_3d9f64dd" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la restauration de la sauvegarde :
+{0}</value>
+  </data>
+  <data name="Loc_bab949b5" xml:space="preserve">
+    <value>Cochez ou cliquez sur la case correspondant aux lignes d'enregistrement que vous souhaitez copier et ajouter.</value>
+  </data>
+  <data name="Loc_6b314b75" xml:space="preserve">
+    <value>📋 Un total de {0} copies des données de la ligne sélectionnée ont été ajoutées directement sous la ligne d'origine. (Quantité : {1} chacun)</value>
+  </data>
+  <data name="Loc_4814acb6" xml:space="preserve">
+    <value>📋 [No.{0}] Les données de la ligne ont été copiées et ajoutées directement ci-dessous.</value>
+  </data>
+  <data name="Loc_65ca82e0" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner ou cocher la ligne d'enregistrement que vous souhaitez supprimer.</value>
+  </data>
+  <data name="Loc_63843da2" xml:space="preserve">
+    <value>Confirmer la suppression de l'historique</value>
+  </data>
+  <data name="Loc_33021208" xml:space="preserve">
+    <value>Il n'y a aucun enregistrement à réinitialiser.</value>
+  </data>
+  <data name="Loc_84a1b00b" xml:space="preserve">
+    <value>Voulez-vous supprimer tout l’historique d’impression et de saisie dans DataGrid ?
+(les fichiers historiques enregistrés sont également initialisés)</value>
+  </data>
+  <data name="Loc_ed64aa6f" xml:space="preserve">
+    <value>Réinitialiser tout l'historique</value>
+  </data>
+  <data name="Loc_37061219" xml:space="preserve">
+    <value>Tous les enregistrements ont été réinitialisés.</value>
+  </data>
+  <data name="Loc_a65f261e" xml:space="preserve">
+    <value>Aucune imprimante n'est connectée.</value>
+  </data>
+  <data name="Loc_8dbf4e52" xml:space="preserve">
+    <value>Voulez-vous réinitialiser tous les paramètres d'usine de votre imprimante ?
 
-⚠️ Attention : Une fois l'initialisation terminée, l'étalonnage du capteur doit être effectué à nouveau.</value></data><data name="Loc_c75fd1fa" xml:space="preserve"><value>Confirmer la réinitialisation d'usine de l'imprimante</value></data><data name="Loc_5722780f" xml:space="preserve"><value>La commande {0} a été envoyée.</value></data><data name="Loc_2f1731f3" xml:space="preserve"><value>La commande {0} a été envoyée avec succès.</value></data><data name="Loc_052f06c8" xml:space="preserve"><value>contrôle de l'imprimante</value></data><data name="Loc_78fef640" xml:space="preserve"><value>{0} Échec de la transmission : {1}</value></data><data name="Loc_7142497b" xml:space="preserve"><value>Erreur d'exécution : {0}</value></data><data name="Loc_69588ea1" xml:space="preserve"><value>Erreur d'exécution {0} : {1}</value></data><data name="Loc_79e67b3a" xml:space="preserve"><value>Aucune imprimante n'est sélectionnée. Veuillez sélectionner une imprimante.</value></data><data name="Loc_53d8f047" xml:space="preserve"><value>Imprimer la notification</value></data><data name="Loc_985b8625" xml:space="preserve"><value>Échec de la création de l'impression : {0}</value></data><data name="Loc_39d3743d" xml:space="preserve"><value>Il n’y a aucune donnée historique à imprimer.</value></data><data name="Loc_588f1154" xml:space="preserve"><value>Le numéro de départ ({0}) est supérieur au numéro de fin ({1}). Veuillez saisir la plage correctement.</value></data><data name="Loc_04b5f7a1" xml:space="preserve"><value>erreur de plage</value></data><data name="Loc_371d5ee5" xml:space="preserve"><value>Il n'existe aucun enregistrement correspondant à la section spécifiée (No.{0} à No.{1}).</value></data><data name="Loc_4e9823cb" xml:space="preserve"><value>Impression de plusieurs pages imbriquées terminée : {0} pages × {1} feuilles</value></data><data name="Loc_f8d8b526" xml:space="preserve"><value>Impression unique terminée : {0} feuilles</value></data><data name="Loc_bcc47a34" xml:space="preserve"><value>1 étiquette test imprimée ({0}x{1}mm)</value></data><data name="Loc_86f9ab44" xml:space="preserve"><value>Échec du test d'impression : {0}</value></data><data name="Loc_27a73fb7" xml:space="preserve"><value>1 étiquette de test imprimée</value></data><data name="Loc_01e6b4d1" xml:space="preserve"><value>Veuillez saisir les données à enregistrer.</value></data><data name="Loc_1b398562" xml:space="preserve"><value>Enregistrement enregistré (total {0} cas) : No.{1}~No.{2}</value></data><data name="Loc_40427942" xml:space="preserve"><value>Il n’y a aucun enregistrement à imprimer par lots.</value></data><data name="Loc_25e8caf5" xml:space="preserve"><value>Souhaitez-vous imprimer par lots des étiquettes pour tous les éléments {0} de la liste ?</value></data><data name="Loc_a347eaa9" xml:space="preserve"><value>Vérifier l'impression complète</value></data><data name="Loc_776a1abd" xml:space="preserve"><value>Toutes les impressions terminées : {1} sur un total de {0} ont été réussies (nombre de copies : {2})</value></data><data name="Loc_e935dc24" xml:space="preserve"><value>Il n'y a pas de données non imprimées.</value></data><data name="Loc_17ad11eb" xml:space="preserve"><value>Souhaitez-vous imprimer un total de {0} éléments non imprimés ?</value></data><data name="Loc_e2ddc783" xml:space="preserve"><value>Vérifier les résultats non imprimés</value></data><data name="Loc_a380ca9f" xml:space="preserve"><value>Sorties non imprimées terminées : {1} sur un total de {0} ont été réussies (nombre de feuilles : {2})</value></data><data name="Loc_989ba59f" xml:space="preserve"><value>Veuillez sélectionner les données à imprimer. (cochez la case ou cliquez sur la ligne)</value></data><data name="Loc_ceb23784" xml:space="preserve"><value>Résultats sélectionnés terminés : {1} sur un total de {0} cas ont été réussis (nombre de copies : {2})</value></data><data name="Loc_166a75ae" xml:space="preserve"><value>La liaison Excel de l'élément sélectionné a été annulée. Vous pouvez le modifier directement.</value></data><data name="Loc_c43897ce" xml:space="preserve"><value>La liaison Excel pour la colonne {0} a été désactivée. La saisie directe est possible.</value></data><data name="Loc_fdf978d9" xml:space="preserve"><value>Divisez uniformément les largeurs des colonnes du tableau.</value></data><data name="Loc_5ef79fb6" xml:space="preserve"><value>Divisez uniformément les hauteurs des rangées du tableau.</value></data><data name="Loc_87e04b4d" xml:space="preserve"><value>Tous les formats individuels du tableau ont été réinitialisés et restaurés à la police par défaut.</value></data><data name="Loc_b90d3313" xml:space="preserve"><value>Échec du chargement du modèle : {0}</value></data><data name="Loc_f808cd83" xml:space="preserve"><value>Modèle chargé avec succès : {0}</value></data><data name="Loc_e5272028" xml:space="preserve"><value>Échec du chargement de l'image : {0}</value></data><data name="Loc_98f5004c" xml:space="preserve"><value>Image PDF de la page 1 ajoutée à l'étiquette : {0}</value></data><data name="Loc_733619c5" xml:space="preserve"><value>Le rendu de la page PDF a échoué.</value></data><data name="Loc_6ccef14b" xml:space="preserve"><value>L’accrochage à la grille (1 mm) est activé.</value></data><data name="Loc_447af91c" xml:space="preserve"><value>L’accrochage à la grille est désactivé (mouvement libre de 0,1 mm).</value></data><data name="Loc_896ee435" xml:space="preserve"><value>Vous êtes passé à la page {0} / {1}.</value></data><data name="Loc_7a5c894f" xml:space="preserve"><value>Une nouvelle page ({0}page) a été ajoutée.</value></data><data name="Loc_be7137e7" xml:space="preserve"><value>La page actuelle a été dupliquée et ajoutée en tant que page {0}.</value></data><data name="Loc_b1166f94" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer la page {0}({1}P) ?
-Tous les éléments de la page sont supprimés ensemble.</value></data><data name="Loc_6ce1d17d" xml:space="preserve"><value>Confirmer la suppression de la page</value></data><data name="Loc_0e8bfbfa" xml:space="preserve"><value>La page a été supprimée. (actuellement {0}/{1} pages)</value></data><data name="Loc_f5220c66" xml:space="preserve"><value>Déplacement de la page {0} vers l'emplacement de la page {1}.</value></data><data name="Loc_863ae6e8" xml:space="preserve"><value>Changer de document : {0}</value></data><data name="Loc_3b2ed90c" xml:space="preserve"><value>Document{0}</value></data><data name="Loc_fce6b183" xml:space="preserve"><value>J'ai fermé tous les onglets de modèles ouverts.</value></data><data name="Loc_e29e1ee8" xml:space="preserve"><value>Il n'y a plus d'actions à annuler.</value></data><data name="Loc_6575373b" xml:space="preserve"><value>Annuler complètement (Ctrl+Z).</value></data><data name="Loc_d737c4f9" xml:space="preserve"><value>Il n'y a plus de tâches à refaire.</value></data><data name="Loc_a0c053bf" xml:space="preserve"><value>Rétablir terminé (Ctrl+Y).</value></data><data name="Loc_cd4d4238" xml:space="preserve"><value>Il n'y a aucun élément copié dans le presse-papiers (copiez-les d'abord avec Ctrl+C).</value></data><data name="Loc_c4175041" xml:space="preserve"><value>L'élément a été collé (Ctrl+V).</value></data><data name="Loc_21235420" xml:space="preserve"><value>Tous les éléments {0} sont sélectionnés (Ctrl+A).</value></data><data name="Loc_46a4d2f3" xml:space="preserve"><value>L'élément sélectionné a été {0} en fonction de son étiquette.</value></data><data name="Loc_86da4bf9" xml:space="preserve"><value>Pour une distribution horizontale à espacement égal, vous devez sélectionner 3 éléments ou plus.</value></data><data name="Loc_e8e54643" xml:space="preserve"><value>La distribution verticale à espacement égal nécessite la sélection de trois éléments ou plus.</value></data><data name="Loc_b080538c" xml:space="preserve"><value>Les éléments {0} sélectionnés ont été {1}.</value></data><data name="Loc_13b29cd6" xml:space="preserve"><value>Les éléments {0} ont été amenés au premier plan.</value></data><data name="Loc_54f446e3" xml:space="preserve"><value>L'élément sélectionné a été amené au premier plan.</value></data><data name="Loc_0585b81b" xml:space="preserve"><value>Les éléments {0} ont été envoyés à la fin.</value></data><data name="Loc_80e64ab6" xml:space="preserve"><value>Les éléments sélectionnés ont été renvoyés à l'arrière.</value></data><data name="Loc_7b1d8136" xml:space="preserve"><value>Déplacement des éléments {0} vers l'avant d'un pas.</value></data><data name="Loc_7b313e8e" xml:space="preserve"><value>Fait avancer l'élément sélectionné d'un pas.</value></data><data name="Loc_3df1a6ba" xml:space="preserve"><value>Les éléments {0} ont été renvoyés d'une étape.</value></data><data name="Loc_bbe2748d" xml:space="preserve"><value>L'élément sélectionné a été renvoyé d'un pas en arrière.</value></data><data name="Loc_43c4e57b" xml:space="preserve"><value>Tous les éléments d'étiquette ont été supprimés (Del).</value></data><data name="Loc_8761d7cd" xml:space="preserve"><value>Les éléments {0} ont été supprimés (Del).</value></data><data name="Loc_b916039c" xml:space="preserve"><value>L'élément d'étiquette sélectionné a été supprimé (Del).</value></data><data name="Loc_9ee8ef90" xml:space="preserve"><value>La liaison Excel a été désactivée.</value></data><data name="Loc_3e96b623" xml:space="preserve"><value>Une erreur s'est produite lors de l'ouverture du lien : {0}</value></data><data name="Loc_15a884a8" xml:space="preserve"><value>Une erreur s'est produite lors de l'ouverture du lien de téléchargement : {0}</value></data><data name="Loc_a04bc956" xml:space="preserve"><value>{0}chaleur</value></data><data name="Loc_55f426fd" xml:space="preserve"><value>[{0}colonne : {1}] Paramètres de formatage et de code-barres</value></data><data name="Loc_2718fb7b" xml:space="preserve"><value>[{0}] Connexion</value></data><data name="Loc_778b432d" xml:space="preserve"><value>Sélectionnez la colonne Excel à lier à l'élément d'étiquette sélectionné dans la zone de liste déroulante.</value></data><data name="Loc_86ba0120" xml:space="preserve"><value>📋 Mappage des colonnes d'éléments sélectionnés</value></data><data name="Loc_1c067a5c" xml:space="preserve"><value>✔️ Appliquer le mappage aux éléments sélectionnés</value></data><data name="Loc_f4e07348" xml:space="preserve"><value>Colonne liée : {0}</value></data><data name="Loc_e7d3038f" xml:space="preserve"><value>Déconnexion (conserver les valeurs d'entrée directes)</value></data><data name="Loc_dfb69d80" xml:space="preserve"><value>Colonnes mappées : {0} / maximum 8</value></data><data name="Loc_f8b30540" xml:space="preserve"><value>Veuillez mapper la colonne Excel à au moins un élément.</value></data><data name="Loc_c635219e" xml:space="preserve"><value>Veuillez saisir un nouveau nom d'en-tête de colonne pour [colonne {0}] :</value></data><data name="Loc_b8d28100" xml:space="preserve"><value>Veuillez saisir le nom de l'en-tête.</value></data><data name="Loc_ce153196" xml:space="preserve"><value>Entrez les dimensions horizontales et verticales correctes (1 à {0} mm) et appuyez sur le bouton Enregistrer.</value></data><data name="Loc_b32945f4" xml:space="preserve"><value>erreur de saisie</value></data><data name="Loc_faedb3ac" xml:space="preserve"><value>Il s'agit d'une spécification personnalisée qui a déjà été enregistrée. ({0:0.#} x {1:0.#}mm)</value></data><data name="Loc_b92b57fe" xml:space="preserve"><value>La spécification {0:0.#} x {1:0.#} mm a été enregistrée dans « Mes spécifications personnalisées enregistrées ».</value></data><data name="Loc_3b75bbee" xml:space="preserve"><value>Voulez-vous vraiment supprimer les dimensions personnalisées [{0:0.#} x {1:0.#} mm] de la liste ?</value></data><data name="Loc_41290efb" xml:space="preserve"><value>Confirmer la suppression des spécifications</value></data><data name="Loc_8839f16f" xml:space="preserve"><value>Veuillez saisir les dimensions horizontales et verticales correctes (1 à {0} mm).</value></data><data name="Loc_c8585518" xml:space="preserve"><value>Veuillez saisir les dimensions horizontales et verticales correctes (mm).</value></data><data name="Loc_a28761ef" xml:space="preserve"><value>Veuillez d'abord sélectionner l'élément standard à modifier dans la liste.</value></data><data name="Loc_2bfe8013" xml:space="preserve"><value>Au moins une norme papier doit être maintenue.</value></data><data name="Loc_0481cfe6" xml:space="preserve"><value>Ne peut pas être supprimé</value></data><data name="Loc_137ec97d" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer la spécification « {0} » ?</value></data><data name="Loc_f34c0dec" xml:space="preserve"><value>Confirmer la suppression</value></data><data name="Loc_8af03ef1" xml:space="preserve"><value>Veuillez sélectionner l'élément standard que vous souhaitez supprimer de la liste.</value></data><data name="Loc_bcec5695" xml:space="preserve"><value>Souhaitez-vous réinitialiser la liste des spécifications fréquemment utilisées aux paramètres par défaut du système ?</value></data><data name="Loc_deaba096" xml:space="preserve"><value>Pour la largeur, veuillez saisir un nombre valide compris entre 5 mm et 500 mm.</value></data><data name="Loc_9ff8ab2e" xml:space="preserve"><value>Pour la hauteur, veuillez saisir un nombre valide compris entre 5 mm et 500 mm.</value></data><data name="Loc_3979f470" xml:space="preserve"><value>Le fichier PDF spécifié est introuvable.</value></data><data name="Loc_485dd01b" xml:space="preserve"><value>erreur de fichier</value></data><data name="Loc_3def090f" xml:space="preserve"><value>Le format du papier est défini sur {0}x{1} mm.</value></data><data name="Loc_a0da506d" xml:space="preserve"><value>L'étalon sélectionné a été enregistré sous '{0}' ({1}x{2}mm).</value></data><data name="Loc_3c7c8a14" xml:space="preserve"><value>Sélectionnez d’abord la puce papier standard que vous souhaitez supprimer.</value></data><data name="Loc_a0a4766e" xml:space="preserve"><value>Au moins une norme doit être maintenue.</value></data><data name="Loc_681c86be" xml:space="preserve"><value>La spécification '{0}' a été supprimée.</value></data><data name="Loc_a2175f8f" xml:space="preserve"><value>La norme '{0}' ({1}x{2}mm) a déjà été enregistrée.</value></data><data name="Loc_4eb54d39" xml:space="preserve"><value>« {0} » ({1}x{2}mm) a été ajouté aux normes fréquemment utilisées.</value></data><data name="Loc_1725bbc3" xml:space="preserve"><value>La liste des normes papier fréquemment utilisées a été mise à jour.</value></data><data name="Loc_7601480e" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer la spécification « {0} » ({1}x{2}mm) ?</value></data><data name="Loc_4e2f605d" xml:space="preserve"><value>Veuillez saisir le nom standard.</value></data><data name="Loc_1b676c81" xml:space="preserve"><value>Veuillez saisir la largeur horizontale correcte (mm).</value></data><data name="Loc_7182dd60" xml:space="preserve"><value>Veuillez saisir la hauteur verticale correcte (mm).</value></data><data name="Loc_2b6cff03" xml:space="preserve"><value>La largeur horizontale doit être réglée entre 10 mm et 300 mm.</value></data><data name="Loc_49f1fd31" xml:space="preserve"><value>La hauteur verticale doit être réglée entre 10 mm et 300 mm.</value></data><data name="Loc_285a968a" xml:space="preserve"><value>Veuillez d'abord sélectionner l'élément standard à modifier.</value></data><data name="Loc_ec63f3c3" xml:space="preserve"><value>Sélectionnez une norme d'étiquette dans la liste pour commencer.</value></data><data name="Loc_e573e14b" xml:space="preserve"><value>Sélectionnez la norme à modifier dans la liste.</value></data><data name="Loc_8d5af601" xml:space="preserve"><value>Veuillez d'abord sélectionner l'imprimante que vous utiliserez pour l'impression.</value></data><data name="Loc_b52b8d1e" xml:space="preserve"><value>Sélectionnez une imprimante</value></data><data name="Loc_4fa0cced" xml:space="preserve"><value>ℹ️ Imprimantes d'étiquettes {0} installées sur le système détectées</value></data><data name="Loc_99719cc8" xml:space="preserve"><value>⚠️Aucune imprimante d'étiquettes n'est installée. Après avoir installé le pilote, cliquez sur [🔄 Actualiser].</value></data><data name="Loc_f6bc098a" xml:space="preserve"><value>Statut : 🔴Pas d'imprimante</value></data><data name="Loc_120cbce1" xml:space="preserve"><value>Port : {0}{1}</value></data><data name="Loc_f92d6ad7" xml:space="preserve"><value>Statut : sélectionné (vous pouvez vérifier s'il fonctionne avec [Test de connexion] ci-dessous)</value></data><data name="Loc_e57f5fb0" xml:space="preserve"><value>✅ Sélection actuelle : [{0}] ({1} : {2})</value></data><data name="Loc_46137898" xml:space="preserve"><value>Statut : Non disponible</value></data><data name="Loc_84a3febf" xml:space="preserve"><value>Veuillez sélectionner l'imprimante à connecter en premier.</value></data><data name="Loc_bff7686a" xml:space="preserve"><value>[{0}] La connexion à l'imprimante a été établie !
+⚠️ Attention : Une fois l'initialisation terminée, l'étalonnage du capteur doit être effectué à nouveau.</value>
+  </data>
+  <data name="Loc_c75fd1fa" xml:space="preserve">
+    <value>Confirmer la réinitialisation d'usine de l'imprimante</value>
+  </data>
+  <data name="Loc_5722780f" xml:space="preserve">
+    <value>La commande {0} a été envoyée.</value>
+  </data>
+  <data name="Loc_2f1731f3" xml:space="preserve">
+    <value>La commande {0} a été envoyée avec succès.</value>
+  </data>
+  <data name="Loc_052f06c8" xml:space="preserve">
+    <value>contrôle de l'imprimante</value>
+  </data>
+  <data name="Loc_78fef640" xml:space="preserve">
+    <value>{0} Échec de la transmission : {1}</value>
+  </data>
+  <data name="Loc_7142497b" xml:space="preserve">
+    <value>Erreur d'exécution : {0}</value>
+  </data>
+  <data name="Loc_69588ea1" xml:space="preserve">
+    <value>Erreur d'exécution {0} : {1}</value>
+  </data>
+  <data name="Loc_79e67b3a" xml:space="preserve">
+    <value>Aucune imprimante n'est sélectionnée. Veuillez sélectionner une imprimante.</value>
+  </data>
+  <data name="Loc_53d8f047" xml:space="preserve">
+    <value>Imprimer la notification</value>
+  </data>
+  <data name="Loc_985b8625" xml:space="preserve">
+    <value>Échec de la création de l'impression : {0}</value>
+  </data>
+  <data name="Loc_39d3743d" xml:space="preserve">
+    <value>Il n’y a aucune donnée historique à imprimer.</value>
+  </data>
+  <data name="Loc_588f1154" xml:space="preserve">
+    <value>Le numéro de départ ({0}) est supérieur au numéro de fin ({1}). Veuillez saisir la plage correctement.</value>
+  </data>
+  <data name="Loc_04b5f7a1" xml:space="preserve">
+    <value>erreur de plage</value>
+  </data>
+  <data name="Loc_371d5ee5" xml:space="preserve">
+    <value>Il n'existe aucun enregistrement correspondant à la section spécifiée (No.{0} à No.{1}).</value>
+  </data>
+  <data name="Loc_4e9823cb" xml:space="preserve">
+    <value>Impression de plusieurs pages imbriquées terminée : {0} pages × {1} feuilles</value>
+  </data>
+  <data name="Loc_f8d8b526" xml:space="preserve">
+    <value>Impression unique terminée : {0} feuilles</value>
+  </data>
+  <data name="Loc_bcc47a34" xml:space="preserve">
+    <value>1 étiquette test imprimée ({0}x{1}mm)</value>
+  </data>
+  <data name="Loc_86f9ab44" xml:space="preserve">
+    <value>Échec du test d'impression : {0}</value>
+  </data>
+  <data name="Loc_27a73fb7" xml:space="preserve">
+    <value>1 étiquette de test imprimée</value>
+  </data>
+  <data name="Loc_01e6b4d1" xml:space="preserve">
+    <value>Veuillez saisir les données à enregistrer.</value>
+  </data>
+  <data name="Loc_1b398562" xml:space="preserve">
+    <value>Enregistrement enregistré (total {0} cas) : No.{1}~No.{2}</value>
+  </data>
+  <data name="Loc_40427942" xml:space="preserve">
+    <value>Il n’y a aucun enregistrement à imprimer par lots.</value>
+  </data>
+  <data name="Loc_25e8caf5" xml:space="preserve">
+    <value>Souhaitez-vous imprimer par lots des étiquettes pour tous les éléments {0} de la liste ?</value>
+  </data>
+  <data name="Loc_a347eaa9" xml:space="preserve">
+    <value>Vérifier l'impression complète</value>
+  </data>
+  <data name="Loc_776a1abd" xml:space="preserve">
+    <value>Toutes les impressions terminées : {1} sur un total de {0} ont été réussies (nombre de copies : {2})</value>
+  </data>
+  <data name="Loc_e935dc24" xml:space="preserve">
+    <value>Il n'y a pas de données non imprimées.</value>
+  </data>
+  <data name="Loc_17ad11eb" xml:space="preserve">
+    <value>Souhaitez-vous imprimer un total de {0} éléments non imprimés ?</value>
+  </data>
+  <data name="Loc_e2ddc783" xml:space="preserve">
+    <value>Vérifier les résultats non imprimés</value>
+  </data>
+  <data name="Loc_a380ca9f" xml:space="preserve">
+    <value>Sorties non imprimées terminées : {1} sur un total de {0} ont été réussies (nombre de feuilles : {2})</value>
+  </data>
+  <data name="Loc_989ba59f" xml:space="preserve">
+    <value>Veuillez sélectionner les données à imprimer. (cochez la case ou cliquez sur la ligne)</value>
+  </data>
+  <data name="Loc_ceb23784" xml:space="preserve">
+    <value>Résultats sélectionnés terminés : {1} sur un total de {0} cas ont été réussis (nombre de copies : {2})</value>
+  </data>
+  <data name="Loc_166a75ae" xml:space="preserve">
+    <value>La liaison Excel de l'élément sélectionné a été annulée. Vous pouvez le modifier directement.</value>
+  </data>
+  <data name="Loc_c43897ce" xml:space="preserve">
+    <value>La liaison Excel pour la colonne {0} a été désactivée. La saisie directe est possible.</value>
+  </data>
+  <data name="Loc_fdf978d9" xml:space="preserve">
+    <value>Divisez uniformément les largeurs des colonnes du tableau.</value>
+  </data>
+  <data name="Loc_5ef79fb6" xml:space="preserve">
+    <value>Divisez uniformément les hauteurs des rangées du tableau.</value>
+  </data>
+  <data name="Loc_87e04b4d" xml:space="preserve">
+    <value>Tous les formats individuels du tableau ont été réinitialisés et restaurés à la police par défaut.</value>
+  </data>
+  <data name="Loc_b90d3313" xml:space="preserve">
+    <value>Échec du chargement du modèle : {0}</value>
+  </data>
+  <data name="Loc_f808cd83" xml:space="preserve">
+    <value>Modèle chargé avec succès : {0}</value>
+  </data>
+  <data name="Loc_e5272028" xml:space="preserve">
+    <value>Échec du chargement de l'image : {0}</value>
+  </data>
+  <data name="Loc_98f5004c" xml:space="preserve">
+    <value>Image PDF de la page 1 ajoutée à l'étiquette : {0}</value>
+  </data>
+  <data name="Loc_733619c5" xml:space="preserve">
+    <value>Le rendu de la page PDF a échoué.</value>
+  </data>
+  <data name="Loc_6ccef14b" xml:space="preserve">
+    <value>L’accrochage à la grille (1 mm) est activé.</value>
+  </data>
+  <data name="Loc_447af91c" xml:space="preserve">
+    <value>L’accrochage à la grille est désactivé (mouvement libre de 0,1 mm).</value>
+  </data>
+  <data name="Loc_896ee435" xml:space="preserve">
+    <value>Vous êtes passé à la page {0} / {1}.</value>
+  </data>
+  <data name="Loc_7a5c894f" xml:space="preserve">
+    <value>Une nouvelle page ({0}page) a été ajoutée.</value>
+  </data>
+  <data name="Loc_be7137e7" xml:space="preserve">
+    <value>La page actuelle a été dupliquée et ajoutée en tant que page {0}.</value>
+  </data>
+  <data name="Loc_b1166f94" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir supprimer la page {0}({1}P) ?
+Tous les éléments de la page sont supprimés ensemble.</value>
+  </data>
+  <data name="Loc_6ce1d17d" xml:space="preserve">
+    <value>Confirmer la suppression de la page</value>
+  </data>
+  <data name="Loc_0e8bfbfa" xml:space="preserve">
+    <value>La page a été supprimée. (actuellement {0}/{1} pages)</value>
+  </data>
+  <data name="Loc_f5220c66" xml:space="preserve">
+    <value>Déplacement de la page {0} vers l'emplacement de la page {1}.</value>
+  </data>
+  <data name="Loc_863ae6e8" xml:space="preserve">
+    <value>Changer de document : {0}</value>
+  </data>
+  <data name="Loc_3b2ed90c" xml:space="preserve">
+    <value>Document{0}</value>
+  </data>
+  <data name="Loc_fce6b183" xml:space="preserve">
+    <value>J'ai fermé tous les onglets de modèles ouverts.</value>
+  </data>
+  <data name="Loc_e29e1ee8" xml:space="preserve">
+    <value>Il n'y a plus d'actions à annuler.</value>
+  </data>
+  <data name="Loc_6575373b" xml:space="preserve">
+    <value>Annuler complètement (Ctrl+Z).</value>
+  </data>
+  <data name="Loc_d737c4f9" xml:space="preserve">
+    <value>Il n'y a plus de tâches à refaire.</value>
+  </data>
+  <data name="Loc_a0c053bf" xml:space="preserve">
+    <value>Rétablir terminé (Ctrl+Y).</value>
+  </data>
+  <data name="Loc_cd4d4238" xml:space="preserve">
+    <value>Il n'y a aucun élément copié dans le presse-papiers (copiez-les d'abord avec Ctrl+C).</value>
+  </data>
+  <data name="Loc_c4175041" xml:space="preserve">
+    <value>L'élément a été collé (Ctrl+V).</value>
+  </data>
+  <data name="Loc_21235420" xml:space="preserve">
+    <value>Tous les éléments {0} sont sélectionnés (Ctrl+A).</value>
+  </data>
+  <data name="Loc_46a4d2f3" xml:space="preserve">
+    <value>L'élément sélectionné a été {0} en fonction de son étiquette.</value>
+  </data>
+  <data name="Loc_86da4bf9" xml:space="preserve">
+    <value>Pour une distribution horizontale à espacement égal, vous devez sélectionner 3 éléments ou plus.</value>
+  </data>
+  <data name="Loc_e8e54643" xml:space="preserve">
+    <value>La distribution verticale à espacement égal nécessite la sélection de trois éléments ou plus.</value>
+  </data>
+  <data name="Loc_b080538c" xml:space="preserve">
+    <value>Les éléments {0} sélectionnés ont été {1}.</value>
+  </data>
+  <data name="Loc_13b29cd6" xml:space="preserve">
+    <value>Les éléments {0} ont été amenés au premier plan.</value>
+  </data>
+  <data name="Loc_54f446e3" xml:space="preserve">
+    <value>L'élément sélectionné a été amené au premier plan.</value>
+  </data>
+  <data name="Loc_0585b81b" xml:space="preserve">
+    <value>Les éléments {0} ont été envoyés à la fin.</value>
+  </data>
+  <data name="Loc_80e64ab6" xml:space="preserve">
+    <value>Les éléments sélectionnés ont été renvoyés à l'arrière.</value>
+  </data>
+  <data name="Loc_7b1d8136" xml:space="preserve">
+    <value>Déplacement des éléments {0} vers l'avant d'un pas.</value>
+  </data>
+  <data name="Loc_7b313e8e" xml:space="preserve">
+    <value>Fait avancer l'élément sélectionné d'un pas.</value>
+  </data>
+  <data name="Loc_3df1a6ba" xml:space="preserve">
+    <value>Les éléments {0} ont été renvoyés d'une étape.</value>
+  </data>
+  <data name="Loc_bbe2748d" xml:space="preserve">
+    <value>L'élément sélectionné a été renvoyé d'un pas en arrière.</value>
+  </data>
+  <data name="Loc_43c4e57b" xml:space="preserve">
+    <value>Tous les éléments d'étiquette ont été supprimés (Del).</value>
+  </data>
+  <data name="Loc_8761d7cd" xml:space="preserve">
+    <value>Les éléments {0} ont été supprimés (Del).</value>
+  </data>
+  <data name="Loc_b916039c" xml:space="preserve">
+    <value>L'élément d'étiquette sélectionné a été supprimé (Del).</value>
+  </data>
+  <data name="Loc_9ee8ef90" xml:space="preserve">
+    <value>La liaison Excel a été désactivée.</value>
+  </data>
+  <data name="Loc_3e96b623" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'ouverture du lien : {0}</value>
+  </data>
+  <data name="Loc_15a884a8" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'ouverture du lien de téléchargement : {0}</value>
+  </data>
+  <data name="Loc_a04bc956" xml:space="preserve">
+    <value>{0}chaleur</value>
+  </data>
+  <data name="Loc_55f426fd" xml:space="preserve">
+    <value>[{0}colonne : {1}] Paramètres de formatage et de code-barres</value>
+  </data>
+  <data name="Loc_2718fb7b" xml:space="preserve">
+    <value>[{0}] Connexion</value>
+  </data>
+  <data name="Loc_778b432d" xml:space="preserve">
+    <value>Sélectionnez la colonne Excel à lier à l'élément d'étiquette sélectionné dans la zone de liste déroulante.</value>
+  </data>
+  <data name="Loc_86ba0120" xml:space="preserve">
+    <value>📋 Mappage des colonnes d'éléments sélectionnés</value>
+  </data>
+  <data name="Loc_1c067a5c" xml:space="preserve">
+    <value>✔️ Appliquer le mappage aux éléments sélectionnés</value>
+  </data>
+  <data name="Loc_f4e07348" xml:space="preserve">
+    <value>Colonne liée : {0}</value>
+  </data>
+  <data name="Loc_e7d3038f" xml:space="preserve">
+    <value>Déconnexion (conserver les valeurs d'entrée directes)</value>
+  </data>
+  <data name="Loc_dfb69d80" xml:space="preserve">
+    <value>Colonnes mappées : {0} / maximum 8</value>
+  </data>
+  <data name="Loc_f8b30540" xml:space="preserve">
+    <value>Veuillez mapper la colonne Excel à au moins un élément.</value>
+  </data>
+  <data name="Loc_c635219e" xml:space="preserve">
+    <value>Veuillez saisir un nouveau nom d'en-tête de colonne pour [colonne {0}] :</value>
+  </data>
+  <data name="Loc_b8d28100" xml:space="preserve">
+    <value>Veuillez saisir le nom de l'en-tête.</value>
+  </data>
+  <data name="Loc_ce153196" xml:space="preserve">
+    <value>Entrez les dimensions horizontales et verticales correctes (1 à {0} mm) et appuyez sur le bouton Enregistrer.</value>
+  </data>
+  <data name="Loc_b32945f4" xml:space="preserve">
+    <value>erreur de saisie</value>
+  </data>
+  <data name="Loc_faedb3ac" xml:space="preserve">
+    <value>Il s'agit d'une spécification personnalisée qui a déjà été enregistrée. ({0:0.#} x {1:0.#}mm)</value>
+  </data>
+  <data name="Loc_b92b57fe" xml:space="preserve">
+    <value>La spécification {0:0.#} x {1:0.#} mm a été enregistrée dans « Mes spécifications personnalisées enregistrées ».</value>
+  </data>
+  <data name="Loc_3b75bbee" xml:space="preserve">
+    <value>Voulez-vous vraiment supprimer les dimensions personnalisées [{0:0.#} x {1:0.#} mm] de la liste ?</value>
+  </data>
+  <data name="Loc_41290efb" xml:space="preserve">
+    <value>Confirmer la suppression des spécifications</value>
+  </data>
+  <data name="Loc_8839f16f" xml:space="preserve">
+    <value>Veuillez saisir les dimensions horizontales et verticales correctes (1 à {0} mm).</value>
+  </data>
+  <data name="Loc_c8585518" xml:space="preserve">
+    <value>Veuillez saisir les dimensions horizontales et verticales correctes (mm).</value>
+  </data>
+  <data name="Loc_a28761ef" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner l'élément standard à modifier dans la liste.</value>
+  </data>
+  <data name="Loc_2bfe8013" xml:space="preserve">
+    <value>Au moins une norme papier doit être maintenue.</value>
+  </data>
+  <data name="Loc_0481cfe6" xml:space="preserve">
+    <value>Ne peut pas être supprimé</value>
+  </data>
+  <data name="Loc_137ec97d" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir supprimer la spécification « {0} » ?</value>
+  </data>
+  <data name="Loc_f34c0dec" xml:space="preserve">
+    <value>Confirmer la suppression</value>
+  </data>
+  <data name="Loc_8af03ef1" xml:space="preserve">
+    <value>Veuillez sélectionner l'élément standard que vous souhaitez supprimer de la liste.</value>
+  </data>
+  <data name="Loc_bcec5695" xml:space="preserve">
+    <value>Souhaitez-vous réinitialiser la liste des spécifications fréquemment utilisées aux paramètres par défaut du système ?</value>
+  </data>
+  <data name="Loc_deaba096" xml:space="preserve">
+    <value>Pour la largeur, veuillez saisir un nombre valide compris entre 5 mm et 500 mm.</value>
+  </data>
+  <data name="Loc_9ff8ab2e" xml:space="preserve">
+    <value>Pour la hauteur, veuillez saisir un nombre valide compris entre 5 mm et 500 mm.</value>
+  </data>
+  <data name="Loc_3979f470" xml:space="preserve">
+    <value>Le fichier PDF spécifié est introuvable.</value>
+  </data>
+  <data name="Loc_485dd01b" xml:space="preserve">
+    <value>erreur de fichier</value>
+  </data>
+  <data name="Loc_3def090f" xml:space="preserve">
+    <value>Le format du papier est défini sur {0}x{1} mm.</value>
+  </data>
+  <data name="Loc_a0da506d" xml:space="preserve">
+    <value>L'étalon sélectionné a été enregistré sous '{0}' ({1}x{2}mm).</value>
+  </data>
+  <data name="Loc_3c7c8a14" xml:space="preserve">
+    <value>Sélectionnez d’abord la puce papier standard que vous souhaitez supprimer.</value>
+  </data>
+  <data name="Loc_a0a4766e" xml:space="preserve">
+    <value>Au moins une norme doit être maintenue.</value>
+  </data>
+  <data name="Loc_681c86be" xml:space="preserve">
+    <value>La spécification '{0}' a été supprimée.</value>
+  </data>
+  <data name="Loc_a2175f8f" xml:space="preserve">
+    <value>La norme '{0}' ({1}x{2}mm) a déjà été enregistrée.</value>
+  </data>
+  <data name="Loc_4eb54d39" xml:space="preserve">
+    <value>« {0} » ({1}x{2}mm) a été ajouté aux normes fréquemment utilisées.</value>
+  </data>
+  <data name="Loc_1725bbc3" xml:space="preserve">
+    <value>La liste des normes papier fréquemment utilisées a été mise à jour.</value>
+  </data>
+  <data name="Loc_7601480e" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir supprimer la spécification « {0} » ({1}x{2}mm) ?</value>
+  </data>
+  <data name="Loc_4e2f605d" xml:space="preserve">
+    <value>Veuillez saisir le nom standard.</value>
+  </data>
+  <data name="Loc_1b676c81" xml:space="preserve">
+    <value>Veuillez saisir la largeur horizontale correcte (mm).</value>
+  </data>
+  <data name="Loc_7182dd60" xml:space="preserve">
+    <value>Veuillez saisir la hauteur verticale correcte (mm).</value>
+  </data>
+  <data name="Loc_2b6cff03" xml:space="preserve">
+    <value>La largeur horizontale doit être réglée entre 10 mm et 300 mm.</value>
+  </data>
+  <data name="Loc_49f1fd31" xml:space="preserve">
+    <value>La hauteur verticale doit être réglée entre 10 mm et 300 mm.</value>
+  </data>
+  <data name="Loc_285a968a" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner l'élément standard à modifier.</value>
+  </data>
+  <data name="Loc_ec63f3c3" xml:space="preserve">
+    <value>Sélectionnez une norme d'étiquette dans la liste pour commencer.</value>
+  </data>
+  <data name="Loc_e573e14b" xml:space="preserve">
+    <value>Sélectionnez la norme à modifier dans la liste.</value>
+  </data>
+  <data name="Loc_8d5af601" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner l'imprimante que vous utiliserez pour l'impression.</value>
+  </data>
+  <data name="Loc_b52b8d1e" xml:space="preserve">
+    <value>Sélectionnez une imprimante</value>
+  </data>
+  <data name="Loc_4fa0cced" xml:space="preserve">
+    <value>ℹ️ Imprimantes d'étiquettes {0} installées sur le système détectées</value>
+  </data>
+  <data name="Loc_99719cc8" xml:space="preserve">
+    <value>⚠️Aucune imprimante d'étiquettes n'est installée. Après avoir installé le pilote, cliquez sur [🔄 Actualiser].</value>
+  </data>
+  <data name="Loc_f6bc098a" xml:space="preserve">
+    <value>Statut : 🔴Pas d'imprimante</value>
+  </data>
+  <data name="Loc_120cbce1" xml:space="preserve">
+    <value>Port : {0}{1}</value>
+  </data>
+  <data name="Loc_f92d6ad7" xml:space="preserve">
+    <value>Statut : sélectionné (vous pouvez vérifier s'il fonctionne avec [Test de connexion] ci-dessous)</value>
+  </data>
+  <data name="Loc_e57f5fb0" xml:space="preserve">
+    <value>✅ Sélection actuelle : [{0}] ({1} : {2})</value>
+  </data>
+  <data name="Loc_46137898" xml:space="preserve">
+    <value>Statut : Non disponible</value>
+  </data>
+  <data name="Loc_84a3febf" xml:space="preserve">
+    <value>Veuillez sélectionner l'imprimante à connecter en premier.</value>
+  </data>
+  <data name="Loc_bff7686a" xml:space="preserve">
+    <value>[{0}] La connexion à l'imprimante a été établie !
 
-Essayez d'exécuter [📄 Test de connexion] ou [🎯 Détection papier] ci-dessous sans fermer la fenêtre.</value></data><data name="Loc_6d04fc39" xml:space="preserve"><value>Connexion de l'imprimante terminée</value></data><data name="Loc_5083d2a1" xml:space="preserve"><value>Veuillez d'abord sélectionner une imprimante.</value></data><data name="Loc_24ecab42" xml:space="preserve"><value>[{0}] La commande de test de connexion (charger une étiquette) à l'imprimante a été envoyée avec succès.</value></data><data name="Loc_36175d05" xml:space="preserve"><value>Test de connexion terminé</value></data><data name="Loc_6de3104c" xml:space="preserve"><value>Échec de l'envoi de la commande de test de connexion : {0}
+Essayez d'exécuter [📄 Test de connexion] ou [🎯 Détection papier] ci-dessous sans fermer la fenêtre.</value>
+  </data>
+  <data name="Loc_6d04fc39" xml:space="preserve">
+    <value>Connexion de l'imprimante terminée</value>
+  </data>
+  <data name="Loc_5083d2a1" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner une imprimante.</value>
+  </data>
+  <data name="Loc_24ecab42" xml:space="preserve">
+    <value>[{0}] La commande de test de connexion (charger une étiquette) à l'imprimante a été envoyée avec succès.</value>
+  </data>
+  <data name="Loc_36175d05" xml:space="preserve">
+    <value>Test de connexion terminé</value>
+  </data>
+  <data name="Loc_6de3104c" xml:space="preserve">
+    <value>Échec de l'envoi de la commande de test de connexion : {0}
 
-Vérifiez l'alimentation de l'imprimante et l'état de la connexion USB.</value></data><data name="Loc_23f2e619" xml:space="preserve"><value>Erreur de test de connexion : {0}</value></data><data name="Loc_2510955a" xml:space="preserve"><value>[{0}] Une commande de détection du papier (mesure et correction automatiques) a été envoyée à l'imprimante.
-Alimentez 1 à 2 feuilles de papier et terminez la mesure du capteur.</value></data><data name="Loc_e49c128f" xml:space="preserve"><value>Détection du papier terminée</value></data><data name="Loc_3f4f8610" xml:space="preserve"><value>Échec de la transmission de la commande de détection du papier : {0}
+Vérifiez l'alimentation de l'imprimante et l'état de la connexion USB.</value>
+  </data>
+  <data name="Loc_23f2e619" xml:space="preserve">
+    <value>Erreur de test de connexion : {0}</value>
+  </data>
+  <data name="Loc_2510955a" xml:space="preserve">
+    <value>[{0}] Une commande de détection du papier (mesure et correction automatiques) a été envoyée à l'imprimante.
+Alimentez 1 à 2 feuilles de papier et terminez la mesure du capteur.</value>
+  </data>
+  <data name="Loc_e49c128f" xml:space="preserve">
+    <value>Détection du papier terminée</value>
+  </data>
+  <data name="Loc_3f4f8610" xml:space="preserve">
+    <value>Échec de la transmission de la commande de détection du papier : {0}
 
-Vérifiez l'alimentation de l'imprimante et la connexion du câble.</value></data><data name="Loc_dfe8cfa3" xml:space="preserve"><value>Erreur de détection du papier : {0}</value></data><data name="Loc_2f21f8b8" xml:space="preserve"><value>[{0}] Souhaitez-vous imprimer une étiquette d'auto-diagnostic matériel (SELFTEST) avec votre imprimante ?</value></data><data name="Loc_d8493a55" xml:space="preserve"><value>Impression d'auto-test</value></data><data name="Loc_d080b269" xml:space="preserve"><value>Une commande d'impression d'autotest a été envoyée.</value></data><data name="Loc_4ed1c7b4" xml:space="preserve"><value>auto-test</value></data><data name="Loc_b5d55fb1" xml:space="preserve"><value>Échec de la transmission de la commande : {0}
+Vérifiez l'alimentation de l'imprimante et la connexion du câble.</value>
+  </data>
+  <data name="Loc_dfe8cfa3" xml:space="preserve">
+    <value>Erreur de détection du papier : {0}</value>
+  </data>
+  <data name="Loc_2f21f8b8" xml:space="preserve">
+    <value>[{0}] Souhaitez-vous imprimer une étiquette d'auto-diagnostic matériel (SELFTEST) avec votre imprimante ?</value>
+  </data>
+  <data name="Loc_d8493a55" xml:space="preserve">
+    <value>Impression d'auto-test</value>
+  </data>
+  <data name="Loc_d080b269" xml:space="preserve">
+    <value>Une commande d'impression d'autotest a été envoyée.</value>
+  </data>
+  <data name="Loc_4ed1c7b4" xml:space="preserve">
+    <value>auto-test</value>
+  </data>
+  <data name="Loc_b5d55fb1" xml:space="preserve">
+    <value>Échec de la transmission de la commande : {0}
 
-Vérifiez l'alimentation de l'imprimante et les connexions des câbles.</value></data><data name="Loc_ba9d7434" xml:space="preserve"><value>Erreur de commande d'autotest : {0}</value></data><data name="Loc_00566ab4" xml:space="preserve"><value>Détails de l'imprimante (TSPL)</value></data><data name="Loc_7110f177" xml:space="preserve"><value>Échec de la récupération des informations sur l'imprimante : {0}</value></data><data name="Loc_28c960db" xml:space="preserve"><value>Veuillez sélectionner l'imprimante à connecter.</value></data><data name="Loc_3df66f65" xml:space="preserve"><value>Au total, {0} cas sont liés</value></data><data name="Loc_217e0f7c" xml:space="preserve"><value>Imprimer toutes les données (1 à {0} lignes, total {1} éléments)</value></data><data name="Loc_90b35c63" xml:space="preserve"><value>Imprimer uniquement la page d'aperçu actuelle (ligne {0})</value></data><data name="Loc_1372687b" xml:space="preserve"><value>Imprimer une page entière (1 à {0} pages, total {1} feuilles)</value></data><data name="Loc_d685dde3" xml:space="preserve"><value>Imprimer uniquement la page en cours (page {0})</value></data><data name="Loc_dbb7b5b1" xml:space="preserve"><value>{0}colonne × {1}ligne · Total {2:0.#}×{3:0.#}mm</value></data><data name="Loc_7bc9a66c" xml:space="preserve"><value>Une erreur s'est produite lors de la commande d'alimentation papier : {0}</value></data><data name="Loc_28058c60" xml:space="preserve"><value>Veuillez sélectionner l'imprimante à partir de laquelle vous souhaitez imprimer.</value></data><data name="Loc_91546872" xml:space="preserve"><value>La ligne actuelle (ligne {0}) a terminé l'impression de {1} feuilles d'étiquettes.</value></data><data name="Loc_c653cd7e" xml:space="preserve"><value>Veuillez entrer le numéro de page correct à imprimer. (Exemple : 1, 3, 5-8)</value></data><data name="Loc_a4b06998" xml:space="preserve"><value>Instructions de saisie de page</value></data><data name="Loc_39a16a49" xml:space="preserve"><value>Impression des pages spécifiées terminée : {1} sur un total de {0} réussie ({2} chacune)</value></data><data name="Loc_a0d3d4da" xml:space="preserve"><value>Une erreur s'est produite lors de l'ouverture du dossier Info : {0}</value></data><data name="Loc_019eea1d" xml:space="preserve"><value>Maître des étiquettes {0} Démarrage...</value></data><data name="Loc_a18bc8e7" xml:space="preserve"><value>Aucune imprimante d'étiquettes n'est connectée.</value></data><data name="Loc_7221932c" xml:space="preserve"><value>Aucune imprimante d'étiquettes connectée</value></data><data name="Loc_0b965d57" xml:space="preserve"><value>Imprimante non connectée</value></data><data name="Loc_ffe055d1" xml:space="preserve"><value>Aucune imprimante d'étiquettes n'est connectée ou elle est éteinte.</value></data><data name="Loc_7fd6f437" xml:space="preserve"><value>Erreur de détection d'imprimante : {0}</value></data><data name="Loc_13a68106" xml:space="preserve"><value>Impossible de vérifier l'état de l'imprimante</value></data><data name="Loc_24ffd607" xml:space="preserve"><value>Étiquette {0}×{1} mm</value></data><data name="Loc_5c979911" xml:space="preserve"><value>Une erreur s'est produite lors de l'ouverture du site officiel : {0}</value></data><data name="Loc_f613c3d8" xml:space="preserve"><value>Une erreur s'est produite lors de l'ouverture du lien Genuine Supplies Mall : {0}</value></data><data name="Loc_b4bdfb5c" xml:space="preserve"><value>L'état de la connexion de l'imprimante a été actualisé.</value></data><data name="Loc_2cfb25dc" xml:space="preserve"><value>état de l'imprimante</value></data><data name="Loc_8f053f2b" xml:space="preserve"><value>Il n'y a actuellement aucune imprimante d'étiquettes en ligne (connectée).
-Vérifiez l'alimentation de l'imprimante et les connexions des câbles.</value></data><data name="Loc_ebbc6d89" xml:space="preserve"><value>Échec de l'envoi de la commande de flux. Vérifiez l'état hors ligne de l'imprimante.</value></data><data name="Loc_2380f59c" xml:space="preserve"><value>Erreur de commande d'alimentation : {0}</value></data><data name="Loc_25dd8db8" xml:space="preserve"><value>Il n'y a actuellement aucune imprimante d'étiquettes en ligne.</value></data><data name="Loc_82429649" xml:space="preserve"><value>Échec de l'envoi de la commande d'alignement d'origine.</value></data><data name="Loc_49f4fb87" xml:space="preserve"><value>Erreur d'alignement d'origine : {0}</value></data><data name="Loc_0de6ea01" xml:space="preserve"><value>Une commande de mesure et d'étalonnage automatique du capteur a été envoyée.
-L'imprimante alimente 1 à 2 feuilles de papier et termine la mesure.</value></data><data name="Loc_a3409825" xml:space="preserve"><value>mesure du capteur</value></data><data name="Loc_e83c247d" xml:space="preserve"><value>Échec de l'envoi de la commande.</value></data><data name="Loc_2f9e7b98" xml:space="preserve"><value>Erreur d'étalonnage du capteur : {0}</value></data><data name="Loc_992d613a" xml:space="preserve"><value>[{0}] Souhaitez-vous imprimer une étiquette d'auto-diagnostic matériel (SELFTEST) avec votre imprimante ?
-L'adresse IP de l'imprimante, la version du micrologiciel, la tension du capteur, etc. sont imprimées.</value></data><data name="Loc_c6bda514" xml:space="preserve"><value>L'envoi de la commande d'autotest a échoué.</value></data><data name="Loc_13741cdc" xml:space="preserve"><value>Date enregistrée : {0}</value></data><data name="Loc_08de9673" xml:space="preserve"><value>Erreur lors de l'ouverture des paramètres de l'imprimante : {0}</value></data><data name="Loc_c09d2c3b" xml:space="preserve"><value>Les spécifications d'étiquette par défaut ont été restaurées.</value></data><data name="Loc_b241c8b7" xml:space="preserve"><value>Veuillez saisir la largeur sous forme d'un nombre entier compris entre 1 et 500 mm.</value></data><data name="Loc_d6c530f0" xml:space="preserve"><value>Confirmer la saisie</value></data><data name="Loc_9bc7f391" xml:space="preserve"><value>Veuillez saisir la hauteur sous forme d'un nombre entier compris entre 1 et 500 mm.</value></data><data name="Loc_acd8b0c0" xml:space="preserve"><value>💾 Enregistrez et touchez pour terminer</value></data><data name="Loc_4c6afe12" xml:space="preserve"><value>Enregistrez votre format modifié et revenez aux paramètres de la carte du menu tactile.</value></data><data name="Loc_b0a050e5" xml:space="preserve"><value>Il n’y a aucun modèle d’étiquette à enregistrer.</value></data><data name="Loc_4f53cb47" xml:space="preserve"><value>Échec de l'enregistrement du format d'étiquette actuel.</value></data><data name="Loc_9af3c3c7" xml:space="preserve"><value>⚡ Le menu '{0}' a été enregistré dans la catégorie du pavé tactile [{1}].</value></data><data name="Loc_c4ce4b03" xml:space="preserve"><value>Une erreur s'est produite lors de l'enregistrement du pavé tactile : {0}</value></data><data name="Loc_d2210158" xml:space="preserve"><value>Au moins 1 page est requise.</value></data><data name="Loc_4c791c33" xml:space="preserve"><value>Veuillez faire glisser les fichiers pris en charge (image, PDF, Excel *.xlsx/*.xls, modèle *.lbm).</value></data><data name="Loc_b25e21ad" xml:space="preserve"><value>Notification de type de fichier</value></data><data name="Loc_7665e6db" xml:space="preserve"><value>Achat terminé</value></data><data name="Loc_5cc1f97d" xml:space="preserve"><value>🟢 Vous disposez déjà d'une licence perpétuelle.</value></data><data name="Loc_d3591602" xml:space="preserve"><value>Toutes les fonctionnalités peuvent être utilisées sans restriction de nombre de fois ou de période de temps.</value></data><data name="Loc_53cc9bb4" xml:space="preserve"><value>✓ Cette fonctionnalité existe déjà</value></data><data name="Loc_87b03ca8" xml:space="preserve"><value>Expérience D-{0} · Aujourd'hui 0/3 fois</value></data><data name="Loc_15958fbf" xml:space="preserve"><value>⏳ Vous avez utilisé tous vos billets d'essai gratuit (3 fois) aujourd'hui.</value></data><data name="Loc_a1837156" xml:space="preserve"><value>3 tickets seront rechargés demain à minuit (00h00). (Période d'essai restante : {0} jours)
-Au lieu d'attendre, achetez une collection permanente maintenant et vous pourrez immédiatement imprimer un nombre illimité de copies.</value></data><data name="Loc_552a0ba1" xml:space="preserve"><value>Expérience D-{0} · {1}/3 fois</value></data><data name="Loc_c8faca64" xml:space="preserve"><value>🎁 Il existe actuellement un essai gratuit de 7 jours (jours restants : {0} jours)</value></data><data name="Loc_bded3015" xml:space="preserve"><value>Billets gratuits restants aujourd'hui : {0}/{1}. Si vous achetez de manière permanente, vous pouvez l'utiliser à vie sans restrictions de billets ni expiration de l'expérience.</value></data><data name="Loc_61597d10" xml:space="preserve"><value>Expérience expirée/verrouillée</value></data><data name="Loc_d2f8196b" xml:space="preserve"><value>Après l'expiration de la période d'essai, l'accès au studio sera bloqué.
-Si vous déverrouillez définitivement le produit séparément du Microsoft Store, vous pouvez l'utiliser immédiatement.</value></data><data name="Loc_33cda942" xml:space="preserve"><value>⏳ Connexion à la fenêtre de paiement du Microsoft Store...</value></data><data name="Loc_6865fdda" xml:space="preserve"><value>Synchronisation terminée</value></data><data name="Loc_f8e38de9" xml:space="preserve"><value>Il n'y a aucune page PDF à ouvrir.</value></data><data name="Loc_72dc2818" xml:space="preserve"><value>⚠️ La ligne de séparation est coincée dans le code-barres/caractère à la position {0} (Ligne détectée : ligne {1}). Cliquez sur [✨ Détection/tri automatique AI].</value></data><data name="Loc_489abfec" xml:space="preserve"><value>La spécification '{0}' a été enregistrée.</value></data><data name="Loc_dbe0a5e5" xml:space="preserve"><value>Enregistrer le préréglage</value></data><data name="Loc_a10551be" xml:space="preserve"><value>Au moins un préréglage doit être conservé.</value></data><data name="Loc_56c3c658" xml:space="preserve"><value>Etes-vous sûr de vouloir supprimer le préréglage « {0} » ?</value></data><data name="Loc_60731c97" xml:space="preserve"><value>Date d'expiration : {0:yyyy-MM-dd}</value></data><data name="Loc_ceabf283" xml:space="preserve"><value>⏳ Fractionner le code-barres et réduire les marges...</value></data><data name="Loc_6a0dda9a" xml:space="preserve"><value>Il n'y a aucune étiquette à imprimer.</value></data><data name="Loc_9cd53d09" xml:space="preserve"><value>Veuillez sélectionner l'imprimante à partir de laquelle vous souhaitez imprimer en haut.</value></data><data name="Loc_0b4154de" xml:space="preserve"><value>⏳ Impression et envoi d'étiquettes au total {0}...</value></data><data name="Loc_b6e18b12" xml:space="preserve"><value>⏳ {0} / {1} Envoi impression d'étiquettes...</value></data><data name="Loc_8f068c85" xml:space="preserve"><value>✅ Un total de {0} × {1} feuilles ont été imprimées !</value></data><data name="Loc_91f7aedd" xml:space="preserve"><value>❌ Échec d'impression : {0}</value></data><data name="Loc_e876303f" xml:space="preserve"><value>erreur d'impression</value></data><data name="Loc_f4c1c911" xml:space="preserve"><value>Il n'y a aucune étiquette à enregistrer.</value></data><data name="Loc_19d4f04e" xml:space="preserve"><value>⏳ {0} / {1} Création de pages PDF...</value></data><data name="Loc_d69f65da" xml:space="preserve"><value>📄 Enregistré : {0}</value></data><data name="Loc_ab6ae165" xml:space="preserve"><value>❌ Échec de l'enregistrement PDF : {0}</value></data><data name="Loc_05990fc4" xml:space="preserve"><value>Erreur lors de l'enregistrement du PDF : {0}</value></data><data name="Loc_aa43af90" xml:space="preserve"><value>Veuillez saisir le numéro du code-barres.</value></data><data name="Loc_dc462836" xml:space="preserve"><value>La norme EAN-13 nécessite la saisie de 12 à 13 chiffres.</value></data><data name="Loc_27d3a3f8" xml:space="preserve"><value>Erreur d'aperçu : {0}</value></data><data name="Loc_e7138cfd" xml:space="preserve"><value>Veuillez sélectionner votre imprimante en haut.</value></data><data name="Loc_7231988a" xml:space="preserve"><value>{0} feuilles d'étiquettes de codes-barres individuelles ont été imprimées.</value></data><data name="Loc_d9868d85" xml:space="preserve"><value>Impression terminée</value></data><data name="Loc_97edc4d7" xml:space="preserve"><value>Échec d'impression : {0}</value></data><data name="Loc_37dd4fea" xml:space="preserve"><value>Erreur de création/impression du code-barres : {0}</value></data><data name="Loc_cf819f98" xml:space="preserve"><value>↺ Les paramètres actuels du ruban ont été réinitialisés par défaut.</value></data><data name="Loc_af575c93" xml:space="preserve"><value>↺ Tous les paramètres et listes de sauvegarde dans Ribbon Studio ont été réinitialisés.</value></data><data name="Loc_2dd627d5" xml:space="preserve"><value>📋 Le modèle '{0}' a été chargé.</value></data><data name="Loc_53cfb820" xml:space="preserve"><value>💾 Le modèle de ruban '{0}' a été enregistré.</value></data><data name="Loc_164daa1e" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer le modèle de ruban « {0} » ?</value></data><data name="Loc_cd437a9d" xml:space="preserve"><value>Supprimer le modèle</value></data><data name="Loc_995b5be0" xml:space="preserve"><value>🗑 Le modèle '{0}' a été supprimé.</value></data><data name="Loc_e9fe4e0a" xml:space="preserve"><value>Veuillez d'abord sélectionner le modèle que vous souhaitez supprimer de la liste.</value></data><data name="Loc_2cea9fe9" xml:space="preserve"><value>Veuillez saisir la phrase de félicitations ou de condoléances que vous souhaitez enregistrer.</value></data><data name="Loc_c15eda1c" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer l'expression « {0} » ?</value></data><data name="Loc_73768d45" xml:space="preserve"><value>supprimer une phrase</value></data><data name="Loc_24414eb1" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer l'entrée « {0} » ?</value></data><data name="Loc_1076fc0f" xml:space="preserve"><value>Veuillez saisir le message de l'expéditeur à enregistrer.</value></data><data name="Loc_cbc77b13" xml:space="preserve"><value>⏳ Envoi des données d'impression du ruban de couronne à l'imprimante...</value></data><data name="Loc_32f1dac6" xml:space="preserve"><value>✅[{0:HH:mm:ss}] Impression et transmission du ruban de couronne terminée !</value></data><data name="Loc_cf8a979e" xml:space="preserve"><value>La sortie du ruban de couronne a été envoyée à l’imprimante.</value></data><data name="Loc_c27278e1" xml:space="preserve"><value>↔ L'emplacement de '{0}' a été modifié. (Terminer l'édition avec ESC)</value></data><data name="Loc_9121d503" xml:space="preserve"><value>✅ Le mode édition est terminé. (Si vous touchez la carte, elle sera imprimée immédiatement)</value></data><data name="Loc_697b7dd1" xml:space="preserve"><value>✅ Le format Date/Heure/Séquence a été enregistré.</value></data><data name="Loc_048f42e0" xml:space="preserve"><value>Veuillez saisir le nom de la catégorie.</value></data><data name="Loc_e20677c0" xml:space="preserve"><value>« Tous » est le nom de l'onglet par défaut et ne peut pas être utilisé.</value></data><data name="Loc_71c388f9" xml:space="preserve"><value>La catégorie '{0}' existe déjà.</value></data><data name="Loc_691d065e" xml:space="preserve"><value>Vérifier les doublons</value></data><data name="Loc_2508224a" xml:space="preserve"><value>✅ La catégorie « {0} » a été ajoutée.</value></data><data name="Loc_3e96e2de" xml:space="preserve"><value>✎ La catégorie est passée de « {0} » à « {1} ».</value></data><data name="Loc_1d3c263d" xml:space="preserve"><value>🗑 La catégorie '{0}' a été supprimée.</value></data><data name="Loc_e823dbce" xml:space="preserve"><value>🎨 Le design de l'étiquette de connexion '{0}' a été mis à jour.</value></data><data name="Loc_e70904e6" xml:space="preserve"><value>Une erreur s'est produite lors de l'ouverture de l'écran d'édition : {0}</value></data><data name="Loc_1b95a6e5" xml:space="preserve"><value>🗑 Le menu '{0}' a été supprimé.</value></data><data name="Loc_b5f13230" xml:space="preserve"><value>✅ Les paramètres du menu '{0}' ont été enregistrés.</value></data><data name="Loc_4a3d8ae7" xml:space="preserve"><value>📋 Le menu '{0}' a été dupliqué.</value></data><data name="Loc_8e6b9080" xml:space="preserve"><value>⏳ Impression {0} ({2})...</value></data><data name="Loc_b45fd545" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] {1} ({3}) imprimé</value></data><data name="Loc_c2ce4984" xml:space="preserve"><value>Il n'y a pas de cartes de menu tactiles à modifier.</value></data><data name="Loc_91fc4ecf" xml:space="preserve"><value>Veuillez entrer un nombre valide de largeur (15 ~ 210 mm) et de hauteur (10 ~ 300 mm).</value></data><data name="Loc_720a2076" xml:space="preserve"><value>📐 Les spécifications papier d'un total de {0} cartes ont été modifiées en {1:0}×{2:0} mm.</value></data><data name="Loc_bf0e8b7c" xml:space="preserve"><value>Il n'y a aucune carte à changer.</value></data><data name="Loc_1cdada32" xml:space="preserve"><value>➕ Le menu '{0}' a été ajouté à la catégorie '{1}'.</value></data><data name="Loc_21a95007" xml:space="preserve"><value>Les paramètres de votre pavé tactile ont été enregistrés.</value></data><data name="Loc_1ec962d6" xml:space="preserve"><value>Exportation terminée</value></data><data name="Loc_8294f45f" xml:space="preserve"><value>Les cartes de menu {0} ont été chargées.</value></data><data name="Loc_4cd9a045" xml:space="preserve"><value>Importation terminée</value></data><data name="Loc_30f3519b" xml:space="preserve"><value>Erreur d'importation : {0}</value></data><data name="Loc_5d1ddc47" xml:space="preserve"><value>Au moins une police doit être conservée.</value></data><data name="Loc_81cc3343" xml:space="preserve"><value>Veuillez sélectionner l'imprimante que vous souhaitez configurer en premier.</value></data><data name="Loc_84aa9624" xml:space="preserve"><value>Veuillez saisir le nom du Wi-Fi (SSID).</value></data><data name="Loc_8baec352" xml:space="preserve"><value>Veuillez saisir le nom du menu (bouton).</value></data><data name="Loc_d72cc21b" xml:space="preserve"><value>Sélectionnez le format d'étiquette (.lbm) à connecter ou cliquez sur [Nouveau design sur l'écran d'édition] pour créer d'abord le format.</value></data><data name="Loc_7655d5e1" xml:space="preserve"><value>Sélection du format requise</value></data><data name="Loc_c0975516" xml:space="preserve"><value>Paramètres avancés</value></data><data name="Loc_bbd77a91" xml:space="preserve"><value>Une erreur s'est produite lors du changement d'imprimante : {0}</value></data><data name="Loc_61dfece5" xml:space="preserve"><value>Une erreur s'est produite lors de la mise à jour de la liste des imprimantes : {0}</value></data><data name="Loc_cd6b4bb0" xml:space="preserve"><value>Échec de transmission de la commande CALIBRATION : {0}</value></data><data name="Loc_7c5f46bd" xml:space="preserve"><value>Sélection de la colonne de code-barres</value></data><data name="Loc_d3ae9586" xml:space="preserve"><value>Sélectionnez la colonne que vous souhaitez utiliser comme code-barres :</value></data><data name="Loc_cea1abe9" xml:space="preserve"><value>Une erreur s'est produite lors de la récupération des informations de la colonne : {0}</value></data><data name="Loc_1f87d755" xml:space="preserve"><value>Veuillez sélectionner une colonne.</value></data><data name="Loc_2b2fab61" xml:space="preserve"><value>Prévisualisez la première ligne :</value></data><data name="Loc_ef5ea17c" xml:space="preserve"><value>Paramètres de colonne</value></data><data name="Loc_87438e62" xml:space="preserve"><value>Veuillez sélectionner la colonne à utiliser.</value></data><data name="Loc_0424120c" xml:space="preserve"><value>Erreur lors de la mise à jour de l'aperçu : {0}</value></data><data name="Loc_471e7051" xml:space="preserve"><value>Veuillez sélectionner au moins une colonne.</value></data><data name="Loc_6d3bdc5f" xml:space="preserve"><value>Éditeur visuel de mise en page d'étiquettes</value></data><data name="Loc_40646958" xml:space="preserve"><value>Voulez-vous réinitialiser tous les paramètres par défaut ?</value></data><data name="Loc_2d7cf974" xml:space="preserve"><value>réinitialiser</value></data><data name="Loc_7220990c" xml:space="preserve"><value>Exporter les paramètres de mise en page</value></data><data name="Loc_f4d94266" xml:space="preserve"><value>Les paramètres de mise en page ont été exportés avec succès.</value></data><data name="Loc_2161a495" xml:space="preserve"><value>Erreur d'exportation : {0}</value></data><data name="Loc_e669c35d" xml:space="preserve"><value>Obtenir les paramètres de mise en page</value></data><data name="Loc_50b2d806" xml:space="preserve"><value>Les paramètres de mise en page ont été importés avec succès.</value></data><data name="Loc_a0a456de" xml:space="preserve"><value>Édition : {0}</value></data><data name="Loc_774fe686" xml:space="preserve"><value>Fichier de licence introuvable.</value></data><data name="Loc_c110ef2e" xml:space="preserve"><value>Une erreur s'est produite lors de la lecture du fichier de licence : {0}</value></data><data name="Loc_3c9a268c" xml:space="preserve"><value>Ce programme est une version démo.
-Lors du chargement de données Excel, la fonction est limitée à un maximum de 5 lignes.</value></data><data name="Loc_8e5ef88c" xml:space="preserve"><value>Colonne 1</value></data><data name="Loc_353e78e5" xml:space="preserve"><value>Colonne 2</value></data><data name="Loc_e290c9bf" xml:space="preserve"><value>Colonne 3</value></data><data name="Loc_3d161d55" xml:space="preserve"><value>Colonne 4</value></data><data name="Loc_a1f4a32f" xml:space="preserve"><value>Aucune imprimante n'est sélectionnée.</value></data><data name="Loc_217ddf35" xml:space="preserve"><value>Il n'y a aucune donnée à imprimer.</value></data><data name="Loc_bd022806" xml:space="preserve"><value>Une erreur d'accès à la mémoire s'est produite lors de l'impression : {0}</value></data><data name="Loc_d8647479" xml:space="preserve"><value>Il n'y a aucune donnée à imprimer.</value></data><data name="Loc_c6c4d9d1" xml:space="preserve"><value>Une erreur s'est produite lors du traitement de la sortie : {0}</value></data><data name="Loc_0b469415" xml:space="preserve"><value>Préparation de l'imprimante...</value></data><data name="Loc_f0ff96b0" xml:space="preserve"><value>Aucune imprimante connectée</value></data><data name="Loc_c34a418a" xml:space="preserve"><value>La correspondance du numéro de série a échoué</value></data><data name="Loc_b6e744b0" xml:space="preserve"><value>La fenêtre Paramètres de mise en page ne peut pas être ouverte.
-{0}</value></data><data name="Loc_6206746c" xml:space="preserve"><value>Les données Excel n'ont pas été chargées.
-Tout d'abord, activez la liaison Excel et sélectionnez un fichier.</value></data><data name="Loc_de335bb3" xml:space="preserve"><value>Fichier lié : {0}</value></data><data name="Loc_623bf18e" xml:space="preserve"><value>Colonne 1 :</value></data><data name="Loc_bca77965" xml:space="preserve"><value>Colonne 2 :</value></data><data name="Loc_df4ffc77" xml:space="preserve"><value>Colonne 3 :</value></data><data name="Loc_e7535a03" xml:space="preserve"><value>Colonne 4 :</value></data><data name="Loc_db22657f" xml:space="preserve"><value>Le lien ne peut pas être ouvert.
-{0}</value></data><data name="Loc_68850ae9" xml:space="preserve"><value>Phrases courantes</value></data><data name="Loc_27b897ce" xml:space="preserve"><value>Seuls les fichiers Excel (.xlsx, .xlsm, .csv) sont pris en charge.</value></data><data name="Loc_f24d13ed" xml:space="preserve"><value>Erreur lors de l'ouverture du fichier Excel : {0}</value></data><data name="Loc_c3c2d311" xml:space="preserve"><value>Échec de l'envoi de la commande HOME : {0}</value></data><data name="Loc_599cb1c0" xml:space="preserve"><value>Les données Excel n'ont pas été chargées.</value></data><data name="Loc_6661f89c" xml:space="preserve"><value>Veuillez saisir la valeur que vous souhaitez rechercher.</value></data><data name="Loc_7acc2071" xml:space="preserve"><value>Aucune ligne correspondant aux valeurs que vous avez saisies n'a été trouvée.</value></data><data name="Loc_3ddaaac5" xml:space="preserve"><value>La recherche a échoué</value></data><data name="Loc_73261f67" xml:space="preserve"><value>Une erreur s'est produite lors de la récupération : {0}</value></data><data name="Loc_1b274a1e" xml:space="preserve"><value>Taille de l'étiquette : {0}x{1}mm</value></data><data name="Loc_e5a0536d" xml:space="preserve"><value>Sélectionnez un fichier Excel</value></data><data name="Loc_b4b319f5" xml:space="preserve"><value>Le fichier CSV a été chargé avec succès. Il y a
+Vérifiez l'alimentation de l'imprimante et les connexions des câbles.</value>
+  </data>
+  <data name="Loc_ba9d7434" xml:space="preserve">
+    <value>Erreur de commande d'autotest : {0}</value>
+  </data>
+  <data name="Loc_00566ab4" xml:space="preserve">
+    <value>Détails de l'imprimante (TSPL)</value>
+  </data>
+  <data name="Loc_7110f177" xml:space="preserve">
+    <value>Échec de la récupération des informations sur l'imprimante : {0}</value>
+  </data>
+  <data name="Loc_28c960db" xml:space="preserve">
+    <value>Veuillez sélectionner l'imprimante à connecter.</value>
+  </data>
+  <data name="Loc_3df66f65" xml:space="preserve">
+    <value>Au total, {0} cas sont liés</value>
+  </data>
+  <data name="Loc_217e0f7c" xml:space="preserve">
+    <value>Imprimer toutes les données (1 à {0} lignes, total {1} éléments)</value>
+  </data>
+  <data name="Loc_90b35c63" xml:space="preserve">
+    <value>Imprimer uniquement la page d'aperçu actuelle (ligne {0})</value>
+  </data>
+  <data name="Loc_1372687b" xml:space="preserve">
+    <value>Imprimer une page entière (1 à {0} pages, total {1} feuilles)</value>
+  </data>
+  <data name="Loc_d685dde3" xml:space="preserve">
+    <value>Imprimer uniquement la page en cours (page {0})</value>
+  </data>
+  <data name="Loc_dbb7b5b1" xml:space="preserve">
+    <value>{0}colonne × {1}ligne · Total {2:0.#}×{3:0.#}mm</value>
+  </data>
+  <data name="Loc_7bc9a66c" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la commande d'alimentation papier : {0}</value>
+  </data>
+  <data name="Loc_28058c60" xml:space="preserve">
+    <value>Veuillez sélectionner l'imprimante à partir de laquelle vous souhaitez imprimer.</value>
+  </data>
+  <data name="Loc_91546872" xml:space="preserve">
+    <value>La ligne actuelle (ligne {0}) a terminé l'impression de {1} feuilles d'étiquettes.</value>
+  </data>
+  <data name="Loc_c653cd7e" xml:space="preserve">
+    <value>Veuillez entrer le numéro de page correct à imprimer. (Exemple : 1, 3, 5-8)</value>
+  </data>
+  <data name="Loc_a4b06998" xml:space="preserve">
+    <value>Instructions de saisie de page</value>
+  </data>
+  <data name="Loc_39a16a49" xml:space="preserve">
+    <value>Impression des pages spécifiées terminée : {1} sur un total de {0} réussie ({2} chacune)</value>
+  </data>
+  <data name="Loc_a0d3d4da" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'ouverture du dossier Info : {0}</value>
+  </data>
+  <data name="Loc_019eea1d" xml:space="preserve">
+    <value>Maître des étiquettes {0} Démarrage...</value>
+  </data>
+  <data name="Loc_a18bc8e7" xml:space="preserve">
+    <value>Aucune imprimante d'étiquettes n'est connectée.</value>
+  </data>
+  <data name="Loc_7221932c" xml:space="preserve">
+    <value>Aucune imprimante d'étiquettes connectée</value>
+  </data>
+  <data name="Loc_0b965d57" xml:space="preserve">
+    <value>Imprimante non connectée</value>
+  </data>
+  <data name="Loc_ffe055d1" xml:space="preserve">
+    <value>Aucune imprimante d'étiquettes n'est connectée ou elle est éteinte.</value>
+  </data>
+  <data name="Loc_7fd6f437" xml:space="preserve">
+    <value>Erreur de détection d'imprimante : {0}</value>
+  </data>
+  <data name="Loc_13a68106" xml:space="preserve">
+    <value>Impossible de vérifier l'état de l'imprimante</value>
+  </data>
+  <data name="Loc_24ffd607" xml:space="preserve">
+    <value>Étiquette {0}×{1} mm</value>
+  </data>
+  <data name="Loc_5c979911" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'ouverture du site officiel : {0}</value>
+  </data>
+  <data name="Loc_f613c3d8" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'ouverture du lien Genuine Supplies Mall : {0}</value>
+  </data>
+  <data name="Loc_b4bdfb5c" xml:space="preserve">
+    <value>L'état de la connexion de l'imprimante a été actualisé.</value>
+  </data>
+  <data name="Loc_2cfb25dc" xml:space="preserve">
+    <value>état de l'imprimante</value>
+  </data>
+  <data name="Loc_8f053f2b" xml:space="preserve">
+    <value>Il n'y a actuellement aucune imprimante d'étiquettes en ligne (connectée).
+Vérifiez l'alimentation de l'imprimante et les connexions des câbles.</value>
+  </data>
+  <data name="Loc_ebbc6d89" xml:space="preserve">
+    <value>Échec de l'envoi de la commande de flux. Vérifiez l'état hors ligne de l'imprimante.</value>
+  </data>
+  <data name="Loc_2380f59c" xml:space="preserve">
+    <value>Erreur de commande d'alimentation : {0}</value>
+  </data>
+  <data name="Loc_25dd8db8" xml:space="preserve">
+    <value>Il n'y a actuellement aucune imprimante d'étiquettes en ligne.</value>
+  </data>
+  <data name="Loc_82429649" xml:space="preserve">
+    <value>Échec de l'envoi de la commande d'alignement d'origine.</value>
+  </data>
+  <data name="Loc_49f4fb87" xml:space="preserve">
+    <value>Erreur d'alignement d'origine : {0}</value>
+  </data>
+  <data name="Loc_0de6ea01" xml:space="preserve">
+    <value>Une commande de mesure et d'étalonnage automatique du capteur a été envoyée.
+L'imprimante alimente 1 à 2 feuilles de papier et termine la mesure.</value>
+  </data>
+  <data name="Loc_a3409825" xml:space="preserve">
+    <value>mesure du capteur</value>
+  </data>
+  <data name="Loc_e83c247d" xml:space="preserve">
+    <value>Échec de l'envoi de la commande.</value>
+  </data>
+  <data name="Loc_2f9e7b98" xml:space="preserve">
+    <value>Erreur d'étalonnage du capteur : {0}</value>
+  </data>
+  <data name="Loc_992d613a" xml:space="preserve">
+    <value>[{0}] Souhaitez-vous imprimer une étiquette d'auto-diagnostic matériel (SELFTEST) avec votre imprimante ?
+L'adresse IP de l'imprimante, la version du micrologiciel, la tension du capteur, etc. sont imprimées.</value>
+  </data>
+  <data name="Loc_c6bda514" xml:space="preserve">
+    <value>L'envoi de la commande d'autotest a échoué.</value>
+  </data>
+  <data name="Loc_13741cdc" xml:space="preserve">
+    <value>Date enregistrée : {0}</value>
+  </data>
+  <data name="Loc_08de9673" xml:space="preserve">
+    <value>Erreur lors de l'ouverture des paramètres de l'imprimante : {0}</value>
+  </data>
+  <data name="Loc_c09d2c3b" xml:space="preserve">
+    <value>Les spécifications d'étiquette par défaut ont été restaurées.</value>
+  </data>
+  <data name="Loc_b241c8b7" xml:space="preserve">
+    <value>Veuillez saisir la largeur sous forme d'un nombre entier compris entre 1 et 500 mm.</value>
+  </data>
+  <data name="Loc_d6c530f0" xml:space="preserve">
+    <value>Confirmer la saisie</value>
+  </data>
+  <data name="Loc_9bc7f391" xml:space="preserve">
+    <value>Veuillez saisir la hauteur sous forme d'un nombre entier compris entre 1 et 500 mm.</value>
+  </data>
+  <data name="Loc_acd8b0c0" xml:space="preserve">
+    <value>💾 Enregistrez et touchez pour terminer</value>
+  </data>
+  <data name="Loc_4c6afe12" xml:space="preserve">
+    <value>Enregistrez votre format modifié et revenez aux paramètres de la carte du menu tactile.</value>
+  </data>
+  <data name="Loc_b0a050e5" xml:space="preserve">
+    <value>Il n’y a aucun modèle d’étiquette à enregistrer.</value>
+  </data>
+  <data name="Loc_4f53cb47" xml:space="preserve">
+    <value>Échec de l'enregistrement du format d'étiquette actuel.</value>
+  </data>
+  <data name="Loc_9af3c3c7" xml:space="preserve">
+    <value>⚡ Le menu '{0}' a été enregistré dans la catégorie du pavé tactile [{1}].</value>
+  </data>
+  <data name="Loc_c4ce4b03" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'enregistrement du pavé tactile : {0}</value>
+  </data>
+  <data name="Loc_d2210158" xml:space="preserve">
+    <value>Au moins 1 page est requise.</value>
+  </data>
+  <data name="Loc_4c791c33" xml:space="preserve">
+    <value>Veuillez faire glisser les fichiers pris en charge (image, PDF, Excel *.xlsx/*.xls, modèle *.lbm).</value>
+  </data>
+  <data name="Loc_b25e21ad" xml:space="preserve">
+    <value>Notification de type de fichier</value>
+  </data>
+  <data name="Loc_7665e6db" xml:space="preserve">
+    <value>Achat terminé</value>
+  </data>
+  <data name="Loc_5cc1f97d" xml:space="preserve">
+    <value>🟢 Vous disposez déjà d'une licence perpétuelle.</value>
+  </data>
+  <data name="Loc_d3591602" xml:space="preserve">
+    <value>Toutes les fonctionnalités peuvent être utilisées sans restriction de nombre de fois ou de période de temps.</value>
+  </data>
+  <data name="Loc_53cc9bb4" xml:space="preserve">
+    <value>✓ Cette fonctionnalité existe déjà</value>
+  </data>
+  <data name="Loc_87b03ca8" xml:space="preserve">
+    <value>Expérience D-{0} · Aujourd'hui 0/3 fois</value>
+  </data>
+  <data name="Loc_15958fbf" xml:space="preserve">
+    <value>⏳ Vous avez utilisé tous vos billets d'essai gratuit (3 fois) aujourd'hui.</value>
+  </data>
+  <data name="Loc_a1837156" xml:space="preserve">
+    <value>3 tickets seront rechargés demain à minuit (00h00). (Période d'essai restante : {0} jours)
+Au lieu d'attendre, achetez une collection permanente maintenant et vous pourrez immédiatement imprimer un nombre illimité de copies.</value>
+  </data>
+  <data name="Loc_552a0ba1" xml:space="preserve">
+    <value>Expérience D-{0} · {1}/3 fois</value>
+  </data>
+  <data name="Loc_c8faca64" xml:space="preserve">
+    <value>🎁 Il existe actuellement un essai gratuit de 7 jours (jours restants : {0} jours)</value>
+  </data>
+  <data name="Loc_bded3015" xml:space="preserve">
+    <value>Billets gratuits restants aujourd'hui : {0}/{1}. Si vous achetez de manière permanente, vous pouvez l'utiliser à vie sans restrictions de billets ni expiration de l'expérience.</value>
+  </data>
+  <data name="Loc_61597d10" xml:space="preserve">
+    <value>Expérience expirée/verrouillée</value>
+  </data>
+  <data name="Loc_d2f8196b" xml:space="preserve">
+    <value>Après l'expiration de la période d'essai, l'accès au studio sera bloqué.
+Si vous déverrouillez définitivement le produit séparément du Microsoft Store, vous pouvez l'utiliser immédiatement.</value>
+  </data>
+  <data name="Loc_33cda942" xml:space="preserve">
+    <value>⏳ Connexion à la fenêtre de paiement du Microsoft Store...</value>
+  </data>
+  <data name="Loc_6865fdda" xml:space="preserve">
+    <value>Synchronisation terminée</value>
+  </data>
+  <data name="Loc_f8e38de9" xml:space="preserve">
+    <value>Il n'y a aucune page PDF à ouvrir.</value>
+  </data>
+  <data name="Loc_72dc2818" xml:space="preserve">
+    <value>⚠️ La ligne de séparation est coincée dans le code-barres/caractère à la position {0} (Ligne détectée : ligne {1}). Cliquez sur [✨ Détection/tri automatique AI].</value>
+  </data>
+  <data name="Loc_489abfec" xml:space="preserve">
+    <value>La spécification '{0}' a été enregistrée.</value>
+  </data>
+  <data name="Loc_dbe0a5e5" xml:space="preserve">
+    <value>Enregistrer le préréglage</value>
+  </data>
+  <data name="Loc_a10551be" xml:space="preserve">
+    <value>Au moins un préréglage doit être conservé.</value>
+  </data>
+  <data name="Loc_56c3c658" xml:space="preserve">
+    <value>Etes-vous sûr de vouloir supprimer le préréglage « {0} » ?</value>
+  </data>
+  <data name="Loc_60731c97" xml:space="preserve">
+    <value>Date d'expiration : {0:yyyy-MM-dd}</value>
+  </data>
+  <data name="Loc_ceabf283" xml:space="preserve">
+    <value>⏳ Fractionner le code-barres et réduire les marges...</value>
+  </data>
+  <data name="Loc_6a0dda9a" xml:space="preserve">
+    <value>Il n'y a aucune étiquette à imprimer.</value>
+  </data>
+  <data name="Loc_9cd53d09" xml:space="preserve">
+    <value>Veuillez sélectionner l'imprimante à partir de laquelle vous souhaitez imprimer en haut.</value>
+  </data>
+  <data name="Loc_0b4154de" xml:space="preserve">
+    <value>⏳ Impression et envoi d'étiquettes au total {0}...</value>
+  </data>
+  <data name="Loc_b6e18b12" xml:space="preserve">
+    <value>⏳ {0} / {1} Envoi impression d'étiquettes...</value>
+  </data>
+  <data name="Loc_8f068c85" xml:space="preserve">
+    <value>✅ Un total de {0} × {1} feuilles ont été imprimées !</value>
+  </data>
+  <data name="Loc_91f7aedd" xml:space="preserve">
+    <value>❌ Échec d'impression : {0}</value>
+  </data>
+  <data name="Loc_e876303f" xml:space="preserve">
+    <value>erreur d'impression</value>
+  </data>
+  <data name="Loc_f4c1c911" xml:space="preserve">
+    <value>Il n'y a aucune étiquette à enregistrer.</value>
+  </data>
+  <data name="Loc_19d4f04e" xml:space="preserve">
+    <value>⏳ {0} / {1} Création de pages PDF...</value>
+  </data>
+  <data name="Loc_d69f65da" xml:space="preserve">
+    <value>📄 Enregistré : {0}</value>
+  </data>
+  <data name="Loc_ab6ae165" xml:space="preserve">
+    <value>❌ Échec de l'enregistrement PDF : {0}</value>
+  </data>
+  <data name="Loc_05990fc4" xml:space="preserve">
+    <value>Erreur lors de l'enregistrement du PDF : {0}</value>
+  </data>
+  <data name="Loc_aa43af90" xml:space="preserve">
+    <value>Veuillez saisir le numéro du code-barres.</value>
+  </data>
+  <data name="Loc_dc462836" xml:space="preserve">
+    <value>La norme EAN-13 nécessite la saisie de 12 à 13 chiffres.</value>
+  </data>
+  <data name="Loc_27d3a3f8" xml:space="preserve">
+    <value>Erreur d'aperçu : {0}</value>
+  </data>
+  <data name="Loc_e7138cfd" xml:space="preserve">
+    <value>Veuillez sélectionner votre imprimante en haut.</value>
+  </data>
+  <data name="Loc_7231988a" xml:space="preserve">
+    <value>{0} feuilles d'étiquettes de codes-barres individuelles ont été imprimées.</value>
+  </data>
+  <data name="Loc_d9868d85" xml:space="preserve">
+    <value>Impression terminée</value>
+  </data>
+  <data name="Loc_97edc4d7" xml:space="preserve">
+    <value>Échec d'impression : {0}</value>
+  </data>
+  <data name="Loc_37dd4fea" xml:space="preserve">
+    <value>Erreur de création/impression du code-barres : {0}</value>
+  </data>
+  <data name="Loc_cf819f98" xml:space="preserve">
+    <value>↺ Les paramètres actuels du ruban ont été réinitialisés par défaut.</value>
+  </data>
+  <data name="Loc_af575c93" xml:space="preserve">
+    <value>↺ Tous les paramètres et listes de sauvegarde dans Ribbon Studio ont été réinitialisés.</value>
+  </data>
+  <data name="Loc_2dd627d5" xml:space="preserve">
+    <value>📋 Le modèle '{0}' a été chargé.</value>
+  </data>
+  <data name="Loc_53cfb820" xml:space="preserve">
+    <value>💾 Le modèle de ruban '{0}' a été enregistré.</value>
+  </data>
+  <data name="Loc_164daa1e" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir supprimer le modèle de ruban « {0} » ?</value>
+  </data>
+  <data name="Loc_cd437a9d" xml:space="preserve">
+    <value>Supprimer le modèle</value>
+  </data>
+  <data name="Loc_995b5be0" xml:space="preserve">
+    <value>🗑 Le modèle '{0}' a été supprimé.</value>
+  </data>
+  <data name="Loc_e9fe4e0a" xml:space="preserve">
+    <value>Veuillez d'abord sélectionner le modèle que vous souhaitez supprimer de la liste.</value>
+  </data>
+  <data name="Loc_2cea9fe9" xml:space="preserve">
+    <value>Veuillez saisir la phrase de félicitations ou de condoléances que vous souhaitez enregistrer.</value>
+  </data>
+  <data name="Loc_c15eda1c" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir supprimer l'expression « {0} » ?</value>
+  </data>
+  <data name="Loc_73768d45" xml:space="preserve">
+    <value>supprimer une phrase</value>
+  </data>
+  <data name="Loc_24414eb1" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir supprimer l'entrée « {0} » ?</value>
+  </data>
+  <data name="Loc_1076fc0f" xml:space="preserve">
+    <value>Veuillez saisir le message de l'expéditeur à enregistrer.</value>
+  </data>
+  <data name="Loc_cbc77b13" xml:space="preserve">
+    <value>⏳ Envoi des données d'impression du ruban de couronne à l'imprimante...</value>
+  </data>
+  <data name="Loc_32f1dac6" xml:space="preserve">
+    <value>✅[{0:HH:mm:ss}] Impression et transmission du ruban de couronne terminée !</value>
+  </data>
+  <data name="Loc_cf8a979e" xml:space="preserve">
+    <value>La sortie du ruban de couronne a été envoyée à l’imprimante.</value>
+  </data>
+  <data name="Loc_c27278e1" xml:space="preserve">
+    <value>↔ L'emplacement de '{0}' a été modifié. (Terminer l'édition avec ESC)</value>
+  </data>
+  <data name="Loc_9121d503" xml:space="preserve">
+    <value>✅ Le mode édition est terminé. (Si vous touchez la carte, elle sera imprimée immédiatement)</value>
+  </data>
+  <data name="Loc_697b7dd1" xml:space="preserve">
+    <value>✅ Le format Date/Heure/Séquence a été enregistré.</value>
+  </data>
+  <data name="Loc_048f42e0" xml:space="preserve">
+    <value>Veuillez saisir le nom de la catégorie.</value>
+  </data>
+  <data name="Loc_e20677c0" xml:space="preserve">
+    <value>« Tous » est le nom de l'onglet par défaut et ne peut pas être utilisé.</value>
+  </data>
+  <data name="Loc_71c388f9" xml:space="preserve">
+    <value>La catégorie '{0}' existe déjà.</value>
+  </data>
+  <data name="Loc_691d065e" xml:space="preserve">
+    <value>Vérifier les doublons</value>
+  </data>
+  <data name="Loc_2508224a" xml:space="preserve">
+    <value>✅ La catégorie « {0} » a été ajoutée.</value>
+  </data>
+  <data name="Loc_3e96e2de" xml:space="preserve">
+    <value>✎ La catégorie est passée de « {0} » à « {1} ».</value>
+  </data>
+  <data name="Loc_1d3c263d" xml:space="preserve">
+    <value>🗑 La catégorie '{0}' a été supprimée.</value>
+  </data>
+  <data name="Loc_e823dbce" xml:space="preserve">
+    <value>🎨 Le design de l'étiquette de connexion '{0}' a été mis à jour.</value>
+  </data>
+  <data name="Loc_e70904e6" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'ouverture de l'écran d'édition : {0}</value>
+  </data>
+  <data name="Loc_1b95a6e5" xml:space="preserve">
+    <value>🗑 Le menu '{0}' a été supprimé.</value>
+  </data>
+  <data name="Loc_b5f13230" xml:space="preserve">
+    <value>✅ Les paramètres du menu '{0}' ont été enregistrés.</value>
+  </data>
+  <data name="Loc_4a3d8ae7" xml:space="preserve">
+    <value>📋 Le menu '{0}' a été dupliqué.</value>
+  </data>
+  <data name="Loc_8e6b9080" xml:space="preserve">
+    <value>⏳ Impression {0} ({2})...</value>
+  </data>
+  <data name="Loc_b45fd545" xml:space="preserve">
+    <value>✅ [{0:HH:mm:ss}] {1} ({3}) imprimé</value>
+  </data>
+  <data name="Loc_c2ce4984" xml:space="preserve">
+    <value>Il n'y a pas de cartes de menu tactiles à modifier.</value>
+  </data>
+  <data name="Loc_91fc4ecf" xml:space="preserve">
+    <value>Veuillez entrer un nombre valide de largeur (15 ~ 210 mm) et de hauteur (10 ~ 300 mm).</value>
+  </data>
+  <data name="Loc_720a2076" xml:space="preserve">
+    <value>📐 Les spécifications papier d'un total de {0} cartes ont été modifiées en {1:0}×{2:0} mm.</value>
+  </data>
+  <data name="Loc_bf0e8b7c" xml:space="preserve">
+    <value>Il n'y a aucune carte à changer.</value>
+  </data>
+  <data name="Loc_1cdada32" xml:space="preserve">
+    <value>➕ Le menu '{0}' a été ajouté à la catégorie '{1}'.</value>
+  </data>
+  <data name="Loc_21a95007" xml:space="preserve">
+    <value>Les paramètres de votre pavé tactile ont été enregistrés.</value>
+  </data>
+  <data name="Loc_1ec962d6" xml:space="preserve">
+    <value>Exportation terminée</value>
+  </data>
+  <data name="Loc_8294f45f" xml:space="preserve">
+    <value>Les cartes de menu {0} ont été chargées.</value>
+  </data>
+  <data name="Loc_4cd9a045" xml:space="preserve">
+    <value>Importation terminée</value>
+  </data>
+  <data name="Loc_30f3519b" xml:space="preserve">
+    <value>Erreur d'importation : {0}</value>
+  </data>
+  <data name="Loc_5d1ddc47" xml:space="preserve">
+    <value>Au moins une police doit être conservée.</value>
+  </data>
+  <data name="Loc_81cc3343" xml:space="preserve">
+    <value>Veuillez sélectionner l'imprimante que vous souhaitez configurer en premier.</value>
+  </data>
+  <data name="Loc_84aa9624" xml:space="preserve">
+    <value>Veuillez saisir le nom du Wi-Fi (SSID).</value>
+  </data>
+  <data name="Loc_8baec352" xml:space="preserve">
+    <value>Veuillez saisir le nom du menu (bouton).</value>
+  </data>
+  <data name="Loc_d72cc21b" xml:space="preserve">
+    <value>Sélectionnez le format d'étiquette (.lbm) à connecter ou cliquez sur [Nouveau design sur l'écran d'édition] pour créer d'abord le format.</value>
+  </data>
+  <data name="Loc_7655d5e1" xml:space="preserve">
+    <value>Sélection du format requise</value>
+  </data>
+  <data name="Loc_c0975516" xml:space="preserve">
+    <value>Paramètres avancés</value>
+  </data>
+  <data name="Loc_bbd77a91" xml:space="preserve">
+    <value>Une erreur s'est produite lors du changement d'imprimante : {0}</value>
+  </data>
+  <data name="Loc_61dfece5" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la mise à jour de la liste des imprimantes : {0}</value>
+  </data>
+  <data name="Loc_cd6b4bb0" xml:space="preserve">
+    <value>Échec de transmission de la commande CALIBRATION : {0}</value>
+  </data>
+  <data name="Loc_7c5f46bd" xml:space="preserve">
+    <value>Sélection de la colonne de code-barres</value>
+  </data>
+  <data name="Loc_d3ae9586" xml:space="preserve">
+    <value>Sélectionnez la colonne que vous souhaitez utiliser comme code-barres :</value>
+  </data>
+  <data name="Loc_cea1abe9" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la récupération des informations de la colonne : {0}</value>
+  </data>
+  <data name="Loc_1f87d755" xml:space="preserve">
+    <value>Veuillez sélectionner une colonne.</value>
+  </data>
+  <data name="Loc_2b2fab61" xml:space="preserve">
+    <value>Prévisualisez la première ligne :</value>
+  </data>
+  <data name="Loc_ef5ea17c" xml:space="preserve">
+    <value>Paramètres de colonne</value>
+  </data>
+  <data name="Loc_87438e62" xml:space="preserve">
+    <value>Veuillez sélectionner la colonne à utiliser.</value>
+  </data>
+  <data name="Loc_0424120c" xml:space="preserve">
+    <value>Erreur lors de la mise à jour de l'aperçu : {0}</value>
+  </data>
+  <data name="Loc_471e7051" xml:space="preserve">
+    <value>Veuillez sélectionner au moins une colonne.</value>
+  </data>
+  <data name="Loc_6d3bdc5f" xml:space="preserve">
+    <value>Éditeur visuel de mise en page d'étiquettes</value>
+  </data>
+  <data name="Loc_40646958" xml:space="preserve">
+    <value>Voulez-vous réinitialiser tous les paramètres par défaut ?</value>
+  </data>
+  <data name="Loc_2d7cf974" xml:space="preserve">
+    <value>réinitialiser</value>
+  </data>
+  <data name="Loc_7220990c" xml:space="preserve">
+    <value>Exporter les paramètres de mise en page</value>
+  </data>
+  <data name="Loc_f4d94266" xml:space="preserve">
+    <value>Les paramètres de mise en page ont été exportés avec succès.</value>
+  </data>
+  <data name="Loc_2161a495" xml:space="preserve">
+    <value>Erreur d'exportation : {0}</value>
+  </data>
+  <data name="Loc_e669c35d" xml:space="preserve">
+    <value>Obtenir les paramètres de mise en page</value>
+  </data>
+  <data name="Loc_50b2d806" xml:space="preserve">
+    <value>Les paramètres de mise en page ont été importés avec succès.</value>
+  </data>
+  <data name="Loc_a0a456de" xml:space="preserve">
+    <value>Édition : {0}</value>
+  </data>
+  <data name="Loc_774fe686" xml:space="preserve">
+    <value>Fichier de licence introuvable.</value>
+  </data>
+  <data name="Loc_c110ef2e" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la lecture du fichier de licence : {0}</value>
+  </data>
+  <data name="Loc_3c9a268c" xml:space="preserve">
+    <value>Ce programme est une version démo.
+Lors du chargement de données Excel, la fonction est limitée à un maximum de 5 lignes.</value>
+  </data>
+  <data name="Loc_8e5ef88c" xml:space="preserve">
+    <value>Colonne 1</value>
+  </data>
+  <data name="Loc_353e78e5" xml:space="preserve">
+    <value>Colonne 2</value>
+  </data>
+  <data name="Loc_e290c9bf" xml:space="preserve">
+    <value>Colonne 3</value>
+  </data>
+  <data name="Loc_3d161d55" xml:space="preserve">
+    <value>Colonne 4</value>
+  </data>
+  <data name="Loc_a1f4a32f" xml:space="preserve">
+    <value>Aucune imprimante n'est sélectionnée.</value>
+  </data>
+  <data name="Loc_217ddf35" xml:space="preserve">
+    <value>Il n'y a aucune donnée à imprimer.</value>
+  </data>
+  <data name="Loc_bd022806" xml:space="preserve">
+    <value>Une erreur d'accès à la mémoire s'est produite lors de l'impression : {0}</value>
+  </data>
+  <data name="Loc_d8647479" xml:space="preserve">
+    <value>Il n'y a aucune donnée à imprimer.</value>
+  </data>
+  <data name="Loc_c6c4d9d1" xml:space="preserve">
+    <value>Une erreur s'est produite lors du traitement de la sortie : {0}</value>
+  </data>
+  <data name="Loc_0b469415" xml:space="preserve">
+    <value>Préparation de l'imprimante...</value>
+  </data>
+  <data name="Loc_f0ff96b0" xml:space="preserve">
+    <value>Aucune imprimante connectée</value>
+  </data>
+  <data name="Loc_c34a418a" xml:space="preserve">
+    <value>La correspondance du numéro de série a échoué</value>
+  </data>
+  <data name="Loc_b6e744b0" xml:space="preserve">
+    <value>La fenêtre Paramètres de mise en page ne peut pas être ouverte.
+{0}</value>
+  </data>
+  <data name="Loc_6206746c" xml:space="preserve">
+    <value>Les données Excel n'ont pas été chargées.
+Tout d'abord, activez la liaison Excel et sélectionnez un fichier.</value>
+  </data>
+  <data name="Loc_de335bb3" xml:space="preserve">
+    <value>Fichier lié : {0}</value>
+  </data>
+  <data name="Loc_623bf18e" xml:space="preserve">
+    <value>Colonne 1 :</value>
+  </data>
+  <data name="Loc_bca77965" xml:space="preserve">
+    <value>Colonne 2 :</value>
+  </data>
+  <data name="Loc_df4ffc77" xml:space="preserve">
+    <value>Colonne 3 :</value>
+  </data>
+  <data name="Loc_e7535a03" xml:space="preserve">
+    <value>Colonne 4 :</value>
+  </data>
+  <data name="Loc_db22657f" xml:space="preserve">
+    <value>Le lien ne peut pas être ouvert.
+{0}</value>
+  </data>
+  <data name="Loc_68850ae9" xml:space="preserve">
+    <value>Phrases courantes</value>
+  </data>
+  <data name="Loc_27b897ce" xml:space="preserve">
+    <value>Seuls les fichiers Excel (.xlsx, .xlsm, .csv) sont pris en charge.</value>
+  </data>
+  <data name="Loc_f24d13ed" xml:space="preserve">
+    <value>Erreur lors de l'ouverture du fichier Excel : {0}</value>
+  </data>
+  <data name="Loc_c3c2d311" xml:space="preserve">
+    <value>Échec de l'envoi de la commande HOME : {0}</value>
+  </data>
+  <data name="Loc_599cb1c0" xml:space="preserve">
+    <value>Les données Excel n'ont pas été chargées.</value>
+  </data>
+  <data name="Loc_6661f89c" xml:space="preserve">
+    <value>Veuillez saisir la valeur que vous souhaitez rechercher.</value>
+  </data>
+  <data name="Loc_7acc2071" xml:space="preserve">
+    <value>Aucune ligne correspondant aux valeurs que vous avez saisies n'a été trouvée.</value>
+  </data>
+  <data name="Loc_3ddaaac5" xml:space="preserve">
+    <value>La recherche a échoué</value>
+  </data>
+  <data name="Loc_73261f67" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la récupération : {0}</value>
+  </data>
+  <data name="Loc_1b274a1e" xml:space="preserve">
+    <value>Taille de l'étiquette : {0}x{1}mm</value>
+  </data>
+  <data name="Loc_e5a0536d" xml:space="preserve">
+    <value>Sélectionnez un fichier Excel</value>
+  </data>
+  <data name="Loc_b4b319f5" xml:space="preserve">
+    <value>Le fichier CSV a été chargé avec succès. Il y a
 lignes au total {0}.
-La première colonne est utilisée comme code-barres.</value></data><data name="Loc_1e06f391" xml:space="preserve"><value>Impossible de lire les données du fichier CSV.</value></data><data name="Loc_b781a676" xml:space="preserve"><value>Les anciens fichiers Excel (.xls) ne sont pas pris en charge.
-Veuillez l'enregistrer sous « Classeur Excel (*.xlsx) » via « Enregistrer sous » dans Excel, puis sélectionnez-le à nouveau.</value></data><data name="Loc_ef79fdea" xml:space="preserve"><value>Format de fichier non pris en charge.
-Ne prend en charge que les fichiers « .xlsx », « .xlsm » ou « .csv ».</value></data><data name="Loc_fb82a988" xml:space="preserve"><value>Erreur de chargement des données Excel : {0}</value></data><data name="Loc_ebc49fbe" xml:space="preserve"><value>Feuille de travail introuvable.</value></data><data name="Loc_233936e0" xml:space="preserve"><value>Il n'y a aucune donnée dans le fichier Excel.</value></data><data name="Loc_9e6f418f" xml:space="preserve"><value>Le fichier Excel a été chargé avec succès. Il y a
+La première colonne est utilisée comme code-barres.</value>
+  </data>
+  <data name="Loc_1e06f391" xml:space="preserve">
+    <value>Impossible de lire les données du fichier CSV.</value>
+  </data>
+  <data name="Loc_b781a676" xml:space="preserve">
+    <value>Les anciens fichiers Excel (.xls) ne sont pas pris en charge.
+Veuillez l'enregistrer sous « Classeur Excel (*.xlsx) » via « Enregistrer sous » dans Excel, puis sélectionnez-le à nouveau.</value>
+  </data>
+  <data name="Loc_ef79fdea" xml:space="preserve">
+    <value>Format de fichier non pris en charge.
+Ne prend en charge que les fichiers « .xlsx », « .xlsm » ou « .csv ».</value>
+  </data>
+  <data name="Loc_fb82a988" xml:space="preserve">
+    <value>Erreur de chargement des données Excel : {0}</value>
+  </data>
+  <data name="Loc_ebc49fbe" xml:space="preserve">
+    <value>Feuille de travail introuvable.</value>
+  </data>
+  <data name="Loc_233936e0" xml:space="preserve">
+    <value>Il n'y a aucune donnée dans le fichier Excel.</value>
+  </data>
+  <data name="Loc_9e6f418f" xml:space="preserve">
+    <value>Le fichier Excel a été chargé avec succès. Il y a
 lignes au total {0}.
 
 Colonnes sélectionnées :
-{1}</value></data><data name="Loc_c1b8c761" xml:space="preserve"><value>Il n'y a aucune donnée valide dans la colonne sélectionnée.</value></data><data name="Loc_337c2930" xml:space="preserve"><value>Une erreur s'est produite lors du traitement du fichier Excel : {0}</value></data><data name="Loc_82d746c4" xml:space="preserve"><value>Ce format de fichier n'est pas pris en charge.
-Seuls les fichiers CSV, XLSX et XLS sont pris en charge.</value></data><data name="Loc_81f57e13" xml:space="preserve"><value>Une erreur s'est produite lors de la lecture du fichier Excel : {0}</value></data><data name="Loc_e02fb3db" xml:space="preserve"><value>Excel ne trouve pas « {0} ».
-Seul le code-barres par défaut est imprimé.</value></data><data name="Loc_85f5ea2a" xml:space="preserve"><value>Erreur de traitement de liaison Excel : {0}</value></data><data name="Loc_e73cc226" xml:space="preserve"><value>Les données Excel n'ont pas été chargées.
-Tout d'abord, sélectionnez le fichier Excel.</value></data><data name="Loc_a036ed69" xml:space="preserve"><value>Vérifier la sortie</value></data><data name="Loc_3da2a70f" xml:space="preserve"><value>Il n’y a aucune donnée valide à afficher.</value></data><data name="Loc_845788c3" xml:space="preserve"><value>Une erreur s'est produite lors de l'impression de la section Excel : {0}</value></data><data name="Loc_6f341a80" xml:space="preserve"><value>Aucune colonne n'a été sélectionnée pour l'impression.
-Veuillez activer au moins une colonne dans les paramètres de position des colonnes.</value></data><data name="Loc_64f4fd41" xml:space="preserve"><value>Vérifier la sortie complète</value></data><data name="Loc_b101d068" xml:space="preserve"><value>Une erreur s'est produite lors de l'impression d'une section Excel multi-colonnes : {0}</value></data><data name="Loc_d8f55699" xml:space="preserve"><value>Impossible d'ouvrir les informations sur le programme : {0}</value></data><data name="Loc_d9dd0e00" xml:space="preserve"><value>Enregistrer le projet</value></data><data name="Loc_779ff377" xml:space="preserve"><value>Votre projet a été enregistré.</value></data><data name="Loc_64e12b18" xml:space="preserve"><value>Erreur d'enregistrement : {0}</value></data><data name="Loc_2575d370" xml:space="preserve"><value>Charger le projet</value></data><data name="Loc_4fdfb0e3" xml:space="preserve"><value>Le projet a été chargé.</value></data><data name="Loc_bb9b464b" xml:space="preserve"><value>Erreur de chargement : {0}</value></data><data name="Loc_daf7149c" xml:space="preserve"><value>Impossible d'ouvrir les informations de licence : {0}</value></data><data name="Loc_8ecfb74a" xml:space="preserve"><value>prix</value></data><data name="Loc_af5c7201" xml:space="preserve"><value>Remarques</value></data><data name="Loc_9757db00" xml:space="preserve"><value>AdjustForm ne peut pas être ouvert.
-{0}</value></data><data name="Loc_9b1382e2" xml:space="preserve"><value>Colonne {0} :</value></data><data name="Loc_8c71db4a" xml:space="preserve"><value>Colonne 1 (Nom du produit) :</value></data><data name="Loc_1c71459f" xml:space="preserve"><value>Colonne 2 (Prix) :</value></data><data name="Loc_bc3588a5" xml:space="preserve"><value>Colonne 3 (remarques) :</value></data><data name="Loc_893557b4" xml:space="preserve"><value>Colonne 4 (code-barres) :</value></data><data name="Loc_167306db" xml:space="preserve"><value>Papeterie commune</value></data><data name="Loc_cc996616" xml:space="preserve"><value>Seuls les fichiers Excel (.xlsx, .xls, .csv) sont pris en charge.</value></data><data name="Loc_14e0ca97" xml:space="preserve"><value>Voulez-vous imprimer toutes les données dans un fichier Excel ?
+{1}</value>
+  </data>
+  <data name="Loc_c1b8c761" xml:space="preserve">
+    <value>Il n'y a aucune donnée valide dans la colonne sélectionnée.</value>
+  </data>
+  <data name="Loc_337c2930" xml:space="preserve">
+    <value>Une erreur s'est produite lors du traitement du fichier Excel : {0}</value>
+  </data>
+  <data name="Loc_82d746c4" xml:space="preserve">
+    <value>Ce format de fichier n'est pas pris en charge.
+Seuls les fichiers CSV, XLSX et XLS sont pris en charge.</value>
+  </data>
+  <data name="Loc_81f57e13" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la lecture du fichier Excel : {0}</value>
+  </data>
+  <data name="Loc_e02fb3db" xml:space="preserve">
+    <value>Excel ne trouve pas « {0} ».
+Seul le code-barres par défaut est imprimé.</value>
+  </data>
+  <data name="Loc_85f5ea2a" xml:space="preserve">
+    <value>Erreur de traitement de liaison Excel : {0}</value>
+  </data>
+  <data name="Loc_e73cc226" xml:space="preserve">
+    <value>Les données Excel n'ont pas été chargées.
+Tout d'abord, sélectionnez le fichier Excel.</value>
+  </data>
+  <data name="Loc_a036ed69" xml:space="preserve">
+    <value>Vérifier la sortie</value>
+  </data>
+  <data name="Loc_3da2a70f" xml:space="preserve">
+    <value>Il n’y a aucune donnée valide à afficher.</value>
+  </data>
+  <data name="Loc_845788c3" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'impression de la section Excel : {0}</value>
+  </data>
+  <data name="Loc_6f341a80" xml:space="preserve">
+    <value>Aucune colonne n'a été sélectionnée pour l'impression.
+Veuillez activer au moins une colonne dans les paramètres de position des colonnes.</value>
+  </data>
+  <data name="Loc_64f4fd41" xml:space="preserve">
+    <value>Vérifier la sortie complète</value>
+  </data>
+  <data name="Loc_b101d068" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'impression d'une section Excel multi-colonnes : {0}</value>
+  </data>
+  <data name="Loc_d8f55699" xml:space="preserve">
+    <value>Impossible d'ouvrir les informations sur le programme : {0}</value>
+  </data>
+  <data name="Loc_d9dd0e00" xml:space="preserve">
+    <value>Enregistrer le projet</value>
+  </data>
+  <data name="Loc_779ff377" xml:space="preserve">
+    <value>Votre projet a été enregistré.</value>
+  </data>
+  <data name="Loc_64e12b18" xml:space="preserve">
+    <value>Erreur d'enregistrement : {0}</value>
+  </data>
+  <data name="Loc_2575d370" xml:space="preserve">
+    <value>Charger le projet</value>
+  </data>
+  <data name="Loc_4fdfb0e3" xml:space="preserve">
+    <value>Le projet a été chargé.</value>
+  </data>
+  <data name="Loc_bb9b464b" xml:space="preserve">
+    <value>Erreur de chargement : {0}</value>
+  </data>
+  <data name="Loc_daf7149c" xml:space="preserve">
+    <value>Impossible d'ouvrir les informations de licence : {0}</value>
+  </data>
+  <data name="Loc_8ecfb74a" xml:space="preserve">
+    <value>prix</value>
+  </data>
+  <data name="Loc_af5c7201" xml:space="preserve">
+    <value>Remarques</value>
+  </data>
+  <data name="Loc_9757db00" xml:space="preserve">
+    <value>AdjustForm ne peut pas être ouvert.
+{0}</value>
+  </data>
+  <data name="Loc_9b1382e2" xml:space="preserve">
+    <value>Colonne {0} :</value>
+  </data>
+  <data name="Loc_8c71db4a" xml:space="preserve">
+    <value>Colonne 1 (Nom du produit) :</value>
+  </data>
+  <data name="Loc_1c71459f" xml:space="preserve">
+    <value>Colonne 2 (Prix) :</value>
+  </data>
+  <data name="Loc_bc3588a5" xml:space="preserve">
+    <value>Colonne 3 (remarques) :</value>
+  </data>
+  <data name="Loc_893557b4" xml:space="preserve">
+    <value>Colonne 4 (code-barres) :</value>
+  </data>
+  <data name="Loc_167306db" xml:space="preserve">
+    <value>Papeterie commune</value>
+  </data>
+  <data name="Loc_cc996616" xml:space="preserve">
+    <value>Seuls les fichiers Excel (.xlsx, .xls, .csv) sont pris en charge.</value>
+  </data>
+  <data name="Loc_14e0ca97" xml:space="preserve">
+    <value>Voulez-vous imprimer toutes les données dans un fichier Excel ?
 
-Il y a un total de {0} lignes.</value></data><data name="Loc_1610c525" xml:space="preserve"><value>Une erreur s'est produite lors de la sortie Excel complète : {0}</value></data><data name="Loc_f42ca448" xml:space="preserve"><value>Voulez-vous imprimer toutes les données dans un fichier Excel ?
+Il y a un total de {0} lignes.</value>
+  </data>
+  <data name="Loc_1610c525" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la sortie Excel complète : {0}</value>
+  </data>
+  <data name="Loc_f42ca448" xml:space="preserve">
+    <value>Voulez-vous imprimer toutes les données dans un fichier Excel ?
 
 Il y a un total de {0} lignes.
-Nombre de colonnes sélectionnées : {1}</value></data><data name="Loc_bf48954d" xml:space="preserve"><value>Une erreur s'est produite lors de la sortie Excel multi-colonnes complète : {0}</value></data><data name="Loc_bf21a742" xml:space="preserve"><value>contrôle de position</value></data><data name="Loc_856a60a1" xml:space="preserve"><value>largeur</value></data><data name="Loc_9806b858" xml:space="preserve"><value>Une erreur s'est produite lors de l'enregistrement : {0}</value></data><data name="Loc_b782b0a3" xml:space="preserve"><value>erreur de sauvegarde</value></data><data name="Loc_b0a1a9a5" xml:space="preserve"><value>Préparation de l'impression (0%)</value></data><data name="Loc_b0ee86e1" xml:space="preserve"><value>Préparation de l'impression ({0}%)</value></data><data name="Loc_07bad201" xml:space="preserve"><value>Transfert terminé : {0} / {1} pages
-Sortie réelle : {2} / {3} pages</value></data><data name="Loc_6e0f4916" xml:space="preserve"><value>Erreur : bloqué lors de la {0}ème impression</value></data><data name="Loc_83633849" xml:space="preserve"><value>L'impression est terminée.</value></data><data name="Loc_133815d2" xml:space="preserve"><value>La connexion a échoué.</value></data><data name="PdfOpenBtnShort" xml:space="preserve"><value>📂 Ouvrir PDF</value></data><data name="TouchQrHint" xml:space="preserve"><value>Saisissez le texte ou l'URL pour le code QR</value></data><data name="TouchBarcodeHint" xml:space="preserve"><value>Saisissez le code-barres (laisser vide pour imprimer sans)</value></data><data name="PrinterConnectedSpoolerFmt" xml:space="preserve"><value>✅ [{0}] Connecté (Mode spouleur Windows)</value></data><data name="PrinterConnectedSerialFmt" xml:space="preserve"><value>✅ [{0}] Connecté (Série : {1})</value></data><data name="PrinterReadySpoolerBadge" xml:space="preserve"><value>🟢 Prêt (Mode spouleur)</value></data><data name="PrinterReadyBadge" xml:space="preserve"><value>🟢 Prêt (Ready)</value></data><data name="PrinterQueryFailedFmt" xml:space="preserve"><value>❌ Échec de la lecture des informations : {0}</value></data><data name="HwSpecCommMode" xml:space="preserve"><value>Mode de communication</value></data><data name="HwSpecTsplBidi" xml:space="preserve"><value>Mode bidirectionnel TSPL</value></data><data name="HwSpecSpoolerMode" xml:space="preserve"><value>Mode spouleur Windows</value></data><data name="HwSpecResolution" xml:space="preserve"><value>Résolution</value></data><data name="HwSpecManualSuffix" xml:space="preserve"><value>(Manuel)</value></data><data name="HwSpecModel" xml:space="preserve"><value>Modèle</value></data><data name="HwSpecSerial" xml:space="preserve"><value>N° de série</value></data><data name="HwSpecFirmware" xml:space="preserve"><value>Micrologiciel</value></data><data name="HwSpecMileage" xml:space="preserve"><value>Distance cumulée</value></data><data name="HwSpecSensorType" xml:space="preserve"><value>Type de capteur</value></data><data name="HwSpecPaperWidth" xml:space="preserve"><value>Largeur papier</value></data><data name="HwSpecPaperLength" xml:space="preserve"><value>Longueur papier</value></data><data name="HwSpecGap" xml:space="preserve"><value>Espace (Gap)</value></data><data name="HwSpecBline" xml:space="preserve"><value>Marque noire (Bline)</value></data><data name="HwSpecRibbon" xml:space="preserve"><value>Ruban</value></data><data name="HwSpecCutter" xml:space="preserve"><value>Massicot</value></data><data name="HwSpecPostPrint" xml:space="preserve"><value>Action post-impression</value></data><data name="HwSpecPrintSpeed" xml:space="preserve"><value>Vitesse d'impression</value></data><data name="HwSpecPrintDensity" xml:space="preserve"><value>Densité d'impression</value></data><data name="HwSpecGapInt" xml:space="preserve"><value>Sensibilité espace</value></data><data name="HwSpecBlineInt" xml:space="preserve"><value>Sensibilité marque noire</value></data><data name="HwSpecContInt" xml:space="preserve"><value>Sensibilité continu</value></data><data name="HwSpecFeedOffset" xml:space="preserve"><value>Décalage d'avance</value></data><data name="HwSpecLimitFeed" xml:space="preserve"><value>Limite d'avance</value></data><data name="HwSpecRefPoint" xml:space="preserve"><value>Point de référence</value></data><data name="HwSpecIpAddr" xml:space="preserve"><value>Adresse IP</value></data><data name="HwSpecMacAddr" xml:space="preserve"><value>Adresse MAC</value></data><data name="HwSpecComPort" xml:space="preserve"><value>Port COM</value></data><data name="HwSpecConnPort" xml:space="preserve"><value>Port de connexion</value></data><data name="HwSpecConnType" xml:space="preserve"><value>Type de connexion</value></data><data name="HwSpecLiveStatus" xml:space="preserve"><value>État en temps réel</value></data><data name="HwStatusReady" xml:space="preserve"><value>Prêt</value></data><data name="HwStatusReadySpooler" xml:space="preserve"><value>Prêt (Mode Spouleur)</value></data><data name="HwStatusReadyBtSerial" xml:space="preserve"><value>Prêt (Mode série Bluetooth)</value></data><data name="HwStatusOfflineUsb" xml:space="preserve"><value>Hors ligne (USB déconnecté / Éteint)</value></data><data name="HwStatusOfflineNet" xml:space="preserve"><value>Hors ligne (Aucune réponse réseau / Éteint)</value></data><data name="HwStatusOfflineBt" xml:space="preserve"><value>Hors ligne (Bluetooth déconnecté / Éteint)</value></data><data name="HwStatusOfflineNoResp" xml:space="preserve"><value>Hors ligne (Aucune réponse)</value></data><data name="HwStatusOfflineWork" xml:space="preserve"><value>Hors ligne (Travailler hors connexion)</value></data><data name="TouchToastEditModeHint" xml:space="preserve"><value>⚙️ Mode édition : Glisser · Cliquer · ESC pour quitter</value></data><data name="RibbonTopMarginLabel" xml:space="preserve"><value>Marge haut</value></data><data name="BtDiscTitle" xml:space="preserve"><value>Appareils Bluetooth à proximité</value></data><data name="BtDiscOpenBtn" xml:space="preserve"><value>📡 Rechercher à proximité</value></data><data name="BtDiscOpenTip" xml:space="preserve"><value>Recherchez des imprimantes Bluetooth à proximité et associez-les directement. (Sans pilote)</value></data><data name="BtDiscHint" xml:space="preserve"><value>Allumez l’imprimante et activez le mode appairage (visible). Seules les imprimantes Bluetooth classiques (SPP) impriment via port série.</value></data><data name="BtDiscColName" xml:space="preserve"><value>Appareil</value></data><data name="BtDiscColMac" xml:space="preserve"><value>Adresse MAC</value></data><data name="BtDiscColStatus" xml:space="preserve"><value>État</value></data><data name="BtDiscColPort" xml:space="preserve"><value>Port</value></data><data name="BtDiscStatusPaired" xml:space="preserve"><value>Appairé</value></data><data name="BtDiscStatusUnpaired" xml:space="preserve"><value>Non appairé</value></data><data name="BtDiscStatusConnected" xml:space="preserve"><value>Connecté</value></data><data name="BtDiscScanBtn" xml:space="preserve"><value>🔄 Rechercher</value></data><data name="BtDiscPairBtn" xml:space="preserve"><value>🔗 Appairer la sélection</value></data><data name="BtDiscCloseBtn" xml:space="preserve"><value>Fermer</value></data><data name="BtDiscShowAll" xml:space="preserve"><value>Afficher les autres appareils</value></data><data name="BtDiscPinLabel" xml:space="preserve"><value>PIN (optionnel)</value></data><data name="BtDiscScanning" xml:space="preserve"><value>⏳ Recherche d’appareils Bluetooth à proximité... (env. 10 s)</value></data><data name="BtDiscFoundFmt" xml:space="preserve"><value>✅ {0} appareils trouvés ({1} imprimantes)</value></data><data name="BtDiscNoneFound" xml:space="preserve"><value>Aucun appareil Bluetooth trouvé. Vérifiez que l’imprimante est détectable.</value></data><data name="BtDiscNoAdapter" xml:space="preserve"><value>Adaptateur Bluetooth introuvable ou désactivé. Activez le Bluetooth dans les paramètres Windows.</value></data><data name="BtDiscSelectFirst" xml:space="preserve"><value>Sélectionnez un appareil à appairer.</value></data><data name="BtDiscPairingFmt" xml:space="preserve"><value>⏳ Appairage de [{0}] et configuration du port série (SPP)...</value></data><data name="BtDiscPairSuccessFmt" xml:space="preserve"><value>✅ [{0}] appairé · Port {1} attribué.</value></data><data name="BtDiscPairNoPortFmt" xml:space="preserve"><value>[{0}] est appairé mais aucun port série (COM) n’a été créé. Relancez la recherche ou vérifiez le support SPP.</value></data><data name="BtDiscPairFailFmt" xml:space="preserve"><value>❌ Échec de l’appairage : {0}</value></data><data name="BtDiscAlreadyPairedFmt" xml:space="preserve"><value>✅ [{0}] déjà appairé · Port {1}</value></data><data name="BtDiscConnectedToast" xml:space="preserve"><value>✅ Imprimante Bluetooth [{0}] ({1}) sélectionnée comme cible.</value></data><data name="BtDiscRowPairBtn" xml:space="preserve"><value>Appairer</value></data>
+Nombre de colonnes sélectionnées : {1}</value>
+  </data>
+  <data name="Loc_bf48954d" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la sortie Excel multi-colonnes complète : {0}</value>
+  </data>
+  <data name="Loc_bf21a742" xml:space="preserve">
+    <value>contrôle de position</value>
+  </data>
+  <data name="Loc_856a60a1" xml:space="preserve">
+    <value>largeur</value>
+  </data>
+  <data name="Loc_9806b858" xml:space="preserve">
+    <value>Une erreur s'est produite lors de l'enregistrement : {0}</value>
+  </data>
+  <data name="Loc_b782b0a3" xml:space="preserve">
+    <value>erreur de sauvegarde</value>
+  </data>
+  <data name="Loc_b0a1a9a5" xml:space="preserve">
+    <value>Préparation de l'impression (0%)</value>
+  </data>
+  <data name="Loc_b0ee86e1" xml:space="preserve">
+    <value>Préparation de l'impression ({0}%)</value>
+  </data>
+  <data name="Loc_07bad201" xml:space="preserve">
+    <value>Transfert terminé : {0} / {1} pages
+Sortie réelle : {2} / {3} pages</value>
+  </data>
+  <data name="Loc_6e0f4916" xml:space="preserve">
+    <value>Erreur : bloqué lors de la {0}ème impression</value>
+  </data>
+  <data name="Loc_83633849" xml:space="preserve">
+    <value>L'impression est terminée.</value>
+  </data>
+  <data name="Loc_133815d2" xml:space="preserve">
+    <value>La connexion a échoué.</value>
+  </data>
+  <data name="PdfOpenBtnShort" xml:space="preserve">
+    <value>📂 Ouvrir PDF</value>
+  </data>
+  <data name="TouchQrHint" xml:space="preserve">
+    <value>Saisissez le texte ou l'URL pour le code QR</value>
+  </data>
+  <data name="TouchBarcodeHint" xml:space="preserve">
+    <value>Saisissez le code-barres (laisser vide pour imprimer sans)</value>
+  </data>
+  <data name="PrinterConnectedSpoolerFmt" xml:space="preserve">
+    <value>✅ [{0}] Connecté (Mode spouleur Windows)</value>
+  </data>
+  <data name="PrinterConnectedSerialFmt" xml:space="preserve">
+    <value>✅ [{0}] Connecté (Série : {1})</value>
+  </data>
+  <data name="PrinterReadySpoolerBadge" xml:space="preserve">
+    <value>🟢 Prêt (Mode spouleur)</value>
+  </data>
+  <data name="PrinterReadyBadge" xml:space="preserve">
+    <value>🟢 Prêt (Ready)</value>
+  </data>
+  <data name="PrinterQueryFailedFmt" xml:space="preserve">
+    <value>❌ Échec de la lecture des informations : {0}</value>
+  </data>
+  <data name="HwSpecCommMode" xml:space="preserve">
+    <value>Mode de communication</value>
+  </data>
+  <data name="HwSpecTsplBidi" xml:space="preserve">
+    <value>Mode bidirectionnel TSPL</value>
+  </data>
+  <data name="HwSpecSpoolerMode" xml:space="preserve">
+    <value>Mode spouleur Windows</value>
+  </data>
+  <data name="HwSpecResolution" xml:space="preserve">
+    <value>Résolution</value>
+  </data>
+  <data name="HwSpecManualSuffix" xml:space="preserve">
+    <value>(Manuel)</value>
+  </data>
+  <data name="HwSpecModel" xml:space="preserve">
+    <value>Modèle</value>
+  </data>
+  <data name="HwSpecSerial" xml:space="preserve">
+    <value>N° de série</value>
+  </data>
+  <data name="HwSpecFirmware" xml:space="preserve">
+    <value>Micrologiciel</value>
+  </data>
+  <data name="HwSpecMileage" xml:space="preserve">
+    <value>Distance cumulée</value>
+  </data>
+  <data name="HwSpecSensorType" xml:space="preserve">
+    <value>Type de capteur</value>
+  </data>
+  <data name="HwSpecPaperWidth" xml:space="preserve">
+    <value>Largeur papier</value>
+  </data>
+  <data name="HwSpecPaperLength" xml:space="preserve">
+    <value>Longueur papier</value>
+  </data>
+  <data name="HwSpecGap" xml:space="preserve">
+    <value>Espace (Gap)</value>
+  </data>
+  <data name="HwSpecBline" xml:space="preserve">
+    <value>Marque noire (Bline)</value>
+  </data>
+  <data name="HwSpecRibbon" xml:space="preserve">
+    <value>Ruban</value>
+  </data>
+  <data name="HwSpecCutter" xml:space="preserve">
+    <value>Massicot</value>
+  </data>
+  <data name="HwSpecPostPrint" xml:space="preserve">
+    <value>Action post-impression</value>
+  </data>
+  <data name="HwSpecPrintSpeed" xml:space="preserve">
+    <value>Vitesse d'impression</value>
+  </data>
+  <data name="HwSpecPrintDensity" xml:space="preserve">
+    <value>Densité d'impression</value>
+  </data>
+  <data name="HwSpecGapInt" xml:space="preserve">
+    <value>Sensibilité espace</value>
+  </data>
+  <data name="HwSpecBlineInt" xml:space="preserve">
+    <value>Sensibilité marque noire</value>
+  </data>
+  <data name="HwSpecContInt" xml:space="preserve">
+    <value>Sensibilité continu</value>
+  </data>
+  <data name="HwSpecFeedOffset" xml:space="preserve">
+    <value>Décalage d'avance</value>
+  </data>
+  <data name="HwSpecLimitFeed" xml:space="preserve">
+    <value>Limite d'avance</value>
+  </data>
+  <data name="HwSpecRefPoint" xml:space="preserve">
+    <value>Point de référence</value>
+  </data>
+  <data name="HwSpecIpAddr" xml:space="preserve">
+    <value>Adresse IP</value>
+  </data>
+  <data name="HwSpecMacAddr" xml:space="preserve">
+    <value>Adresse MAC</value>
+  </data>
+  <data name="HwSpecComPort" xml:space="preserve">
+    <value>Port COM</value>
+  </data>
+  <data name="HwSpecConnPort" xml:space="preserve">
+    <value>Port de connexion</value>
+  </data>
+  <data name="HwSpecConnType" xml:space="preserve">
+    <value>Type de connexion</value>
+  </data>
+  <data name="HwSpecLiveStatus" xml:space="preserve">
+    <value>État en temps réel</value>
+  </data>
+  <data name="HwStatusReady" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="HwStatusReadySpooler" xml:space="preserve">
+    <value>Prêt (Mode Spouleur)</value>
+  </data>
+  <data name="HwStatusReadyBtSerial" xml:space="preserve">
+    <value>Prêt (Mode série Bluetooth)</value>
+  </data>
+  <data name="HwStatusOfflineUsb" xml:space="preserve">
+    <value>Hors ligne (USB déconnecté / Éteint)</value>
+  </data>
+  <data name="HwStatusOfflineNet" xml:space="preserve">
+    <value>Hors ligne (Aucune réponse réseau / Éteint)</value>
+  </data>
+  <data name="HwStatusOfflineBt" xml:space="preserve">
+    <value>Hors ligne (Bluetooth déconnecté / Éteint)</value>
+  </data>
+  <data name="HwStatusOfflineNoResp" xml:space="preserve">
+    <value>Hors ligne (Aucune réponse)</value>
+  </data>
+  <data name="HwStatusOfflineWork" xml:space="preserve">
+    <value>Hors ligne (Travailler hors connexion)</value>
+  </data>
+  <data name="TouchToastEditModeHint" xml:space="preserve">
+    <value>⚙️ Mode édition : Glisser · Cliquer · ESC pour quitter</value>
+  </data>
+  <data name="RibbonTopMarginLabel" xml:space="preserve">
+    <value>Marge haut</value>
+  </data>
+  <data name="BtDiscTitle" xml:space="preserve">
+    <value>Appareils Bluetooth à proximité</value>
+  </data>
+  <data name="BtDiscOpenBtn" xml:space="preserve">
+    <value>📡 Rechercher à proximité</value>
+  </data>
+  <data name="BtDiscOpenTip" xml:space="preserve">
+    <value>Recherchez des imprimantes Bluetooth à proximité et associez-les directement. (Sans pilote)</value>
+  </data>
+  <data name="BtDiscHint" xml:space="preserve">
+    <value>Allumez l’imprimante et activez le mode appairage (visible). Seules les imprimantes Bluetooth classiques (SPP) impriment via port série.</value>
+  </data>
+  <data name="BtDiscColName" xml:space="preserve">
+    <value>Appareil</value>
+  </data>
+  <data name="BtDiscColMac" xml:space="preserve">
+    <value>Adresse MAC</value>
+  </data>
+  <data name="BtDiscColStatus" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="BtDiscColPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="BtDiscStatusPaired" xml:space="preserve">
+    <value>Appairé</value>
+  </data>
+  <data name="BtDiscStatusUnpaired" xml:space="preserve">
+    <value>Non appairé</value>
+  </data>
+  <data name="BtDiscStatusConnected" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="BtDiscScanBtn" xml:space="preserve">
+    <value>🔄 Rechercher</value>
+  </data>
+  <data name="BtDiscPairBtn" xml:space="preserve">
+    <value>🔗 Appairer la sélection</value>
+  </data>
+  <data name="BtDiscCloseBtn" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="BtDiscShowAll" xml:space="preserve">
+    <value>Afficher les autres appareils</value>
+  </data>
+  <data name="BtDiscPinLabel" xml:space="preserve">
+    <value>PIN (optionnel)</value>
+  </data>
+  <data name="BtDiscScanning" xml:space="preserve">
+    <value>⏳ Recherche d’appareils Bluetooth à proximité... (env. 10 s)</value>
+  </data>
+  <data name="BtDiscFoundFmt" xml:space="preserve">
+    <value>✅ {0} appareils trouvés ({1} imprimantes)</value>
+  </data>
+  <data name="BtDiscNoneFound" xml:space="preserve">
+    <value>Aucun appareil Bluetooth trouvé. Vérifiez que l’imprimante est détectable.</value>
+  </data>
+  <data name="BtDiscNoAdapter" xml:space="preserve">
+    <value>Adaptateur Bluetooth introuvable ou désactivé. Activez le Bluetooth dans les paramètres Windows.</value>
+  </data>
+  <data name="BtDiscSelectFirst" xml:space="preserve">
+    <value>Sélectionnez un appareil à appairer.</value>
+  </data>
+  <data name="BtDiscPairingFmt" xml:space="preserve">
+    <value>⏳ Appairage de [{0}] et configuration du port série (SPP)...</value>
+  </data>
+  <data name="BtDiscPairSuccessFmt" xml:space="preserve">
+    <value>✅ [{0}] appairé · Port {1} attribué.</value>
+  </data>
+  <data name="BtDiscPairNoPortFmt" xml:space="preserve">
+    <value>[{0}] est appairé mais aucun port série (COM) n’a été créé. Relancez la recherche ou vérifiez le support SPP.</value>
+  </data>
+  <data name="BtDiscPairFailFmt" xml:space="preserve">
+    <value>❌ Échec de l’appairage : {0}</value>
+  </data>
+  <data name="BtDiscAlreadyPairedFmt" xml:space="preserve">
+    <value>✅ [{0}] déjà appairé · Port {1}</value>
+  </data>
+  <data name="BtDiscConnectedToast" xml:space="preserve">
+    <value>✅ Imprimante Bluetooth [{0}] ({1}) sélectionnée comme cible.</value>
+  </data>
+  <data name="BtDiscRowPairBtn" xml:space="preserve">
+    <value>Appairer</value>
+  </data>
   <data name="BtPairDeviceNotFoundFmt" xml:space="preserve">
     <value>Impossible de trouver l'imprimante Bluetooth ('{0}') à proximité. Veuillez vérifier l'alimentation de l'imprimante.</value>
   </data>
@@ -3962,7 +6051,6 @@ Veuillez actualiser ou rechercher les appareils à proximité sous peu.</value>
   <data name="BtSerialSendFailedFmt" xml:space="preserve">
     <value>Échec de l'envoi sur le port série Bluetooth ({0}) : {1}</value>
   </data>
-
   <data name="OfflineBannerBadge" xml:space="preserve">
     <value>Prêt hors ligne</value>
   </data>
@@ -3982,7 +6070,6 @@ même sans internet</value>
   <data name="OfflineSidebarTag" xml:space="preserve">
     <value>TSPL · Excel · PDF</value>
   </data>
-
   <data name="NavTroubleshootingGuide" xml:space="preserve">
     <value>Guide de dépannage</value>
   </data>
@@ -4049,7 +6136,6 @@ même sans internet</value>
 • Supprimez tout mot de passe et réenregistrez-le au format standard « Classeur Excel (.xlsx) ».
 • Déverrouillez les PDF protégés par mot de passe avant de les importer.</value>
   </data>
-
   <data name="TsErrorPromptTitle" xml:space="preserve">
     <value>Erreur d'impression</value>
   </data>
@@ -4064,5 +6150,328 @@ Voulez-vous ouvrir le Guide de dépannage d'impression ?</value>
   <data name="TsBatchErrorSummaryFmt" xml:space="preserve">
     <value>{1} étiquette(s) sur {0} ont échoué à l'impression.
 ({2})</value>
+  </data>
+  <data name="NavAddonScanPrint" xml:space="preserve">
+    <value>Impression Scan Rapide</value>
+  </data>
+  <data name="ScanPrintWindowTitle" xml:space="preserve">
+    <value>Impression Scan Rapide - LabelMaster PRO</value>
+  </data>
+  <data name="ScanPrintHeaderTitle" xml:space="preserve">
+    <value>Impression Scan Rapide</value>
+  </data>
+  <data name="ScanPrintBackBtn" xml:space="preserve">
+    <value>← Accueil</value>
+  </data>
+  <data name="ScanPrintPrinterLabel" xml:space="preserve">
+    <value>Imprimante :</value>
+  </data>
+  <data name="ScanPrintRefreshPrinterTip" xml:space="preserve">
+    <value>Actualiser les imprimantes</value>
+  </data>
+  <data name="ScanPrintStatsTodayFmt" xml:space="preserve">
+    <value>Aujourd'hui : {0}</value>
+  </data>
+  <data name="ScanPrintModeCopy" xml:space="preserve">
+    <value>Copie directe</value>
+  </data>
+  <data name="ScanPrintModeExcel" xml:space="preserve">
+    <value>Recherche Excel</value>
+  </data>
+  <data name="ScanPrintPaperSection" xml:space="preserve">
+    <value>📐 Format &amp; Code-barres</value>
+  </data>
+  <data name="ScanPrintPaperSize" xml:space="preserve">
+    <value>Format (mm)</value>
+  </data>
+  <data name="ScanPrintWidth" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="ScanPrintHeight" xml:space="preserve">
+    <value>H</value>
+  </data>
+  <data name="ScanPrintBarcodeType" xml:space="preserve">
+    <value>Format code</value>
+  </data>
+  <data name="ScanPrintCopies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="ScanPrintHeaderText" xml:space="preserve">
+    <value>Texte supplémentaire (Optionnel)</value>
+  </data>
+  <data name="ScanPrintShowText" xml:space="preserve">
+    <value>Afficher le texte sous le code</value>
+  </data>
+  <data name="ScanPrintPrefix" xml:space="preserve">
+    <value>Préfixe</value>
+  </data>
+  <data name="ScanPrintSuffix" xml:space="preserve">
+    <value>Suffixe</value>
+  </data>
+  <data name="ScanPrintExcelSection" xml:space="preserve">
+    <value>📊 Liaison Excel</value>
+  </data>
+  <data name="ScanPrintBtnLoadExcel" xml:space="preserve">
+    <value>Ouvrir Excel</value>
+  </data>
+  <data name="ScanPrintBtnClearExcel" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="ScanPrintNoExcel" xml:space="preserve">
+    <value>Aucun fichier Excel</value>
+  </data>
+  <data name="ScanPrintExcelLoadedRowsFmt" xml:space="preserve">
+    <value>📄 {0} ({1} lignes)</value>
+  </data>
+  <data name="ScanPrintMatchColumn" xml:space="preserve">
+    <value>Colonne code-barres</value>
+  </data>
+  <data name="ScanPrintTitleColumn" xml:space="preserve">
+    <value>Colonne produit</value>
+  </data>
+  <data name="ScanPrintSubColumn" xml:space="preserve">
+    <value>Colonne détail</value>
+  </data>
+  <data name="ScanPrintPriceColumn" xml:space="preserve">
+    <value>Colonne prix</value>
+  </data>
+  <data name="ScanPrintColumnNone" xml:space="preserve">
+    <value>(Aucune)</value>
+  </data>
+  <data name="ScanPrintNotFoundFallback" xml:space="preserve">
+    <value>Copier tel quel si absent dans Excel</value>
+  </data>
+  <data name="ScanPrintAutoSection" xml:space="preserve">
+    <value>⚡ Automatisation</value>
+  </data>
+  <data name="ScanPrintAutoPrint" xml:space="preserve">
+    <value>Impression auto dès le scan (Entrée)</value>
+  </data>
+  <data name="ScanPrintAutoFocus" xml:space="preserve">
+    <value>Verrouiller le focus sur le champ scan</value>
+  </data>
+  <data name="ScanPrintDupWarn" xml:space="preserve">
+    <value>Alerter en cas de doublon</value>
+  </data>
+  <data name="ScanPrintBeep" xml:space="preserve">
+    <value>Signal sonore</value>
+  </data>
+  <data name="ScanPrintReadyBadge" xml:space="preserve">
+    <value>Prêt à scanner</value>
+  </data>
+  <data name="ScanPrintPausedBadge" xml:space="preserve">
+    <value>Manuel</value>
+  </data>
+  <data name="ScanPrintInputHint" xml:space="preserve">
+    <value>Scannez ou saisissez le code puis Entrée...</value>
+  </data>
+  <data name="ScanPrintBtnPrintNow" xml:space="preserve">
+    <value>🖨️ Imprimer</value>
+  </data>
+  <data name="ScanPrintFocusLockPill" xml:space="preserve">
+    <value>🎯 Focus verrouillé</value>
+  </data>
+  <data name="ScanPrintPreviewTitle" xml:space="preserve">
+    <value>🔍 Aperçu en direct</value>
+  </data>
+  <data name="ScanPrintHistoryTitle" xml:space="preserve">
+    <value>📋 Historique des scans</value>
+  </data>
+  <data name="ScanPrintColTime" xml:space="preserve">
+    <value>Heure</value>
+  </data>
+  <data name="ScanPrintColCode" xml:space="preserve">
+    <value>Code scanné</value>
+  </data>
+  <data name="ScanPrintColProduct" xml:space="preserve">
+    <value>Produit / Contenu</value>
+  </data>
+  <data name="ScanPrintColCopies" xml:space="preserve">
+    <value>Qté</value>
+  </data>
+  <data name="ScanPrintColStatus" xml:space="preserve">
+    <value>Statut</value>
+  </data>
+  <data name="ScanPrintBtnReprint" xml:space="preserve">
+    <value>Réimprimer</value>
+  </data>
+  <data name="ScanPrintBtnExport" xml:space="preserve">
+    <value>Exporter Excel</value>
+  </data>
+  <data name="ScanPrintBtnClearHistory" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="ScanPrintStatusReady" xml:space="preserve">
+    <value>Prêt — scannez un code-barres pour imprimer immédiatement.</value>
+  </data>
+  <data name="ScanPrintStatusPrintedFmt" xml:space="preserve">
+    <value>✅ [{0}] {1} étiquette(s) imprimée(s)</value>
+  </data>
+  <data name="ScanPrintStatusNotFoundFmt" xml:space="preserve">
+    <value>⚠️ [{0}] Introuvable dans Excel.</value>
+  </data>
+  <data name="ScanPrintStatusDuplicateFmt" xml:space="preserve">
+    <value>⚠️ [{0}] Code déjà scanné.</value>
+  </data>
+  <data name="ScanPrintStatusFailedFmt" xml:space="preserve">
+    <value>❌ [{0}] Échec : {1}</value>
+  </data>
+  <data name="ScanPrintStatusExcelLoadedFmt" xml:space="preserve">
+    <value>📊 Index Excel prêt : {0} ({1} entrées)</value>
+  </data>
+  <data name="ScanPrintStatusExportedFmt" xml:space="preserve">
+    <value>💾 Historique exporté : {0}</value>
+  </data>
+  <data name="ScanPrintStatusDupQuestionFmt" xml:space="preserve">
+    <value>Le code [{0}] a déjà été imprimé.
+Imprimer à nouveau ?</value>
+  </data>
+  <data name="ScanPrintEmptyPreviewHint" xml:space="preserve">
+    <value>Scannez ou saisissez un code pour afficher l'aperçu ici.</value>
+  </data>
+  <data name="ScanPrintLayoutSection" xml:space="preserve">
+    <value>Mise en page / Design</value>
+  </data>
+  <data name="ScanPrintPresetStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ScanPrintPresetCompact" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="ScanPrintPresetQr" xml:space="preserve">
+    <value>Détail QR</value>
+  </data>
+  <data name="ScanPrintBtnEditWysiwyg" xml:space="preserve">
+    <value>🎨 Éditer le modèle d'étiquette</value>
+  </data>
+  <data name="ScanPrintBtnResetPreset" xml:space="preserve">
+    <value>Défaut</value>
+  </data>
+  <data name="ScanPrintCustomTemplateActive" xml:space="preserve">
+    <value>Modèle personnalisé actif — position, taille et nombre libres</value>
+  </data>
+  <data name="ScanPrintSaveAndReturn" xml:space="preserve">
+    <value>Enregistrer et revenir</value>
+  </data>
+  <data name="ScanPrintSaveAndReturnTip" xml:space="preserve">
+    <value>Enregistrez le modèle modifié et revenez à l'Impression Scan Rapide.</value>
+  </data>
+  <data name="ScanPrintPresetAdd" xml:space="preserve">
+    <value>+ Ajouter</value>
+  </data>
+  <data name="ScanPrintPresetUpdate" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="ScanPrintPresetDelete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="ScanPrintBarcodeScale" xml:space="preserve">
+    <value>Taille code (%)</value>
+  </data>
+  <data name="ScanPrintBarcodeTextSize" xml:space="preserve">
+    <value>Taille texte (pt)</value>
+  </data>
+  <data name="ScanPrintCopySection" xml:space="preserve">
+    <value>🏷️ Paramètres code</value>
+  </data>
+  <data name="ScanPrintBarcodeWidth" xml:space="preserve">
+    <value>Largeur code (%)</value>
+  </data>
+  <data name="ScanPrintBarcodeHeight" xml:space="preserve">
+    <value>Hauteur code (%)</value>
+  </data>
+  <data name="ScanPrintBtnSettings" xml:space="preserve">
+    <value>⚙ Param.</value>
+  </data>
+  <data name="ScanPrintBtnManage" xml:space="preserve">
+    <value>Gérer</value>
+  </data>
+  <data name="ScanPrintSettingsTitle" xml:space="preserve">
+    <value>Impression Scan Rapide — Paramètres</value>
+  </data>
+  <data name="ScanPrintDetailBarcodeSection" xml:space="preserve">
+    <value>🏷️ Taille et affichage code</value>
+  </data>
+  <data name="ScanPrintBtnOpenDetailSettings" xml:space="preserve">
+    <value>⚙ Paramètres détaillés</value>
+  </data>
+  <data name="ScanPrintBtnCloseSettings" xml:space="preserve">
+    <value>Appliquer et fermer</value>
+  </data>
+  <data name="ScanPrintBtnWizard" xml:space="preserve">
+    <value>✨ Assistant</value>
+  </data>
+  <data name="ScanPrintTemplateLabel" xml:space="preserve">
+    <value>Modèle de sortie</value>
+  </data>
+  <data name="ScanPrintBtnOpenLbm" xml:space="preserve">
+    <value>📂 Ouvrir (.lbm)</value>
+  </data>
+  <data name="ScanPrintPaperManageTip" xml:space="preserve">
+    <value>Gérer les formats de papier</value>
+  </data>
+  <data name="ScanPrintSampleStandard" xml:space="preserve">
+    <value>[Exemple] Standard (Titre + Info/Prix + Code)</value>
+  </data>
+  <data name="ScanPrintSampleCompact" xml:space="preserve">
+    <value>[Exemple] Simple (Titre + Code)</value>
+  </data>
+  <data name="ScanPrintSampleQr" xml:space="preserve">
+    <value>[Exemple] Étiquette QR Détail</value>
+  </data>
+  <data name="ScanPrintMyTemplateFmt" xml:space="preserve">
+    <value>[Mon modèle] {0}</value>
+  </data>
+  <data name="ScanPrintWizardTitle" xml:space="preserve">
+    <value>Impression Scan Rapide — Assistant</value>
+  </data>
+  <data name="ScanPrintWizardStep1" xml:space="preserve">
+    <value>1 · Mode/Format</value>
+  </data>
+  <data name="ScanPrintWizardStep2" xml:space="preserve">
+    <value>2 · Données/Code</value>
+  </data>
+  <data name="ScanPrintWizardStep3" xml:space="preserve">
+    <value>3 · Modèle/Auto</value>
+  </data>
+  <data name="ScanPrintWizardStep1Desc" xml:space="preserve">
+    <value>Choisissez le mode d'impression et le format d'étiquette.</value>
+  </data>
+  <data name="ScanPrintWizardModeCopySub" xml:space="preserve">
+    <value>Dupliquer immédiatement les codes scannés</value>
+  </data>
+  <data name="ScanPrintWizardModeExcelSub" xml:space="preserve">
+    <value>Rechercher dans Excel et imprimer</value>
+  </data>
+  <data name="ScanPrintWizardOpenEditorCheck" xml:space="preserve">
+    <value>Ouvrir l'éditeur après la configuration</value>
+  </data>
+  <data name="ScanPrintWizardPrev" xml:space="preserve">
+    <value>← Précédent</value>
+  </data>
+  <data name="ScanPrintWizardNext" xml:space="preserve">
+    <value>Suivant →</value>
+  </data>
+  <data name="ScanPrintWizardCancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="ScanPrintWizardFinish" xml:space="preserve">
+    <value>✓ Terminer &amp; Démarrer</value>
+  </data>
+  <data name="NavUserManual" xml:space="preserve">
+    <value>Manuel d'utilisation</value>
+  </data>
+  <data name="MenuDataDownloadSampleExcel" xml:space="preserve">
+    <value>Télécharger un exemple Excel...</value>
+  </data>
+  <data name="MenuToolsExcelGuide" xml:space="preserve">
+    <value>Guide d'utilisation Excel</value>
+  </data>
+  <data name="AboutLicenseBtn" xml:space="preserve">
+    <value>Voir la licence complète</value>
+  </data>
+  <data name="SampleExcelSavedMsg" xml:space="preserve">
+    <value>Fichier Excel d'exemple enregistré sous :
+{0}</value>
   </data>
 </root>

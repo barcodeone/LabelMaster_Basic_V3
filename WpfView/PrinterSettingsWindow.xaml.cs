@@ -12,6 +12,7 @@ namespace BarcodePrint.WpfView
         {
             InitializeComponentSafely();
             Loaded += PrinterSettingsWindow_Loaded;
+            Closed += (s, e) => ViewModel?.CancelHardwareInfoQuery();
         }
 
         private void InitializeComponentSafely()
@@ -37,13 +38,11 @@ namespace BarcodePrint.WpfView
                     ViewModel.RefreshPrinters(runAsync: true);
                 }
 
-                // 진입 시 현재 선택된 프린터 동기화 및 하드웨어 스펙 확인
+                // 진입 시 현재 선택된 프린터 이름만 동기화 (자동 연결/통신 시도는 [연결 및 점검] 클릭 시에만 수행하여 프리징 방지)
                 if (!string.IsNullOrEmpty(ViewModel.SelectedPrinterName))
                 {
                     ViewModel.TargetPrinterName = ViewModel.SelectedPrinterName;
-
-                    // 창 진입 시 사용자를 방해하는 강제 연결 팝업을 띄우지 않고 백그라운드로 가볍게 상태/스펙 갱신
-                    ViewModel.ExecuteReadPrinterHardwareInfo(showLoadingPopup: false);
+                    ViewModel.PrinterHardwareSummaryText = "ℹ️ [⚡ 연결 및 점검] 버튼을 누르면 선택한 프린터의 하드웨어 정보를 확인합니다.";
                 }
             }
         }

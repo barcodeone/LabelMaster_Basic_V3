@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  
   <xs:schema id="root">
     <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xs:element name="root" ns1:IsDataSet="true">
@@ -395,7 +394,7 @@ Scan the QR code</value>
     <value>QR Code</value>
   </data>
   <data name="UI_89fdf825" xml:space="preserve">
-    <value>LabelMaster - LabelMaster (v2.0.0)</value>
+    <value>LabelMaster - LabelMaster (v1.3.5)</value>
   </data>
   <data name="MenuFileSave" xml:space="preserve">
     <value>Save</value>
@@ -1473,7 +1472,7 @@ Do you want to save them?</value>
     <value>1. Touch button basic information</value>
   </data>
   <data name="UI_ad4a4f54" xml:space="preserve">
-    <value>Labelmaster v2.0.0</value>
+    <value>Labelmaster v1.3.5</value>
   </data>
   <data name="UI_9b6856a4" xml:space="preserve">
     <value>Real-time label rate preview</value>
@@ -3857,89 +3856,2179 @@ Do you want to save them?</value>
   <data name="UI_f9bfdb15" xml:space="preserve">
     <value>When printing, it is automatically converted to the current time (e.g. 13:05).</value>
   </data>
-<data name="PdfFileNameFmt" xml:space="preserve"><value>File: {0}</value></data><data name="PdfTotalPagesFmt" xml:space="preserve"><value>Total {0} pages</value></data><data name="PdfPageIndicatorFmt" xml:space="preserve"><value>{0} / {1} pages</value></data><data name="PdfPreviewLoadedFmt" xml:space="preserve"><value>Page {0} preview loaded. (Print size: {1}x{2} mm)</value></data><data name="PdfRangeSummaryFmt" xml:space="preserve"><value>({0} pages)</value></data><data name="PdfPrintingStatusFmt" xml:space="preserve"><value>Printing {0} page(s) to '{1}'...</value></data><data name="PdfPrintDoneStatusFmt" xml:space="preserve"><value>Print complete: {0} page(s) × {1} copies printed.</value></data><data name="PdfPrintDoneMsgFmt" xml:space="preserve"><value>Sent {0} page(s) × {1} copies to the printer.</value></data><data name="EditorDefaultTemplateName" xml:space="preserve"><value>New Label Template</value></data><data name="EditorTextPlaceholder" xml:space="preserve"><value>Enter text</value></data><data name="EditorImageAddedStatusFmt" xml:space="preserve"><value>Image added to the label at original aspect ratio: {0}</value></data><data name="PdfExtractImageFailed" xml:space="preserve"><value>Failed to extract the page image.</value></data><data name="PdfImageSavedFmt" xml:space="preserve"><value>Page image saved:
-{0}</value></data><data name="PdfInvalidRangeFmt" xml:space="preserve"><value>Please enter a valid page number or range. (e.g. 1-3, 5 / 1 ~ {0})</value></data><data name="PdfNoTargetPages" xml:space="preserve"><value>There are no pages to print.</value></data><data name="PdfSelectPrinterMsg" xml:space="preserve"><value>Please select a printer.</value></data><data name="PdfPreviewErrorFmt" xml:space="preserve"><value>Preview render error: {0}</value></data><data name="PdfPrintErrorFmt" xml:space="preserve"><value>An error occurred while printing: {0}</value></data><data name="PdfPrintFailedStatusFmt" xml:space="preserve"><value>Print failed: {0}</value></data><data name="Loc_bd402f8f" xml:space="preserve"><value>🎨 Label Design &amp; Item Format Editor - LabelMaster</value></data><data name="Loc_d33c2ace" xml:space="preserve"><value>🎨 Label Design &amp; Item Format Editor</value></data><data name="Loc_ebe3d1b2" xml:space="preserve"><value>Rotate the label by 90 degrees (0° / 90° / 180° / 270°)</value></data><data name="Loc_3ce7882c" xml:space="preserve"><value>📁 Load template</value></data><data name="Loc_5f300a05" xml:space="preserve"><value>💾 Save template</value></data><data name="Loc_a3ff23b8" xml:space="preserve"><value>🔤 Font, size and barcode/format settings for each item</value></data><data name="Loc_2c07120c" xml:space="preserve"><value>➕ Add column</value></data><data name="Loc_4d7efd67" xml:space="preserve"><value>Add new items (columns) (maximum 8)</value></data><data name="Loc_736bbdaa" xml:space="preserve"><value>➖ Delete column</value></data><data name="Loc_ba4db137" xml:space="preserve"><value>Delete the last item (column) (at least 1)</value></data><data name="Loc_ce66d1db" xml:space="preserve"><value>Column 1 Item Name</value></data><data name="Loc_40a8ca1f" xml:space="preserve"><value>tilt</value></data><data name="Loc_cc8ceed0" xml:space="preserve"><value>Row height:</value></data><data name="Loc_91f29f18" xml:space="preserve"><value>0 is automatic equal division</value></data><data name="Loc_663db080" xml:space="preserve"><value>💰 Amount (₩)</value></data><data name="Loc_0abff972" xml:space="preserve"><value>Automatically applies the 3-digit comma (,) and Korean won (₩) symbols to numbers.</value></data><data name="Loc_b9ba1f83" xml:space="preserve"><value>🏷️ Barcode</value></data><data name="Loc_a903de06" xml:space="preserve"><value>Print the item as a 1D/2D barcode.</value></data><data name="Loc_c6ac7e2e" xml:space="preserve"><value>Select barcode format</value></data><data name="Loc_b8d10690" xml:space="preserve"><value>Whether to print readable text (HRI) at the bottom of the barcode</value></data><data name="Loc_04c00f77" xml:space="preserve"><value>Column 2 Item Name</value></data><data name="Loc_a069708f" xml:space="preserve"><value>3 column item name</value></data><data name="Loc_ffaa582f" xml:space="preserve"><value>Column 4 Item Name</value></data><data name="Loc_6d5ad604" xml:space="preserve"><value>Column 5 Item Name</value></data><data name="Loc_f1d20d1e" xml:space="preserve"><value>Column 6 Item Name</value></data><data name="Loc_d3d190b7" xml:space="preserve"><value>Column 7 Item Name</value></data><data name="Loc_bb05cb09" xml:space="preserve"><value>Column 8 Item Name</value></data><data name="Loc_c1fbc53e" xml:space="preserve"><value>⚙️ Additional design &amp; detailed formatting settings</value></data><data name="Loc_66b523ab" xml:space="preserve"><value>(Apply table, top title, sequential number, date/time format)</value></data><data name="Loc_64fb95aa" xml:space="preserve"><value>📐 Apply table</value></data><data name="Loc_f054be14" xml:space="preserve"><value>⚖️ Divide table spacing evenly</value></data><data name="Loc_11121903" xml:space="preserve"><value>Initialize the height of all rows to be equally divided by the same ratio</value></data><data name="Loc_b34f0bfb" xml:space="preserve"><value>Direction:</value></data><data name="Loc_e8285e3f" xml:space="preserve"><value>Vertical (left of header)</value></data><data name="Loc_32940d27" xml:space="preserve"><value>Each item is stacked down in a row, with the header on the left</value></data><data name="Loc_55e5b29b" xml:space="preserve"><value>Horizontal (top of header)</value></data><data name="Loc_6e3e39bd" xml:space="preserve"><value>Each item is laid out side by side in a column, with the header at the top</value></data><data name="Loc_76cc95a7" xml:space="preserve"><value>Form:</value></data><data name="Loc_4699b8f2" xml:space="preserve"><value>full grid</value></data><data name="Loc_d9a79705" xml:space="preserve"><value>outer box</value></data><data name="Loc_62cdb8f2" xml:space="preserve"><value>Horizontal lines only</value></data><data name="Loc_0ccb2c1c" xml:space="preserve"><value>Thickness:</value></data><data name="Loc_4a6b8e6f" xml:space="preserve"><value>🏷️ Print title at top of table</value></data><data name="Loc_d7cd6424" xml:space="preserve"><value>title divider</value></data><data name="Loc_a4651045" xml:space="preserve"><value>Title Name:</value></data><data name="Loc_b7cdbd91" xml:space="preserve"><value>Font:</value></data><data name="Loc_abef48fc" xml:space="preserve"><value>Size:</value></data><data name="Loc_7342edb2" xml:space="preserve"><value>Sort by:</value></data><data name="Loc_20b205dd" xml:space="preserve"><value>left</value></data><data name="Loc_65fb39b9" xml:space="preserve"><value>right</value></data><data name="Loc_b1699b00" xml:space="preserve"><value>🔢 Serial number printing</value></data><data name="Loc_2afc2ed8" xml:space="preserve"><value>Form:</value></data><data name="Loc_e437cab4" xml:space="preserve"><value>increase(+)</value></data><data name="Loc_96586461" xml:space="preserve"><value>decrease(-)</value></data><data name="Loc_d1dc3759" xml:space="preserve"><value>🕒 Print date/time</value></data><data name="Loc_a469d88f" xml:space="preserve"><value>prefix:</value></data><data name="Loc_7031196e" xml:space="preserve"><value>Phrases to be added before the date (e.g. date: , date of manufacture: , leave blank, etc.)</value></data><data name="Loc_f6e24d34" xml:space="preserve"><value>YYYY-MM-DD (default)</value></data><data name="Loc_904b5fdf" xml:space="preserve"><value>Day DD, MM, Year YYYY</value></data><data name="Loc_2844aa6d" xml:space="preserve"><value>YYYYMMDD (numbers only)</value></data><data name="Loc_e9820834" xml:space="preserve"><value>HH:mm:ss (hours only)</value></data><data name="Loc_02982b4d" xml:space="preserve"><value>💡 The format and table/barcode design set here are automatically applied to main printing (single sheet &amp; Excel) in real time.</value></data><data name="Loc_92a22d4b" xml:space="preserve"><value>Starting the program...</value></data><data name="Loc_6c7d7906" xml:space="preserve"><value>Label layout positions have been reset to default.</value></data><data name="Loc_df1f6727" xml:space="preserve"><value>}'s position (X: 2mm, Y: 2mm) and rotation angle (0°) have been initialized.</value></data><data name="Loc_aa5c9942" xml:space="preserve"><value>Table alignment has been disabled and labels have been reset to default positions (active columns: {0}).</value></data><data name="Loc_cb6b778c" xml:space="preserve"><value>The title at the top of the table has been changed to Sort {0}.</value></data><data name="Loc_b61752de" xml:space="preserve"><value>The date/time entries are sorted by {0}.</value></data><data name="Loc_8255714a" xml:space="preserve"><value>The sequence number items are sorted by {0}.</value></data><data name="Loc_a5ab899e" xml:space="preserve"><value>[Title cell] in column {0} has been changed to {1} sort.</value></data><data name="Loc_7d8db3bf" xml:space="preserve"><value>Column {0} is sorted {1}.</value></data><data name="Loc_352515fb" xml:space="preserve"><value>All entries in the table have been changed to {0} sort.</value></data><data name="Loc_262f98f0" xml:space="preserve"><value>All items are sorted by individual text per item.</value></data><data name="Loc_b8dfd5a5" xml:space="preserve"><value>Even vertical alignment applies when there are three or more active columns.</value></data><data name="Loc_d272968d" xml:space="preserve"><value>{3} items between column 1 (Y:{0}mm) and column {1} (Y:{2}mm) are aligned at equal intervals ({4:F1}mm).</value></data><data name="Loc_4e84066e" xml:space="preserve"><value>The width of each column in the horizontal table is split evenly.</value></data><data name="Loc_7f644e3b" xml:space="preserve"><value>Horizontal even alignment applies when there are three or more active columns.</value></data><data name="Loc_6489be1e" xml:space="preserve"><value>{3} items between column 1 (X:{0}mm) and {1} column (X:{2}mm) are arranged at equal horizontal spacing ({4:F1}mm).</value></data><data name="Loc_3a7441d0" xml:space="preserve"><value>Table alignment (grid) is turned off.</value></data><data name="Loc_6478aecb" xml:space="preserve"><value>Automatically removed barcode rows and aligned {0} text items to the vertical center of the table.</value></data><data name="Loc_c9db1a65" xml:space="preserve"><value>No printer was selected, so only PC settings were saved.</value></data><data name="Loc_9750ba73" xml:space="preserve"><value>Information</value></data><data name="Loc_46ac607e" xml:space="preserve"><value>Detailed settings (maximum print length, sensor sensitivity, offset) have been applied to the printer.</value></data><data name="Loc_96a1a223" xml:space="preserve"><value>Applied completed</value></data><data name="Loc_663307ae" xml:space="preserve"><value>The settings were saved, but sending to the printer failed.
-({0})</value></data><data name="Loc_18578b4c" xml:space="preserve"><value>transmission failed</value></data><data name="Loc_5572ee8e" xml:space="preserve"><value>Please select the target printer to connect to.</value></data><data name="Loc_54125139" xml:space="preserve"><value>Requires printer selection</value></data><data name="Loc_4a6d079f" xml:space="preserve"><value>Virtual COM port connection</value></data><data name="Loc_fc1857d5" xml:space="preserve"><value>Bluetooth pairing in progress</value></data><data name="Loc_1434f70d" xml:space="preserve"><value>⏳ [{0}] Connecting to Bluetooth and creating virtual COM port...</value></data><data name="Loc_5403dc30" xml:space="preserve"><value>
+  <data name="PdfFileNameFmt" xml:space="preserve">
+    <value>File: {0}</value>
+  </data>
+  <data name="PdfTotalPagesFmt" xml:space="preserve">
+    <value>Total {0} pages</value>
+  </data>
+  <data name="PdfPageIndicatorFmt" xml:space="preserve">
+    <value>{0} / {1} pages</value>
+  </data>
+  <data name="PdfPreviewLoadedFmt" xml:space="preserve">
+    <value>Page {0} preview loaded. (Print size: {1}x{2} mm)</value>
+  </data>
+  <data name="PdfRangeSummaryFmt" xml:space="preserve">
+    <value>({0} pages)</value>
+  </data>
+  <data name="PdfPrintingStatusFmt" xml:space="preserve">
+    <value>Printing {0} page(s) to '{1}'...</value>
+  </data>
+  <data name="PdfPrintDoneStatusFmt" xml:space="preserve">
+    <value>Print complete: {0} page(s) × {1} copies printed.</value>
+  </data>
+  <data name="PdfPrintDoneMsgFmt" xml:space="preserve">
+    <value>Sent {0} page(s) × {1} copies to the printer.</value>
+  </data>
+  <data name="EditorDefaultTemplateName" xml:space="preserve">
+    <value>New Label Template</value>
+  </data>
+  <data name="EditorTextPlaceholder" xml:space="preserve">
+    <value>Enter text</value>
+  </data>
+  <data name="EditorImageAddedStatusFmt" xml:space="preserve">
+    <value>Image added to the label at original aspect ratio: {0}</value>
+  </data>
+  <data name="PdfExtractImageFailed" xml:space="preserve">
+    <value>Failed to extract the page image.</value>
+  </data>
+  <data name="PdfImageSavedFmt" xml:space="preserve">
+    <value>Page image saved:
+{0}</value>
+  </data>
+  <data name="PdfInvalidRangeFmt" xml:space="preserve">
+    <value>Please enter a valid page number or range. (e.g. 1-3, 5 / 1 ~ {0})</value>
+  </data>
+  <data name="PdfNoTargetPages" xml:space="preserve">
+    <value>There are no pages to print.</value>
+  </data>
+  <data name="PdfSelectPrinterMsg" xml:space="preserve">
+    <value>Please select a printer.</value>
+  </data>
+  <data name="PdfPreviewErrorFmt" xml:space="preserve">
+    <value>Preview render error: {0}</value>
+  </data>
+  <data name="PdfPrintErrorFmt" xml:space="preserve">
+    <value>An error occurred while printing: {0}</value>
+  </data>
+  <data name="PdfPrintFailedStatusFmt" xml:space="preserve">
+    <value>Print failed: {0}</value>
+  </data>
+  <data name="Loc_bd402f8f" xml:space="preserve">
+    <value>🎨 Label Design &amp; Item Format Editor - LabelMaster</value>
+  </data>
+  <data name="Loc_d33c2ace" xml:space="preserve">
+    <value>🎨 Label Design &amp; Item Format Editor</value>
+  </data>
+  <data name="Loc_ebe3d1b2" xml:space="preserve">
+    <value>Rotate the label by 90 degrees (0° / 90° / 180° / 270°)</value>
+  </data>
+  <data name="Loc_3ce7882c" xml:space="preserve">
+    <value>📁 Load template</value>
+  </data>
+  <data name="Loc_5f300a05" xml:space="preserve">
+    <value>💾 Save template</value>
+  </data>
+  <data name="Loc_a3ff23b8" xml:space="preserve">
+    <value>🔤 Font, size and barcode/format settings for each item</value>
+  </data>
+  <data name="Loc_2c07120c" xml:space="preserve">
+    <value>➕ Add column</value>
+  </data>
+  <data name="Loc_4d7efd67" xml:space="preserve">
+    <value>Add new items (columns) (maximum 8)</value>
+  </data>
+  <data name="Loc_736bbdaa" xml:space="preserve">
+    <value>➖ Delete column</value>
+  </data>
+  <data name="Loc_ba4db137" xml:space="preserve">
+    <value>Delete the last item (column) (at least 1)</value>
+  </data>
+  <data name="Loc_ce66d1db" xml:space="preserve">
+    <value>Column 1 Item Name</value>
+  </data>
+  <data name="Loc_40a8ca1f" xml:space="preserve">
+    <value>tilt</value>
+  </data>
+  <data name="Loc_cc8ceed0" xml:space="preserve">
+    <value>Row height:</value>
+  </data>
+  <data name="Loc_91f29f18" xml:space="preserve">
+    <value>0 is automatic equal division</value>
+  </data>
+  <data name="Loc_663db080" xml:space="preserve">
+    <value>💰 Amount (₩)</value>
+  </data>
+  <data name="Loc_0abff972" xml:space="preserve">
+    <value>Automatically applies the 3-digit comma (,) and Korean won (₩) symbols to numbers.</value>
+  </data>
+  <data name="Loc_b9ba1f83" xml:space="preserve">
+    <value>🏷️ Barcode</value>
+  </data>
+  <data name="Loc_a903de06" xml:space="preserve">
+    <value>Print the item as a 1D/2D barcode.</value>
+  </data>
+  <data name="Loc_c6ac7e2e" xml:space="preserve">
+    <value>Select barcode format</value>
+  </data>
+  <data name="Loc_b8d10690" xml:space="preserve">
+    <value>Whether to print readable text (HRI) at the bottom of the barcode</value>
+  </data>
+  <data name="Loc_04c00f77" xml:space="preserve">
+    <value>Column 2 Item Name</value>
+  </data>
+  <data name="Loc_a069708f" xml:space="preserve">
+    <value>3 column item name</value>
+  </data>
+  <data name="Loc_ffaa582f" xml:space="preserve">
+    <value>Column 4 Item Name</value>
+  </data>
+  <data name="Loc_6d5ad604" xml:space="preserve">
+    <value>Column 5 Item Name</value>
+  </data>
+  <data name="Loc_f1d20d1e" xml:space="preserve">
+    <value>Column 6 Item Name</value>
+  </data>
+  <data name="Loc_d3d190b7" xml:space="preserve">
+    <value>Column 7 Item Name</value>
+  </data>
+  <data name="Loc_bb05cb09" xml:space="preserve">
+    <value>Column 8 Item Name</value>
+  </data>
+  <data name="Loc_c1fbc53e" xml:space="preserve">
+    <value>⚙️ Additional design &amp; detailed formatting settings</value>
+  </data>
+  <data name="Loc_66b523ab" xml:space="preserve">
+    <value>(Apply table, top title, sequential number, date/time format)</value>
+  </data>
+  <data name="Loc_64fb95aa" xml:space="preserve">
+    <value>📐 Apply table</value>
+  </data>
+  <data name="Loc_f054be14" xml:space="preserve">
+    <value>⚖️ Divide table spacing evenly</value>
+  </data>
+  <data name="Loc_11121903" xml:space="preserve">
+    <value>Initialize the height of all rows to be equally divided by the same ratio</value>
+  </data>
+  <data name="Loc_b34f0bfb" xml:space="preserve">
+    <value>Direction:</value>
+  </data>
+  <data name="Loc_e8285e3f" xml:space="preserve">
+    <value>Vertical (left of header)</value>
+  </data>
+  <data name="Loc_32940d27" xml:space="preserve">
+    <value>Each item is stacked down in a row, with the header on the left</value>
+  </data>
+  <data name="Loc_55e5b29b" xml:space="preserve">
+    <value>Horizontal (top of header)</value>
+  </data>
+  <data name="Loc_6e3e39bd" xml:space="preserve">
+    <value>Each item is laid out side by side in a column, with the header at the top</value>
+  </data>
+  <data name="Loc_76cc95a7" xml:space="preserve">
+    <value>Form:</value>
+  </data>
+  <data name="Loc_4699b8f2" xml:space="preserve">
+    <value>full grid</value>
+  </data>
+  <data name="Loc_d9a79705" xml:space="preserve">
+    <value>outer box</value>
+  </data>
+  <data name="Loc_62cdb8f2" xml:space="preserve">
+    <value>Horizontal lines only</value>
+  </data>
+  <data name="Loc_0ccb2c1c" xml:space="preserve">
+    <value>Thickness:</value>
+  </data>
+  <data name="Loc_4a6b8e6f" xml:space="preserve">
+    <value>🏷️ Print title at top of table</value>
+  </data>
+  <data name="Loc_d7cd6424" xml:space="preserve">
+    <value>title divider</value>
+  </data>
+  <data name="Loc_a4651045" xml:space="preserve">
+    <value>Title Name:</value>
+  </data>
+  <data name="Loc_b7cdbd91" xml:space="preserve">
+    <value>Font:</value>
+  </data>
+  <data name="Loc_abef48fc" xml:space="preserve">
+    <value>Size:</value>
+  </data>
+  <data name="Loc_7342edb2" xml:space="preserve">
+    <value>Sort by:</value>
+  </data>
+  <data name="Loc_20b205dd" xml:space="preserve">
+    <value>left</value>
+  </data>
+  <data name="Loc_65fb39b9" xml:space="preserve">
+    <value>right</value>
+  </data>
+  <data name="Loc_b1699b00" xml:space="preserve">
+    <value>🔢 Serial number printing</value>
+  </data>
+  <data name="Loc_2afc2ed8" xml:space="preserve">
+    <value>Form:</value>
+  </data>
+  <data name="Loc_e437cab4" xml:space="preserve">
+    <value>increase(+)</value>
+  </data>
+  <data name="Loc_96586461" xml:space="preserve">
+    <value>decrease(-)</value>
+  </data>
+  <data name="Loc_d1dc3759" xml:space="preserve">
+    <value>🕒 Print date/time</value>
+  </data>
+  <data name="Loc_a469d88f" xml:space="preserve">
+    <value>prefix:</value>
+  </data>
+  <data name="Loc_7031196e" xml:space="preserve">
+    <value>Phrases to be added before the date (e.g. date: , date of manufacture: , leave blank, etc.)</value>
+  </data>
+  <data name="Loc_f6e24d34" xml:space="preserve">
+    <value>YYYY-MM-DD (default)</value>
+  </data>
+  <data name="Loc_904b5fdf" xml:space="preserve">
+    <value>Day DD, MM, Year YYYY</value>
+  </data>
+  <data name="Loc_2844aa6d" xml:space="preserve">
+    <value>YYYYMMDD (numbers only)</value>
+  </data>
+  <data name="Loc_e9820834" xml:space="preserve">
+    <value>HH:mm:ss (hours only)</value>
+  </data>
+  <data name="Loc_02982b4d" xml:space="preserve">
+    <value>💡 The format and table/barcode design set here are automatically applied to main printing (single sheet &amp; Excel) in real time.</value>
+  </data>
+  <data name="Loc_92a22d4b" xml:space="preserve">
+    <value>Starting the program...</value>
+  </data>
+  <data name="Loc_6c7d7906" xml:space="preserve">
+    <value>Label layout positions have been reset to default.</value>
+  </data>
+  <data name="Loc_df1f6727" xml:space="preserve">
+    <value>}'s position (X: 2mm, Y: 2mm) and rotation angle (0°) have been initialized.</value>
+  </data>
+  <data name="Loc_aa5c9942" xml:space="preserve">
+    <value>Table alignment has been disabled and labels have been reset to default positions (active columns: {0}).</value>
+  </data>
+  <data name="Loc_cb6b778c" xml:space="preserve">
+    <value>The title at the top of the table has been changed to Sort {0}.</value>
+  </data>
+  <data name="Loc_b61752de" xml:space="preserve">
+    <value>The date/time entries are sorted by {0}.</value>
+  </data>
+  <data name="Loc_8255714a" xml:space="preserve">
+    <value>The sequence number items are sorted by {0}.</value>
+  </data>
+  <data name="Loc_a5ab899e" xml:space="preserve">
+    <value>[Title cell] in column {0} has been changed to {1} sort.</value>
+  </data>
+  <data name="Loc_7d8db3bf" xml:space="preserve">
+    <value>Column {0} is sorted {1}.</value>
+  </data>
+  <data name="Loc_352515fb" xml:space="preserve">
+    <value>All entries in the table have been changed to {0} sort.</value>
+  </data>
+  <data name="Loc_262f98f0" xml:space="preserve">
+    <value>All items are sorted by individual text per item.</value>
+  </data>
+  <data name="Loc_b8dfd5a5" xml:space="preserve">
+    <value>Even vertical alignment applies when there are three or more active columns.</value>
+  </data>
+  <data name="Loc_d272968d" xml:space="preserve">
+    <value>{3} items between column 1 (Y:{0}mm) and column {1} (Y:{2}mm) are aligned at equal intervals ({4:F1}mm).</value>
+  </data>
+  <data name="Loc_4e84066e" xml:space="preserve">
+    <value>The width of each column in the horizontal table is split evenly.</value>
+  </data>
+  <data name="Loc_7f644e3b" xml:space="preserve">
+    <value>Horizontal even alignment applies when there are three or more active columns.</value>
+  </data>
+  <data name="Loc_6489be1e" xml:space="preserve">
+    <value>{3} items between column 1 (X:{0}mm) and {1} column (X:{2}mm) are arranged at equal horizontal spacing ({4:F1}mm).</value>
+  </data>
+  <data name="Loc_3a7441d0" xml:space="preserve">
+    <value>Table alignment (grid) is turned off.</value>
+  </data>
+  <data name="Loc_6478aecb" xml:space="preserve">
+    <value>Automatically removed barcode rows and aligned {0} text items to the vertical center of the table.</value>
+  </data>
+  <data name="Loc_c9db1a65" xml:space="preserve">
+    <value>No printer was selected, so only PC settings were saved.</value>
+  </data>
+  <data name="Loc_9750ba73" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Loc_46ac607e" xml:space="preserve">
+    <value>Detailed settings (maximum print length, sensor sensitivity, offset) have been applied to the printer.</value>
+  </data>
+  <data name="Loc_96a1a223" xml:space="preserve">
+    <value>Applied completed</value>
+  </data>
+  <data name="Loc_663307ae" xml:space="preserve">
+    <value>The settings were saved, but sending to the printer failed.
+({0})</value>
+  </data>
+  <data name="Loc_18578b4c" xml:space="preserve">
+    <value>transmission failed</value>
+  </data>
+  <data name="Loc_5572ee8e" xml:space="preserve">
+    <value>Please select the target printer to connect to.</value>
+  </data>
+  <data name="Loc_54125139" xml:space="preserve">
+    <value>Requires printer selection</value>
+  </data>
+  <data name="Loc_4a6d079f" xml:space="preserve">
+    <value>Virtual COM port connection</value>
+  </data>
+  <data name="Loc_fc1857d5" xml:space="preserve">
+    <value>Bluetooth pairing in progress</value>
+  </data>
+  <data name="Loc_1434f70d" xml:space="preserve">
+    <value>⏳ [{0}] Connecting to Bluetooth and creating virtual COM port...</value>
+  </data>
+  <data name="Loc_5403dc30" xml:space="preserve">
+    <value>
 
-Starts connection check and hardware information query.</value></data><data name="Loc_215ee46b" xml:space="preserve"><value>Connection completed</value></data><data name="Loc_4d071b56" xml:space="preserve"><value>Pairing completed</value></data><data name="Loc_687fa9ce" xml:space="preserve"><value>Connection failed</value></data><data name="Loc_f0a5f266" xml:space="preserve"><value>There is no valid serial (COM) port assigned to the selected [{0}] Bluetooth printer.
+Starts connection check and hardware information query.</value>
+  </data>
+  <data name="Loc_215ee46b" xml:space="preserve">
+    <value>Connection completed</value>
+  </data>
+  <data name="Loc_4d071b56" xml:space="preserve">
+    <value>Pairing completed</value>
+  </data>
+  <data name="Loc_687fa9ce" xml:space="preserve">
+    <value>Connection failed</value>
+  </data>
+  <data name="Loc_f0a5f266" xml:space="preserve">
+    <value>There is no valid serial (COM) port assigned to the selected [{0}] Bluetooth printer.
 
-First, click [Search for Bluetooth devices] to update the port.</value></data><data name="Loc_6c9b0d20" xml:space="preserve"><value>COM port unassigned</value></data><data name="Loc_833da6ca" xml:space="preserve"><value>🔍 USB printer detected: [{0}]</value></data><data name="Loc_c171b185" xml:space="preserve"><value>The connected USB printer [{0}] was automatically detected and selected.</value></data><data name="Loc_edc0ac3c" xml:space="preserve"><value>USB printer auto detection</value></data><data name="Loc_b51741f5" xml:space="preserve"><value>⚠️ No connected USB printer found.</value></data><data name="Loc_0f48bb04" xml:space="preserve"><value>A connected USB printer cannot be found. Please check the cable and power.</value></data><data name="Loc_fe5bad31" xml:space="preserve"><value>USB printer detection</value></data><data name="Loc_69c482ff" xml:space="preserve"><value>USB detection error: {0}</value></data><data name="Loc_2e91333a" xml:space="preserve"><value>An error occurred while detecting the USB printer: {0}</value></data><data name="Loc_08ffab5e" xml:space="preserve"><value>error</value></data><data name="Loc_7e12de4f" xml:space="preserve"><value>🌐 Searching for Xprinter on local network (same band)...</value></data><data name="Loc_dc1a16cf" xml:space="preserve"><value>🌐 Network printer {0} search completed! [{1}]</value></data><data name="Loc_8322f9a0" xml:space="preserve"><value>{0} Xprinter found on the network!
+First, click [Search for Bluetooth devices] to update the port.</value>
+  </data>
+  <data name="Loc_6c9b0d20" xml:space="preserve">
+    <value>COM port unassigned</value>
+  </data>
+  <data name="Loc_833da6ca" xml:space="preserve">
+    <value>🔍 USB printer detected: [{0}]</value>
+  </data>
+  <data name="Loc_c171b185" xml:space="preserve">
+    <value>The connected USB printer [{0}] was automatically detected and selected.</value>
+  </data>
+  <data name="Loc_edc0ac3c" xml:space="preserve">
+    <value>USB printer auto detection</value>
+  </data>
+  <data name="Loc_b51741f5" xml:space="preserve">
+    <value>⚠️ No connected USB printer found.</value>
+  </data>
+  <data name="Loc_0f48bb04" xml:space="preserve">
+    <value>A connected USB printer cannot be found. Please check the cable and power.</value>
+  </data>
+  <data name="Loc_fe5bad31" xml:space="preserve">
+    <value>USB printer detection</value>
+  </data>
+  <data name="Loc_69c482ff" xml:space="preserve">
+    <value>USB detection error: {0}</value>
+  </data>
+  <data name="Loc_2e91333a" xml:space="preserve">
+    <value>An error occurred while detecting the USB printer: {0}</value>
+  </data>
+  <data name="Loc_08ffab5e" xml:space="preserve">
+    <value>error</value>
+  </data>
+  <data name="Loc_7e12de4f" xml:space="preserve">
+    <value>🌐 Searching for Xprinter on local network (same band)...</value>
+  </data>
+  <data name="Loc_dc1a16cf" xml:space="preserve">
+    <value>🌐 Network printer {0} search completed! [{1}]</value>
+  </data>
+  <data name="Loc_8322f9a0" xml:space="preserve">
+    <value>{0} Xprinter found on the network!
 
 First search device: {1}
-Serial/MAC: {2}</value></data><data name="Loc_fb36c81c" xml:space="preserve"><value>Network printer search complete</value></data><data name="Loc_5a16adc5" xml:space="preserve"><value>⚠️No network Xprinter found.</value></data><data name="Loc_92c9bcc7" xml:space="preserve"><value>No Xprinter was found responding on the current network band.
-Please check the printer power and network connection status.</value></data><data name="Loc_9b69a2be" xml:space="preserve"><value>Network search results</value></data><data name="Loc_aca92229" xml:space="preserve"><value>Network discovery error: {0}</value></data><data name="Loc_473ed1c3" xml:space="preserve"><value>Please enter the printer IP address to be tested.</value></data><data name="Loc_3bd23330" xml:space="preserve"><value>Requires entering IP address</value></data><data name="Loc_96b01e6f" xml:space="preserve"><value>🌐 [{0}:{1}] Testing communication...</value></data><data name="Loc_33bf138f" xml:space="preserve"><value>🟢 Network printer communication successful! (Serial: {0})</value></data><data name="Loc_8c796df6" xml:space="preserve"><value>Network printer communication successful!
+Serial/MAC: {2}</value>
+  </data>
+  <data name="Loc_fb36c81c" xml:space="preserve">
+    <value>Network printer search complete</value>
+  </data>
+  <data name="Loc_5a16adc5" xml:space="preserve">
+    <value>⚠️No network Xprinter found.</value>
+  </data>
+  <data name="Loc_92c9bcc7" xml:space="preserve">
+    <value>No Xprinter was found responding on the current network band.
+Please check the printer power and network connection status.</value>
+  </data>
+  <data name="Loc_9b69a2be" xml:space="preserve">
+    <value>Network search results</value>
+  </data>
+  <data name="Loc_aca92229" xml:space="preserve">
+    <value>Network discovery error: {0}</value>
+  </data>
+  <data name="Loc_473ed1c3" xml:space="preserve">
+    <value>Please enter the printer IP address to be tested.</value>
+  </data>
+  <data name="Loc_3bd23330" xml:space="preserve">
+    <value>Requires entering IP address</value>
+  </data>
+  <data name="Loc_96b01e6f" xml:space="preserve">
+    <value>🌐 [{0}:{1}] Testing communication...</value>
+  </data>
+  <data name="Loc_33bf138f" xml:space="preserve">
+    <value>🟢 Network printer communication successful! (Serial: {0})</value>
+  </data>
+  <data name="Loc_8c796df6" xml:space="preserve">
+    <value>Network printer communication successful!
 
 IP Address: {0}:{1}
 Incoming Serial/Information: {2}
 
-The printer has been automatically selected as the current printing destination.</value></data><data name="Loc_14a49300" xml:space="preserve"><value>TCP/IP communication test successful</value></data><data name="Loc_75f0ddda" xml:space="preserve"><value>🔴 [{0}:{1}] No response</value></data><data name="Loc_a9d002e7" xml:space="preserve"><value>[{0}:{1}] connection failed.
-Please check the IP address and printer power/network status.</value></data><data name="Loc_b6b9df8b" xml:space="preserve"><value>TCP/IP communication failure</value></data><data name="Loc_d0e270c6" xml:space="preserve"><value>Communication test error: {0}</value></data><data name="Loc_8ab93596" xml:space="preserve"><value>Please select the Bluetooth COM port you want to test.</value></data><data name="Loc_2ffd1b6f" xml:space="preserve"><value>COM port selection required</value></data><data name="Loc_c9052dc8" xml:space="preserve"><value>📶 [{0}] Checking Bluetooth communication...</value></data><data name="Loc_5d07faa5" xml:space="preserve"><value>🟢 [{0}] Bluetooth communication successful! (Status: {1})</value></data><data name="Loc_fc0dc951" xml:space="preserve"><value>Bluetooth printer communication check successful!
+The printer has been automatically selected as the current printing destination.</value>
+  </data>
+  <data name="Loc_14a49300" xml:space="preserve">
+    <value>TCP/IP communication test successful</value>
+  </data>
+  <data name="Loc_75f0ddda" xml:space="preserve">
+    <value>🔴 [{0}:{1}] No response</value>
+  </data>
+  <data name="Loc_a9d002e7" xml:space="preserve">
+    <value>[{0}:{1}] connection failed.
+Please check the IP address and printer power/network status.</value>
+  </data>
+  <data name="Loc_b6b9df8b" xml:space="preserve">
+    <value>TCP/IP communication failure</value>
+  </data>
+  <data name="Loc_d0e270c6" xml:space="preserve">
+    <value>Communication test error: {0}</value>
+  </data>
+  <data name="Loc_8ab93596" xml:space="preserve">
+    <value>Please select the Bluetooth COM port you want to test.</value>
+  </data>
+  <data name="Loc_2ffd1b6f" xml:space="preserve">
+    <value>COM port selection required</value>
+  </data>
+  <data name="Loc_c9052dc8" xml:space="preserve">
+    <value>📶 [{0}] Checking Bluetooth communication...</value>
+  </data>
+  <data name="Loc_5d07faa5" xml:space="preserve">
+    <value>🟢 [{0}] Bluetooth communication successful! (Status: {1})</value>
+  </data>
+  <data name="Loc_fc0dc951" xml:space="preserve">
+    <value>Bluetooth printer communication check successful!
 
 • Device Name: {0}
 • COM Port: {1}
 • Status/Response: {2}
 
-The printer is automatically selected as the current print destination.</value></data><data name="Loc_a169b0e7" xml:space="preserve"><value>Check Bluetooth connection</value></data><data name="Loc_cf60bc5e" xml:space="preserve"><value>🔴 [{0}] No response</value></data><data name="Loc_0689af2d" xml:space="preserve"><value>[{0}] Connection check failed.
+The printer is automatically selected as the current print destination.</value>
+  </data>
+  <data name="Loc_a169b0e7" xml:space="preserve">
+    <value>Check Bluetooth connection</value>
+  </data>
+  <data name="Loc_cf60bc5e" xml:space="preserve">
+    <value>🔴 [{0}] No response</value>
+  </data>
+  <data name="Loc_0689af2d" xml:space="preserve">
+    <value>[{0}] Connection check failed.
 
 Check:
 1. Make sure the printer is turned on
 2. Check the Bluetooth pairing status in Windows settings
-3. Make sure the outgoing virtual COM port number is correct</value></data><data name="Loc_283054ac" xml:space="preserve"><value>Bluetooth connection failed</value></data><data name="Loc_203a3da8" xml:space="preserve"><value>Communication check error: {0}</value></data><data name="Loc_e1e04a4a" xml:space="preserve"><value>Windows Bluetooth settings cannot be opened: {0}</value></data><data name="Loc_857c7227" xml:space="preserve"><value>Windows Bluetooth COM settings cannot be opened: {0}</value></data><data name="Loc_f7eef904" xml:space="preserve"><value>📶 Searching for registered Bluetooth serial (COM) ports and printers...</value></data><data name="Loc_599a5329" xml:space="preserve"><value>📶 Bluetooth driver printer {0} search completed. Select your printer from the list.</value></data><data name="Loc_0f0a4ecc" xml:space="preserve"><value>We found {0} Bluetooth label printers registered with Windows!
+3. Make sure the outgoing virtual COM port number is correct</value>
+  </data>
+  <data name="Loc_283054ac" xml:space="preserve">
+    <value>Bluetooth connection failed</value>
+  </data>
+  <data name="Loc_203a3da8" xml:space="preserve">
+    <value>Communication check error: {0}</value>
+  </data>
+  <data name="Loc_e1e04a4a" xml:space="preserve">
+    <value>Windows Bluetooth settings cannot be opened: {0}</value>
+  </data>
+  <data name="Loc_857c7227" xml:space="preserve">
+    <value>Windows Bluetooth COM settings cannot be opened: {0}</value>
+  </data>
+  <data name="Loc_f7eef904" xml:space="preserve">
+    <value>📶 Searching for registered Bluetooth serial (COM) ports and printers...</value>
+  </data>
+  <data name="Loc_599a5329" xml:space="preserve">
+    <value>📶 Bluetooth driver printer {0} search completed. Select your printer from the list.</value>
+  </data>
+  <data name="Loc_0f0a4ecc" xml:space="preserve">
+    <value>We found {0} Bluetooth label printers registered with Windows!
 
 {1}
 
-Select a printer from the list to use.</value></data><data name="Loc_1c64929c" xml:space="preserve"><value>Bluetooth search complete</value></data><data name="Loc_ec37b942" xml:space="preserve"><value>⚠️ There is no Bluetooth printer driver installed in Windows.</value></data><data name="Loc_879986c7" xml:space="preserve"><value>I couldn't find a Bluetooth label printer driver installed on Windows.
+Select a printer from the list to use.</value>
+  </data>
+  <data name="Loc_1c64929c" xml:space="preserve">
+    <value>Bluetooth search complete</value>
+  </data>
+  <data name="Loc_ec37b942" xml:space="preserve">
+    <value>⚠️ There is no Bluetooth printer driver installed in Windows.</value>
+  </data>
+  <data name="Loc_879986c7" xml:space="preserve">
+    <value>I couldn't find a Bluetooth label printer driver installed on Windows.
 
-To use a Bluetooth label printer, first install the manufacturer's (Xprinter) driver and connect the port to the corresponding Bluetooth COM port.</value></data><data name="Loc_effe45e6" xml:space="preserve"><value>Bluetooth driver search results</value></data><data name="Loc_c60d61d3" xml:space="preserve"><value>Bluetooth search error: {0}</value></data><data name="Loc_f7499936" xml:space="preserve"><value>A new row [No.{0}] has been added. Enter directly in the grid.</value></data><data name="Loc_f33da1ff" xml:space="preserve"><value>All settings files have been saved successfully.</value></data><data name="Loc_75bf16bf" xml:space="preserve"><value>Failed to save settings: {0}</value></data><data name="Loc_6cd59389" xml:space="preserve"><value>Template saved: {0}</value></data><data name="Loc_ce9e937c" xml:space="preserve"><value>The label template file has been saved.
+To use a Bluetooth label printer, first install the manufacturer's (Xprinter) driver and connect the port to the corresponding Bluetooth COM port.</value>
+  </data>
+  <data name="Loc_effe45e6" xml:space="preserve">
+    <value>Bluetooth driver search results</value>
+  </data>
+  <data name="Loc_c60d61d3" xml:space="preserve">
+    <value>Bluetooth search error: {0}</value>
+  </data>
+  <data name="Loc_f7499936" xml:space="preserve">
+    <value>A new row [No.{0}] has been added. Enter directly in the grid.</value>
+  </data>
+  <data name="Loc_f33da1ff" xml:space="preserve">
+    <value>All settings files have been saved successfully.</value>
+  </data>
+  <data name="Loc_75bf16bf" xml:space="preserve">
+    <value>Failed to save settings: {0}</value>
+  </data>
+  <data name="Loc_6cd59389" xml:space="preserve">
+    <value>Template saved: {0}</value>
+  </data>
+  <data name="Loc_ce9e937c" xml:space="preserve">
+    <value>The label template file has been saved.
 
-Path: {0}</value></data><data name="Loc_1a00cfe8" xml:space="preserve"><value>Template saved</value></data><data name="Loc_1bd7141d" xml:space="preserve"><value>Failed to save template: {0}</value></data><data name="Loc_f8b2f2d1" xml:space="preserve"><value>The label template has been loaded successfully.
+Path: {0}</value>
+  </data>
+  <data name="Loc_1a00cfe8" xml:space="preserve">
+    <value>Template saved</value>
+  </data>
+  <data name="Loc_1bd7141d" xml:space="preserve">
+    <value>Failed to save template: {0}</value>
+  </data>
+  <data name="Loc_f8b2f2d1" xml:space="preserve">
+    <value>The label template has been loaded successfully.
 
-File name: {0}</value></data><data name="Loc_a0e49f16" xml:space="preserve"><value>Template loading completed</value></data><data name="Loc_cee50396" xml:space="preserve"><value>Failed to load template: {0}</value></data><data name="Loc_bf03bcc1" xml:space="preserve"><value>At least 1 column must be maintained.</value></data><data name="Loc_d3f1b4c4" xml:space="preserve"><value>notification</value></data><data name="Loc_8dfd2e15" xml:space="preserve"><value>Do you want to delete [{0} column '{1}']? When
-is deleted, the rear columns are automatically sorted to the front.</value></data><data name="Loc_078f3d61" xml:space="preserve"><value>Delete column designation</value></data><data name="Loc_8d08b506" xml:space="preserve"><value>[{0} column '{1}'] has been deleted. (Remaining columns: {2})</value></data><data name="Loc_8a801cdb" xml:space="preserve"><value>[Column {0}] has been moved up to position {1}.</value></data><data name="Loc_d38f89e0" xml:space="preserve"><value>[Column {0}] has been moved down to position {1}.</value></data><data name="Loc_ed81208e" xml:space="preserve"><value>Item{0}</value></data><data name="Loc_8170d801" xml:space="preserve"><value>[Column {0} ('{1}')] has been added.</value></data><data name="Loc_750d6665" xml:space="preserve"><value>There are no print records to save to Excel.</value></data><data name="Loc_755cde50" xml:space="preserve"><value>Excel file saved: {0}</value></data><data name="Loc_d69c51aa" xml:space="preserve"><value>The Excel file has been saved successfully.</value></data><data name="Loc_4f8e308f" xml:space="preserve"><value>done</value></data><data name="Loc_cd9a8030" xml:space="preserve"><value>Failed to save Excel file: {0}</value></data><data name="Loc_aac45a94" xml:space="preserve"><value>Excel save failure: {0}</value></data><data name="Loc_48070091" xml:space="preserve"><value>The specified Excel file could not be found:
-{0}</value></data><data name="Loc_9bf2846f" xml:space="preserve"><value>No file</value></data><data name="Loc_1aca34be" xml:space="preserve"><value>Excel loaded successfully: {0} (total {1} rows, {2} columns)</value></data><data name="Loc_2feedd5c" xml:space="preserve"><value>A total of {0} data and {1} columns were successfully loaded from the Excel file.
-After clicking on each element, connect each desired Excel column in ‘Data Source’ on the right.</value></data><data name="Loc_f3ee49ec" xml:space="preserve"><value>Excel load completed</value></data><data name="Loc_c4ac0735" xml:space="preserve"><value>Excel load failure: {0}</value></data><data name="Loc_92b0bf5c" xml:space="preserve"><value>Failed to open Excel file: {0}</value></data><data name="Loc_2d7cd13a" xml:space="preserve"><value>No valid data was found in the selected backup file.</value></data><data name="Loc_3f4532c8" xml:space="preserve"><value>recovery failed</value></data><data name="Loc_46dac41a" xml:space="preserve"><value>Backup recovery completed: {0} ({1} cases)</value></data><data name="Loc_226748d0" xml:space="preserve"><value>A total of {1} data has been successfully recovered from the backup file ({0}).</value></data><data name="Loc_1d55d103" xml:space="preserve"><value>Backup recovery failed: {0}</value></data><data name="Loc_3d9f64dd" xml:space="preserve"><value>An error occurred while restoring backup:
-{0}</value></data><data name="Loc_bab949b5" xml:space="preserve"><value>Select or click the checkbox for the record rows you want to copy and add.</value></data><data name="Loc_6b314b75" xml:space="preserve"><value>📋 A total of {0} copies of the selected row data have been added directly below the original row. (Quantity: {1} each)</value></data><data name="Loc_4814acb6" xml:space="preserve"><value>📋 [No.{0}] Row data has been copied and added directly below.</value></data><data name="Loc_65ca82e0" xml:space="preserve"><value>Please first select or check the record row you want to delete.</value></data><data name="Loc_63843da2" xml:space="preserve"><value>Confirm deletion of history</value></data><data name="Loc_33021208" xml:space="preserve"><value>There are no records to reset.</value></data><data name="Loc_84a1b00b" xml:space="preserve"><value>Do you want to delete all printing and typing history in DataGrid?
-(Saved history files are also initialized)</value></data><data name="Loc_ed64aa6f" xml:space="preserve"><value>Reset entire history</value></data><data name="Loc_37061219" xml:space="preserve"><value>All records have been reset.</value></data><data name="Loc_a65f261e" xml:space="preserve"><value>There is no printer connected.</value></data><data name="Loc_8dbf4e52" xml:space="preserve"><value>Do you want to factory reset all settings on your printer?
+File name: {0}</value>
+  </data>
+  <data name="Loc_a0e49f16" xml:space="preserve">
+    <value>Template loading completed</value>
+  </data>
+  <data name="Loc_cee50396" xml:space="preserve">
+    <value>Failed to load template: {0}</value>
+  </data>
+  <data name="Loc_bf03bcc1" xml:space="preserve">
+    <value>At least 1 column must be maintained.</value>
+  </data>
+  <data name="Loc_d3f1b4c4" xml:space="preserve">
+    <value>notification</value>
+  </data>
+  <data name="Loc_8dfd2e15" xml:space="preserve">
+    <value>Do you want to delete [{0} column '{1}']? When
+is deleted, the rear columns are automatically sorted to the front.</value>
+  </data>
+  <data name="Loc_078f3d61" xml:space="preserve">
+    <value>Delete column designation</value>
+  </data>
+  <data name="Loc_8d08b506" xml:space="preserve">
+    <value>[{0} column '{1}'] has been deleted. (Remaining columns: {2})</value>
+  </data>
+  <data name="Loc_8a801cdb" xml:space="preserve">
+    <value>[Column {0}] has been moved up to position {1}.</value>
+  </data>
+  <data name="Loc_d38f89e0" xml:space="preserve">
+    <value>[Column {0}] has been moved down to position {1}.</value>
+  </data>
+  <data name="Loc_ed81208e" xml:space="preserve">
+    <value>Item{0}</value>
+  </data>
+  <data name="Loc_8170d801" xml:space="preserve">
+    <value>[Column {0} ('{1}')] has been added.</value>
+  </data>
+  <data name="Loc_750d6665" xml:space="preserve">
+    <value>There are no print records to save to Excel.</value>
+  </data>
+  <data name="Loc_755cde50" xml:space="preserve">
+    <value>Excel file saved: {0}</value>
+  </data>
+  <data name="Loc_d69c51aa" xml:space="preserve">
+    <value>The Excel file has been saved successfully.</value>
+  </data>
+  <data name="Loc_4f8e308f" xml:space="preserve">
+    <value>done</value>
+  </data>
+  <data name="Loc_cd9a8030" xml:space="preserve">
+    <value>Failed to save Excel file: {0}</value>
+  </data>
+  <data name="Loc_aac45a94" xml:space="preserve">
+    <value>Excel save failure: {0}</value>
+  </data>
+  <data name="Loc_48070091" xml:space="preserve">
+    <value>The specified Excel file could not be found:
+{0}</value>
+  </data>
+  <data name="Loc_9bf2846f" xml:space="preserve">
+    <value>No file</value>
+  </data>
+  <data name="Loc_1aca34be" xml:space="preserve">
+    <value>Excel loaded successfully: {0} (total {1} rows, {2} columns)</value>
+  </data>
+  <data name="Loc_2feedd5c" xml:space="preserve">
+    <value>A total of {0} data and {1} columns were successfully loaded from the Excel file.
+After clicking on each element, connect each desired Excel column in ‘Data Source’ on the right.</value>
+  </data>
+  <data name="Loc_f3ee49ec" xml:space="preserve">
+    <value>Excel load completed</value>
+  </data>
+  <data name="Loc_c4ac0735" xml:space="preserve">
+    <value>Excel load failure: {0}</value>
+  </data>
+  <data name="Loc_92b0bf5c" xml:space="preserve">
+    <value>Failed to open Excel file: {0}</value>
+  </data>
+  <data name="Loc_2d7cd13a" xml:space="preserve">
+    <value>No valid data was found in the selected backup file.</value>
+  </data>
+  <data name="Loc_3f4532c8" xml:space="preserve">
+    <value>recovery failed</value>
+  </data>
+  <data name="Loc_46dac41a" xml:space="preserve">
+    <value>Backup recovery completed: {0} ({1} cases)</value>
+  </data>
+  <data name="Loc_226748d0" xml:space="preserve">
+    <value>A total of {1} data has been successfully recovered from the backup file ({0}).</value>
+  </data>
+  <data name="Loc_1d55d103" xml:space="preserve">
+    <value>Backup recovery failed: {0}</value>
+  </data>
+  <data name="Loc_3d9f64dd" xml:space="preserve">
+    <value>An error occurred while restoring backup:
+{0}</value>
+  </data>
+  <data name="Loc_bab949b5" xml:space="preserve">
+    <value>Select or click the checkbox for the record rows you want to copy and add.</value>
+  </data>
+  <data name="Loc_6b314b75" xml:space="preserve">
+    <value>📋 A total of {0} copies of the selected row data have been added directly below the original row. (Quantity: {1} each)</value>
+  </data>
+  <data name="Loc_4814acb6" xml:space="preserve">
+    <value>📋 [No.{0}] Row data has been copied and added directly below.</value>
+  </data>
+  <data name="Loc_65ca82e0" xml:space="preserve">
+    <value>Please first select or check the record row you want to delete.</value>
+  </data>
+  <data name="Loc_63843da2" xml:space="preserve">
+    <value>Confirm deletion of history</value>
+  </data>
+  <data name="Loc_33021208" xml:space="preserve">
+    <value>There are no records to reset.</value>
+  </data>
+  <data name="Loc_84a1b00b" xml:space="preserve">
+    <value>Do you want to delete all printing and typing history in DataGrid?
+(Saved history files are also initialized)</value>
+  </data>
+  <data name="Loc_ed64aa6f" xml:space="preserve">
+    <value>Reset entire history</value>
+  </data>
+  <data name="Loc_37061219" xml:space="preserve">
+    <value>All records have been reset.</value>
+  </data>
+  <data name="Loc_a65f261e" xml:space="preserve">
+    <value>There is no printer connected.</value>
+  </data>
+  <data name="Loc_8dbf4e52" xml:space="preserve">
+    <value>Do you want to factory reset all settings on your printer?
 
-⚠️ Caution: After initialization is complete, sensor calibration must be performed again.</value></data><data name="Loc_c75fd1fa" xml:space="preserve"><value>Confirm printer factory reset</value></data><data name="Loc_5722780f" xml:space="preserve"><value>The {0} command was sent.</value></data><data name="Loc_2f1731f3" xml:space="preserve"><value>The {0} command was sent successfully.</value></data><data name="Loc_052f06c8" xml:space="preserve"><value>printer control</value></data><data name="Loc_78fef640" xml:space="preserve"><value>{0} Transmission failed: {1}</value></data><data name="Loc_7142497b" xml:space="preserve"><value>Run error: {0}</value></data><data name="Loc_69588ea1" xml:space="preserve"><value>{0} execution error: {1}</value></data><data name="Loc_79e67b3a" xml:space="preserve"><value>There is no printer selected. Please select a printer.</value></data><data name="Loc_53d8f047" xml:space="preserve"><value>Print Notification</value></data><data name="Loc_985b8625" xml:space="preserve"><value>Print creation failed: {0}</value></data><data name="Loc_39d3743d" xml:space="preserve"><value>There is no historical data to print.</value></data><data name="Loc_588f1154" xml:space="preserve"><value>The starting number ({0}) is greater than the ending number ({1}). Please enter the range correctly.</value></data><data name="Loc_04b5f7a1" xml:space="preserve"><value>range error</value></data><data name="Loc_371d5ee5" xml:space="preserve"><value>There are no records corresponding to the specified section (No.{0} to No.{1}).</value></data><data name="Loc_4e9823cb" xml:space="preserve"><value>Multiple nested page printing completed: {0} pages × {1} sheets</value></data><data name="Loc_f8d8b526" xml:space="preserve"><value>Single print completed: {0} sheets</value></data><data name="Loc_bcc47a34" xml:space="preserve"><value>1 test label printed ({0}x{1}mm)</value></data><data name="Loc_86f9ab44" xml:space="preserve"><value>Test print failed: {0}</value></data><data name="Loc_27a73fb7" xml:space="preserve"><value>1 test label printed</value></data><data name="Loc_01e6b4d1" xml:space="preserve"><value>Please enter the data to be recorded.</value></data><data name="Loc_1b398562" xml:space="preserve"><value>Record saved (total {0} cases): No.{1}~No.{2}</value></data><data name="Loc_40427942" xml:space="preserve"><value>There are no records to batch print.</value></data><data name="Loc_25e8caf5" xml:space="preserve"><value>Do you want to batch print labels for all {0} items in the list?</value></data><data name="Loc_a347eaa9" xml:space="preserve"><value>Check full print</value></data><data name="Loc_776a1abd" xml:space="preserve"><value>All prints completed: {1} out of total {0} were successful (number of copies: {2})</value></data><data name="Loc_e935dc24" xml:space="preserve"><value>There is no unprinted data.</value></data><data name="Loc_17ad11eb" xml:space="preserve"><value>Would you like to print a total of {0} unprinted items?</value></data><data name="Loc_e2ddc783" xml:space="preserve"><value>Check unprinted output</value></data><data name="Loc_a380ca9f" xml:space="preserve"><value>Non-printed output completed: {1} out of total {0} were successful (number of sheets: {2})</value></data><data name="Loc_989ba59f" xml:space="preserve"><value>Please select the data to print. (select checkbox or click row)</value></data><data name="Loc_ceb23784" xml:space="preserve"><value>Selected output completed: {1} out of total {0} cases were successful (number of copies: {2})</value></data><data name="Loc_166a75ae" xml:space="preserve"><value>Excel linkage of the selected element has been canceled. You can edit it directly.</value></data><data name="Loc_c43897ce" xml:space="preserve"><value>Excel linkage for the {0} column has been disabled. Direct input is possible.</value></data><data name="Loc_fdf978d9" xml:space="preserve"><value>Split the table column widths evenly.</value></data><data name="Loc_5ef79fb6" xml:space="preserve"><value>Split the table row heights evenly.</value></data><data name="Loc_87e04b4d" xml:space="preserve"><value>All individual formatting in the table has been reset and restored to the default font.</value></data><data name="Loc_b90d3313" xml:space="preserve"><value>Template load failed: {0}</value></data><data name="Loc_f808cd83" xml:space="preserve"><value>Template loaded successfully: {0}</value></data><data name="Loc_e5272028" xml:space="preserve"><value>Failed to load image: {0}</value></data><data name="Loc_98f5004c" xml:space="preserve"><value>PDF page 1 image added to label: {0}</value></data><data name="Loc_733619c5" xml:space="preserve"><value>PDF page rendering failed.</value></data><data name="Loc_6ccef14b" xml:space="preserve"><value>Grid Snap (1mm) is enabled.</value></data><data name="Loc_447af91c" xml:space="preserve"><value>Grid snapping is disabled (0.1mm free movement).</value></data><data name="Loc_896ee435" xml:space="preserve"><value>You have switched to page {0} / {1}.</value></data><data name="Loc_7a5c894f" xml:space="preserve"><value>A new page ({0}page) has been added.</value></data><data name="Loc_be7137e7" xml:space="preserve"><value>The current page has been duplicated and added as page {0}.</value></data><data name="Loc_b1166f94" xml:space="preserve"><value>Are you sure you want to delete page {0}({1}P)?
-All elements within the page are deleted together.</value></data><data name="Loc_6ce1d17d" xml:space="preserve"><value>Confirm page deletion</value></data><data name="Loc_0e8bfbfa" xml:space="preserve"><value>The page has been deleted. (currently {0}/{1} pages)</value></data><data name="Loc_f5220c66" xml:space="preserve"><value>Moved page {0} to page {1} location.</value></data><data name="Loc_863ae6e8" xml:space="preserve"><value>Switch document: {0}</value></data><data name="Loc_3b2ed90c" xml:space="preserve"><value>Document{0}</value></data><data name="Loc_fce6b183" xml:space="preserve"><value>I closed all open template tabs.</value></data><data name="Loc_e29e1ee8" xml:space="preserve"><value>There are no more actions to undo.</value></data><data name="Loc_6575373b" xml:space="preserve"><value>Undo complete (Ctrl+Z).</value></data><data name="Loc_d737c4f9" xml:space="preserve"><value>There are no more tasks to redo.</value></data><data name="Loc_a0c053bf" xml:space="preserve"><value>Redo completed (Ctrl+Y).</value></data><data name="Loc_cd4d4238" xml:space="preserve"><value>There are no copied elements in the clipboard (copy them first with Ctrl+C).</value></data><data name="Loc_c4175041" xml:space="preserve"><value>Element has been pasted (Ctrl+V).</value></data><data name="Loc_21235420" xml:space="preserve"><value>All {0} elements are selected (Ctrl+A).</value></data><data name="Loc_46a4d2f3" xml:space="preserve"><value>The selected element has been {0} based on its label.</value></data><data name="Loc_86da4bf9" xml:space="preserve"><value>For horizontal equal spacing distribution, you must select 3 or more elements.</value></data><data name="Loc_e8e54643" xml:space="preserve"><value>Vertical equal spacing distribution requires three or more elements to be selected.</value></data><data name="Loc_b080538c" xml:space="preserve"><value>{0} elements selected have been {1}.</value></data><data name="Loc_13b29cd6" xml:space="preserve"><value>{0} elements were brought to the front.</value></data><data name="Loc_54f446e3" xml:space="preserve"><value>The selected element has been brought to the front.</value></data><data name="Loc_0585b81b" xml:space="preserve"><value>{0} elements were sent to the end.</value></data><data name="Loc_80e64ab6" xml:space="preserve"><value>The selected elements have been sent to the back.</value></data><data name="Loc_7b1d8136" xml:space="preserve"><value>Moved {0} elements forward one step.</value></data><data name="Loc_7b313e8e" xml:space="preserve"><value>Brings the selected element one step forward.</value></data><data name="Loc_3df1a6ba" xml:space="preserve"><value>{0} elements were sent back one step.</value></data><data name="Loc_bbe2748d" xml:space="preserve"><value>The selected element has been sent one step back.</value></data><data name="Loc_43c4e57b" xml:space="preserve"><value>All label elements have been deleted (Del).</value></data><data name="Loc_8761d7cd" xml:space="preserve"><value>{0} elements were deleted (Del).</value></data><data name="Loc_b916039c" xml:space="preserve"><value>The selected label element has been deleted (Del).</value></data><data name="Loc_9ee8ef90" xml:space="preserve"><value>Excel linkage has been disabled.</value></data><data name="Loc_3e96b623" xml:space="preserve"><value>An error occurred while opening the link: {0}</value></data><data name="Loc_15a884a8" xml:space="preserve"><value>An error occurred while opening the download link: {0}</value></data><data name="Loc_a04bc956" xml:space="preserve"><value>{0}heat</value></data><data name="Loc_55f426fd" xml:space="preserve"><value>[{0}column: {1}] Formatting and barcode settings</value></data><data name="Loc_2718fb7b" xml:space="preserve"><value>[{0}] Connecting</value></data><data name="Loc_778b432d" xml:space="preserve"><value>Select the Excel column to be linked to the selected label element from the combo box.</value></data><data name="Loc_86ba0120" xml:space="preserve"><value>📋 Selected element column mapping</value></data><data name="Loc_1c067a5c" xml:space="preserve"><value>✔️ Apply mapping to selected elements</value></data><data name="Loc_f4e07348" xml:space="preserve"><value>Linked column: {0}</value></data><data name="Loc_e7d3038f" xml:space="preserve"><value>Disconnection (maintain direct input value)</value></data><data name="Loc_dfb69d80" xml:space="preserve"><value>Mapped columns: {0} / maximum 8</value></data><data name="Loc_f8b30540" xml:space="preserve"><value>Please map the Excel column to at least one item.</value></data><data name="Loc_c635219e" xml:space="preserve"><value>Please enter a new column header name for [column {0}]:</value></data><data name="Loc_b8d28100" xml:space="preserve"><value>Please enter the header name.</value></data><data name="Loc_ce153196" xml:space="preserve"><value>Enter the correct horizontal and vertical dimensions (1 to {0} mm) and press the Save button.</value></data><data name="Loc_b32945f4" xml:space="preserve"><value>input error</value></data><data name="Loc_faedb3ac" xml:space="preserve"><value>This is a custom specification that has already been registered. ({0:0.#} x {1:0.#} mm)</value></data><data name="Loc_b92b57fe" xml:space="preserve"><value>The specification {0:0.#} x {1:0.#} mm has been registered in ‘My Saved Custom Specifications’.</value></data><data name="Loc_3b75bbee" xml:space="preserve"><value>Are you sure you want to remove custom dimensions [{0:0.#} x {1:0.#} mm] from the list?</value></data><data name="Loc_41290efb" xml:space="preserve"><value>Confirm deletion of specifications</value></data><data name="Loc_8839f16f" xml:space="preserve"><value>Please enter the correct horizontal and vertical dimensions (1 to {0} mm).</value></data><data name="Loc_c8585518" xml:space="preserve"><value>Please enter the correct horizontal and vertical dimensions (mm).</value></data><data name="Loc_a28761ef" xml:space="preserve"><value>Please select the standard item to be modified from the list first.</value></data><data name="Loc_2bfe8013" xml:space="preserve"><value>At least one paper standard must be maintained.</value></data><data name="Loc_0481cfe6" xml:space="preserve"><value>Cannot be deleted</value></data><data name="Loc_137ec97d" xml:space="preserve"><value>Are you sure you want to delete the '{0}' specification?</value></data><data name="Loc_f34c0dec" xml:space="preserve"><value>Confirm deletion</value></data><data name="Loc_8af03ef1" xml:space="preserve"><value>Please select the standard item you want to delete from the list.</value></data><data name="Loc_bcec5695" xml:space="preserve"><value>Do you want to reset the list of frequently used specifications to system defaults?</value></data><data name="Loc_deaba096" xml:space="preserve"><value>For width, please enter a valid number between 5mm and 500mm.</value></data><data name="Loc_9ff8ab2e" xml:space="preserve"><value>For height, please enter a valid number between 5mm and 500mm.</value></data><data name="Loc_3979f470" xml:space="preserve"><value>The specified PDF file cannot be found.</value></data><data name="Loc_485dd01b" xml:space="preserve"><value>file error</value></data><data name="Loc_3def090f" xml:space="preserve"><value>The paper size is set to {0}x{1} mm.</value></data><data name="Loc_a0da506d" xml:space="preserve"><value>The selected standard has been saved as '{0}' ({1}x{2}mm).</value></data><data name="Loc_3c7c8a14" xml:space="preserve"><value>First select the paper standard chip you want to delete.</value></data><data name="Loc_a0a4766e" xml:space="preserve"><value>At least one standard must be maintained.</value></data><data name="Loc_681c86be" xml:space="preserve"><value>The '{0}' specification has been deleted.</value></data><data name="Loc_a2175f8f" xml:space="preserve"><value>The '{0}' ({1}x{2}mm) standard has already been registered.</value></data><data name="Loc_4eb54d39" xml:space="preserve"><value>'{0}' ({1}x{2}mm) has been added to frequently used standards.</value></data><data name="Loc_1725bbc3" xml:space="preserve"><value>The list of frequently used paper standards has been updated.</value></data><data name="Loc_7601480e" xml:space="preserve"><value>Are you sure you want to delete the '{0}' ({1}x{2}mm) specification?</value></data><data name="Loc_4e2f605d" xml:space="preserve"><value>Please enter the standard name.</value></data><data name="Loc_1b676c81" xml:space="preserve"><value>Please enter the correct horizontal width (mm).</value></data><data name="Loc_7182dd60" xml:space="preserve"><value>Please enter the correct vertical height (mm).</value></data><data name="Loc_2b6cff03" xml:space="preserve"><value>The horizontal width should be set between 10mm and 300mm.</value></data><data name="Loc_49f1fd31" xml:space="preserve"><value>The vertical height should be set between 10mm and 300mm.</value></data><data name="Loc_285a968a" xml:space="preserve"><value>Please first select the standard item to be modified.</value></data><data name="Loc_ec63f3c3" xml:space="preserve"><value>Select a label standard from the list to start with.</value></data><data name="Loc_e573e14b" xml:space="preserve"><value>Select the standard to modify from the list.</value></data><data name="Loc_8d5af601" xml:space="preserve"><value>Please first select the printer you will use for printing.</value></data><data name="Loc_b52b8d1e" xml:space="preserve"><value>Select printer</value></data><data name="Loc_4fa0cced" xml:space="preserve"><value>ℹ️ {0} label printers installed on the system detected</value></data><data name="Loc_99719cc8" xml:space="preserve"><value>⚠️There is no label printer installed. After installing the driver, click [🔄 Refresh].</value></data><data name="Loc_f6bc098a" xml:space="preserve"><value>Status: 🔴No printer</value></data><data name="Loc_120cbce1" xml:space="preserve"><value>Port: {0}{1}</value></data><data name="Loc_f92d6ad7" xml:space="preserve"><value>Status: Selected (You can check whether it is working with [Connection Test] below)</value></data><data name="Loc_e57f5fb0" xml:space="preserve"><value>✅ Current selection: [{0}] ({1}: {2})</value></data><data name="Loc_46137898" xml:space="preserve"><value>Status: Not available</value></data><data name="Loc_84a3febf" xml:space="preserve"><value>Please select the printer to connect first.</value></data><data name="Loc_bff7686a" xml:space="preserve"><value>[{0}] Connection to printer has been established!
+⚠️ Caution: After initialization is complete, sensor calibration must be performed again.</value>
+  </data>
+  <data name="Loc_c75fd1fa" xml:space="preserve">
+    <value>Confirm printer factory reset</value>
+  </data>
+  <data name="Loc_5722780f" xml:space="preserve">
+    <value>The {0} command was sent.</value>
+  </data>
+  <data name="Loc_2f1731f3" xml:space="preserve">
+    <value>The {0} command was sent successfully.</value>
+  </data>
+  <data name="Loc_052f06c8" xml:space="preserve">
+    <value>printer control</value>
+  </data>
+  <data name="Loc_78fef640" xml:space="preserve">
+    <value>{0} Transmission failed: {1}</value>
+  </data>
+  <data name="Loc_7142497b" xml:space="preserve">
+    <value>Run error: {0}</value>
+  </data>
+  <data name="Loc_69588ea1" xml:space="preserve">
+    <value>{0} execution error: {1}</value>
+  </data>
+  <data name="Loc_79e67b3a" xml:space="preserve">
+    <value>There is no printer selected. Please select a printer.</value>
+  </data>
+  <data name="Loc_53d8f047" xml:space="preserve">
+    <value>Print Notification</value>
+  </data>
+  <data name="Loc_985b8625" xml:space="preserve">
+    <value>Print creation failed: {0}</value>
+  </data>
+  <data name="Loc_39d3743d" xml:space="preserve">
+    <value>There is no historical data to print.</value>
+  </data>
+  <data name="Loc_588f1154" xml:space="preserve">
+    <value>The starting number ({0}) is greater than the ending number ({1}). Please enter the range correctly.</value>
+  </data>
+  <data name="Loc_04b5f7a1" xml:space="preserve">
+    <value>range error</value>
+  </data>
+  <data name="Loc_371d5ee5" xml:space="preserve">
+    <value>There are no records corresponding to the specified section (No.{0} to No.{1}).</value>
+  </data>
+  <data name="Loc_4e9823cb" xml:space="preserve">
+    <value>Multiple nested page printing completed: {0} pages × {1} sheets</value>
+  </data>
+  <data name="Loc_f8d8b526" xml:space="preserve">
+    <value>Single print completed: {0} sheets</value>
+  </data>
+  <data name="Loc_bcc47a34" xml:space="preserve">
+    <value>1 test label printed ({0}x{1}mm)</value>
+  </data>
+  <data name="Loc_86f9ab44" xml:space="preserve">
+    <value>Test print failed: {0}</value>
+  </data>
+  <data name="Loc_27a73fb7" xml:space="preserve">
+    <value>1 test label printed</value>
+  </data>
+  <data name="Loc_01e6b4d1" xml:space="preserve">
+    <value>Please enter the data to be recorded.</value>
+  </data>
+  <data name="Loc_1b398562" xml:space="preserve">
+    <value>Record saved (total {0} cases): No.{1}~No.{2}</value>
+  </data>
+  <data name="Loc_40427942" xml:space="preserve">
+    <value>There are no records to batch print.</value>
+  </data>
+  <data name="Loc_25e8caf5" xml:space="preserve">
+    <value>Do you want to batch print labels for all {0} items in the list?</value>
+  </data>
+  <data name="Loc_a347eaa9" xml:space="preserve">
+    <value>Check full print</value>
+  </data>
+  <data name="Loc_776a1abd" xml:space="preserve">
+    <value>All prints completed: {1} out of total {0} were successful (number of copies: {2})</value>
+  </data>
+  <data name="Loc_e935dc24" xml:space="preserve">
+    <value>There is no unprinted data.</value>
+  </data>
+  <data name="Loc_17ad11eb" xml:space="preserve">
+    <value>Would you like to print a total of {0} unprinted items?</value>
+  </data>
+  <data name="Loc_e2ddc783" xml:space="preserve">
+    <value>Check unprinted output</value>
+  </data>
+  <data name="Loc_a380ca9f" xml:space="preserve">
+    <value>Non-printed output completed: {1} out of total {0} were successful (number of sheets: {2})</value>
+  </data>
+  <data name="Loc_989ba59f" xml:space="preserve">
+    <value>Please select the data to print. (select checkbox or click row)</value>
+  </data>
+  <data name="Loc_ceb23784" xml:space="preserve">
+    <value>Selected output completed: {1} out of total {0} cases were successful (number of copies: {2})</value>
+  </data>
+  <data name="Loc_166a75ae" xml:space="preserve">
+    <value>Excel linkage of the selected element has been canceled. You can edit it directly.</value>
+  </data>
+  <data name="Loc_c43897ce" xml:space="preserve">
+    <value>Excel linkage for the {0} column has been disabled. Direct input is possible.</value>
+  </data>
+  <data name="Loc_fdf978d9" xml:space="preserve">
+    <value>Split the table column widths evenly.</value>
+  </data>
+  <data name="Loc_5ef79fb6" xml:space="preserve">
+    <value>Split the table row heights evenly.</value>
+  </data>
+  <data name="Loc_87e04b4d" xml:space="preserve">
+    <value>All individual formatting in the table has been reset and restored to the default font.</value>
+  </data>
+  <data name="Loc_b90d3313" xml:space="preserve">
+    <value>Template load failed: {0}</value>
+  </data>
+  <data name="Loc_f808cd83" xml:space="preserve">
+    <value>Template loaded successfully: {0}</value>
+  </data>
+  <data name="Loc_e5272028" xml:space="preserve">
+    <value>Failed to load image: {0}</value>
+  </data>
+  <data name="Loc_98f5004c" xml:space="preserve">
+    <value>PDF page 1 image added to label: {0}</value>
+  </data>
+  <data name="Loc_733619c5" xml:space="preserve">
+    <value>PDF page rendering failed.</value>
+  </data>
+  <data name="Loc_6ccef14b" xml:space="preserve">
+    <value>Grid Snap (1mm) is enabled.</value>
+  </data>
+  <data name="Loc_447af91c" xml:space="preserve">
+    <value>Grid snapping is disabled (0.1mm free movement).</value>
+  </data>
+  <data name="Loc_896ee435" xml:space="preserve">
+    <value>You have switched to page {0} / {1}.</value>
+  </data>
+  <data name="Loc_7a5c894f" xml:space="preserve">
+    <value>A new page ({0}page) has been added.</value>
+  </data>
+  <data name="Loc_be7137e7" xml:space="preserve">
+    <value>The current page has been duplicated and added as page {0}.</value>
+  </data>
+  <data name="Loc_b1166f94" xml:space="preserve">
+    <value>Are you sure you want to delete page {0}({1}P)?
+All elements within the page are deleted together.</value>
+  </data>
+  <data name="Loc_6ce1d17d" xml:space="preserve">
+    <value>Confirm page deletion</value>
+  </data>
+  <data name="Loc_0e8bfbfa" xml:space="preserve">
+    <value>The page has been deleted. (currently {0}/{1} pages)</value>
+  </data>
+  <data name="Loc_f5220c66" xml:space="preserve">
+    <value>Moved page {0} to page {1} location.</value>
+  </data>
+  <data name="Loc_863ae6e8" xml:space="preserve">
+    <value>Switch document: {0}</value>
+  </data>
+  <data name="Loc_3b2ed90c" xml:space="preserve">
+    <value>Document{0}</value>
+  </data>
+  <data name="Loc_fce6b183" xml:space="preserve">
+    <value>I closed all open template tabs.</value>
+  </data>
+  <data name="Loc_e29e1ee8" xml:space="preserve">
+    <value>There are no more actions to undo.</value>
+  </data>
+  <data name="Loc_6575373b" xml:space="preserve">
+    <value>Undo complete (Ctrl+Z).</value>
+  </data>
+  <data name="Loc_d737c4f9" xml:space="preserve">
+    <value>There are no more tasks to redo.</value>
+  </data>
+  <data name="Loc_a0c053bf" xml:space="preserve">
+    <value>Redo completed (Ctrl+Y).</value>
+  </data>
+  <data name="Loc_cd4d4238" xml:space="preserve">
+    <value>There are no copied elements in the clipboard (copy them first with Ctrl+C).</value>
+  </data>
+  <data name="Loc_c4175041" xml:space="preserve">
+    <value>Element has been pasted (Ctrl+V).</value>
+  </data>
+  <data name="Loc_21235420" xml:space="preserve">
+    <value>All {0} elements are selected (Ctrl+A).</value>
+  </data>
+  <data name="Loc_46a4d2f3" xml:space="preserve">
+    <value>The selected element has been {0} based on its label.</value>
+  </data>
+  <data name="Loc_86da4bf9" xml:space="preserve">
+    <value>For horizontal equal spacing distribution, you must select 3 or more elements.</value>
+  </data>
+  <data name="Loc_e8e54643" xml:space="preserve">
+    <value>Vertical equal spacing distribution requires three or more elements to be selected.</value>
+  </data>
+  <data name="Loc_b080538c" xml:space="preserve">
+    <value>{0} elements selected have been {1}.</value>
+  </data>
+  <data name="Loc_13b29cd6" xml:space="preserve">
+    <value>{0} elements were brought to the front.</value>
+  </data>
+  <data name="Loc_54f446e3" xml:space="preserve">
+    <value>The selected element has been brought to the front.</value>
+  </data>
+  <data name="Loc_0585b81b" xml:space="preserve">
+    <value>{0} elements were sent to the end.</value>
+  </data>
+  <data name="Loc_80e64ab6" xml:space="preserve">
+    <value>The selected elements have been sent to the back.</value>
+  </data>
+  <data name="Loc_7b1d8136" xml:space="preserve">
+    <value>Moved {0} elements forward one step.</value>
+  </data>
+  <data name="Loc_7b313e8e" xml:space="preserve">
+    <value>Brings the selected element one step forward.</value>
+  </data>
+  <data name="Loc_3df1a6ba" xml:space="preserve">
+    <value>{0} elements were sent back one step.</value>
+  </data>
+  <data name="Loc_bbe2748d" xml:space="preserve">
+    <value>The selected element has been sent one step back.</value>
+  </data>
+  <data name="Loc_43c4e57b" xml:space="preserve">
+    <value>All label elements have been deleted (Del).</value>
+  </data>
+  <data name="Loc_8761d7cd" xml:space="preserve">
+    <value>{0} elements were deleted (Del).</value>
+  </data>
+  <data name="Loc_b916039c" xml:space="preserve">
+    <value>The selected label element has been deleted (Del).</value>
+  </data>
+  <data name="Loc_9ee8ef90" xml:space="preserve">
+    <value>Excel linkage has been disabled.</value>
+  </data>
+  <data name="Loc_3e96b623" xml:space="preserve">
+    <value>An error occurred while opening the link: {0}</value>
+  </data>
+  <data name="Loc_15a884a8" xml:space="preserve">
+    <value>An error occurred while opening the download link: {0}</value>
+  </data>
+  <data name="Loc_a04bc956" xml:space="preserve">
+    <value>{0}heat</value>
+  </data>
+  <data name="Loc_55f426fd" xml:space="preserve">
+    <value>[{0}column: {1}] Formatting and barcode settings</value>
+  </data>
+  <data name="Loc_2718fb7b" xml:space="preserve">
+    <value>[{0}] Connecting</value>
+  </data>
+  <data name="Loc_778b432d" xml:space="preserve">
+    <value>Select the Excel column to be linked to the selected label element from the combo box.</value>
+  </data>
+  <data name="Loc_86ba0120" xml:space="preserve">
+    <value>📋 Selected element column mapping</value>
+  </data>
+  <data name="Loc_1c067a5c" xml:space="preserve">
+    <value>✔️ Apply mapping to selected elements</value>
+  </data>
+  <data name="Loc_f4e07348" xml:space="preserve">
+    <value>Linked column: {0}</value>
+  </data>
+  <data name="Loc_e7d3038f" xml:space="preserve">
+    <value>Disconnection (maintain direct input value)</value>
+  </data>
+  <data name="Loc_dfb69d80" xml:space="preserve">
+    <value>Mapped columns: {0} / maximum 8</value>
+  </data>
+  <data name="Loc_f8b30540" xml:space="preserve">
+    <value>Please map the Excel column to at least one item.</value>
+  </data>
+  <data name="Loc_c635219e" xml:space="preserve">
+    <value>Please enter a new column header name for [column {0}]:</value>
+  </data>
+  <data name="Loc_b8d28100" xml:space="preserve">
+    <value>Please enter the header name.</value>
+  </data>
+  <data name="Loc_ce153196" xml:space="preserve">
+    <value>Enter the correct horizontal and vertical dimensions (1 to {0} mm) and press the Save button.</value>
+  </data>
+  <data name="Loc_b32945f4" xml:space="preserve">
+    <value>input error</value>
+  </data>
+  <data name="Loc_faedb3ac" xml:space="preserve">
+    <value>This is a custom specification that has already been registered. ({0:0.#} x {1:0.#} mm)</value>
+  </data>
+  <data name="Loc_b92b57fe" xml:space="preserve">
+    <value>The specification {0:0.#} x {1:0.#} mm has been registered in ‘My Saved Custom Specifications’.</value>
+  </data>
+  <data name="Loc_3b75bbee" xml:space="preserve">
+    <value>Are you sure you want to remove custom dimensions [{0:0.#} x {1:0.#} mm] from the list?</value>
+  </data>
+  <data name="Loc_41290efb" xml:space="preserve">
+    <value>Confirm deletion of specifications</value>
+  </data>
+  <data name="Loc_8839f16f" xml:space="preserve">
+    <value>Please enter the correct horizontal and vertical dimensions (1 to {0} mm).</value>
+  </data>
+  <data name="Loc_c8585518" xml:space="preserve">
+    <value>Please enter the correct horizontal and vertical dimensions (mm).</value>
+  </data>
+  <data name="Loc_a28761ef" xml:space="preserve">
+    <value>Please select the standard item to be modified from the list first.</value>
+  </data>
+  <data name="Loc_2bfe8013" xml:space="preserve">
+    <value>At least one paper standard must be maintained.</value>
+  </data>
+  <data name="Loc_0481cfe6" xml:space="preserve">
+    <value>Cannot be deleted</value>
+  </data>
+  <data name="Loc_137ec97d" xml:space="preserve">
+    <value>Are you sure you want to delete the '{0}' specification?</value>
+  </data>
+  <data name="Loc_f34c0dec" xml:space="preserve">
+    <value>Confirm deletion</value>
+  </data>
+  <data name="Loc_8af03ef1" xml:space="preserve">
+    <value>Please select the standard item you want to delete from the list.</value>
+  </data>
+  <data name="Loc_bcec5695" xml:space="preserve">
+    <value>Do you want to reset the list of frequently used specifications to system defaults?</value>
+  </data>
+  <data name="Loc_deaba096" xml:space="preserve">
+    <value>For width, please enter a valid number between 5mm and 500mm.</value>
+  </data>
+  <data name="Loc_9ff8ab2e" xml:space="preserve">
+    <value>For height, please enter a valid number between 5mm and 500mm.</value>
+  </data>
+  <data name="Loc_3979f470" xml:space="preserve">
+    <value>The specified PDF file cannot be found.</value>
+  </data>
+  <data name="Loc_485dd01b" xml:space="preserve">
+    <value>file error</value>
+  </data>
+  <data name="Loc_3def090f" xml:space="preserve">
+    <value>The paper size is set to {0}x{1} mm.</value>
+  </data>
+  <data name="Loc_a0da506d" xml:space="preserve">
+    <value>The selected standard has been saved as '{0}' ({1}x{2}mm).</value>
+  </data>
+  <data name="Loc_3c7c8a14" xml:space="preserve">
+    <value>First select the paper standard chip you want to delete.</value>
+  </data>
+  <data name="Loc_a0a4766e" xml:space="preserve">
+    <value>At least one standard must be maintained.</value>
+  </data>
+  <data name="Loc_681c86be" xml:space="preserve">
+    <value>The '{0}' specification has been deleted.</value>
+  </data>
+  <data name="Loc_a2175f8f" xml:space="preserve">
+    <value>The '{0}' ({1}x{2}mm) standard has already been registered.</value>
+  </data>
+  <data name="Loc_4eb54d39" xml:space="preserve">
+    <value>'{0}' ({1}x{2}mm) has been added to frequently used standards.</value>
+  </data>
+  <data name="Loc_1725bbc3" xml:space="preserve">
+    <value>The list of frequently used paper standards has been updated.</value>
+  </data>
+  <data name="Loc_7601480e" xml:space="preserve">
+    <value>Are you sure you want to delete the '{0}' ({1}x{2}mm) specification?</value>
+  </data>
+  <data name="Loc_4e2f605d" xml:space="preserve">
+    <value>Please enter the standard name.</value>
+  </data>
+  <data name="Loc_1b676c81" xml:space="preserve">
+    <value>Please enter the correct horizontal width (mm).</value>
+  </data>
+  <data name="Loc_7182dd60" xml:space="preserve">
+    <value>Please enter the correct vertical height (mm).</value>
+  </data>
+  <data name="Loc_2b6cff03" xml:space="preserve">
+    <value>The horizontal width should be set between 10mm and 300mm.</value>
+  </data>
+  <data name="Loc_49f1fd31" xml:space="preserve">
+    <value>The vertical height should be set between 10mm and 300mm.</value>
+  </data>
+  <data name="Loc_285a968a" xml:space="preserve">
+    <value>Please first select the standard item to be modified.</value>
+  </data>
+  <data name="Loc_ec63f3c3" xml:space="preserve">
+    <value>Select a label standard from the list to start with.</value>
+  </data>
+  <data name="Loc_e573e14b" xml:space="preserve">
+    <value>Select the standard to modify from the list.</value>
+  </data>
+  <data name="Loc_8d5af601" xml:space="preserve">
+    <value>Please first select the printer you will use for printing.</value>
+  </data>
+  <data name="Loc_b52b8d1e" xml:space="preserve">
+    <value>Select printer</value>
+  </data>
+  <data name="Loc_4fa0cced" xml:space="preserve">
+    <value>ℹ️ {0} label printers installed on the system detected</value>
+  </data>
+  <data name="Loc_99719cc8" xml:space="preserve">
+    <value>⚠️There is no label printer installed. After installing the driver, click [🔄 Refresh].</value>
+  </data>
+  <data name="Loc_f6bc098a" xml:space="preserve">
+    <value>Status: 🔴No printer</value>
+  </data>
+  <data name="Loc_120cbce1" xml:space="preserve">
+    <value>Port: {0}{1}</value>
+  </data>
+  <data name="Loc_f92d6ad7" xml:space="preserve">
+    <value>Status: Selected (You can check whether it is working with [Connection Test] below)</value>
+  </data>
+  <data name="Loc_e57f5fb0" xml:space="preserve">
+    <value>✅ Current selection: [{0}] ({1}: {2})</value>
+  </data>
+  <data name="Loc_46137898" xml:space="preserve">
+    <value>Status: Not available</value>
+  </data>
+  <data name="Loc_84a3febf" xml:space="preserve">
+    <value>Please select the printer to connect first.</value>
+  </data>
+  <data name="Loc_bff7686a" xml:space="preserve">
+    <value>[{0}] Connection to printer has been established!
 
-Try running [📄 Connection Test] or [🎯 Paper Sensing] below without closing the window.</value></data><data name="Loc_6d04fc39" xml:space="preserve"><value>Printer connection complete</value></data><data name="Loc_5083d2a1" xml:space="preserve"><value>Please select a printer first.</value></data><data name="Loc_24ecab42" xml:space="preserve"><value>[{0}] The connection test (feed one label) command to the printer was successfully sent.</value></data><data name="Loc_36175d05" xml:space="preserve"><value>Connection test completed</value></data><data name="Loc_6de3104c" xml:space="preserve"><value>Failed to send connection test command: {0}
+Try running [📄 Connection Test] or [🎯 Paper Sensing] below without closing the window.</value>
+  </data>
+  <data name="Loc_6d04fc39" xml:space="preserve">
+    <value>Printer connection complete</value>
+  </data>
+  <data name="Loc_5083d2a1" xml:space="preserve">
+    <value>Please select a printer first.</value>
+  </data>
+  <data name="Loc_24ecab42" xml:space="preserve">
+    <value>[{0}] The connection test (feed one label) command to the printer was successfully sent.</value>
+  </data>
+  <data name="Loc_36175d05" xml:space="preserve">
+    <value>Connection test completed</value>
+  </data>
+  <data name="Loc_6de3104c" xml:space="preserve">
+    <value>Failed to send connection test command: {0}
 
-Check the printer power and USB connection status.</value></data><data name="Loc_23f2e619" xml:space="preserve"><value>Connection test error: {0}</value></data><data name="Loc_2510955a" xml:space="preserve"><value>[{0}] A paper sensing (automatic measurement and correction) command has been sent to the printer.
-Feed 1 to 2 sheets of paper and complete the sensor measurement.</value></data><data name="Loc_e49c128f" xml:space="preserve"><value>Paper sensing completed</value></data><data name="Loc_3f4f8610" xml:space="preserve"><value>Paper sensing command transmission failed: {0}
+Check the printer power and USB connection status.</value>
+  </data>
+  <data name="Loc_23f2e619" xml:space="preserve">
+    <value>Connection test error: {0}</value>
+  </data>
+  <data name="Loc_2510955a" xml:space="preserve">
+    <value>[{0}] A paper sensing (automatic measurement and correction) command has been sent to the printer.
+Feed 1 to 2 sheets of paper and complete the sensor measurement.</value>
+  </data>
+  <data name="Loc_e49c128f" xml:space="preserve">
+    <value>Paper sensing completed</value>
+  </data>
+  <data name="Loc_3f4f8610" xml:space="preserve">
+    <value>Paper sensing command transmission failed: {0}
 
-Check the printer power and cable connection.</value></data><data name="Loc_dfe8cfa3" xml:space="preserve"><value>Paper sensing error: {0}</value></data><data name="Loc_2f21f8b8" xml:space="preserve"><value>[{0}] Would you like to print a Self Hardware Diagnostics (SELFTEST) label with your printer?</value></data><data name="Loc_d8493a55" xml:space="preserve"><value>Self test printing</value></data><data name="Loc_d080b269" xml:space="preserve"><value>A self-test print command has been sent.</value></data><data name="Loc_4ed1c7b4" xml:space="preserve"><value>self test</value></data><data name="Loc_b5d55fb1" xml:space="preserve"><value>Command transmission failed: {0}
+Check the printer power and cable connection.</value>
+  </data>
+  <data name="Loc_dfe8cfa3" xml:space="preserve">
+    <value>Paper sensing error: {0}</value>
+  </data>
+  <data name="Loc_2f21f8b8" xml:space="preserve">
+    <value>[{0}] Would you like to print a Self Hardware Diagnostics (SELFTEST) label with your printer?</value>
+  </data>
+  <data name="Loc_d8493a55" xml:space="preserve">
+    <value>Self test printing</value>
+  </data>
+  <data name="Loc_d080b269" xml:space="preserve">
+    <value>A self-test print command has been sent.</value>
+  </data>
+  <data name="Loc_4ed1c7b4" xml:space="preserve">
+    <value>self test</value>
+  </data>
+  <data name="Loc_b5d55fb1" xml:space="preserve">
+    <value>Command transmission failed: {0}
 
-Check the printer power and cable connections.</value></data><data name="Loc_ba9d7434" xml:space="preserve"><value>Self-test command error: {0}</value></data><data name="Loc_00566ab4" xml:space="preserve"><value>Printer Details (TSPL)</value></data><data name="Loc_7110f177" xml:space="preserve"><value>Printer information retrieval failed: {0}</value></data><data name="Loc_28c960db" xml:space="preserve"><value>Please select the printer to connect.</value></data><data name="Loc_3df66f65" xml:space="preserve"><value>A total of {0} cases are linked</value></data><data name="Loc_217e0f7c" xml:space="preserve"><value>Print all data (1 to {0} rows, total {1} items)</value></data><data name="Loc_90b35c63" xml:space="preserve"><value>Print only the current preview page (line {0})</value></data><data name="Loc_1372687b" xml:space="preserve"><value>Print full page (1 to {0} pages, total {1} sheets)</value></data><data name="Loc_d685dde3" xml:space="preserve"><value>Print only the current page (page {0})</value></data><data name="Loc_dbb7b5b1" xml:space="preserve"><value>{0}column × {1}row · Total {2:0.#}×{3:0.#}mm</value></data><data name="Loc_7bc9a66c" xml:space="preserve"><value>An error occurred during the paper feed command: {0}</value></data><data name="Loc_28058c60" xml:space="preserve"><value>Please select the printer you want to print from.</value></data><data name="Loc_91546872" xml:space="preserve"><value>Current row (row {0}) completed printing {1} sheets of label.</value></data><data name="Loc_c653cd7e" xml:space="preserve"><value>Please enter the correct page number to print. (Example: 1, 3, 5-8)</value></data><data name="Loc_a4b06998" xml:space="preserve"><value>Page entry instructions</value></data><data name="Loc_39a16a49" xml:space="preserve"><value>Printing of specified pages completed: {1} out of a total of {0} succeeded ({2} each)</value></data><data name="Loc_a0d3d4da" xml:space="preserve"><value>An error occurred while opening the Info folder: {0}</value></data><data name="Loc_019eea1d" xml:space="preserve"><value>Label Master {0} Starting...</value></data><data name="Loc_a18bc8e7" xml:space="preserve"><value>There is no label printer connected.</value></data><data name="Loc_7221932c" xml:space="preserve"><value>No label printer connected</value></data><data name="Loc_0b965d57" xml:space="preserve"><value>Printer not connected</value></data><data name="Loc_ffe055d1" xml:space="preserve"><value>There is no label printer connected or it is turned off.</value></data><data name="Loc_7fd6f437" xml:space="preserve"><value>Printer detection error: {0}</value></data><data name="Loc_13a68106" xml:space="preserve"><value>Unable to check printer status</value></data><data name="Loc_24ffd607" xml:space="preserve"><value>Label {0}×{1} mm</value></data><data name="Loc_5c979911" xml:space="preserve"><value>An error occurred while opening the official website: {0}</value></data><data name="Loc_f613c3d8" xml:space="preserve"><value>An error occurred while opening the Genuine Supplies Mall link: {0}</value></data><data name="Loc_b4bdfb5c" xml:space="preserve"><value>The printer connection status has been refreshed.</value></data><data name="Loc_2cfb25dc" xml:space="preserve"><value>printer status</value></data><data name="Loc_8f053f2b" xml:space="preserve"><value>There are no label printers currently online (connected).
-Check the printer power and cable connections.</value></data><data name="Loc_ebbc6d89" xml:space="preserve"><value>Failed to send feed command. Check the printer offline status.</value></data><data name="Loc_2380f59c" xml:space="preserve"><value>Feed command error: {0}</value></data><data name="Loc_25dd8db8" xml:space="preserve"><value>There are no label printers currently online.</value></data><data name="Loc_82429649" xml:space="preserve"><value>Failed to send home alignment command.</value></data><data name="Loc_49f4fb87" xml:space="preserve"><value>Home alignment error: {0}</value></data><data name="Loc_0de6ea01" xml:space="preserve"><value>A sensor automatic measurement and calibration command has been sent.
-The printer feeds 1 or 2 sheets of paper and completes the measurement.</value></data><data name="Loc_a3409825" xml:space="preserve"><value>sensor measurement</value></data><data name="Loc_e83c247d" xml:space="preserve"><value>Failed to send command.</value></data><data name="Loc_2f9e7b98" xml:space="preserve"><value>Sensor calibration error: {0}</value></data><data name="Loc_992d613a" xml:space="preserve"><value>[{0}] Would you like to print a Self Hardware Diagnostics (SELFTEST) label with your printer?
-The printer's IP, firmware version, sensor voltage, etc. are printed.</value></data><data name="Loc_c6bda514" xml:space="preserve"><value>Sending self-test command failed.</value></data><data name="Loc_13741cdc" xml:space="preserve"><value>Saved date: {0}</value></data><data name="Loc_08de9673" xml:space="preserve"><value>Error opening printer settings: {0}</value></data><data name="Loc_c09d2c3b" xml:space="preserve"><value>The default label specifications have been restored.</value></data><data name="Loc_b241c8b7" xml:space="preserve"><value>Please enter the width size as an integer between 1 and 500 mm.</value></data><data name="Loc_d6c530f0" xml:space="preserve"><value>Confirm input</value></data><data name="Loc_9bc7f391" xml:space="preserve"><value>Please enter the height size as an integer between 1 and 500 mm.</value></data><data name="Loc_acd8b0c0" xml:space="preserve"><value>💾 Save and touch to complete</value></data><data name="Loc_4c6afe12" xml:space="preserve"><value>Save your edited format and return to Touch Menu Card Settings.</value></data><data name="Loc_b0a050e5" xml:space="preserve"><value>There are no label designs to register.</value></data><data name="Loc_4f53cb47" xml:space="preserve"><value>Failed to save current label format.</value></data><data name="Loc_9af3c3c7" xml:space="preserve"><value>⚡ The '{0}' menu has been registered in the touch pad [{1}] category.</value></data><data name="Loc_c4ce4b03" xml:space="preserve"><value>An error occurred registering the touchpad: {0}</value></data><data name="Loc_d2210158" xml:space="preserve"><value>At least 1 page is required.</value></data><data name="Loc_4c791c33" xml:space="preserve"><value>Please drag supported files (image, PDF, Excel *.xlsx/*.xls, template *.lbm).</value></data><data name="Loc_b25e21ad" xml:space="preserve"><value>File type notification</value></data><data name="Loc_7665e6db" xml:space="preserve"><value>Purchase completed</value></data><data name="Loc_5cc1f97d" xml:space="preserve"><value>🟢 You already have a perpetual license.</value></data><data name="Loc_d3591602" xml:space="preserve"><value>All features can be used without restrictions on number of times or period of time.</value></data><data name="Loc_53cc9bb4" xml:space="preserve"><value>✓ This feature already exists</value></data><data name="Loc_87b03ca8" xml:space="preserve"><value>Experience D-{0} · Today 0/3 times</value></data><data name="Loc_15958fbf" xml:space="preserve"><value>⏳ You have used all of your free trial tickets (3 times) today.</value></data><data name="Loc_a1837156" xml:space="preserve"><value>3 tickets will be recharged tomorrow at midnight (00:00). (Remaining trial period: {0} days)
-Instead of waiting, purchase permanent collection now and you can immediately print unlimited copies.</value></data><data name="Loc_552a0ba1" xml:space="preserve"><value>Experience D-{0} · {1}/3 times</value></data><data name="Loc_c8faca64" xml:space="preserve"><value>🎁 There is currently a 7-day free trial (days remaining: {0} days)</value></data><data name="Loc_bded3015" xml:space="preserve"><value>Free tickets remaining today: {0}/{1}. If you purchase permanently, you can use it for life without ticket restrictions or expiration of the experience.</value></data><data name="Loc_61597d10" xml:space="preserve"><value>Experience expired/locked</value></data><data name="Loc_d2f8196b" xml:space="preserve"><value>After the trial period expires, access to the studio will be blocked.
-If you permanently unlock the product separately from the Microsoft Store, you can use it immediately.</value></data><data name="Loc_33cda942" xml:space="preserve"><value>⏳ Connecting to Microsoft Store payment window...</value></data><data name="Loc_6865fdda" xml:space="preserve"><value>Sync completed</value></data><data name="Loc_f8e38de9" xml:space="preserve"><value>There are no PDF pages to open.</value></data><data name="Loc_72dc2818" xml:space="preserve"><value>⚠️ The separator line is stuck in the barcode/character at {0} position (Detected line: {1} line). Click [✨ AI automatic detection/sorting].</value></data><data name="Loc_489abfec" xml:space="preserve"><value>The '{0}' specification has been saved.</value></data><data name="Loc_dbe0a5e5" xml:space="preserve"><value>Save preset</value></data><data name="Loc_a10551be" xml:space="preserve"><value>At least one preset must be maintained.</value></data><data name="Loc_56c3c658" xml:space="preserve"><value>Are you sure you want to delete the '{0}' preset?</value></data><data name="Loc_60731c97" xml:space="preserve"><value>Expiration date: {0:yyyy-MM-dd}</value></data><data name="Loc_ceabf283" xml:space="preserve"><value>⏳ Splitting barcode and trimming margins...</value></data><data name="Loc_6a0dda9a" xml:space="preserve"><value>There are no labels to print.</value></data><data name="Loc_9cd53d09" xml:space="preserve"><value>Please select the printer you want to print from at the top.</value></data><data name="Loc_0b4154de" xml:space="preserve"><value>⏳ Printing and sending total {0} labels...</value></data><data name="Loc_b6e18b12" xml:space="preserve"><value>⏳ {0} / {1} Sending label printing...</value></data><data name="Loc_8f068c85" xml:space="preserve"><value>✅ A total of {0} × {1} sheets have been printed!</value></data><data name="Loc_91f7aedd" xml:space="preserve"><value>❌ Print failure: {0}</value></data><data name="Loc_e876303f" xml:space="preserve"><value>printing error</value></data><data name="Loc_f4c1c911" xml:space="preserve"><value>There are no labels to save.</value></data><data name="Loc_19d4f04e" xml:space="preserve"><value>⏳ {0} / {1} Creating PDF pages...</value></data><data name="Loc_d69f65da" xml:space="preserve"><value>📄 Saved: {0}</value></data><data name="Loc_ab6ae165" xml:space="preserve"><value>❌ PDF save failure: {0}</value></data><data name="Loc_05990fc4" xml:space="preserve"><value>Error saving PDF: {0}</value></data><data name="Loc_aa43af90" xml:space="preserve"><value>Please enter the barcode number.</value></data><data name="Loc_dc462836" xml:space="preserve"><value>The EAN-13 standard requires 12 to 13 numbers to be entered.</value></data><data name="Loc_27d3a3f8" xml:space="preserve"><value>Preview error: {0}</value></data><data name="Loc_e7138cfd" xml:space="preserve"><value>Please select your printer at the top.</value></data><data name="Loc_7231988a" xml:space="preserve"><value>{0} sheets of individual barcode labels have been printed.</value></data><data name="Loc_d9868d85" xml:space="preserve"><value>Print completed</value></data><data name="Loc_97edc4d7" xml:space="preserve"><value>Print failure: {0}</value></data><data name="Loc_37dd4fea" xml:space="preserve"><value>Barcode creation/printing error: {0}</value></data><data name="Loc_cf819f98" xml:space="preserve"><value>↺ Current ribbon settings have been reset to default.</value></data><data name="Loc_af575c93" xml:space="preserve"><value>↺ All settings and save lists in Ribbon Studio have been reset.</value></data><data name="Loc_2dd627d5" xml:space="preserve"><value>📋 Template '{0}' has been loaded.</value></data><data name="Loc_53cfb820" xml:space="preserve"><value>💾 The '{0}' ribbon template has been saved.</value></data><data name="Loc_164daa1e" xml:space="preserve"><value>Are you sure you want to delete the '{0}' ribbon template?</value></data><data name="Loc_cd437a9d" xml:space="preserve"><value>Delete template</value></data><data name="Loc_995b5be0" xml:space="preserve"><value>🗑 Template '{0}' has been deleted.</value></data><data name="Loc_e9fe4e0a" xml:space="preserve"><value>Please select the template you want to delete from the list first.</value></data><data name="Loc_2cea9fe9" xml:space="preserve"><value>Please enter the congratulatory or condolence phrase you want to save.</value></data><data name="Loc_c15eda1c" xml:space="preserve"><value>Are you sure you want to delete the phrase '{0}'?</value></data><data name="Loc_73768d45" xml:space="preserve"><value>delete phrase</value></data><data name="Loc_24414eb1" xml:space="preserve"><value>Are you sure you want to delete the '{0}' entry?</value></data><data name="Loc_1076fc0f" xml:space="preserve"><value>Please enter the sender's message to be saved.</value></data><data name="Loc_cbc77b13" xml:space="preserve"><value>⏳ Sending wreath ribbon print data to printer...</value></data><data name="Loc_32f1dac6" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] Wreath ribbon printing and transmission completed!</value></data><data name="Loc_cf8a979e" xml:space="preserve"><value>The wreath ribbon output has been sent to the printer.</value></data><data name="Loc_c27278e1" xml:space="preserve"><value>↔ The location of '{0}' has been changed. (End editing with ESC)</value></data><data name="Loc_9121d503" xml:space="preserve"><value>✅ Edit mode has ended. (If you touch the card, it will be printed immediately)</value></data><data name="Loc_697b7dd1" xml:space="preserve"><value>✅ Date/Time/Sequence format has been saved.</value></data><data name="Loc_048f42e0" xml:space="preserve"><value>Please enter the category name.</value></data><data name="Loc_e20677c0" xml:space="preserve"><value>'All' is the default tab name and cannot be used.</value></data><data name="Loc_71c388f9" xml:space="preserve"><value>The category '{0}' already exists.</value></data><data name="Loc_691d065e" xml:space="preserve"><value>Check for duplicates</value></data><data name="Loc_2508224a" xml:space="preserve"><value>✅ ‘{0}’ category has been added.</value></data><data name="Loc_3e96e2de" xml:space="preserve"><value>✎ The category has changed from ‘{0}’ → ‘{1}’.</value></data><data name="Loc_1d3c263d" xml:space="preserve"><value>🗑 The '{0}' category has been deleted.</value></data><data name="Loc_e823dbce" xml:space="preserve"><value>🎨 The '{0}' connection label design has been updated.</value></data><data name="Loc_e70904e6" xml:space="preserve"><value>An error occurred while opening the edit screen: {0}</value></data><data name="Loc_1b95a6e5" xml:space="preserve"><value>🗑 The ‘{0}’ menu has been deleted.</value></data><data name="Loc_b5f13230" xml:space="preserve"><value>✅ '{0}' menu settings have been saved.</value></data><data name="Loc_4a3d8ae7" xml:space="preserve"><value>📋 The '{0}' menu has been duplicated.</value></data><data name="Loc_8e6b9080" xml:space="preserve"><value>⏳ Printing {0} ({2})...</value></data><data name="Loc_b45fd545" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] {1} ({3}) printed</value></data><data name="Loc_c2ce4984" xml:space="preserve"><value>There are no touch menu cards to change.</value></data><data name="Loc_91fc4ecf" xml:space="preserve"><value>Please enter a valid width (15~210mm) and height (10~300mm) number.</value></data><data name="Loc_720a2076" xml:space="preserve"><value>📐 The paper specifications of a total of {0} cards have been changed to {1:0}×{2:0} mm.</value></data><data name="Loc_bf0e8b7c" xml:space="preserve"><value>There are no cards to change.</value></data><data name="Loc_1cdada32" xml:space="preserve"><value>➕ The '{0}' menu has been added to the '{1}' category.</value></data><data name="Loc_21a95007" xml:space="preserve"><value>Your touchpad settings have been saved.</value></data><data name="Loc_1ec962d6" xml:space="preserve"><value>Export completed</value></data><data name="Loc_8294f45f" xml:space="preserve"><value>{0} menu cards have been loaded.</value></data><data name="Loc_4cd9a045" xml:space="preserve"><value>Import completed</value></data><data name="Loc_30f3519b" xml:space="preserve"><value>Import error: {0}</value></data><data name="Loc_5d1ddc47" xml:space="preserve"><value>At least one font must be maintained.</value></data><data name="Loc_81cc3343" xml:space="preserve"><value>Please select the printer you want to set up first.</value></data><data name="Loc_84aa9624" xml:space="preserve"><value>Please enter the Wi-Fi name (SSID).</value></data><data name="Loc_8baec352" xml:space="preserve"><value>Please enter the menu (button) name.</value></data><data name="Loc_d72cc21b" xml:space="preserve"><value>Select the label format (.lbm) to connect or click [New Design on Edit Screen] to create the format first.</value></data><data name="Loc_7655d5e1" xml:space="preserve"><value>Format selection required</value></data><data name="Loc_c0975516" xml:space="preserve"><value>Advanced settings</value></data><data name="Loc_bbd77a91" xml:space="preserve"><value>An error occurred while changing the printer: {0}</value></data><data name="Loc_61dfece5" xml:space="preserve"><value>An error occurred while updating the printer list: {0}</value></data><data name="Loc_cd6b4bb0" xml:space="preserve"><value>CALIBRATION command transmission failure: {0}</value></data><data name="Loc_7c5f46bd" xml:space="preserve"><value>Barcode column selection</value></data><data name="Loc_d3ae9586" xml:space="preserve"><value>Select the column you want to use as your barcode:</value></data><data name="Loc_cea1abe9" xml:space="preserve"><value>An error occurred while retrieving column information: {0}</value></data><data name="Loc_1f87d755" xml:space="preserve"><value>Please select a column.</value></data><data name="Loc_2b2fab61" xml:space="preserve"><value>Preview the first row:</value></data><data name="Loc_ef5ea17c" xml:space="preserve"><value>Column settings</value></data><data name="Loc_87438e62" xml:space="preserve"><value>Please select the column to use.</value></data><data name="Loc_0424120c" xml:space="preserve"><value>Error updating preview: {0}</value></data><data name="Loc_471e7051" xml:space="preserve"><value>Please select at least one column.</value></data><data name="Loc_6d3bdc5f" xml:space="preserve"><value>Visual label layout editor</value></data><data name="Loc_40646958" xml:space="preserve"><value>Do you want to reset all settings to default?</value></data><data name="Loc_2d7cf974" xml:space="preserve"><value>reset</value></data><data name="Loc_7220990c" xml:space="preserve"><value>Export layout settings</value></data><data name="Loc_f4d94266" xml:space="preserve"><value>Layout settings have been exported successfully.</value></data><data name="Loc_2161a495" xml:space="preserve"><value>Export error: {0}</value></data><data name="Loc_e669c35d" xml:space="preserve"><value>Get layout settings</value></data><data name="Loc_50b2d806" xml:space="preserve"><value>Layout settings have been imported successfully.</value></data><data name="Loc_a0a456de" xml:space="preserve"><value>Editing: {0}</value></data><data name="Loc_774fe686" xml:space="preserve"><value>License file not found.</value></data><data name="Loc_c110ef2e" xml:space="preserve"><value>An error occurred while reading the license file: {0}</value></data><data name="Loc_3c9a268c" xml:space="preserve"><value>This program is a demo version.
-When loading Excel data, the function is limited to a maximum of 5 rows.</value></data><data name="Loc_8e5ef88c" xml:space="preserve"><value>Column 1</value></data><data name="Loc_353e78e5" xml:space="preserve"><value>Column 2</value></data><data name="Loc_e290c9bf" xml:space="preserve"><value>Column 3</value></data><data name="Loc_3d161d55" xml:space="preserve"><value>Column 4</value></data><data name="Loc_a1f4a32f" xml:space="preserve"><value>No printer is selected.</value></data><data name="Loc_217ddf35" xml:space="preserve"><value>There is no data to print.</value></data><data name="Loc_bd022806" xml:space="preserve"><value>A memory access error occurred while printing: {0}</value></data><data name="Loc_d8647479" xml:space="preserve"><value>There is no data to print.</value></data><data name="Loc_c6c4d9d1" xml:space="preserve"><value>An error occurred while processing output: {0}</value></data><data name="Loc_0b469415" xml:space="preserve"><value>Printer preparing...</value></data><data name="Loc_f0ff96b0" xml:space="preserve"><value>No printer connected</value></data><data name="Loc_c34a418a" xml:space="preserve"><value>Serial number matching failed</value></data><data name="Loc_b6e744b0" xml:space="preserve"><value>The Layout Settings window cannot be opened.
-{0}</value></data><data name="Loc_6206746c" xml:space="preserve"><value>Excel data was not loaded.
-First, enable Excel linkage and select a file.</value></data><data name="Loc_de335bb3" xml:space="preserve"><value>Linked file: {0}</value></data><data name="Loc_623bf18e" xml:space="preserve"><value>Column 1:</value></data><data name="Loc_bca77965" xml:space="preserve"><value>Column 2:</value></data><data name="Loc_df4ffc77" xml:space="preserve"><value>Column 3:</value></data><data name="Loc_e7535a03" xml:space="preserve"><value>Column 4:</value></data><data name="Loc_db22657f" xml:space="preserve"><value>The link cannot be opened.
-{0}</value></data><data name="Loc_68850ae9" xml:space="preserve"><value>Common phrases</value></data><data name="Loc_27b897ce" xml:space="preserve"><value>Only Excel files (.xlsx, .xlsm, .csv) are supported.</value></data><data name="Loc_f24d13ed" xml:space="preserve"><value>Error opening Excel file: {0}</value></data><data name="Loc_c3c2d311" xml:space="preserve"><value>Failed to send HOME command: {0}</value></data><data name="Loc_599cb1c0" xml:space="preserve"><value>Excel data was not loaded.</value></data><data name="Loc_6661f89c" xml:space="preserve"><value>Please enter the value you want to search for.</value></data><data name="Loc_7acc2071" xml:space="preserve"><value>No rows were found that match the values ​​you entered.</value></data><data name="Loc_3ddaaac5" xml:space="preserve"><value>Search failed</value></data><data name="Loc_73261f67" xml:space="preserve"><value>An error occurred while retrieving: {0}</value></data><data name="Loc_1b274a1e" xml:space="preserve"><value>Label size: {0}x{1}mm</value></data><data name="Loc_e5a0536d" xml:space="preserve"><value>Select Excel file</value></data><data name="Loc_b4b319f5" xml:space="preserve"><value>The CSV file has been loaded successfully. There are
+Check the printer power and cable connections.</value>
+  </data>
+  <data name="Loc_ba9d7434" xml:space="preserve">
+    <value>Self-test command error: {0}</value>
+  </data>
+  <data name="Loc_00566ab4" xml:space="preserve">
+    <value>Printer Details (TSPL)</value>
+  </data>
+  <data name="Loc_7110f177" xml:space="preserve">
+    <value>Printer information retrieval failed: {0}</value>
+  </data>
+  <data name="Loc_28c960db" xml:space="preserve">
+    <value>Please select the printer to connect.</value>
+  </data>
+  <data name="Loc_3df66f65" xml:space="preserve">
+    <value>A total of {0} cases are linked</value>
+  </data>
+  <data name="Loc_217e0f7c" xml:space="preserve">
+    <value>Print all data (1 to {0} rows, total {1} items)</value>
+  </data>
+  <data name="Loc_90b35c63" xml:space="preserve">
+    <value>Print only the current preview page (line {0})</value>
+  </data>
+  <data name="Loc_1372687b" xml:space="preserve">
+    <value>Print full page (1 to {0} pages, total {1} sheets)</value>
+  </data>
+  <data name="Loc_d685dde3" xml:space="preserve">
+    <value>Print only the current page (page {0})</value>
+  </data>
+  <data name="Loc_dbb7b5b1" xml:space="preserve">
+    <value>{0}column × {1}row · Total {2:0.#}×{3:0.#}mm</value>
+  </data>
+  <data name="Loc_7bc9a66c" xml:space="preserve">
+    <value>An error occurred during the paper feed command: {0}</value>
+  </data>
+  <data name="Loc_28058c60" xml:space="preserve">
+    <value>Please select the printer you want to print from.</value>
+  </data>
+  <data name="Loc_91546872" xml:space="preserve">
+    <value>Current row (row {0}) completed printing {1} sheets of label.</value>
+  </data>
+  <data name="Loc_c653cd7e" xml:space="preserve">
+    <value>Please enter the correct page number to print. (Example: 1, 3, 5-8)</value>
+  </data>
+  <data name="Loc_a4b06998" xml:space="preserve">
+    <value>Page entry instructions</value>
+  </data>
+  <data name="Loc_39a16a49" xml:space="preserve">
+    <value>Printing of specified pages completed: {1} out of a total of {0} succeeded ({2} each)</value>
+  </data>
+  <data name="Loc_a0d3d4da" xml:space="preserve">
+    <value>An error occurred while opening the Info folder: {0}</value>
+  </data>
+  <data name="Loc_019eea1d" xml:space="preserve">
+    <value>Label Master {0} Starting...</value>
+  </data>
+  <data name="Loc_a18bc8e7" xml:space="preserve">
+    <value>There is no label printer connected.</value>
+  </data>
+  <data name="Loc_7221932c" xml:space="preserve">
+    <value>No label printer connected</value>
+  </data>
+  <data name="Loc_0b965d57" xml:space="preserve">
+    <value>Printer not connected</value>
+  </data>
+  <data name="Loc_ffe055d1" xml:space="preserve">
+    <value>There is no label printer connected or it is turned off.</value>
+  </data>
+  <data name="Loc_7fd6f437" xml:space="preserve">
+    <value>Printer detection error: {0}</value>
+  </data>
+  <data name="Loc_13a68106" xml:space="preserve">
+    <value>Unable to check printer status</value>
+  </data>
+  <data name="Loc_24ffd607" xml:space="preserve">
+    <value>Label {0}×{1} mm</value>
+  </data>
+  <data name="Loc_5c979911" xml:space="preserve">
+    <value>An error occurred while opening the official website: {0}</value>
+  </data>
+  <data name="Loc_f613c3d8" xml:space="preserve">
+    <value>An error occurred while opening the Genuine Supplies Mall link: {0}</value>
+  </data>
+  <data name="Loc_b4bdfb5c" xml:space="preserve">
+    <value>The printer connection status has been refreshed.</value>
+  </data>
+  <data name="Loc_2cfb25dc" xml:space="preserve">
+    <value>printer status</value>
+  </data>
+  <data name="Loc_8f053f2b" xml:space="preserve">
+    <value>There are no label printers currently online (connected).
+Check the printer power and cable connections.</value>
+  </data>
+  <data name="Loc_ebbc6d89" xml:space="preserve">
+    <value>Failed to send feed command. Check the printer offline status.</value>
+  </data>
+  <data name="Loc_2380f59c" xml:space="preserve">
+    <value>Feed command error: {0}</value>
+  </data>
+  <data name="Loc_25dd8db8" xml:space="preserve">
+    <value>There are no label printers currently online.</value>
+  </data>
+  <data name="Loc_82429649" xml:space="preserve">
+    <value>Failed to send home alignment command.</value>
+  </data>
+  <data name="Loc_49f4fb87" xml:space="preserve">
+    <value>Home alignment error: {0}</value>
+  </data>
+  <data name="Loc_0de6ea01" xml:space="preserve">
+    <value>A sensor automatic measurement and calibration command has been sent.
+The printer feeds 1 or 2 sheets of paper and completes the measurement.</value>
+  </data>
+  <data name="Loc_a3409825" xml:space="preserve">
+    <value>sensor measurement</value>
+  </data>
+  <data name="Loc_e83c247d" xml:space="preserve">
+    <value>Failed to send command.</value>
+  </data>
+  <data name="Loc_2f9e7b98" xml:space="preserve">
+    <value>Sensor calibration error: {0}</value>
+  </data>
+  <data name="Loc_992d613a" xml:space="preserve">
+    <value>[{0}] Would you like to print a Self Hardware Diagnostics (SELFTEST) label with your printer?
+The printer's IP, firmware version, sensor voltage, etc. are printed.</value>
+  </data>
+  <data name="Loc_c6bda514" xml:space="preserve">
+    <value>Sending self-test command failed.</value>
+  </data>
+  <data name="Loc_13741cdc" xml:space="preserve">
+    <value>Saved date: {0}</value>
+  </data>
+  <data name="Loc_08de9673" xml:space="preserve">
+    <value>Error opening printer settings: {0}</value>
+  </data>
+  <data name="Loc_c09d2c3b" xml:space="preserve">
+    <value>The default label specifications have been restored.</value>
+  </data>
+  <data name="Loc_b241c8b7" xml:space="preserve">
+    <value>Please enter the width size as an integer between 1 and 500 mm.</value>
+  </data>
+  <data name="Loc_d6c530f0" xml:space="preserve">
+    <value>Confirm input</value>
+  </data>
+  <data name="Loc_9bc7f391" xml:space="preserve">
+    <value>Please enter the height size as an integer between 1 and 500 mm.</value>
+  </data>
+  <data name="Loc_acd8b0c0" xml:space="preserve">
+    <value>💾 Save and touch to complete</value>
+  </data>
+  <data name="Loc_4c6afe12" xml:space="preserve">
+    <value>Save your edited format and return to Touch Menu Card Settings.</value>
+  </data>
+  <data name="Loc_b0a050e5" xml:space="preserve">
+    <value>There are no label designs to register.</value>
+  </data>
+  <data name="Loc_4f53cb47" xml:space="preserve">
+    <value>Failed to save current label format.</value>
+  </data>
+  <data name="Loc_9af3c3c7" xml:space="preserve">
+    <value>⚡ The '{0}' menu has been registered in the touch pad [{1}] category.</value>
+  </data>
+  <data name="Loc_c4ce4b03" xml:space="preserve">
+    <value>An error occurred registering the touchpad: {0}</value>
+  </data>
+  <data name="Loc_d2210158" xml:space="preserve">
+    <value>At least 1 page is required.</value>
+  </data>
+  <data name="Loc_4c791c33" xml:space="preserve">
+    <value>Please drag supported files (image, PDF, Excel *.xlsx/*.xls, template *.lbm).</value>
+  </data>
+  <data name="Loc_b25e21ad" xml:space="preserve">
+    <value>File type notification</value>
+  </data>
+  <data name="Loc_7665e6db" xml:space="preserve">
+    <value>Purchase completed</value>
+  </data>
+  <data name="Loc_5cc1f97d" xml:space="preserve">
+    <value>🟢 You already have a perpetual license.</value>
+  </data>
+  <data name="Loc_d3591602" xml:space="preserve">
+    <value>All features can be used without restrictions on number of times or period of time.</value>
+  </data>
+  <data name="Loc_53cc9bb4" xml:space="preserve">
+    <value>✓ This feature already exists</value>
+  </data>
+  <data name="Loc_87b03ca8" xml:space="preserve">
+    <value>Experience D-{0} · Today 0/3 times</value>
+  </data>
+  <data name="Loc_15958fbf" xml:space="preserve">
+    <value>⏳ You have used all of your free trial tickets (3 times) today.</value>
+  </data>
+  <data name="Loc_a1837156" xml:space="preserve">
+    <value>3 tickets will be recharged tomorrow at midnight (00:00). (Remaining trial period: {0} days)
+Instead of waiting, purchase permanent collection now and you can immediately print unlimited copies.</value>
+  </data>
+  <data name="Loc_552a0ba1" xml:space="preserve">
+    <value>Experience D-{0} · {1}/3 times</value>
+  </data>
+  <data name="Loc_c8faca64" xml:space="preserve">
+    <value>🎁 There is currently a 7-day free trial (days remaining: {0} days)</value>
+  </data>
+  <data name="Loc_bded3015" xml:space="preserve">
+    <value>Free tickets remaining today: {0}/{1}. If you purchase permanently, you can use it for life without ticket restrictions or expiration of the experience.</value>
+  </data>
+  <data name="Loc_61597d10" xml:space="preserve">
+    <value>Experience expired/locked</value>
+  </data>
+  <data name="Loc_d2f8196b" xml:space="preserve">
+    <value>After the trial period expires, access to the studio will be blocked.
+If you permanently unlock the product separately from the Microsoft Store, you can use it immediately.</value>
+  </data>
+  <data name="Loc_33cda942" xml:space="preserve">
+    <value>⏳ Connecting to Microsoft Store payment window...</value>
+  </data>
+  <data name="Loc_6865fdda" xml:space="preserve">
+    <value>Sync completed</value>
+  </data>
+  <data name="Loc_f8e38de9" xml:space="preserve">
+    <value>There are no PDF pages to open.</value>
+  </data>
+  <data name="Loc_72dc2818" xml:space="preserve">
+    <value>⚠️ The separator line is stuck in the barcode/character at {0} position (Detected line: {1} line). Click [✨ AI automatic detection/sorting].</value>
+  </data>
+  <data name="Loc_489abfec" xml:space="preserve">
+    <value>The '{0}' specification has been saved.</value>
+  </data>
+  <data name="Loc_dbe0a5e5" xml:space="preserve">
+    <value>Save preset</value>
+  </data>
+  <data name="Loc_a10551be" xml:space="preserve">
+    <value>At least one preset must be maintained.</value>
+  </data>
+  <data name="Loc_56c3c658" xml:space="preserve">
+    <value>Are you sure you want to delete the '{0}' preset?</value>
+  </data>
+  <data name="Loc_60731c97" xml:space="preserve">
+    <value>Expiration date: {0:yyyy-MM-dd}</value>
+  </data>
+  <data name="Loc_ceabf283" xml:space="preserve">
+    <value>⏳ Splitting barcode and trimming margins...</value>
+  </data>
+  <data name="Loc_6a0dda9a" xml:space="preserve">
+    <value>There are no labels to print.</value>
+  </data>
+  <data name="Loc_9cd53d09" xml:space="preserve">
+    <value>Please select the printer you want to print from at the top.</value>
+  </data>
+  <data name="Loc_0b4154de" xml:space="preserve">
+    <value>⏳ Printing and sending total {0} labels...</value>
+  </data>
+  <data name="Loc_b6e18b12" xml:space="preserve">
+    <value>⏳ {0} / {1} Sending label printing...</value>
+  </data>
+  <data name="Loc_8f068c85" xml:space="preserve">
+    <value>✅ A total of {0} × {1} sheets have been printed!</value>
+  </data>
+  <data name="Loc_91f7aedd" xml:space="preserve">
+    <value>❌ Print failure: {0}</value>
+  </data>
+  <data name="Loc_e876303f" xml:space="preserve">
+    <value>printing error</value>
+  </data>
+  <data name="Loc_f4c1c911" xml:space="preserve">
+    <value>There are no labels to save.</value>
+  </data>
+  <data name="Loc_19d4f04e" xml:space="preserve">
+    <value>⏳ {0} / {1} Creating PDF pages...</value>
+  </data>
+  <data name="Loc_d69f65da" xml:space="preserve">
+    <value>📄 Saved: {0}</value>
+  </data>
+  <data name="Loc_ab6ae165" xml:space="preserve">
+    <value>❌ PDF save failure: {0}</value>
+  </data>
+  <data name="Loc_05990fc4" xml:space="preserve">
+    <value>Error saving PDF: {0}</value>
+  </data>
+  <data name="Loc_aa43af90" xml:space="preserve">
+    <value>Please enter the barcode number.</value>
+  </data>
+  <data name="Loc_dc462836" xml:space="preserve">
+    <value>The EAN-13 standard requires 12 to 13 numbers to be entered.</value>
+  </data>
+  <data name="Loc_27d3a3f8" xml:space="preserve">
+    <value>Preview error: {0}</value>
+  </data>
+  <data name="Loc_e7138cfd" xml:space="preserve">
+    <value>Please select your printer at the top.</value>
+  </data>
+  <data name="Loc_7231988a" xml:space="preserve">
+    <value>{0} sheets of individual barcode labels have been printed.</value>
+  </data>
+  <data name="Loc_d9868d85" xml:space="preserve">
+    <value>Print completed</value>
+  </data>
+  <data name="Loc_97edc4d7" xml:space="preserve">
+    <value>Print failure: {0}</value>
+  </data>
+  <data name="Loc_37dd4fea" xml:space="preserve">
+    <value>Barcode creation/printing error: {0}</value>
+  </data>
+  <data name="Loc_cf819f98" xml:space="preserve">
+    <value>↺ Current ribbon settings have been reset to default.</value>
+  </data>
+  <data name="Loc_af575c93" xml:space="preserve">
+    <value>↺ All settings and save lists in Ribbon Studio have been reset.</value>
+  </data>
+  <data name="Loc_2dd627d5" xml:space="preserve">
+    <value>📋 Template '{0}' has been loaded.</value>
+  </data>
+  <data name="Loc_53cfb820" xml:space="preserve">
+    <value>💾 The '{0}' ribbon template has been saved.</value>
+  </data>
+  <data name="Loc_164daa1e" xml:space="preserve">
+    <value>Are you sure you want to delete the '{0}' ribbon template?</value>
+  </data>
+  <data name="Loc_cd437a9d" xml:space="preserve">
+    <value>Delete template</value>
+  </data>
+  <data name="Loc_995b5be0" xml:space="preserve">
+    <value>🗑 Template '{0}' has been deleted.</value>
+  </data>
+  <data name="Loc_e9fe4e0a" xml:space="preserve">
+    <value>Please select the template you want to delete from the list first.</value>
+  </data>
+  <data name="Loc_2cea9fe9" xml:space="preserve">
+    <value>Please enter the congratulatory or condolence phrase you want to save.</value>
+  </data>
+  <data name="Loc_c15eda1c" xml:space="preserve">
+    <value>Are you sure you want to delete the phrase '{0}'?</value>
+  </data>
+  <data name="Loc_73768d45" xml:space="preserve">
+    <value>delete phrase</value>
+  </data>
+  <data name="Loc_24414eb1" xml:space="preserve">
+    <value>Are you sure you want to delete the '{0}' entry?</value>
+  </data>
+  <data name="Loc_1076fc0f" xml:space="preserve">
+    <value>Please enter the sender's message to be saved.</value>
+  </data>
+  <data name="Loc_cbc77b13" xml:space="preserve">
+    <value>⏳ Sending wreath ribbon print data to printer...</value>
+  </data>
+  <data name="Loc_32f1dac6" xml:space="preserve">
+    <value>✅ [{0:HH:mm:ss}] Wreath ribbon printing and transmission completed!</value>
+  </data>
+  <data name="Loc_cf8a979e" xml:space="preserve">
+    <value>The wreath ribbon output has been sent to the printer.</value>
+  </data>
+  <data name="Loc_c27278e1" xml:space="preserve">
+    <value>↔ The location of '{0}' has been changed. (End editing with ESC)</value>
+  </data>
+  <data name="Loc_9121d503" xml:space="preserve">
+    <value>✅ Edit mode has ended. (If you touch the card, it will be printed immediately)</value>
+  </data>
+  <data name="Loc_697b7dd1" xml:space="preserve">
+    <value>✅ Date/Time/Sequence format has been saved.</value>
+  </data>
+  <data name="Loc_048f42e0" xml:space="preserve">
+    <value>Please enter the category name.</value>
+  </data>
+  <data name="Loc_e20677c0" xml:space="preserve">
+    <value>'All' is the default tab name and cannot be used.</value>
+  </data>
+  <data name="Loc_71c388f9" xml:space="preserve">
+    <value>The category '{0}' already exists.</value>
+  </data>
+  <data name="Loc_691d065e" xml:space="preserve">
+    <value>Check for duplicates</value>
+  </data>
+  <data name="Loc_2508224a" xml:space="preserve">
+    <value>✅ ‘{0}’ category has been added.</value>
+  </data>
+  <data name="Loc_3e96e2de" xml:space="preserve">
+    <value>✎ The category has changed from ‘{0}’ → ‘{1}’.</value>
+  </data>
+  <data name="Loc_1d3c263d" xml:space="preserve">
+    <value>🗑 The '{0}' category has been deleted.</value>
+  </data>
+  <data name="Loc_e823dbce" xml:space="preserve">
+    <value>🎨 The '{0}' connection label design has been updated.</value>
+  </data>
+  <data name="Loc_e70904e6" xml:space="preserve">
+    <value>An error occurred while opening the edit screen: {0}</value>
+  </data>
+  <data name="Loc_1b95a6e5" xml:space="preserve">
+    <value>🗑 The ‘{0}’ menu has been deleted.</value>
+  </data>
+  <data name="Loc_b5f13230" xml:space="preserve">
+    <value>✅ '{0}' menu settings have been saved.</value>
+  </data>
+  <data name="Loc_4a3d8ae7" xml:space="preserve">
+    <value>📋 The '{0}' menu has been duplicated.</value>
+  </data>
+  <data name="Loc_8e6b9080" xml:space="preserve">
+    <value>⏳ Printing {0} ({2})...</value>
+  </data>
+  <data name="Loc_b45fd545" xml:space="preserve">
+    <value>✅ [{0:HH:mm:ss}] {1} ({3}) printed</value>
+  </data>
+  <data name="Loc_c2ce4984" xml:space="preserve">
+    <value>There are no touch menu cards to change.</value>
+  </data>
+  <data name="Loc_91fc4ecf" xml:space="preserve">
+    <value>Please enter a valid width (15~210mm) and height (10~300mm) number.</value>
+  </data>
+  <data name="Loc_720a2076" xml:space="preserve">
+    <value>📐 The paper specifications of a total of {0} cards have been changed to {1:0}×{2:0} mm.</value>
+  </data>
+  <data name="Loc_bf0e8b7c" xml:space="preserve">
+    <value>There are no cards to change.</value>
+  </data>
+  <data name="Loc_1cdada32" xml:space="preserve">
+    <value>➕ The '{0}' menu has been added to the '{1}' category.</value>
+  </data>
+  <data name="Loc_21a95007" xml:space="preserve">
+    <value>Your touchpad settings have been saved.</value>
+  </data>
+  <data name="Loc_1ec962d6" xml:space="preserve">
+    <value>Export completed</value>
+  </data>
+  <data name="Loc_8294f45f" xml:space="preserve">
+    <value>{0} menu cards have been loaded.</value>
+  </data>
+  <data name="Loc_4cd9a045" xml:space="preserve">
+    <value>Import completed</value>
+  </data>
+  <data name="Loc_30f3519b" xml:space="preserve">
+    <value>Import error: {0}</value>
+  </data>
+  <data name="Loc_5d1ddc47" xml:space="preserve">
+    <value>At least one font must be maintained.</value>
+  </data>
+  <data name="Loc_81cc3343" xml:space="preserve">
+    <value>Please select the printer you want to set up first.</value>
+  </data>
+  <data name="Loc_84aa9624" xml:space="preserve">
+    <value>Please enter the Wi-Fi name (SSID).</value>
+  </data>
+  <data name="Loc_8baec352" xml:space="preserve">
+    <value>Please enter the menu (button) name.</value>
+  </data>
+  <data name="Loc_d72cc21b" xml:space="preserve">
+    <value>Select the label format (.lbm) to connect or click [New Design on Edit Screen] to create the format first.</value>
+  </data>
+  <data name="Loc_7655d5e1" xml:space="preserve">
+    <value>Format selection required</value>
+  </data>
+  <data name="Loc_c0975516" xml:space="preserve">
+    <value>Advanced settings</value>
+  </data>
+  <data name="Loc_bbd77a91" xml:space="preserve">
+    <value>An error occurred while changing the printer: {0}</value>
+  </data>
+  <data name="Loc_61dfece5" xml:space="preserve">
+    <value>An error occurred while updating the printer list: {0}</value>
+  </data>
+  <data name="Loc_cd6b4bb0" xml:space="preserve">
+    <value>CALIBRATION command transmission failure: {0}</value>
+  </data>
+  <data name="Loc_7c5f46bd" xml:space="preserve">
+    <value>Barcode column selection</value>
+  </data>
+  <data name="Loc_d3ae9586" xml:space="preserve">
+    <value>Select the column you want to use as your barcode:</value>
+  </data>
+  <data name="Loc_cea1abe9" xml:space="preserve">
+    <value>An error occurred while retrieving column information: {0}</value>
+  </data>
+  <data name="Loc_1f87d755" xml:space="preserve">
+    <value>Please select a column.</value>
+  </data>
+  <data name="Loc_2b2fab61" xml:space="preserve">
+    <value>Preview the first row:</value>
+  </data>
+  <data name="Loc_ef5ea17c" xml:space="preserve">
+    <value>Column settings</value>
+  </data>
+  <data name="Loc_87438e62" xml:space="preserve">
+    <value>Please select the column to use.</value>
+  </data>
+  <data name="Loc_0424120c" xml:space="preserve">
+    <value>Error updating preview: {0}</value>
+  </data>
+  <data name="Loc_471e7051" xml:space="preserve">
+    <value>Please select at least one column.</value>
+  </data>
+  <data name="Loc_6d3bdc5f" xml:space="preserve">
+    <value>Visual label layout editor</value>
+  </data>
+  <data name="Loc_40646958" xml:space="preserve">
+    <value>Do you want to reset all settings to default?</value>
+  </data>
+  <data name="Loc_2d7cf974" xml:space="preserve">
+    <value>reset</value>
+  </data>
+  <data name="Loc_7220990c" xml:space="preserve">
+    <value>Export layout settings</value>
+  </data>
+  <data name="Loc_f4d94266" xml:space="preserve">
+    <value>Layout settings have been exported successfully.</value>
+  </data>
+  <data name="Loc_2161a495" xml:space="preserve">
+    <value>Export error: {0}</value>
+  </data>
+  <data name="Loc_e669c35d" xml:space="preserve">
+    <value>Get layout settings</value>
+  </data>
+  <data name="Loc_50b2d806" xml:space="preserve">
+    <value>Layout settings have been imported successfully.</value>
+  </data>
+  <data name="Loc_a0a456de" xml:space="preserve">
+    <value>Editing: {0}</value>
+  </data>
+  <data name="Loc_774fe686" xml:space="preserve">
+    <value>License file not found.</value>
+  </data>
+  <data name="Loc_c110ef2e" xml:space="preserve">
+    <value>An error occurred while reading the license file: {0}</value>
+  </data>
+  <data name="Loc_3c9a268c" xml:space="preserve">
+    <value>This program is a demo version.
+When loading Excel data, the function is limited to a maximum of 5 rows.</value>
+  </data>
+  <data name="Loc_8e5ef88c" xml:space="preserve">
+    <value>Column 1</value>
+  </data>
+  <data name="Loc_353e78e5" xml:space="preserve">
+    <value>Column 2</value>
+  </data>
+  <data name="Loc_e290c9bf" xml:space="preserve">
+    <value>Column 3</value>
+  </data>
+  <data name="Loc_3d161d55" xml:space="preserve">
+    <value>Column 4</value>
+  </data>
+  <data name="Loc_a1f4a32f" xml:space="preserve">
+    <value>No printer is selected.</value>
+  </data>
+  <data name="Loc_217ddf35" xml:space="preserve">
+    <value>There is no data to print.</value>
+  </data>
+  <data name="Loc_bd022806" xml:space="preserve">
+    <value>A memory access error occurred while printing: {0}</value>
+  </data>
+  <data name="Loc_d8647479" xml:space="preserve">
+    <value>There is no data to print.</value>
+  </data>
+  <data name="Loc_c6c4d9d1" xml:space="preserve">
+    <value>An error occurred while processing output: {0}</value>
+  </data>
+  <data name="Loc_0b469415" xml:space="preserve">
+    <value>Printer preparing...</value>
+  </data>
+  <data name="Loc_f0ff96b0" xml:space="preserve">
+    <value>No printer connected</value>
+  </data>
+  <data name="Loc_c34a418a" xml:space="preserve">
+    <value>Serial number matching failed</value>
+  </data>
+  <data name="Loc_b6e744b0" xml:space="preserve">
+    <value>The Layout Settings window cannot be opened.
+{0}</value>
+  </data>
+  <data name="Loc_6206746c" xml:space="preserve">
+    <value>Excel data was not loaded.
+First, enable Excel linkage and select a file.</value>
+  </data>
+  <data name="Loc_de335bb3" xml:space="preserve">
+    <value>Linked file: {0}</value>
+  </data>
+  <data name="Loc_623bf18e" xml:space="preserve">
+    <value>Column 1:</value>
+  </data>
+  <data name="Loc_bca77965" xml:space="preserve">
+    <value>Column 2:</value>
+  </data>
+  <data name="Loc_df4ffc77" xml:space="preserve">
+    <value>Column 3:</value>
+  </data>
+  <data name="Loc_e7535a03" xml:space="preserve">
+    <value>Column 4:</value>
+  </data>
+  <data name="Loc_db22657f" xml:space="preserve">
+    <value>The link cannot be opened.
+{0}</value>
+  </data>
+  <data name="Loc_68850ae9" xml:space="preserve">
+    <value>Common phrases</value>
+  </data>
+  <data name="Loc_27b897ce" xml:space="preserve">
+    <value>Only Excel files (.xlsx, .xlsm, .csv) are supported.</value>
+  </data>
+  <data name="Loc_f24d13ed" xml:space="preserve">
+    <value>Error opening Excel file: {0}</value>
+  </data>
+  <data name="Loc_c3c2d311" xml:space="preserve">
+    <value>Failed to send HOME command: {0}</value>
+  </data>
+  <data name="Loc_599cb1c0" xml:space="preserve">
+    <value>Excel data was not loaded.</value>
+  </data>
+  <data name="Loc_6661f89c" xml:space="preserve">
+    <value>Please enter the value you want to search for.</value>
+  </data>
+  <data name="Loc_7acc2071" xml:space="preserve">
+    <value>No rows were found that match the values ​​you entered.</value>
+  </data>
+  <data name="Loc_3ddaaac5" xml:space="preserve">
+    <value>Search failed</value>
+  </data>
+  <data name="Loc_73261f67" xml:space="preserve">
+    <value>An error occurred while retrieving: {0}</value>
+  </data>
+  <data name="Loc_1b274a1e" xml:space="preserve">
+    <value>Label size: {0}x{1}mm</value>
+  </data>
+  <data name="Loc_e5a0536d" xml:space="preserve">
+    <value>Select Excel file</value>
+  </data>
+  <data name="Loc_b4b319f5" xml:space="preserve">
+    <value>The CSV file has been loaded successfully. There are
 total {0} rows.
-The first column is used as the barcode.</value></data><data name="Loc_1e06f391" xml:space="preserve"><value>Unable to read data from CSV file.</value></data><data name="Loc_b781a676" xml:space="preserve"><value>Older Excel files (.xls) are not supported.
-Please save it as ‘Excel Workbook (*.xlsx)’ through ‘Save As’ in Excel and then select it again.</value></data><data name="Loc_ef79fdea" xml:space="preserve"><value>Unsupported file format.
-Only supports '.xlsx', '.xlsm' or '.csv' files.</value></data><data name="Loc_fb82a988" xml:space="preserve"><value>Excel data load error: {0}</value></data><data name="Loc_ebc49fbe" xml:space="preserve"><value>Worksheet not found.</value></data><data name="Loc_233936e0" xml:space="preserve"><value>There is no data in the excel file.</value></data><data name="Loc_9e6f418f" xml:space="preserve"><value>The Excel file has been loaded successfully. There are
+The first column is used as the barcode.</value>
+  </data>
+  <data name="Loc_1e06f391" xml:space="preserve">
+    <value>Unable to read data from CSV file.</value>
+  </data>
+  <data name="Loc_b781a676" xml:space="preserve">
+    <value>Older Excel files (.xls) are not supported.
+Please save it as ‘Excel Workbook (*.xlsx)’ through ‘Save As’ in Excel and then select it again.</value>
+  </data>
+  <data name="Loc_ef79fdea" xml:space="preserve">
+    <value>Unsupported file format.
+Only supports '.xlsx', '.xlsm' or '.csv' files.</value>
+  </data>
+  <data name="Loc_fb82a988" xml:space="preserve">
+    <value>Excel data load error: {0}</value>
+  </data>
+  <data name="Loc_ebc49fbe" xml:space="preserve">
+    <value>Worksheet not found.</value>
+  </data>
+  <data name="Loc_233936e0" xml:space="preserve">
+    <value>There is no data in the excel file.</value>
+  </data>
+  <data name="Loc_9e6f418f" xml:space="preserve">
+    <value>The Excel file has been loaded successfully. There are
 total {0} rows.
 
 Selected columns:
-{1}</value></data><data name="Loc_c1b8c761" xml:space="preserve"><value>There is no valid data in the selected column.</value></data><data name="Loc_337c2930" xml:space="preserve"><value>An error occurred while processing Excel file: {0}</value></data><data name="Loc_82d746c4" xml:space="preserve"><value>This file format is not supported.
-Only CSV, XLSX, and XLS files are supported.</value></data><data name="Loc_81f57e13" xml:space="preserve"><value>An error occurred while reading the Excel file: {0}</value></data><data name="Loc_e02fb3db" xml:space="preserve"><value>Excel cannot find '{0}'.
-Only the default barcode is printed.</value></data><data name="Loc_85f5ea2a" xml:space="preserve"><value>Excel linkage processing error: {0}</value></data><data name="Loc_e73cc226" xml:space="preserve"><value>Excel data was not loaded.
-First, select the Excel file.</value></data><data name="Loc_a036ed69" xml:space="preserve"><value>Check output</value></data><data name="Loc_3da2a70f" xml:space="preserve"><value>There is no valid data to output.</value></data><data name="Loc_845788c3" xml:space="preserve"><value>An error occurred while printing the Excel section: {0}</value></data><data name="Loc_6f341a80" xml:space="preserve"><value>No columns have been selected for printing.
-Please activate at least one column in the column position settings.</value></data><data name="Loc_64f4fd41" xml:space="preserve"><value>Check full output</value></data><data name="Loc_b101d068" xml:space="preserve"><value>An error occurred while printing a multi-column Excel section: {0}</value></data><data name="Loc_d8f55699" xml:space="preserve"><value>Unable to open program information: {0}</value></data><data name="Loc_d9dd0e00" xml:space="preserve"><value>Save project</value></data><data name="Loc_779ff377" xml:space="preserve"><value>Your project has been saved.</value></data><data name="Loc_64e12b18" xml:space="preserve"><value>Save error: {0}</value></data><data name="Loc_2575d370" xml:space="preserve"><value>Load project</value></data><data name="Loc_4fdfb0e3" xml:space="preserve"><value>The project has been loaded.</value></data><data name="Loc_bb9b464b" xml:space="preserve"><value>Loading error: {0}</value></data><data name="Loc_daf7149c" xml:space="preserve"><value>Unable to open license information: {0}</value></data><data name="Loc_8ecfb74a" xml:space="preserve"><value>price</value></data><data name="Loc_af5c7201" xml:space="preserve"><value>Remarks</value></data><data name="Loc_9757db00" xml:space="preserve"><value>AdjustForm cannot be opened.
-{0}</value></data><data name="Loc_9b1382e2" xml:space="preserve"><value>Column {0}:</value></data><data name="Loc_8c71db4a" xml:space="preserve"><value>Column 1 (Product Name):</value></data><data name="Loc_1c71459f" xml:space="preserve"><value>Column 2 (Price):</value></data><data name="Loc_bc3588a5" xml:space="preserve"><value>Column 3 (remarks):</value></data><data name="Loc_893557b4" xml:space="preserve"><value>Column 4 (barcode):</value></data><data name="Loc_167306db" xml:space="preserve"><value>Common stationery</value></data><data name="Loc_cc996616" xml:space="preserve"><value>Only Excel files (.xlsx, .xls, .csv) are supported.</value></data><data name="Loc_14e0ca97" xml:space="preserve"><value>Do you want to print all data in an Excel file?
+{1}</value>
+  </data>
+  <data name="Loc_c1b8c761" xml:space="preserve">
+    <value>There is no valid data in the selected column.</value>
+  </data>
+  <data name="Loc_337c2930" xml:space="preserve">
+    <value>An error occurred while processing Excel file: {0}</value>
+  </data>
+  <data name="Loc_82d746c4" xml:space="preserve">
+    <value>This file format is not supported.
+Only CSV, XLSX, and XLS files are supported.</value>
+  </data>
+  <data name="Loc_81f57e13" xml:space="preserve">
+    <value>An error occurred while reading the Excel file: {0}</value>
+  </data>
+  <data name="Loc_e02fb3db" xml:space="preserve">
+    <value>Excel cannot find '{0}'.
+Only the default barcode is printed.</value>
+  </data>
+  <data name="Loc_85f5ea2a" xml:space="preserve">
+    <value>Excel linkage processing error: {0}</value>
+  </data>
+  <data name="Loc_e73cc226" xml:space="preserve">
+    <value>Excel data was not loaded.
+First, select the Excel file.</value>
+  </data>
+  <data name="Loc_a036ed69" xml:space="preserve">
+    <value>Check output</value>
+  </data>
+  <data name="Loc_3da2a70f" xml:space="preserve">
+    <value>There is no valid data to output.</value>
+  </data>
+  <data name="Loc_845788c3" xml:space="preserve">
+    <value>An error occurred while printing the Excel section: {0}</value>
+  </data>
+  <data name="Loc_6f341a80" xml:space="preserve">
+    <value>No columns have been selected for printing.
+Please activate at least one column in the column position settings.</value>
+  </data>
+  <data name="Loc_64f4fd41" xml:space="preserve">
+    <value>Check full output</value>
+  </data>
+  <data name="Loc_b101d068" xml:space="preserve">
+    <value>An error occurred while printing a multi-column Excel section: {0}</value>
+  </data>
+  <data name="Loc_d8f55699" xml:space="preserve">
+    <value>Unable to open program information: {0}</value>
+  </data>
+  <data name="Loc_d9dd0e00" xml:space="preserve">
+    <value>Save project</value>
+  </data>
+  <data name="Loc_779ff377" xml:space="preserve">
+    <value>Your project has been saved.</value>
+  </data>
+  <data name="Loc_64e12b18" xml:space="preserve">
+    <value>Save error: {0}</value>
+  </data>
+  <data name="Loc_2575d370" xml:space="preserve">
+    <value>Load project</value>
+  </data>
+  <data name="Loc_4fdfb0e3" xml:space="preserve">
+    <value>The project has been loaded.</value>
+  </data>
+  <data name="Loc_bb9b464b" xml:space="preserve">
+    <value>Loading error: {0}</value>
+  </data>
+  <data name="Loc_daf7149c" xml:space="preserve">
+    <value>Unable to open license information: {0}</value>
+  </data>
+  <data name="Loc_8ecfb74a" xml:space="preserve">
+    <value>price</value>
+  </data>
+  <data name="Loc_af5c7201" xml:space="preserve">
+    <value>Remarks</value>
+  </data>
+  <data name="Loc_9757db00" xml:space="preserve">
+    <value>AdjustForm cannot be opened.
+{0}</value>
+  </data>
+  <data name="Loc_9b1382e2" xml:space="preserve">
+    <value>Column {0}:</value>
+  </data>
+  <data name="Loc_8c71db4a" xml:space="preserve">
+    <value>Column 1 (Product Name):</value>
+  </data>
+  <data name="Loc_1c71459f" xml:space="preserve">
+    <value>Column 2 (Price):</value>
+  </data>
+  <data name="Loc_bc3588a5" xml:space="preserve">
+    <value>Column 3 (remarks):</value>
+  </data>
+  <data name="Loc_893557b4" xml:space="preserve">
+    <value>Column 4 (barcode):</value>
+  </data>
+  <data name="Loc_167306db" xml:space="preserve">
+    <value>Common stationery</value>
+  </data>
+  <data name="Loc_cc996616" xml:space="preserve">
+    <value>Only Excel files (.xlsx, .xls, .csv) are supported.</value>
+  </data>
+  <data name="Loc_14e0ca97" xml:space="preserve">
+    <value>Do you want to print all data in an Excel file?
 
-There are a total of {0} rows.</value></data><data name="Loc_1610c525" xml:space="preserve"><value>An error occurred during full Excel output: {0}</value></data><data name="Loc_f42ca448" xml:space="preserve"><value>Do you want to print all data in an Excel file?
+There are a total of {0} rows.</value>
+  </data>
+  <data name="Loc_1610c525" xml:space="preserve">
+    <value>An error occurred during full Excel output: {0}</value>
+  </data>
+  <data name="Loc_f42ca448" xml:space="preserve">
+    <value>Do you want to print all data in an Excel file?
 
 There are a total of {0} rows.
-Number of selected columns: {1}</value></data><data name="Loc_bf48954d" xml:space="preserve"><value>An error occurred during full multi-column Excel output: {0}</value></data><data name="Loc_bf21a742" xml:space="preserve"><value>position control</value></data><data name="Loc_856a60a1" xml:space="preserve"><value>width</value></data><data name="Loc_9806b858" xml:space="preserve"><value>An error occurred while saving: {0}</value></data><data name="Loc_b782b0a3" xml:space="preserve"><value>save error</value></data><data name="Loc_b0a1a9a5" xml:space="preserve"><value>Preparing to print (0%)</value></data><data name="Loc_b0ee86e1" xml:space="preserve"><value>Preparing to print ({0}%)</value></data><data name="Loc_07bad201" xml:space="preserve"><value>Transfer completed: {0} / {1} pages
-Actual output: {2} / {3} pages</value></data><data name="Loc_6e0f4916" xml:space="preserve"><value>Error: Stuck during {0}th print</value></data><data name="Loc_83633849" xml:space="preserve"><value>Printing is complete.</value></data><data name="Loc_133815d2" xml:space="preserve"><value>Login failed.</value></data><data name="PdfOpenBtnShort" xml:space="preserve"><value>📂 Open PDF</value></data><data name="TouchQrHint" xml:space="preserve"><value>Enter text or a web URL to encode in the QR code</value></data><data name="TouchBarcodeHint" xml:space="preserve"><value>Enter barcode number (leave blank to print without barcode)</value></data><data name="PrinterConnectedSpoolerFmt" xml:space="preserve"><value>✅ [{0}] Connected (Windows Spooler Mode)</value></data><data name="PrinterConnectedSerialFmt" xml:space="preserve"><value>✅ [{0}] Connected (Serial: {1})</value></data><data name="PrinterReadySpoolerBadge" xml:space="preserve"><value>🟢 Ready (Spooler Mode)</value></data><data name="PrinterReadyBadge" xml:space="preserve"><value>🟢 Ready</value></data><data name="PrinterQueryFailedFmt" xml:space="preserve"><value>❌ Failed to query info: {0}</value></data><data name="HwSpecCommMode" xml:space="preserve"><value>Comm Mode</value></data><data name="HwSpecTsplBidi" xml:space="preserve"><value>TSPL Bidirectional Mode</value></data><data name="HwSpecSpoolerMode" xml:space="preserve"><value>Windows Spooler Mode</value></data><data name="HwSpecResolution" xml:space="preserve"><value>Resolution</value></data><data name="HwSpecManualSuffix" xml:space="preserve"><value>(Manual)</value></data><data name="HwSpecModel" xml:space="preserve"><value>Model</value></data><data name="HwSpecSerial" xml:space="preserve"><value>Serial No.</value></data><data name="HwSpecFirmware" xml:space="preserve"><value>Firmware</value></data><data name="HwSpecMileage" xml:space="preserve"><value>Print Mileage</value></data><data name="HwSpecSensorType" xml:space="preserve"><value>Sensor Type</value></data><data name="HwSpecPaperWidth" xml:space="preserve"><value>Paper Width</value></data><data name="HwSpecPaperLength" xml:space="preserve"><value>Paper Length</value></data><data name="HwSpecGap" xml:space="preserve"><value>Gap</value></data><data name="HwSpecBline" xml:space="preserve"><value>Black Mark (Bline)</value></data><data name="HwSpecRibbon" xml:space="preserve"><value>Ribbon</value></data><data name="HwSpecCutter" xml:space="preserve"><value>Cutter</value></data><data name="HwSpecPostPrint" xml:space="preserve"><value>Post-Print Action</value></data><data name="HwSpecPrintSpeed" xml:space="preserve"><value>Print Speed</value></data><data name="HwSpecPrintDensity" xml:space="preserve"><value>Print Density</value></data><data name="HwSpecGapInt" xml:space="preserve"><value>Gap Sensitivity</value></data><data name="HwSpecBlineInt" xml:space="preserve"><value>Black Mark Sensitivity</value></data><data name="HwSpecContInt" xml:space="preserve"><value>Continuous Sensitivity</value></data><data name="HwSpecFeedOffset" xml:space="preserve"><value>Feed Offset</value></data><data name="HwSpecLimitFeed" xml:space="preserve"><value>Limit Feed</value></data><data name="HwSpecRefPoint" xml:space="preserve"><value>Reference Point</value></data><data name="HwSpecIpAddr" xml:space="preserve"><value>IP Address</value></data><data name="HwSpecMacAddr" xml:space="preserve"><value>MAC Address</value></data><data name="HwSpecComPort" xml:space="preserve"><value>COM Port</value></data><data name="HwSpecConnPort" xml:space="preserve"><value>Connection Port</value></data><data name="HwSpecConnType" xml:space="preserve"><value>Connection Type</value></data><data name="HwSpecLiveStatus" xml:space="preserve"><value>Real-time Status</value></data><data name="HwStatusReady" xml:space="preserve"><value>Ready</value></data><data name="HwStatusReadySpooler" xml:space="preserve"><value>Ready (Spooler Mode)</value></data><data name="HwStatusReadyBtSerial" xml:space="preserve"><value>Ready (Bluetooth Serial Mode)</value></data><data name="HwStatusOfflineUsb" xml:space="preserve"><value>Offline (USB disconnected / Power off)</value></data><data name="HwStatusOfflineNet" xml:space="preserve"><value>Offline (No network response / Power off)</value></data><data name="HwStatusOfflineBt" xml:space="preserve"><value>Offline (Bluetooth disconnected / Power off)</value></data><data name="HwStatusOfflineNoResp" xml:space="preserve"><value>Offline (No communication response)</value></data><data name="HwStatusOfflineWork" xml:space="preserve"><value>Offline (Work Offline)</value></data><data name="TouchToastEditModeHint" xml:space="preserve"><value>⚙️ Edit mode: Drag to move · Click to edit · ESC to exit</value></data><data name="RibbonTopMarginLabel" xml:space="preserve"><value>Top margin</value></data><data name="BtDiscTitle" xml:space="preserve"><value>Nearby Bluetooth Devices</value></data><data name="BtDiscOpenBtn" xml:space="preserve"><value>📡 Scan Nearby</value></data><data name="BtDiscOpenTip" xml:space="preserve"><value>Scan for nearby Bluetooth printers and pair directly in the app. (No driver needed)</value></data><data name="BtDiscHint" xml:space="preserve"><value>Turn on the printer and set it to pairing (discoverable) mode. Only classic Bluetooth (SPP) printers can print via serial port.</value></data><data name="BtDiscColName" xml:space="preserve"><value>Device</value></data><data name="BtDiscColMac" xml:space="preserve"><value>MAC Address</value></data><data name="BtDiscColStatus" xml:space="preserve"><value>Status</value></data><data name="BtDiscColPort" xml:space="preserve"><value>Port</value></data><data name="BtDiscStatusPaired" xml:space="preserve"><value>Paired</value></data><data name="BtDiscStatusUnpaired" xml:space="preserve"><value>Not paired</value></data><data name="BtDiscStatusConnected" xml:space="preserve"><value>Connected</value></data><data name="BtDiscScanBtn" xml:space="preserve"><value>🔄 Rescan</value></data><data name="BtDiscPairBtn" xml:space="preserve"><value>🔗 Pair Selected</value></data><data name="BtDiscCloseBtn" xml:space="preserve"><value>Close</value></data><data name="BtDiscShowAll" xml:space="preserve"><value>Show non-printer devices</value></data><data name="BtDiscPinLabel" xml:space="preserve"><value>PIN (optional)</value></data><data name="BtDiscScanning" xml:space="preserve"><value>⏳ Scanning for nearby Bluetooth devices... (about 10s)</value></data><data name="BtDiscFoundFmt" xml:space="preserve"><value>✅ Found {0} devices ({1} printers)</value></data><data name="BtDiscNoneFound" xml:space="preserve"><value>No Bluetooth devices found. Make sure the printer is discoverable.</value></data><data name="BtDiscNoAdapter" xml:space="preserve"><value>No Bluetooth adapter found or it is turned off. Turn on Bluetooth in Windows Settings.</value></data><data name="BtDiscSelectFirst" xml:space="preserve"><value>Select a device to pair.</value></data><data name="BtDiscPairingFmt" xml:space="preserve"><value>⏳ Pairing [{0}] and setting up serial port (SPP)...</value></data><data name="BtDiscPairSuccessFmt" xml:space="preserve"><value>✅ [{0}] paired · Port {1} assigned.</value></data><data name="BtDiscPairNoPortFmt" xml:space="preserve"><value>[{0}] was paired but no serial (COM) port was created. Rescan shortly or check SPP support.</value></data><data name="BtDiscPairFailFmt" xml:space="preserve"><value>❌ Pairing failed: {0}</value></data><data name="BtDiscAlreadyPairedFmt" xml:space="preserve"><value>✅ [{0}] already paired · Port {1}</value></data><data name="BtDiscConnectedToast" xml:space="preserve"><value>✅ Bluetooth printer [{0}] ({1}) selected as target.</value></data><data name="BtDiscRowPairBtn" xml:space="preserve"><value>Pair</value></data>
+Number of selected columns: {1}</value>
+  </data>
+  <data name="Loc_bf48954d" xml:space="preserve">
+    <value>An error occurred during full multi-column Excel output: {0}</value>
+  </data>
+  <data name="Loc_bf21a742" xml:space="preserve">
+    <value>position control</value>
+  </data>
+  <data name="Loc_856a60a1" xml:space="preserve">
+    <value>width</value>
+  </data>
+  <data name="Loc_9806b858" xml:space="preserve">
+    <value>An error occurred while saving: {0}</value>
+  </data>
+  <data name="Loc_b782b0a3" xml:space="preserve">
+    <value>save error</value>
+  </data>
+  <data name="Loc_b0a1a9a5" xml:space="preserve">
+    <value>Preparing to print (0%)</value>
+  </data>
+  <data name="Loc_b0ee86e1" xml:space="preserve">
+    <value>Preparing to print ({0}%)</value>
+  </data>
+  <data name="Loc_07bad201" xml:space="preserve">
+    <value>Transfer completed: {0} / {1} pages
+Actual output: {2} / {3} pages</value>
+  </data>
+  <data name="Loc_6e0f4916" xml:space="preserve">
+    <value>Error: Stuck during {0}th print</value>
+  </data>
+  <data name="Loc_83633849" xml:space="preserve">
+    <value>Printing is complete.</value>
+  </data>
+  <data name="Loc_133815d2" xml:space="preserve">
+    <value>Login failed.</value>
+  </data>
+  <data name="PdfOpenBtnShort" xml:space="preserve">
+    <value>📂 Open PDF</value>
+  </data>
+  <data name="TouchQrHint" xml:space="preserve">
+    <value>Enter text or a web URL to encode in the QR code</value>
+  </data>
+  <data name="TouchBarcodeHint" xml:space="preserve">
+    <value>Enter barcode number (leave blank to print without barcode)</value>
+  </data>
+  <data name="PrinterConnectedSpoolerFmt" xml:space="preserve">
+    <value>✅ [{0}] Connected (Windows Spooler Mode)</value>
+  </data>
+  <data name="PrinterConnectedSerialFmt" xml:space="preserve">
+    <value>✅ [{0}] Connected (Serial: {1})</value>
+  </data>
+  <data name="PrinterReadySpoolerBadge" xml:space="preserve">
+    <value>🟢 Ready (Spooler Mode)</value>
+  </data>
+  <data name="PrinterReadyBadge" xml:space="preserve">
+    <value>🟢 Ready</value>
+  </data>
+  <data name="PrinterQueryFailedFmt" xml:space="preserve">
+    <value>❌ Failed to query info: {0}</value>
+  </data>
+  <data name="HwSpecCommMode" xml:space="preserve">
+    <value>Comm Mode</value>
+  </data>
+  <data name="HwSpecTsplBidi" xml:space="preserve">
+    <value>TSPL Bidirectional Mode</value>
+  </data>
+  <data name="HwSpecSpoolerMode" xml:space="preserve">
+    <value>Windows Spooler Mode</value>
+  </data>
+  <data name="HwSpecResolution" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="HwSpecManualSuffix" xml:space="preserve">
+    <value>(Manual)</value>
+  </data>
+  <data name="HwSpecModel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="HwSpecSerial" xml:space="preserve">
+    <value>Serial No.</value>
+  </data>
+  <data name="HwSpecFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="HwSpecMileage" xml:space="preserve">
+    <value>Print Mileage</value>
+  </data>
+  <data name="HwSpecSensorType" xml:space="preserve">
+    <value>Sensor Type</value>
+  </data>
+  <data name="HwSpecPaperWidth" xml:space="preserve">
+    <value>Paper Width</value>
+  </data>
+  <data name="HwSpecPaperLength" xml:space="preserve">
+    <value>Paper Length</value>
+  </data>
+  <data name="HwSpecGap" xml:space="preserve">
+    <value>Gap</value>
+  </data>
+  <data name="HwSpecBline" xml:space="preserve">
+    <value>Black Mark (Bline)</value>
+  </data>
+  <data name="HwSpecRibbon" xml:space="preserve">
+    <value>Ribbon</value>
+  </data>
+  <data name="HwSpecCutter" xml:space="preserve">
+    <value>Cutter</value>
+  </data>
+  <data name="HwSpecPostPrint" xml:space="preserve">
+    <value>Post-Print Action</value>
+  </data>
+  <data name="HwSpecPrintSpeed" xml:space="preserve">
+    <value>Print Speed</value>
+  </data>
+  <data name="HwSpecPrintDensity" xml:space="preserve">
+    <value>Print Density</value>
+  </data>
+  <data name="HwSpecGapInt" xml:space="preserve">
+    <value>Gap Sensitivity</value>
+  </data>
+  <data name="HwSpecBlineInt" xml:space="preserve">
+    <value>Black Mark Sensitivity</value>
+  </data>
+  <data name="HwSpecContInt" xml:space="preserve">
+    <value>Continuous Sensitivity</value>
+  </data>
+  <data name="HwSpecFeedOffset" xml:space="preserve">
+    <value>Feed Offset</value>
+  </data>
+  <data name="HwSpecLimitFeed" xml:space="preserve">
+    <value>Limit Feed</value>
+  </data>
+  <data name="HwSpecRefPoint" xml:space="preserve">
+    <value>Reference Point</value>
+  </data>
+  <data name="HwSpecIpAddr" xml:space="preserve">
+    <value>IP Address</value>
+  </data>
+  <data name="HwSpecMacAddr" xml:space="preserve">
+    <value>MAC Address</value>
+  </data>
+  <data name="HwSpecComPort" xml:space="preserve">
+    <value>COM Port</value>
+  </data>
+  <data name="HwSpecConnPort" xml:space="preserve">
+    <value>Connection Port</value>
+  </data>
+  <data name="HwSpecConnType" xml:space="preserve">
+    <value>Connection Type</value>
+  </data>
+  <data name="HwSpecLiveStatus" xml:space="preserve">
+    <value>Real-time Status</value>
+  </data>
+  <data name="HwStatusReady" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="HwStatusReadySpooler" xml:space="preserve">
+    <value>Ready (Spooler Mode)</value>
+  </data>
+  <data name="HwStatusReadyBtSerial" xml:space="preserve">
+    <value>Ready (Bluetooth Serial Mode)</value>
+  </data>
+  <data name="HwStatusOfflineUsb" xml:space="preserve">
+    <value>Offline (USB disconnected / Power off)</value>
+  </data>
+  <data name="HwStatusOfflineNet" xml:space="preserve">
+    <value>Offline (No network response / Power off)</value>
+  </data>
+  <data name="HwStatusOfflineBt" xml:space="preserve">
+    <value>Offline (Bluetooth disconnected / Power off)</value>
+  </data>
+  <data name="HwStatusOfflineNoResp" xml:space="preserve">
+    <value>Offline (No communication response)</value>
+  </data>
+  <data name="HwStatusOfflineWork" xml:space="preserve">
+    <value>Offline (Work Offline)</value>
+  </data>
+  <data name="TouchToastEditModeHint" xml:space="preserve">
+    <value>⚙️ Edit mode: Drag to move · Click to edit · ESC to exit</value>
+  </data>
+  <data name="RibbonTopMarginLabel" xml:space="preserve">
+    <value>Top margin</value>
+  </data>
+  <data name="BtDiscTitle" xml:space="preserve">
+    <value>Nearby Bluetooth Devices</value>
+  </data>
+  <data name="BtDiscOpenBtn" xml:space="preserve">
+    <value>📡 Scan Nearby</value>
+  </data>
+  <data name="BtDiscOpenTip" xml:space="preserve">
+    <value>Scan for nearby Bluetooth printers and pair directly in the app. (No driver needed)</value>
+  </data>
+  <data name="BtDiscHint" xml:space="preserve">
+    <value>Turn on the printer and set it to pairing (discoverable) mode. Only classic Bluetooth (SPP) printers can print via serial port.</value>
+  </data>
+  <data name="BtDiscColName" xml:space="preserve">
+    <value>Device</value>
+  </data>
+  <data name="BtDiscColMac" xml:space="preserve">
+    <value>MAC Address</value>
+  </data>
+  <data name="BtDiscColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="BtDiscColPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="BtDiscStatusPaired" xml:space="preserve">
+    <value>Paired</value>
+  </data>
+  <data name="BtDiscStatusUnpaired" xml:space="preserve">
+    <value>Not paired</value>
+  </data>
+  <data name="BtDiscStatusConnected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="BtDiscScanBtn" xml:space="preserve">
+    <value>🔄 Rescan</value>
+  </data>
+  <data name="BtDiscPairBtn" xml:space="preserve">
+    <value>🔗 Pair Selected</value>
+  </data>
+  <data name="BtDiscCloseBtn" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="BtDiscShowAll" xml:space="preserve">
+    <value>Show non-printer devices</value>
+  </data>
+  <data name="BtDiscPinLabel" xml:space="preserve">
+    <value>PIN (optional)</value>
+  </data>
+  <data name="BtDiscScanning" xml:space="preserve">
+    <value>⏳ Scanning for nearby Bluetooth devices... (about 10s)</value>
+  </data>
+  <data name="BtDiscFoundFmt" xml:space="preserve">
+    <value>✅ Found {0} devices ({1} printers)</value>
+  </data>
+  <data name="BtDiscNoneFound" xml:space="preserve">
+    <value>No Bluetooth devices found. Make sure the printer is discoverable.</value>
+  </data>
+  <data name="BtDiscNoAdapter" xml:space="preserve">
+    <value>No Bluetooth adapter found or it is turned off. Turn on Bluetooth in Windows Settings.</value>
+  </data>
+  <data name="BtDiscSelectFirst" xml:space="preserve">
+    <value>Select a device to pair.</value>
+  </data>
+  <data name="BtDiscPairingFmt" xml:space="preserve">
+    <value>⏳ Pairing [{0}] and setting up serial port (SPP)...</value>
+  </data>
+  <data name="BtDiscPairSuccessFmt" xml:space="preserve">
+    <value>✅ [{0}] paired · Port {1} assigned.</value>
+  </data>
+  <data name="BtDiscPairNoPortFmt" xml:space="preserve">
+    <value>[{0}] was paired but no serial (COM) port was created. Rescan shortly or check SPP support.</value>
+  </data>
+  <data name="BtDiscPairFailFmt" xml:space="preserve">
+    <value>❌ Pairing failed: {0}</value>
+  </data>
+  <data name="BtDiscAlreadyPairedFmt" xml:space="preserve">
+    <value>✅ [{0}] already paired · Port {1}</value>
+  </data>
+  <data name="BtDiscConnectedToast" xml:space="preserve">
+    <value>✅ Bluetooth printer [{0}] ({1}) selected as target.</value>
+  </data>
+  <data name="BtDiscRowPairBtn" xml:space="preserve">
+    <value>Pair</value>
+  </data>
   <data name="BtPairDeviceNotFoundFmt" xml:space="preserve">
     <value>Could not find the Bluetooth printer ('{0}') nearby. Please check the printer power.</value>
   </data>
@@ -3962,7 +6051,6 @@ Please refresh or search nearby devices shortly to update the port.</value>
   <data name="BtSerialSendFailedFmt" xml:space="preserve">
     <value>Bluetooth serial port ({0}) send failed: {1}</value>
   </data>
-
   <data name="OfflineBannerBadge" xml:space="preserve">
     <value>Offline Ready</value>
   </data>
@@ -3982,7 +6070,6 @@ even without internet</value>
   <data name="OfflineSidebarTag" xml:space="preserve">
     <value>TSPL · Excel · PDF</value>
   </data>
-
   <data name="NavTroubleshootingGuide" xml:space="preserve">
     <value>Print Troubleshooting Guide</value>
   </data>
@@ -4049,7 +6136,6 @@ even without internet</value>
 • Remove any password protection and re-save macro/legacy files as standard "Excel Workbook (.xlsx)".
 • Remove password protection from encrypted PDFs before importing.</value>
   </data>
-
   <data name="TsErrorPromptTitle" xml:space="preserve">
     <value>Print Error</value>
   </data>
@@ -4064,5 +6150,328 @@ Would you like to open the Print Troubleshooting Guide?</value>
   <data name="TsBatchErrorSummaryFmt" xml:space="preserve">
     <value>{1} of {0} label(s) failed to print.
 ({2})</value>
+  </data>
+  <data name="NavAddonScanPrint" xml:space="preserve">
+    <value>Quick Scan Print</value>
+  </data>
+  <data name="ScanPrintWindowTitle" xml:space="preserve">
+    <value>Quick Scan Print - LabelMaster PRO</value>
+  </data>
+  <data name="ScanPrintHeaderTitle" xml:space="preserve">
+    <value>Quick Scan Print</value>
+  </data>
+  <data name="ScanPrintBackBtn" xml:space="preserve">
+    <value>← Dashboard</value>
+  </data>
+  <data name="ScanPrintPrinterLabel" xml:space="preserve">
+    <value>Printer:</value>
+  </data>
+  <data name="ScanPrintRefreshPrinterTip" xml:space="preserve">
+    <value>Refresh printer list</value>
+  </data>
+  <data name="ScanPrintStatsTodayFmt" xml:space="preserve">
+    <value>Today: {0}</value>
+  </data>
+  <data name="ScanPrintModeCopy" xml:space="preserve">
+    <value>Instant Copy</value>
+  </data>
+  <data name="ScanPrintModeExcel" xml:space="preserve">
+    <value>Excel Lookup</value>
+  </data>
+  <data name="ScanPrintPaperSection" xml:space="preserve">
+    <value>📐 Label &amp; Barcode Setup</value>
+  </data>
+  <data name="ScanPrintPaperSize" xml:space="preserve">
+    <value>Label Size (mm)</value>
+  </data>
+  <data name="ScanPrintWidth" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="ScanPrintHeight" xml:space="preserve">
+    <value>H</value>
+  </data>
+  <data name="ScanPrintBarcodeType" xml:space="preserve">
+    <value>Barcode Format</value>
+  </data>
+  <data name="ScanPrintCopies" xml:space="preserve">
+    <value>Copies</value>
+  </data>
+  <data name="ScanPrintHeaderText" xml:space="preserve">
+    <value>Additional Text (Optional)</value>
+  </data>
+  <data name="ScanPrintShowText" xml:space="preserve">
+    <value>Show human-readable text</value>
+  </data>
+  <data name="ScanPrintPrefix" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="ScanPrintSuffix" xml:space="preserve">
+    <value>Suffix</value>
+  </data>
+  <data name="ScanPrintExcelSection" xml:space="preserve">
+    <value>📊 Excel Lookup Mapping</value>
+  </data>
+  <data name="ScanPrintBtnLoadExcel" xml:space="preserve">
+    <value>Open Excel</value>
+  </data>
+  <data name="ScanPrintBtnClearExcel" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ScanPrintNoExcel" xml:space="preserve">
+    <value>No Excel file loaded</value>
+  </data>
+  <data name="ScanPrintExcelLoadedRowsFmt" xml:space="preserve">
+    <value>📄 {0} ({1} rows)</value>
+  </data>
+  <data name="ScanPrintMatchColumn" xml:space="preserve">
+    <value>Barcode Match Col</value>
+  </data>
+  <data name="ScanPrintTitleColumn" xml:space="preserve">
+    <value>Product Title Col</value>
+  </data>
+  <data name="ScanPrintSubColumn" xml:space="preserve">
+    <value>Spec / Note Col</value>
+  </data>
+  <data name="ScanPrintPriceColumn" xml:space="preserve">
+    <value>Price Col</value>
+  </data>
+  <data name="ScanPrintColumnNone" xml:space="preserve">
+    <value>(None)</value>
+  </data>
+  <data name="ScanPrintNotFoundFallback" xml:space="preserve">
+    <value>Fallback to direct copy print if not found in Excel</value>
+  </data>
+  <data name="ScanPrintAutoSection" xml:space="preserve">
+    <value>⚡ Field Automation</value>
+  </data>
+  <data name="ScanPrintAutoPrint" xml:space="preserve">
+    <value>Auto-print immediately on scan (Enter)</value>
+  </data>
+  <data name="ScanPrintAutoFocus" xml:space="preserve">
+    <value>Auto-lock focus on scan input</value>
+  </data>
+  <data name="ScanPrintDupWarn" xml:space="preserve">
+    <value>Warn on duplicate barcode scan</value>
+  </data>
+  <data name="ScanPrintBeep" xml:space="preserve">
+    <value>Play audio feedback</value>
+  </data>
+  <data name="ScanPrintReadyBadge" xml:space="preserve">
+    <value>Scan Ready</value>
+  </data>
+  <data name="ScanPrintPausedBadge" xml:space="preserve">
+    <value>Manual Mode</value>
+  </data>
+  <data name="ScanPrintInputHint" xml:space="preserve">
+    <value>Scan a barcode or type code and press Enter...</value>
+  </data>
+  <data name="ScanPrintBtnPrintNow" xml:space="preserve">
+    <value>🖨️ Print Now</value>
+  </data>
+  <data name="ScanPrintFocusLockPill" xml:space="preserve">
+    <value>🎯 Auto-Focus ON</value>
+  </data>
+  <data name="ScanPrintPreviewTitle" xml:space="preserve">
+    <value>🔍 Live Label Preview</value>
+  </data>
+  <data name="ScanPrintHistoryTitle" xml:space="preserve">
+    <value>📋 Scan &amp; Print History</value>
+  </data>
+  <data name="ScanPrintColTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="ScanPrintColCode" xml:space="preserve">
+    <value>Scanned Code</value>
+  </data>
+  <data name="ScanPrintColProduct" xml:space="preserve">
+    <value>Product / Content</value>
+  </data>
+  <data name="ScanPrintColCopies" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="ScanPrintColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ScanPrintBtnReprint" xml:space="preserve">
+    <value>Reprint</value>
+  </data>
+  <data name="ScanPrintBtnExport" xml:space="preserve">
+    <value>Export Excel</value>
+  </data>
+  <data name="ScanPrintBtnClearHistory" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ScanPrintStatusReady" xml:space="preserve">
+    <value>Ready for scanner input — scan any barcode to print immediately.</value>
+  </data>
+  <data name="ScanPrintStatusPrintedFmt" xml:space="preserve">
+    <value>✅ [{0}] Printed {1} label(s)</value>
+  </data>
+  <data name="ScanPrintStatusNotFoundFmt" xml:space="preserve">
+    <value>⚠️ [{0}] No matching record found in Excel.</value>
+  </data>
+  <data name="ScanPrintStatusDuplicateFmt" xml:space="preserve">
+    <value>⚠️ [{0}] Duplicate barcode detected.</value>
+  </data>
+  <data name="ScanPrintStatusFailedFmt" xml:space="preserve">
+    <value>❌ [{0}] Print failed: {1}</value>
+  </data>
+  <data name="ScanPrintStatusExcelLoadedFmt" xml:space="preserve">
+    <value>📊 Excel lookup index ready: {0} ({1} items)</value>
+  </data>
+  <data name="ScanPrintStatusExportedFmt" xml:space="preserve">
+    <value>💾 Scan history exported: {0}</value>
+  </data>
+  <data name="ScanPrintStatusDupQuestionFmt" xml:space="preserve">
+    <value>Barcode [{0}] was already printed.
+Print again anyway?</value>
+  </data>
+  <data name="ScanPrintEmptyPreviewHint" xml:space="preserve">
+    <value>Scan or enter a barcode to preview the exact label output here.</value>
+  </data>
+  <data name="ScanPrintLayoutSection" xml:space="preserve">
+    <value>Output Layout / Design</value>
+  </data>
+  <data name="ScanPrintPresetStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="ScanPrintPresetCompact" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="ScanPrintPresetQr" xml:space="preserve">
+    <value>QR Detail</value>
+  </data>
+  <data name="ScanPrintBtnEditWysiwyg" xml:space="preserve">
+    <value>🎨 Edit Label Design</value>
+  </data>
+  <data name="ScanPrintBtnResetPreset" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="ScanPrintCustomTemplateActive" xml:space="preserve">
+    <value>Custom template active — freely arrange barcode/text position, size &amp; count</value>
+  </data>
+  <data name="ScanPrintSaveAndReturn" xml:space="preserve">
+    <value>Save Design &amp; Return</value>
+  </data>
+  <data name="ScanPrintSaveAndReturnTip" xml:space="preserve">
+    <value>Save the edited label design and return to Quick Scan Print.</value>
+  </data>
+  <data name="ScanPrintPresetAdd" xml:space="preserve">
+    <value>+ Add</value>
+  </data>
+  <data name="ScanPrintPresetUpdate" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="ScanPrintPresetDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ScanPrintBarcodeScale" xml:space="preserve">
+    <value>Barcode Size (%)</value>
+  </data>
+  <data name="ScanPrintBarcodeTextSize" xml:space="preserve">
+    <value>Text Size (pt)</value>
+  </data>
+  <data name="ScanPrintCopySection" xml:space="preserve">
+    <value>🏷️ Barcode Settings</value>
+  </data>
+  <data name="ScanPrintBarcodeWidth" xml:space="preserve">
+    <value>Barcode Width (%)</value>
+  </data>
+  <data name="ScanPrintBarcodeHeight" xml:space="preserve">
+    <value>Barcode Height (%)</value>
+  </data>
+  <data name="ScanPrintBtnSettings" xml:space="preserve">
+    <value>⚙ Settings</value>
+  </data>
+  <data name="ScanPrintBtnManage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="ScanPrintSettingsTitle" xml:space="preserve">
+    <value>Quick Scan Print — Settings</value>
+  </data>
+  <data name="ScanPrintDetailBarcodeSection" xml:space="preserve">
+    <value>🏷️ Barcode Size &amp; Display</value>
+  </data>
+  <data name="ScanPrintBtnOpenDetailSettings" xml:space="preserve">
+    <value>⚙ Detailed Settings (Paper · Size · Auto)</value>
+  </data>
+  <data name="ScanPrintBtnCloseSettings" xml:space="preserve">
+    <value>Apply &amp; Close</value>
+  </data>
+  <data name="ScanPrintBtnWizard" xml:space="preserve">
+    <value>✨ Wizard</value>
+  </data>
+  <data name="ScanPrintTemplateLabel" xml:space="preserve">
+    <value>Output Template / Format</value>
+  </data>
+  <data name="ScanPrintBtnOpenLbm" xml:space="preserve">
+    <value>📂 Open .lbm</value>
+  </data>
+  <data name="ScanPrintPaperManageTip" xml:space="preserve">
+    <value>Add · Edit · Delete Paper Presets</value>
+  </data>
+  <data name="ScanPrintSampleStandard" xml:space="preserve">
+    <value>[Sample] Standard (Title + Spec/Price + Barcode)</value>
+  </data>
+  <data name="ScanPrintSampleCompact" xml:space="preserve">
+    <value>[Sample] Simple (Title + Barcode)</value>
+  </data>
+  <data name="ScanPrintSampleQr" xml:space="preserve">
+    <value>[Sample] QR Detail Label</value>
+  </data>
+  <data name="ScanPrintMyTemplateFmt" xml:space="preserve">
+    <value>[My Template] {0}</value>
+  </data>
+  <data name="ScanPrintWizardTitle" xml:space="preserve">
+    <value>Quick Scan Print — Setup Wizard</value>
+  </data>
+  <data name="ScanPrintWizardStep1" xml:space="preserve">
+    <value>Step 1 · Mode &amp; Size</value>
+  </data>
+  <data name="ScanPrintWizardStep2" xml:space="preserve">
+    <value>Step 2 · Data &amp; Barcode</value>
+  </data>
+  <data name="ScanPrintWizardStep3" xml:space="preserve">
+    <value>Step 3 · Template &amp; Auto</value>
+  </data>
+  <data name="ScanPrintWizardStep1Desc" xml:space="preserve">
+    <value>Choose how you want to scan &amp; print and select label paper size.</value>
+  </data>
+  <data name="ScanPrintWizardModeCopySub" xml:space="preserve">
+    <value>Duplicate scanned barcodes immediately</value>
+  </data>
+  <data name="ScanPrintWizardModeExcelSub" xml:space="preserve">
+    <value>Lookup item details from Excel &amp; print</value>
+  </data>
+  <data name="ScanPrintWizardOpenEditorCheck" xml:space="preserve">
+    <value>Open Label Designer right after finishing</value>
+  </data>
+  <data name="ScanPrintWizardPrev" xml:space="preserve">
+    <value>← Back</value>
+  </data>
+  <data name="ScanPrintWizardNext" xml:space="preserve">
+    <value>Next →</value>
+  </data>
+  <data name="ScanPrintWizardCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ScanPrintWizardFinish" xml:space="preserve">
+    <value>✓ Finish &amp; Start</value>
+  </data>
+  <data name="NavUserManual" xml:space="preserve">
+    <value>User Manual</value>
+  </data>
+  <data name="MenuDataDownloadSampleExcel" xml:space="preserve">
+    <value>Download Sample Excel...</value>
+  </data>
+  <data name="MenuToolsExcelGuide" xml:space="preserve">
+    <value>Excel Usage Guide</value>
+  </data>
+  <data name="AboutLicenseBtn" xml:space="preserve">
+    <value>View Full License</value>
+  </data>
+  <data name="SampleExcelSavedMsg" xml:space="preserve">
+    <value>Sample Excel file saved to:
+{0}</value>
   </data>
 </root>

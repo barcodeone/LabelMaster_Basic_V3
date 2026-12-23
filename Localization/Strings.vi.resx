@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  
   <xs:schema id="root">
     <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xs:element name="root" ns1:IsDataSet="true">
@@ -395,7 +394,7 @@ Quét mã QR để kết nối</value>
     <value>Mã QR</value>
   </data>
   <data name="UI_89fdf825" xml:space="preserve">
-    <value>LabelMaster - LabelMaster (v2.0.0)</value>
+    <value>LabelMaster - LabelMaster (v1.3.5)</value>
   </data>
   <data name="MenuFileSave" xml:space="preserve">
     <value>Lưu</value>
@@ -1473,7 +1472,7 @@ Bạn có muốn lưu không?</value>
     <value>1. Thông tin cơ bản về nút cảm ứng</value>
   </data>
   <data name="UI_ad4a4f54" xml:space="preserve">
-    <value>Labelmaster v2.0.0</value>
+    <value>Labelmaster v1.3.5</value>
   </data>
   <data name="UI_9b6856a4" xml:space="preserve">
     <value>Xem trước tỷ lệ nhãn theo thời gian thực</value>
@@ -3857,89 +3856,2179 @@ Bạn có muốn lưu không?</value>
   <data name="UI_f9bfdb15" xml:space="preserve">
     <value>Khi in, nó sẽ tự động được chuyển đổi sang thời gian hiện tại (ví dụ: 13:05).</value>
   </data>
-<data name="PdfFileNameFmt" xml:space="preserve"><value>Tệp: {0}</value></data><data name="PdfTotalPagesFmt" xml:space="preserve"><value>Tổng {0} trang</value></data><data name="PdfPageIndicatorFmt" xml:space="preserve"><value>{0} / {1} trang</value></data><data name="PdfPreviewLoadedFmt" xml:space="preserve"><value>Đã tải xem trước trang {0}. (Kích thước: {1}x{2} mm)</value></data><data name="PdfRangeSummaryFmt" xml:space="preserve"><value>({0} trang)</value></data><data name="PdfPrintingStatusFmt" xml:space="preserve"><value>Đang in {0} trang tới '{1}'...</value></data><data name="PdfPrintDoneStatusFmt" xml:space="preserve"><value>In hoàn tất: {0} trang × {1} bản.</value></data><data name="PdfPrintDoneMsgFmt" xml:space="preserve"><value>Đã gửi {0} trang × {1} bản tới máy in.</value></data><data name="EditorDefaultTemplateName" xml:space="preserve"><value>Mẫu nhãn mới</value></data><data name="EditorTextPlaceholder" xml:space="preserve"><value>Nhập văn bản</value></data><data name="EditorImageAddedStatusFmt" xml:space="preserve"><value>Đã thêm hình ảnh theo tỷ lệ gốc: {0}</value></data><data name="PdfExtractImageFailed" xml:space="preserve"><value>Không thể trích xuất hình ảnh trang.</value></data><data name="PdfImageSavedFmt" xml:space="preserve"><value>Đã lưu hình ảnh trang:
-{0}</value></data><data name="PdfInvalidRangeFmt" xml:space="preserve"><value>Vui lòng nhập số trang hoặc phạm vi hợp lệ. (VD: 1-3, 5 / 1 ~ {0})</value></data><data name="PdfNoTargetPages" xml:space="preserve"><value>Không có trang nào để in.</value></data><data name="PdfSelectPrinterMsg" xml:space="preserve"><value>Vui lòng chọn máy in.</value></data><data name="PdfPreviewErrorFmt" xml:space="preserve"><value>Lỗi hiển thị xem trước: {0}</value></data><data name="PdfPrintErrorFmt" xml:space="preserve"><value>Đã xảy ra lỗi khi in: {0}</value></data><data name="PdfPrintFailedStatusFmt" xml:space="preserve"><value>In thất bại: {0}</value></data><data name="Loc_bd402f8f" xml:space="preserve"><value>🎨 Thiết kế nhãn &amp; Trình chỉnh sửa định dạng mục - LabelMaster</value></data><data name="Loc_d33c2ace" xml:space="preserve"><value>🎨 Trình chỉnh sửa thiết kế nhãn &amp; định dạng mục</value></data><data name="Loc_ebe3d1b2" xml:space="preserve"><value>Xoay nhãn 90 độ (0° / 90° / 180° / 270°)</value></data><data name="Loc_3ce7882c" xml:space="preserve"><value>📁 Tải mẫu</value></data><data name="Loc_5f300a05" xml:space="preserve"><value>💾 Lưu mẫu</value></data><data name="Loc_a3ff23b8" xml:space="preserve"><value>🔤 Cài đặt phông chữ, kích thước và mã vạch/định dạng cho từng mặt hàng</value></data><data name="Loc_2c07120c" xml:space="preserve"><value>➕ Thêm cột</value></data><data name="Loc_4d7efd67" xml:space="preserve"><value>Thêm mục mới (cột) (tối đa 8)</value></data><data name="Loc_736bbdaa" xml:space="preserve"><value>➖ Xóa cột</value></data><data name="Loc_ba4db137" xml:space="preserve"><value>Xóa mục cuối cùng (cột) (ít nhất 1)</value></data><data name="Loc_ce66d1db" xml:space="preserve"><value>Cột 1 Tên Mục</value></data><data name="Loc_40a8ca1f" xml:space="preserve"><value>mẹo</value></data><data name="Loc_cc8ceed0" xml:space="preserve"><value>Chiều cao hàng:</value></data><data name="Loc_91f29f18" xml:space="preserve"><value>0 là phép chia bằng nhau tự động</value></data><data name="Loc_663db080" xml:space="preserve"><value>💰 Số tiền (₩)</value></data><data name="Loc_0abff972" xml:space="preserve"><value>Tự động áp dụng ký hiệu dấu phẩy 3 chữ số (,) và won Hàn Quốc (₩) cho các số.</value></data><data name="Loc_b9ba1f83" xml:space="preserve"><value>🏷️ Mã vạch</value></data><data name="Loc_a903de06" xml:space="preserve"><value>In mục dưới dạng mã vạch 1D/2D.</value></data><data name="Loc_c6ac7e2e" xml:space="preserve"><value>Chọn định dạng mã vạch</value></data><data name="Loc_b8d10690" xml:space="preserve"><value>Có in văn bản có thể đọc được (HRI) ở cuối mã vạch hay không</value></data><data name="Loc_04c00f77" xml:space="preserve"><value>Cột 2 Tên Mục</value></data><data name="Loc_a069708f" xml:space="preserve"><value>Tên mục 3 cột</value></data><data name="Loc_ffaa582f" xml:space="preserve"><value>Cột 4 Tên hạng mục</value></data><data name="Loc_6d5ad604" xml:space="preserve"><value>Cột 5 Tên hạng mục</value></data><data name="Loc_f1d20d1e" xml:space="preserve"><value>Cột 6 Tên hạng mục</value></data><data name="Loc_d3d190b7" xml:space="preserve"><value>Cột 7 Tên hạng mục</value></data><data name="Loc_bb05cb09" xml:space="preserve"><value>Cột 8 Tên hạng mục</value></data><data name="Loc_c1fbc53e" xml:space="preserve"><value>⚙️ Thiết kế bổ sung và cài đặt định dạng chi tiết</value></data><data name="Loc_66b523ab" xml:space="preserve"><value>(Áp dụng bảng, tiêu đề trên cùng, số thứ tự, định dạng ngày/giờ)</value></data><data name="Loc_64fb95aa" xml:space="preserve"><value>📐 Áp dụng bảng</value></data><data name="Loc_f054be14" xml:space="preserve"><value>⚖️ Chia đều khoảng cách giữa các bảng</value></data><data name="Loc_11121903" xml:space="preserve"><value>Khởi tạo chiều cao của tất cả các hàng được chia đều theo cùng một tỷ lệ</value></data><data name="Loc_b34f0bfb" xml:space="preserve"><value>phương hướng:</value></data><data name="Loc_e8285e3f" xml:space="preserve"><value>Dọc (bên trái tiêu đề)</value></data><data name="Loc_32940d27" xml:space="preserve"><value>Mỗi mục được xếp thành một hàng, với tiêu đề ở bên trái</value></data><data name="Loc_55e5b29b" xml:space="preserve"><value>Ngang (trên cùng của tiêu đề)</value></data><data name="Loc_6e3e39bd" xml:space="preserve"><value>Mỗi mục được đặt cạnh nhau trong một cột, với tiêu đề ở trên cùng</value></data><data name="Loc_76cc95a7" xml:space="preserve"><value>hình thức:</value></data><data name="Loc_4699b8f2" xml:space="preserve"><value>lưới đầy đủ</value></data><data name="Loc_d9a79705" xml:space="preserve"><value>hộp bên ngoài</value></data><data name="Loc_62cdb8f2" xml:space="preserve"><value>Chỉ có đường ngang</value></data><data name="Loc_0ccb2c1c" xml:space="preserve"><value>độ dày:</value></data><data name="Loc_4a6b8e6f" xml:space="preserve"><value>🏷️ In tiêu đề ở đầu bảng</value></data><data name="Loc_d7cd6424" xml:space="preserve"><value>bộ chia tiêu đề</value></data><data name="Loc_a4651045" xml:space="preserve"><value>Tên tiêu đề:</value></data><data name="Loc_b7cdbd91" xml:space="preserve"><value>Phông chữ:</value></data><data name="Loc_abef48fc" xml:space="preserve"><value>kích cỡ:</value></data><data name="Loc_7342edb2" xml:space="preserve"><value>mảng:</value></data><data name="Loc_20b205dd" xml:space="preserve"><value>bên trái</value></data><data name="Loc_65fb39b9" xml:space="preserve"><value>Phải</value></data><data name="Loc_b1699b00" xml:space="preserve"><value>🔢 In số sê-ri</value></data><data name="Loc_2afc2ed8" xml:space="preserve"><value>đồ ăn:</value></data><data name="Loc_e437cab4" xml:space="preserve"><value>tăng (+)</value></data><data name="Loc_96586461" xml:space="preserve"><value>giảm bớt(-)</value></data><data name="Loc_d1dc3759" xml:space="preserve"><value>🕒 Ngày/giờ in</value></data><data name="Loc_a469d88f" xml:space="preserve"><value>tiền tố:</value></data><data name="Loc_7031196e" xml:space="preserve"><value>Các cụm từ cần thêm trước ngày (ví dụ: ngày: , ngày sản xuất: , để trống, v.v.)</value></data><data name="Loc_f6e24d34" xml:space="preserve"><value>YYYY-MM-DD (mặc định)</value></data><data name="Loc_904b5fdf" xml:space="preserve"><value>Ngày DD, MM, Năm YYYY</value></data><data name="Loc_2844aa6d" xml:space="preserve"><value>YYYYMMDD (chỉ số)</value></data><data name="Loc_e9820834" xml:space="preserve"><value>HH:mm:ss (chỉ giờ)</value></data><data name="Loc_02982b4d" xml:space="preserve"><value>💡 Định dạng và thiết kế bảng/mã vạch ở đây được tự động áp dụng cho in chính (trang đơn &amp; Excel) theo thời gian thực.</value></data><data name="Loc_92a22d4b" xml:space="preserve"><value>Bắt đầu chương trình...</value></data><data name="Loc_6c7d7906" xml:space="preserve"><value>Vị trí bố cục nhãn đã được đặt lại về mặc định.</value></data><data name="Loc_df1f6727" xml:space="preserve"><value>Vị trí của } (X: 2mm, Y: 2mm) và góc quay (0°) đã được khởi tạo.</value></data><data name="Loc_aa5c9942" xml:space="preserve"><value>Căn chỉnh bảng đã bị vô hiệu hóa và các nhãn đã được đặt lại về vị trí mặc định (các cột hoạt động: {0}).</value></data><data name="Loc_cb6b778c" xml:space="preserve"><value>Tiêu đề ở đầu bảng đã được đổi thành Sắp xếp {0}.</value></data><data name="Loc_b61752de" xml:space="preserve"><value>Các mục nhập Ngày/Giờ được sắp xếp theo {0}.</value></data><data name="Loc_8255714a" xml:space="preserve"><value>Các mục số thứ tự được sắp xếp theo {0}.</value></data><data name="Loc_a5ab899e" xml:space="preserve"><value>[Ô tiêu đề] trong cột {0} đã được thay đổi thành sắp xếp {1}.</value></data><data name="Loc_7d8db3bf" xml:space="preserve"><value>Cột {0} được sắp xếp {1}.</value></data><data name="Loc_352515fb" xml:space="preserve"><value>Tất cả các mục trong bảng đã được thay đổi thành sắp xếp {0}.</value></data><data name="Loc_262f98f0" xml:space="preserve"><value>Tất cả các mục được sắp xếp theo văn bản riêng lẻ cho mỗi mục.</value></data><data name="Loc_b8dfd5a5" xml:space="preserve"><value>Ngay cả việc căn chỉnh theo chiều dọc cũng được áp dụng khi có ba cột hoạt động trở lên.</value></data><data name="Loc_d272968d" xml:space="preserve"><value>{3} các mục giữa cột 1 (Y:{0}mm) và cột {1} (Y:{2}mm) được căn chỉnh theo các khoảng bằng nhau ({4:F1}mm).</value></data><data name="Loc_4e84066e" xml:space="preserve"><value>Chiều rộng của mỗi cột trong bảng ngang được chia đều.</value></data><data name="Loc_7f644e3b" xml:space="preserve"><value>Căn chỉnh ngang đều áp dụng khi có ba cột hoạt động trở lên.</value></data><data name="Loc_6489be1e" xml:space="preserve"><value>{3} các mục giữa cột 1 (X:{0}mm) và cột {1} (X:{2}mm) được sắp xếp với khoảng cách ngang bằng nhau ({4:F1}mm).</value></data><data name="Loc_3a7441d0" xml:space="preserve"><value>Căn chỉnh bảng (lưới) bị tắt.</value></data><data name="Loc_6478aecb" xml:space="preserve"><value>Tự động xóa các hàng mã vạch và căn chỉnh các mục văn bản {0} vào giữa theo chiều dọc của bảng.</value></data><data name="Loc_c9db1a65" xml:space="preserve"><value>Không có máy in nào được chọn nên chỉ cài đặt PC được lưu.</value></data><data name="Loc_9750ba73" xml:space="preserve"><value>hướng dẫn</value></data><data name="Loc_46ac607e" xml:space="preserve"><value>Cài đặt chi tiết (độ dài in tối đa, độ nhạy cảm biến, độ lệch) đã được áp dụng cho máy in.</value></data><data name="Loc_96a1a223" xml:space="preserve"><value>Áp dụng đã hoàn thành</value></data><data name="Loc_663307ae" xml:space="preserve"><value>Cài đặt đã được lưu nhưng gửi tới máy in không thành công.
-({0})</value></data><data name="Loc_18578b4c" xml:space="preserve"><value>truyền tải không thành công</value></data><data name="Loc_5572ee8e" xml:space="preserve"><value>Vui lòng chọn máy in mục tiêu để kết nối.</value></data><data name="Loc_54125139" xml:space="preserve"><value>Yêu cầu lựa chọn máy in</value></data><data name="Loc_4a6d079f" xml:space="preserve"><value>Kết nối cổng COM ảo</value></data><data name="Loc_fc1857d5" xml:space="preserve"><value>Đang ghép nối Bluetooth</value></data><data name="Loc_1434f70d" xml:space="preserve"><value>⏳ [{0}] Đang kết nối Bluetooth và tạo cổng COM ảo...</value></data><data name="Loc_5403dc30" xml:space="preserve"><value>
+  <data name="PdfFileNameFmt" xml:space="preserve">
+    <value>Tệp: {0}</value>
+  </data>
+  <data name="PdfTotalPagesFmt" xml:space="preserve">
+    <value>Tổng {0} trang</value>
+  </data>
+  <data name="PdfPageIndicatorFmt" xml:space="preserve">
+    <value>{0} / {1} trang</value>
+  </data>
+  <data name="PdfPreviewLoadedFmt" xml:space="preserve">
+    <value>Đã tải xem trước trang {0}. (Kích thước: {1}x{2} mm)</value>
+  </data>
+  <data name="PdfRangeSummaryFmt" xml:space="preserve">
+    <value>({0} trang)</value>
+  </data>
+  <data name="PdfPrintingStatusFmt" xml:space="preserve">
+    <value>Đang in {0} trang tới '{1}'...</value>
+  </data>
+  <data name="PdfPrintDoneStatusFmt" xml:space="preserve">
+    <value>In hoàn tất: {0} trang × {1} bản.</value>
+  </data>
+  <data name="PdfPrintDoneMsgFmt" xml:space="preserve">
+    <value>Đã gửi {0} trang × {1} bản tới máy in.</value>
+  </data>
+  <data name="EditorDefaultTemplateName" xml:space="preserve">
+    <value>Mẫu nhãn mới</value>
+  </data>
+  <data name="EditorTextPlaceholder" xml:space="preserve">
+    <value>Nhập văn bản</value>
+  </data>
+  <data name="EditorImageAddedStatusFmt" xml:space="preserve">
+    <value>Đã thêm hình ảnh theo tỷ lệ gốc: {0}</value>
+  </data>
+  <data name="PdfExtractImageFailed" xml:space="preserve">
+    <value>Không thể trích xuất hình ảnh trang.</value>
+  </data>
+  <data name="PdfImageSavedFmt" xml:space="preserve">
+    <value>Đã lưu hình ảnh trang:
+{0}</value>
+  </data>
+  <data name="PdfInvalidRangeFmt" xml:space="preserve">
+    <value>Vui lòng nhập số trang hoặc phạm vi hợp lệ. (VD: 1-3, 5 / 1 ~ {0})</value>
+  </data>
+  <data name="PdfNoTargetPages" xml:space="preserve">
+    <value>Không có trang nào để in.</value>
+  </data>
+  <data name="PdfSelectPrinterMsg" xml:space="preserve">
+    <value>Vui lòng chọn máy in.</value>
+  </data>
+  <data name="PdfPreviewErrorFmt" xml:space="preserve">
+    <value>Lỗi hiển thị xem trước: {0}</value>
+  </data>
+  <data name="PdfPrintErrorFmt" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi in: {0}</value>
+  </data>
+  <data name="PdfPrintFailedStatusFmt" xml:space="preserve">
+    <value>In thất bại: {0}</value>
+  </data>
+  <data name="Loc_bd402f8f" xml:space="preserve">
+    <value>🎨 Thiết kế nhãn &amp; Trình chỉnh sửa định dạng mục - LabelMaster</value>
+  </data>
+  <data name="Loc_d33c2ace" xml:space="preserve">
+    <value>🎨 Trình chỉnh sửa thiết kế nhãn &amp; định dạng mục</value>
+  </data>
+  <data name="Loc_ebe3d1b2" xml:space="preserve">
+    <value>Xoay nhãn 90 độ (0° / 90° / 180° / 270°)</value>
+  </data>
+  <data name="Loc_3ce7882c" xml:space="preserve">
+    <value>📁 Tải mẫu</value>
+  </data>
+  <data name="Loc_5f300a05" xml:space="preserve">
+    <value>💾 Lưu mẫu</value>
+  </data>
+  <data name="Loc_a3ff23b8" xml:space="preserve">
+    <value>🔤 Cài đặt phông chữ, kích thước và mã vạch/định dạng cho từng mặt hàng</value>
+  </data>
+  <data name="Loc_2c07120c" xml:space="preserve">
+    <value>➕ Thêm cột</value>
+  </data>
+  <data name="Loc_4d7efd67" xml:space="preserve">
+    <value>Thêm mục mới (cột) (tối đa 8)</value>
+  </data>
+  <data name="Loc_736bbdaa" xml:space="preserve">
+    <value>➖ Xóa cột</value>
+  </data>
+  <data name="Loc_ba4db137" xml:space="preserve">
+    <value>Xóa mục cuối cùng (cột) (ít nhất 1)</value>
+  </data>
+  <data name="Loc_ce66d1db" xml:space="preserve">
+    <value>Cột 1 Tên Mục</value>
+  </data>
+  <data name="Loc_40a8ca1f" xml:space="preserve">
+    <value>mẹo</value>
+  </data>
+  <data name="Loc_cc8ceed0" xml:space="preserve">
+    <value>Chiều cao hàng:</value>
+  </data>
+  <data name="Loc_91f29f18" xml:space="preserve">
+    <value>0 là phép chia bằng nhau tự động</value>
+  </data>
+  <data name="Loc_663db080" xml:space="preserve">
+    <value>💰 Số tiền (₩)</value>
+  </data>
+  <data name="Loc_0abff972" xml:space="preserve">
+    <value>Tự động áp dụng ký hiệu dấu phẩy 3 chữ số (,) và won Hàn Quốc (₩) cho các số.</value>
+  </data>
+  <data name="Loc_b9ba1f83" xml:space="preserve">
+    <value>🏷️ Mã vạch</value>
+  </data>
+  <data name="Loc_a903de06" xml:space="preserve">
+    <value>In mục dưới dạng mã vạch 1D/2D.</value>
+  </data>
+  <data name="Loc_c6ac7e2e" xml:space="preserve">
+    <value>Chọn định dạng mã vạch</value>
+  </data>
+  <data name="Loc_b8d10690" xml:space="preserve">
+    <value>Có in văn bản có thể đọc được (HRI) ở cuối mã vạch hay không</value>
+  </data>
+  <data name="Loc_04c00f77" xml:space="preserve">
+    <value>Cột 2 Tên Mục</value>
+  </data>
+  <data name="Loc_a069708f" xml:space="preserve">
+    <value>Tên mục 3 cột</value>
+  </data>
+  <data name="Loc_ffaa582f" xml:space="preserve">
+    <value>Cột 4 Tên hạng mục</value>
+  </data>
+  <data name="Loc_6d5ad604" xml:space="preserve">
+    <value>Cột 5 Tên hạng mục</value>
+  </data>
+  <data name="Loc_f1d20d1e" xml:space="preserve">
+    <value>Cột 6 Tên hạng mục</value>
+  </data>
+  <data name="Loc_d3d190b7" xml:space="preserve">
+    <value>Cột 7 Tên hạng mục</value>
+  </data>
+  <data name="Loc_bb05cb09" xml:space="preserve">
+    <value>Cột 8 Tên hạng mục</value>
+  </data>
+  <data name="Loc_c1fbc53e" xml:space="preserve">
+    <value>⚙️ Thiết kế bổ sung và cài đặt định dạng chi tiết</value>
+  </data>
+  <data name="Loc_66b523ab" xml:space="preserve">
+    <value>(Áp dụng bảng, tiêu đề trên cùng, số thứ tự, định dạng ngày/giờ)</value>
+  </data>
+  <data name="Loc_64fb95aa" xml:space="preserve">
+    <value>📐 Áp dụng bảng</value>
+  </data>
+  <data name="Loc_f054be14" xml:space="preserve">
+    <value>⚖️ Chia đều khoảng cách giữa các bảng</value>
+  </data>
+  <data name="Loc_11121903" xml:space="preserve">
+    <value>Khởi tạo chiều cao của tất cả các hàng được chia đều theo cùng một tỷ lệ</value>
+  </data>
+  <data name="Loc_b34f0bfb" xml:space="preserve">
+    <value>phương hướng:</value>
+  </data>
+  <data name="Loc_e8285e3f" xml:space="preserve">
+    <value>Dọc (bên trái tiêu đề)</value>
+  </data>
+  <data name="Loc_32940d27" xml:space="preserve">
+    <value>Mỗi mục được xếp thành một hàng, với tiêu đề ở bên trái</value>
+  </data>
+  <data name="Loc_55e5b29b" xml:space="preserve">
+    <value>Ngang (trên cùng của tiêu đề)</value>
+  </data>
+  <data name="Loc_6e3e39bd" xml:space="preserve">
+    <value>Mỗi mục được đặt cạnh nhau trong một cột, với tiêu đề ở trên cùng</value>
+  </data>
+  <data name="Loc_76cc95a7" xml:space="preserve">
+    <value>hình thức:</value>
+  </data>
+  <data name="Loc_4699b8f2" xml:space="preserve">
+    <value>lưới đầy đủ</value>
+  </data>
+  <data name="Loc_d9a79705" xml:space="preserve">
+    <value>hộp bên ngoài</value>
+  </data>
+  <data name="Loc_62cdb8f2" xml:space="preserve">
+    <value>Chỉ có đường ngang</value>
+  </data>
+  <data name="Loc_0ccb2c1c" xml:space="preserve">
+    <value>độ dày:</value>
+  </data>
+  <data name="Loc_4a6b8e6f" xml:space="preserve">
+    <value>🏷️ In tiêu đề ở đầu bảng</value>
+  </data>
+  <data name="Loc_d7cd6424" xml:space="preserve">
+    <value>bộ chia tiêu đề</value>
+  </data>
+  <data name="Loc_a4651045" xml:space="preserve">
+    <value>Tên tiêu đề:</value>
+  </data>
+  <data name="Loc_b7cdbd91" xml:space="preserve">
+    <value>Phông chữ:</value>
+  </data>
+  <data name="Loc_abef48fc" xml:space="preserve">
+    <value>kích cỡ:</value>
+  </data>
+  <data name="Loc_7342edb2" xml:space="preserve">
+    <value>mảng:</value>
+  </data>
+  <data name="Loc_20b205dd" xml:space="preserve">
+    <value>bên trái</value>
+  </data>
+  <data name="Loc_65fb39b9" xml:space="preserve">
+    <value>Phải</value>
+  </data>
+  <data name="Loc_b1699b00" xml:space="preserve">
+    <value>🔢 In số sê-ri</value>
+  </data>
+  <data name="Loc_2afc2ed8" xml:space="preserve">
+    <value>đồ ăn:</value>
+  </data>
+  <data name="Loc_e437cab4" xml:space="preserve">
+    <value>tăng (+)</value>
+  </data>
+  <data name="Loc_96586461" xml:space="preserve">
+    <value>giảm bớt(-)</value>
+  </data>
+  <data name="Loc_d1dc3759" xml:space="preserve">
+    <value>🕒 Ngày/giờ in</value>
+  </data>
+  <data name="Loc_a469d88f" xml:space="preserve">
+    <value>tiền tố:</value>
+  </data>
+  <data name="Loc_7031196e" xml:space="preserve">
+    <value>Các cụm từ cần thêm trước ngày (ví dụ: ngày: , ngày sản xuất: , để trống, v.v.)</value>
+  </data>
+  <data name="Loc_f6e24d34" xml:space="preserve">
+    <value>YYYY-MM-DD (mặc định)</value>
+  </data>
+  <data name="Loc_904b5fdf" xml:space="preserve">
+    <value>Ngày DD, MM, Năm YYYY</value>
+  </data>
+  <data name="Loc_2844aa6d" xml:space="preserve">
+    <value>YYYYMMDD (chỉ số)</value>
+  </data>
+  <data name="Loc_e9820834" xml:space="preserve">
+    <value>HH:mm:ss (chỉ giờ)</value>
+  </data>
+  <data name="Loc_02982b4d" xml:space="preserve">
+    <value>💡 Định dạng và thiết kế bảng/mã vạch ở đây được tự động áp dụng cho in chính (trang đơn &amp; Excel) theo thời gian thực.</value>
+  </data>
+  <data name="Loc_92a22d4b" xml:space="preserve">
+    <value>Bắt đầu chương trình...</value>
+  </data>
+  <data name="Loc_6c7d7906" xml:space="preserve">
+    <value>Vị trí bố cục nhãn đã được đặt lại về mặc định.</value>
+  </data>
+  <data name="Loc_df1f6727" xml:space="preserve">
+    <value>Vị trí của } (X: 2mm, Y: 2mm) và góc quay (0°) đã được khởi tạo.</value>
+  </data>
+  <data name="Loc_aa5c9942" xml:space="preserve">
+    <value>Căn chỉnh bảng đã bị vô hiệu hóa và các nhãn đã được đặt lại về vị trí mặc định (các cột hoạt động: {0}).</value>
+  </data>
+  <data name="Loc_cb6b778c" xml:space="preserve">
+    <value>Tiêu đề ở đầu bảng đã được đổi thành Sắp xếp {0}.</value>
+  </data>
+  <data name="Loc_b61752de" xml:space="preserve">
+    <value>Các mục nhập Ngày/Giờ được sắp xếp theo {0}.</value>
+  </data>
+  <data name="Loc_8255714a" xml:space="preserve">
+    <value>Các mục số thứ tự được sắp xếp theo {0}.</value>
+  </data>
+  <data name="Loc_a5ab899e" xml:space="preserve">
+    <value>[Ô tiêu đề] trong cột {0} đã được thay đổi thành sắp xếp {1}.</value>
+  </data>
+  <data name="Loc_7d8db3bf" xml:space="preserve">
+    <value>Cột {0} được sắp xếp {1}.</value>
+  </data>
+  <data name="Loc_352515fb" xml:space="preserve">
+    <value>Tất cả các mục trong bảng đã được thay đổi thành sắp xếp {0}.</value>
+  </data>
+  <data name="Loc_262f98f0" xml:space="preserve">
+    <value>Tất cả các mục được sắp xếp theo văn bản riêng lẻ cho mỗi mục.</value>
+  </data>
+  <data name="Loc_b8dfd5a5" xml:space="preserve">
+    <value>Ngay cả việc căn chỉnh theo chiều dọc cũng được áp dụng khi có ba cột hoạt động trở lên.</value>
+  </data>
+  <data name="Loc_d272968d" xml:space="preserve">
+    <value>{3} các mục giữa cột 1 (Y:{0}mm) và cột {1} (Y:{2}mm) được căn chỉnh theo các khoảng bằng nhau ({4:F1}mm).</value>
+  </data>
+  <data name="Loc_4e84066e" xml:space="preserve">
+    <value>Chiều rộng của mỗi cột trong bảng ngang được chia đều.</value>
+  </data>
+  <data name="Loc_7f644e3b" xml:space="preserve">
+    <value>Căn chỉnh ngang đều áp dụng khi có ba cột hoạt động trở lên.</value>
+  </data>
+  <data name="Loc_6489be1e" xml:space="preserve">
+    <value>{3} các mục giữa cột 1 (X:{0}mm) và cột {1} (X:{2}mm) được sắp xếp với khoảng cách ngang bằng nhau ({4:F1}mm).</value>
+  </data>
+  <data name="Loc_3a7441d0" xml:space="preserve">
+    <value>Căn chỉnh bảng (lưới) bị tắt.</value>
+  </data>
+  <data name="Loc_6478aecb" xml:space="preserve">
+    <value>Tự động xóa các hàng mã vạch và căn chỉnh các mục văn bản {0} vào giữa theo chiều dọc của bảng.</value>
+  </data>
+  <data name="Loc_c9db1a65" xml:space="preserve">
+    <value>Không có máy in nào được chọn nên chỉ cài đặt PC được lưu.</value>
+  </data>
+  <data name="Loc_9750ba73" xml:space="preserve">
+    <value>hướng dẫn</value>
+  </data>
+  <data name="Loc_46ac607e" xml:space="preserve">
+    <value>Cài đặt chi tiết (độ dài in tối đa, độ nhạy cảm biến, độ lệch) đã được áp dụng cho máy in.</value>
+  </data>
+  <data name="Loc_96a1a223" xml:space="preserve">
+    <value>Áp dụng đã hoàn thành</value>
+  </data>
+  <data name="Loc_663307ae" xml:space="preserve">
+    <value>Cài đặt đã được lưu nhưng gửi tới máy in không thành công.
+({0})</value>
+  </data>
+  <data name="Loc_18578b4c" xml:space="preserve">
+    <value>truyền tải không thành công</value>
+  </data>
+  <data name="Loc_5572ee8e" xml:space="preserve">
+    <value>Vui lòng chọn máy in mục tiêu để kết nối.</value>
+  </data>
+  <data name="Loc_54125139" xml:space="preserve">
+    <value>Yêu cầu lựa chọn máy in</value>
+  </data>
+  <data name="Loc_4a6d079f" xml:space="preserve">
+    <value>Kết nối cổng COM ảo</value>
+  </data>
+  <data name="Loc_fc1857d5" xml:space="preserve">
+    <value>Đang ghép nối Bluetooth</value>
+  </data>
+  <data name="Loc_1434f70d" xml:space="preserve">
+    <value>⏳ [{0}] Đang kết nối Bluetooth và tạo cổng COM ảo...</value>
+  </data>
+  <data name="Loc_5403dc30" xml:space="preserve">
+    <value>
 
-Bắt đầu kiểm tra kết nối và truy vấn thông tin phần cứng.</value></data><data name="Loc_215ee46b" xml:space="preserve"><value>Kết nối hoàn tất</value></data><data name="Loc_4d071b56" xml:space="preserve"><value>Đã ghép nối hoàn tất</value></data><data name="Loc_687fa9ce" xml:space="preserve"><value>Kết nối không thành công</value></data><data name="Loc_f0a5f266" xml:space="preserve"><value>Không có cổng nối tiếp (COM) hợp lệ nào được gán cho máy in Bluetooth [{0}] đã chọn.
+Bắt đầu kiểm tra kết nối và truy vấn thông tin phần cứng.</value>
+  </data>
+  <data name="Loc_215ee46b" xml:space="preserve">
+    <value>Kết nối hoàn tất</value>
+  </data>
+  <data name="Loc_4d071b56" xml:space="preserve">
+    <value>Đã ghép nối hoàn tất</value>
+  </data>
+  <data name="Loc_687fa9ce" xml:space="preserve">
+    <value>Kết nối không thành công</value>
+  </data>
+  <data name="Loc_f0a5f266" xml:space="preserve">
+    <value>Không có cổng nối tiếp (COM) hợp lệ nào được gán cho máy in Bluetooth [{0}] đã chọn.
 
-Đầu tiên, nhấp vào [Tìm kiếm thiết bị Bluetooth] để cập nhật cổng.</value></data><data name="Loc_6c9b0d20" xml:space="preserve"><value>Cổng COM chưa được chỉ định</value></data><data name="Loc_833da6ca" xml:space="preserve"><value>🔍 Đã phát hiện máy in USB: [{0}]</value></data><data name="Loc_c171b185" xml:space="preserve"><value>Máy in USB được kết nối [{0}] được tự động phát hiện và chọn.</value></data><data name="Loc_edc0ac3c" xml:space="preserve"><value>Tự động phát hiện máy in USB</value></data><data name="Loc_b51741f5" xml:space="preserve"><value>⚠️ Không tìm thấy máy in USB được kết nối.</value></data><data name="Loc_0f48bb04" xml:space="preserve"><value>Không thể tìm thấy máy in USB được kết nối. Vui lòng kiểm tra cáp và nguồn điện.</value></data><data name="Loc_fe5bad31" xml:space="preserve"><value>Phát hiện máy in USB</value></data><data name="Loc_69c482ff" xml:space="preserve"><value>Lỗi phát hiện USB: {0}</value></data><data name="Loc_2e91333a" xml:space="preserve"><value>Đã xảy ra lỗi khi phát hiện máy in USB: {0}</value></data><data name="Loc_08ffab5e" xml:space="preserve"><value>lỗi</value></data><data name="Loc_7e12de4f" xml:space="preserve"><value>🌐 Đang tìm kiếm Xprinter trên mạng cục bộ (cùng băng tần)...</value></data><data name="Loc_dc1a16cf" xml:space="preserve"><value>🌐 Máy in mạng {0} tìm kiếm đã hoàn tất! [{1}]</value></data><data name="Loc_8322f9a0" xml:space="preserve"><value>{0} Xprinter được tìm thấy trên mạng!
+Đầu tiên, nhấp vào [Tìm kiếm thiết bị Bluetooth] để cập nhật cổng.</value>
+  </data>
+  <data name="Loc_6c9b0d20" xml:space="preserve">
+    <value>Cổng COM chưa được chỉ định</value>
+  </data>
+  <data name="Loc_833da6ca" xml:space="preserve">
+    <value>🔍 Đã phát hiện máy in USB: [{0}]</value>
+  </data>
+  <data name="Loc_c171b185" xml:space="preserve">
+    <value>Máy in USB được kết nối [{0}] được tự động phát hiện và chọn.</value>
+  </data>
+  <data name="Loc_edc0ac3c" xml:space="preserve">
+    <value>Tự động phát hiện máy in USB</value>
+  </data>
+  <data name="Loc_b51741f5" xml:space="preserve">
+    <value>⚠️ Không tìm thấy máy in USB được kết nối.</value>
+  </data>
+  <data name="Loc_0f48bb04" xml:space="preserve">
+    <value>Không thể tìm thấy máy in USB được kết nối. Vui lòng kiểm tra cáp và nguồn điện.</value>
+  </data>
+  <data name="Loc_fe5bad31" xml:space="preserve">
+    <value>Phát hiện máy in USB</value>
+  </data>
+  <data name="Loc_69c482ff" xml:space="preserve">
+    <value>Lỗi phát hiện USB: {0}</value>
+  </data>
+  <data name="Loc_2e91333a" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi phát hiện máy in USB: {0}</value>
+  </data>
+  <data name="Loc_08ffab5e" xml:space="preserve">
+    <value>lỗi</value>
+  </data>
+  <data name="Loc_7e12de4f" xml:space="preserve">
+    <value>🌐 Đang tìm kiếm Xprinter trên mạng cục bộ (cùng băng tần)...</value>
+  </data>
+  <data name="Loc_dc1a16cf" xml:space="preserve">
+    <value>🌐 Máy in mạng {0} tìm kiếm đã hoàn tất! [{1}]</value>
+  </data>
+  <data name="Loc_8322f9a0" xml:space="preserve">
+    <value>{0} Xprinter được tìm thấy trên mạng!
 
 Thiết bị tìm kiếm đầu tiên: {1}
-Serial/MAC: {2}</value></data><data name="Loc_fb36c81c" xml:space="preserve"><value>Tìm kiếm máy in mạng hoàn tất</value></data><data name="Loc_5a16adc5" xml:space="preserve"><value>⚠️Không tìm thấy mạng Xprinter.</value></data><data name="Loc_92c9bcc7" xml:space="preserve"><value>Không tìm thấy Xprinter phản hồi trên băng tần mạng hiện tại.
-Vui lòng kiểm tra nguồn điện của máy in và trạng thái kết nối mạng.</value></data><data name="Loc_9b69a2be" xml:space="preserve"><value>Kết quả tìm kiếm mạng</value></data><data name="Loc_aca92229" xml:space="preserve"><value>Lỗi phát hiện mạng: {0}</value></data><data name="Loc_473ed1c3" xml:space="preserve"><value>Vui lòng nhập địa chỉ IP của máy in để kiểm tra.</value></data><data name="Loc_3bd23330" xml:space="preserve"><value>Yêu cầu nhập địa chỉ IP</value></data><data name="Loc_96b01e6f" xml:space="preserve"><value>🌐 [{0}:{1}] Đang thử nghiệm giao tiếp...</value></data><data name="Loc_33bf138f" xml:space="preserve"><value>🟢 Giao tiếp máy in mạng thành công! (Sê-ri: {0})</value></data><data name="Loc_8c796df6" xml:space="preserve"><value>Giao tiếp máy in mạng thành công!
+Serial/MAC: {2}</value>
+  </data>
+  <data name="Loc_fb36c81c" xml:space="preserve">
+    <value>Tìm kiếm máy in mạng hoàn tất</value>
+  </data>
+  <data name="Loc_5a16adc5" xml:space="preserve">
+    <value>⚠️Không tìm thấy mạng Xprinter.</value>
+  </data>
+  <data name="Loc_92c9bcc7" xml:space="preserve">
+    <value>Không tìm thấy Xprinter phản hồi trên băng tần mạng hiện tại.
+Vui lòng kiểm tra nguồn điện của máy in và trạng thái kết nối mạng.</value>
+  </data>
+  <data name="Loc_9b69a2be" xml:space="preserve">
+    <value>Kết quả tìm kiếm mạng</value>
+  </data>
+  <data name="Loc_aca92229" xml:space="preserve">
+    <value>Lỗi phát hiện mạng: {0}</value>
+  </data>
+  <data name="Loc_473ed1c3" xml:space="preserve">
+    <value>Vui lòng nhập địa chỉ IP của máy in để kiểm tra.</value>
+  </data>
+  <data name="Loc_3bd23330" xml:space="preserve">
+    <value>Yêu cầu nhập địa chỉ IP</value>
+  </data>
+  <data name="Loc_96b01e6f" xml:space="preserve">
+    <value>🌐 [{0}:{1}] Đang thử nghiệm giao tiếp...</value>
+  </data>
+  <data name="Loc_33bf138f" xml:space="preserve">
+    <value>🟢 Giao tiếp máy in mạng thành công! (Sê-ri: {0})</value>
+  </data>
+  <data name="Loc_8c796df6" xml:space="preserve">
+    <value>Giao tiếp máy in mạng thành công!
 
 Địa chỉ IP: {0}:{1}
 Thông tin/Sê-ri đến: {2}
 
-Máy in đã được tự động chọn làm đích in hiện tại.</value></data><data name="Loc_14a49300" xml:space="preserve"><value>Kiểm tra giao tiếp TCP/IP thành công</value></data><data name="Loc_75f0ddda" xml:space="preserve"><value>🔴 [{0}:{1}] Không phản hồi</value></data><data name="Loc_a9d002e7" xml:space="preserve"><value>[{0}:{1}] kết nối không thành công.
-Vui lòng kiểm tra địa chỉ IP và trạng thái nguồn/mạng của máy in.</value></data><data name="Loc_b6b9df8b" xml:space="preserve"><value>Lỗi giao tiếp TCP/IP</value></data><data name="Loc_d0e270c6" xml:space="preserve"><value>Lỗi kiểm tra giao tiếp: {0}</value></data><data name="Loc_8ab93596" xml:space="preserve"><value>Vui lòng chọn cổng COM Bluetooth bạn muốn kiểm tra.</value></data><data name="Loc_2ffd1b6f" xml:space="preserve"><value>Yêu cầu lựa chọn cổng COM</value></data><data name="Loc_c9052dc8" xml:space="preserve"><value>📶 [{0}] Đang kiểm tra kết nối Bluetooth...</value></data><data name="Loc_5d07faa5" xml:space="preserve"><value>🟢 [{0}] Giao tiếp Bluetooth thành công! (Trạng thái: {1})</value></data><data name="Loc_fc0dc951" xml:space="preserve"><value>Kiểm tra giao tiếp máy in Bluetooth thành công!
+Máy in đã được tự động chọn làm đích in hiện tại.</value>
+  </data>
+  <data name="Loc_14a49300" xml:space="preserve">
+    <value>Kiểm tra giao tiếp TCP/IP thành công</value>
+  </data>
+  <data name="Loc_75f0ddda" xml:space="preserve">
+    <value>🔴 [{0}:{1}] Không phản hồi</value>
+  </data>
+  <data name="Loc_a9d002e7" xml:space="preserve">
+    <value>[{0}:{1}] kết nối không thành công.
+Vui lòng kiểm tra địa chỉ IP và trạng thái nguồn/mạng của máy in.</value>
+  </data>
+  <data name="Loc_b6b9df8b" xml:space="preserve">
+    <value>Lỗi giao tiếp TCP/IP</value>
+  </data>
+  <data name="Loc_d0e270c6" xml:space="preserve">
+    <value>Lỗi kiểm tra giao tiếp: {0}</value>
+  </data>
+  <data name="Loc_8ab93596" xml:space="preserve">
+    <value>Vui lòng chọn cổng COM Bluetooth bạn muốn kiểm tra.</value>
+  </data>
+  <data name="Loc_2ffd1b6f" xml:space="preserve">
+    <value>Yêu cầu lựa chọn cổng COM</value>
+  </data>
+  <data name="Loc_c9052dc8" xml:space="preserve">
+    <value>📶 [{0}] Đang kiểm tra kết nối Bluetooth...</value>
+  </data>
+  <data name="Loc_5d07faa5" xml:space="preserve">
+    <value>🟢 [{0}] Giao tiếp Bluetooth thành công! (Trạng thái: {1})</value>
+  </data>
+  <data name="Loc_fc0dc951" xml:space="preserve">
+    <value>Kiểm tra giao tiếp máy in Bluetooth thành công!
 
 • Tên thiết bị: {0}
 • Cổng COM: {1}
 • Trạng thái/Phản hồi: {2}
 
-Máy in được tự động chọn làm đích in hiện tại.</value></data><data name="Loc_a169b0e7" xml:space="preserve"><value>Kiểm tra kết nối Bluetooth</value></data><data name="Loc_cf60bc5e" xml:space="preserve"><value>🔴 [{0}] Không phản hồi</value></data><data name="Loc_0689af2d" xml:space="preserve"><value>[{0}] Kiểm tra kết nối không thành công.
+Máy in được tự động chọn làm đích in hiện tại.</value>
+  </data>
+  <data name="Loc_a169b0e7" xml:space="preserve">
+    <value>Kiểm tra kết nối Bluetooth</value>
+  </data>
+  <data name="Loc_cf60bc5e" xml:space="preserve">
+    <value>🔴 [{0}] Không phản hồi</value>
+  </data>
+  <data name="Loc_0689af2d" xml:space="preserve">
+    <value>[{0}] Kiểm tra kết nối không thành công.
 
 Kiểm tra:
 1. Đảm bảo máy in đã được bật
 2. Kiểm tra trạng thái ghép nối Bluetooth trong cài đặt Windows
-3. Đảm bảo số cổng COM ảo gửi đi là chính xác</value></data><data name="Loc_283054ac" xml:space="preserve"><value>Kết nối Bluetooth không thành công</value></data><data name="Loc_203a3da8" xml:space="preserve"><value>Lỗi kiểm tra giao tiếp: {0}</value></data><data name="Loc_e1e04a4a" xml:space="preserve"><value>Không thể mở cài đặt Windows Bluetooth: {0}</value></data><data name="Loc_857c7227" xml:space="preserve"><value>Không thể mở cài đặt Windows Bluetooth COM: {0}</value></data><data name="Loc_f7eef904" xml:space="preserve"><value>📶 Tìm kiếm cổng nối tiếp Bluetooth (COM) và máy in đã đăng ký...</value></data><data name="Loc_599a5329" xml:space="preserve"><value>📶 Trình điều khiển Bluetooth máy in {0} đã hoàn tất tìm kiếm. Chọn máy in của bạn từ danh sách.</value></data><data name="Loc_0f0a4ecc" xml:space="preserve"><value>Chúng tôi đã tìm thấy máy in nhãn Bluetooth {0} đã đăng ký với Windows!
+3. Đảm bảo số cổng COM ảo gửi đi là chính xác</value>
+  </data>
+  <data name="Loc_283054ac" xml:space="preserve">
+    <value>Kết nối Bluetooth không thành công</value>
+  </data>
+  <data name="Loc_203a3da8" xml:space="preserve">
+    <value>Lỗi kiểm tra giao tiếp: {0}</value>
+  </data>
+  <data name="Loc_e1e04a4a" xml:space="preserve">
+    <value>Không thể mở cài đặt Windows Bluetooth: {0}</value>
+  </data>
+  <data name="Loc_857c7227" xml:space="preserve">
+    <value>Không thể mở cài đặt Windows Bluetooth COM: {0}</value>
+  </data>
+  <data name="Loc_f7eef904" xml:space="preserve">
+    <value>📶 Tìm kiếm cổng nối tiếp Bluetooth (COM) và máy in đã đăng ký...</value>
+  </data>
+  <data name="Loc_599a5329" xml:space="preserve">
+    <value>📶 Trình điều khiển Bluetooth máy in {0} đã hoàn tất tìm kiếm. Chọn máy in của bạn từ danh sách.</value>
+  </data>
+  <data name="Loc_0f0a4ecc" xml:space="preserve">
+    <value>Chúng tôi đã tìm thấy máy in nhãn Bluetooth {0} đã đăng ký với Windows!
 
 {1}
 
-Chọn máy in từ danh sách để sử dụng.</value></data><data name="Loc_1c64929c" xml:space="preserve"><value>Tìm kiếm Bluetooth hoàn tất</value></data><data name="Loc_ec37b942" xml:space="preserve"><value>⚠️ Không có trình điều khiển máy in Bluetooth được cài đặt trong Windows.</value></data><data name="Loc_879986c7" xml:space="preserve"><value>Tôi không thể tìm thấy trình điều khiển máy in nhãn Bluetooth được cài đặt trên Windows.
+Chọn máy in từ danh sách để sử dụng.</value>
+  </data>
+  <data name="Loc_1c64929c" xml:space="preserve">
+    <value>Tìm kiếm Bluetooth hoàn tất</value>
+  </data>
+  <data name="Loc_ec37b942" xml:space="preserve">
+    <value>⚠️ Không có trình điều khiển máy in Bluetooth được cài đặt trong Windows.</value>
+  </data>
+  <data name="Loc_879986c7" xml:space="preserve">
+    <value>Tôi không thể tìm thấy trình điều khiển máy in nhãn Bluetooth được cài đặt trên Windows.
 
-Để sử dụng máy in nhãn Bluetooth, trước tiên hãy cài đặt trình điều khiển (Xprinter) của nhà sản xuất và kết nối cổng với cổng Bluetooth COM tương ứng.</value></data><data name="Loc_effe45e6" xml:space="preserve"><value>Kết quả tìm kiếm trình điều khiển Bluetooth</value></data><data name="Loc_c60d61d3" xml:space="preserve"><value>Lỗi tìm kiếm Bluetooth: {0}</value></data><data name="Loc_f7499936" xml:space="preserve"><value>Một hàng mới [No.{0}] đã được thêm vào. Nhập trực tiếp vào lưới.</value></data><data name="Loc_f33da1ff" xml:space="preserve"><value>Tất cả các tập tin cài đặt đã được lưu thành công.</value></data><data name="Loc_75bf16bf" xml:space="preserve"><value>Không lưu được cài đặt: {0}</value></data><data name="Loc_6cd59389" xml:space="preserve"><value>Đã lưu mẫu: {0}</value></data><data name="Loc_ce9e937c" xml:space="preserve"><value>Tệp mẫu nhãn đã được lưu.
+Để sử dụng máy in nhãn Bluetooth, trước tiên hãy cài đặt trình điều khiển (Xprinter) của nhà sản xuất và kết nối cổng với cổng Bluetooth COM tương ứng.</value>
+  </data>
+  <data name="Loc_effe45e6" xml:space="preserve">
+    <value>Kết quả tìm kiếm trình điều khiển Bluetooth</value>
+  </data>
+  <data name="Loc_c60d61d3" xml:space="preserve">
+    <value>Lỗi tìm kiếm Bluetooth: {0}</value>
+  </data>
+  <data name="Loc_f7499936" xml:space="preserve">
+    <value>Một hàng mới [No.{0}] đã được thêm vào. Nhập trực tiếp vào lưới.</value>
+  </data>
+  <data name="Loc_f33da1ff" xml:space="preserve">
+    <value>Tất cả các tập tin cài đặt đã được lưu thành công.</value>
+  </data>
+  <data name="Loc_75bf16bf" xml:space="preserve">
+    <value>Không lưu được cài đặt: {0}</value>
+  </data>
+  <data name="Loc_6cd59389" xml:space="preserve">
+    <value>Đã lưu mẫu: {0}</value>
+  </data>
+  <data name="Loc_ce9e937c" xml:space="preserve">
+    <value>Tệp mẫu nhãn đã được lưu.
 
-Đường dẫn: {0}</value></data><data name="Loc_1a00cfe8" xml:space="preserve"><value>Đã lưu mẫu</value></data><data name="Loc_1bd7141d" xml:space="preserve"><value>Không lưu được mẫu: {0}</value></data><data name="Loc_f8b2f2d1" xml:space="preserve"><value>Mẫu nhãn đã được tải thành công.
+Đường dẫn: {0}</value>
+  </data>
+  <data name="Loc_1a00cfe8" xml:space="preserve">
+    <value>Đã lưu mẫu</value>
+  </data>
+  <data name="Loc_1bd7141d" xml:space="preserve">
+    <value>Không lưu được mẫu: {0}</value>
+  </data>
+  <data name="Loc_f8b2f2d1" xml:space="preserve">
+    <value>Mẫu nhãn đã được tải thành công.
 
-Tên tập tin: {0}</value></data><data name="Loc_a0e49f16" xml:space="preserve"><value>Tải mẫu đã hoàn tất</value></data><data name="Loc_cee50396" xml:space="preserve"><value>Không tải được mẫu: {0}</value></data><data name="Loc_bf03bcc1" xml:space="preserve"><value>Ít nhất 1 cột phải được duy trì.</value></data><data name="Loc_d3f1b4c4" xml:space="preserve"><value>báo thức</value></data><data name="Loc_8dfd2e15" xml:space="preserve"><value>Bạn có muốn xóa [{0} cột '{1}'] không? Khi
-bị xóa, các cột phía sau sẽ tự động được sắp xếp lên phía trước.</value></data><data name="Loc_078f3d61" xml:space="preserve"><value>Xóa chỉ định cột</value></data><data name="Loc_8d08b506" xml:space="preserve"><value>[{0} cột '{1}'] đã bị xóa. (Các cột còn lại: {2})</value></data><data name="Loc_8a801cdb" xml:space="preserve"><value>[Cột {0}] đã được chuyển lên vị trí {1}.</value></data><data name="Loc_d38f89e0" xml:space="preserve"><value>[Cột {0}] đã được chuyển xuống vị trí {1}.</value></data><data name="Loc_ed81208e" xml:space="preserve"><value>Mục{0}</value></data><data name="Loc_8170d801" xml:space="preserve"><value>[Cột {0} ('{1}')] đã được thêm.</value></data><data name="Loc_750d6665" xml:space="preserve"><value>Không có bản ghi in nào để lưu vào Excel.</value></data><data name="Loc_755cde50" xml:space="preserve"><value>Tệp Excel đã lưu: {0}</value></data><data name="Loc_d69c51aa" xml:space="preserve"><value>Tệp Excel đã được lưu thành công.</value></data><data name="Loc_4f8e308f" xml:space="preserve"><value>hoàn thành</value></data><data name="Loc_cd9a8030" xml:space="preserve"><value>Không lưu được tệp Excel: {0}</value></data><data name="Loc_aac45a94" xml:space="preserve"><value>Lỗi lưu Excel: {0}</value></data><data name="Loc_48070091" xml:space="preserve"><value>Không thể tìm thấy tệp Excel được chỉ định:
-{0}</value></data><data name="Loc_9bf2846f" xml:space="preserve"><value>Không có tập tin</value></data><data name="Loc_1aca34be" xml:space="preserve"><value>Đã tải Excel thành công: {0} (tổng cộng {1} hàng, {2} cột)</value></data><data name="Loc_2feedd5c" xml:space="preserve"><value>Tổng số cột {0} dữ liệu và {1} đã được tải thành công từ tệp Excel.
-Sau khi nhấp vào từng thành phần, hãy kết nối từng cột Excel mong muốn trong ‘Nguồn dữ liệu’ ở bên phải.</value></data><data name="Loc_f3ee49ec" xml:space="preserve"><value>Tải Excel hoàn tất</value></data><data name="Loc_c4ac0735" xml:space="preserve"><value>Lỗi tải Excel: {0}</value></data><data name="Loc_92b0bf5c" xml:space="preserve"><value>Không mở được tệp Excel: {0}</value></data><data name="Loc_2d7cd13a" xml:space="preserve"><value>Không tìm thấy dữ liệu hợp lệ trong tệp sao lưu đã chọn.</value></data><data name="Loc_3f4532c8" xml:space="preserve"><value>phục hồi không thành công</value></data><data name="Loc_46dac41a" xml:space="preserve"><value>Quá trình khôi phục sao lưu đã hoàn tất: {0} ({1} trường hợp)</value></data><data name="Loc_226748d0" xml:space="preserve"><value>Tổng số {1} dữ liệu đã được khôi phục thành công từ tệp sao lưu ({0}).</value></data><data name="Loc_1d55d103" xml:space="preserve"><value>Khôi phục bản sao lưu không thành công: {0}</value></data><data name="Loc_3d9f64dd" xml:space="preserve"><value>Đã xảy ra lỗi khi khôi phục bản sao lưu:
-{0}</value></data><data name="Loc_bab949b5" xml:space="preserve"><value>Chọn hoặc bấm vào hộp kiểm cho các hàng bản ghi bạn muốn sao chép và thêm.</value></data><data name="Loc_6b314b75" xml:space="preserve"><value>📋 Tổng cộng {0} bản sao của dữ liệu hàng đã chọn đã được thêm ngay bên dưới hàng ban đầu. (Số lượng: {1} mỗi cái)</value></data><data name="Loc_4814acb6" xml:space="preserve"><value>📋 [No.{0}] Dữ liệu hàng đã được sao chép và thêm ngay bên dưới.</value></data><data name="Loc_65ca82e0" xml:space="preserve"><value>Trước tiên hãy chọn hoặc kiểm tra hàng bản ghi bạn muốn xóa.</value></data><data name="Loc_63843da2" xml:space="preserve"><value>Xác nhận xóa lịch sử</value></data><data name="Loc_33021208" xml:space="preserve"><value>Không có bản ghi nào để thiết lập lại.</value></data><data name="Loc_84a1b00b" xml:space="preserve"><value>Bạn có muốn xóa tất cả lịch sử in và gõ trong DataGrid không?
-(Các tệp lịch sử đã lưu cũng được khởi tạo)</value></data><data name="Loc_ed64aa6f" xml:space="preserve"><value>Đặt lại toàn bộ lịch sử</value></data><data name="Loc_37061219" xml:space="preserve"><value>Tất cả hồ sơ đã được thiết lập lại.</value></data><data name="Loc_a65f261e" xml:space="preserve"><value>Không có máy in được kết nối.</value></data><data name="Loc_8dbf4e52" xml:space="preserve"><value>Bạn có muốn khôi phục cài đặt gốc cho tất cả cài đặt trên máy in của mình không?
+Tên tập tin: {0}</value>
+  </data>
+  <data name="Loc_a0e49f16" xml:space="preserve">
+    <value>Tải mẫu đã hoàn tất</value>
+  </data>
+  <data name="Loc_cee50396" xml:space="preserve">
+    <value>Không tải được mẫu: {0}</value>
+  </data>
+  <data name="Loc_bf03bcc1" xml:space="preserve">
+    <value>Ít nhất 1 cột phải được duy trì.</value>
+  </data>
+  <data name="Loc_d3f1b4c4" xml:space="preserve">
+    <value>báo thức</value>
+  </data>
+  <data name="Loc_8dfd2e15" xml:space="preserve">
+    <value>Bạn có muốn xóa [{0} cột '{1}'] không? Khi
+bị xóa, các cột phía sau sẽ tự động được sắp xếp lên phía trước.</value>
+  </data>
+  <data name="Loc_078f3d61" xml:space="preserve">
+    <value>Xóa chỉ định cột</value>
+  </data>
+  <data name="Loc_8d08b506" xml:space="preserve">
+    <value>[{0} cột '{1}'] đã bị xóa. (Các cột còn lại: {2})</value>
+  </data>
+  <data name="Loc_8a801cdb" xml:space="preserve">
+    <value>[Cột {0}] đã được chuyển lên vị trí {1}.</value>
+  </data>
+  <data name="Loc_d38f89e0" xml:space="preserve">
+    <value>[Cột {0}] đã được chuyển xuống vị trí {1}.</value>
+  </data>
+  <data name="Loc_ed81208e" xml:space="preserve">
+    <value>Mục{0}</value>
+  </data>
+  <data name="Loc_8170d801" xml:space="preserve">
+    <value>[Cột {0} ('{1}')] đã được thêm.</value>
+  </data>
+  <data name="Loc_750d6665" xml:space="preserve">
+    <value>Không có bản ghi in nào để lưu vào Excel.</value>
+  </data>
+  <data name="Loc_755cde50" xml:space="preserve">
+    <value>Tệp Excel đã lưu: {0}</value>
+  </data>
+  <data name="Loc_d69c51aa" xml:space="preserve">
+    <value>Tệp Excel đã được lưu thành công.</value>
+  </data>
+  <data name="Loc_4f8e308f" xml:space="preserve">
+    <value>hoàn thành</value>
+  </data>
+  <data name="Loc_cd9a8030" xml:space="preserve">
+    <value>Không lưu được tệp Excel: {0}</value>
+  </data>
+  <data name="Loc_aac45a94" xml:space="preserve">
+    <value>Lỗi lưu Excel: {0}</value>
+  </data>
+  <data name="Loc_48070091" xml:space="preserve">
+    <value>Không thể tìm thấy tệp Excel được chỉ định:
+{0}</value>
+  </data>
+  <data name="Loc_9bf2846f" xml:space="preserve">
+    <value>Không có tập tin</value>
+  </data>
+  <data name="Loc_1aca34be" xml:space="preserve">
+    <value>Đã tải Excel thành công: {0} (tổng cộng {1} hàng, {2} cột)</value>
+  </data>
+  <data name="Loc_2feedd5c" xml:space="preserve">
+    <value>Tổng số cột {0} dữ liệu và {1} đã được tải thành công từ tệp Excel.
+Sau khi nhấp vào từng thành phần, hãy kết nối từng cột Excel mong muốn trong ‘Nguồn dữ liệu’ ở bên phải.</value>
+  </data>
+  <data name="Loc_f3ee49ec" xml:space="preserve">
+    <value>Tải Excel hoàn tất</value>
+  </data>
+  <data name="Loc_c4ac0735" xml:space="preserve">
+    <value>Lỗi tải Excel: {0}</value>
+  </data>
+  <data name="Loc_92b0bf5c" xml:space="preserve">
+    <value>Không mở được tệp Excel: {0}</value>
+  </data>
+  <data name="Loc_2d7cd13a" xml:space="preserve">
+    <value>Không tìm thấy dữ liệu hợp lệ trong tệp sao lưu đã chọn.</value>
+  </data>
+  <data name="Loc_3f4532c8" xml:space="preserve">
+    <value>phục hồi không thành công</value>
+  </data>
+  <data name="Loc_46dac41a" xml:space="preserve">
+    <value>Quá trình khôi phục sao lưu đã hoàn tất: {0} ({1} trường hợp)</value>
+  </data>
+  <data name="Loc_226748d0" xml:space="preserve">
+    <value>Tổng số {1} dữ liệu đã được khôi phục thành công từ tệp sao lưu ({0}).</value>
+  </data>
+  <data name="Loc_1d55d103" xml:space="preserve">
+    <value>Khôi phục bản sao lưu không thành công: {0}</value>
+  </data>
+  <data name="Loc_3d9f64dd" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi khôi phục bản sao lưu:
+{0}</value>
+  </data>
+  <data name="Loc_bab949b5" xml:space="preserve">
+    <value>Chọn hoặc bấm vào hộp kiểm cho các hàng bản ghi bạn muốn sao chép và thêm.</value>
+  </data>
+  <data name="Loc_6b314b75" xml:space="preserve">
+    <value>📋 Tổng cộng {0} bản sao của dữ liệu hàng đã chọn đã được thêm ngay bên dưới hàng ban đầu. (Số lượng: {1} mỗi cái)</value>
+  </data>
+  <data name="Loc_4814acb6" xml:space="preserve">
+    <value>📋 [No.{0}] Dữ liệu hàng đã được sao chép và thêm ngay bên dưới.</value>
+  </data>
+  <data name="Loc_65ca82e0" xml:space="preserve">
+    <value>Trước tiên hãy chọn hoặc kiểm tra hàng bản ghi bạn muốn xóa.</value>
+  </data>
+  <data name="Loc_63843da2" xml:space="preserve">
+    <value>Xác nhận xóa lịch sử</value>
+  </data>
+  <data name="Loc_33021208" xml:space="preserve">
+    <value>Không có bản ghi nào để thiết lập lại.</value>
+  </data>
+  <data name="Loc_84a1b00b" xml:space="preserve">
+    <value>Bạn có muốn xóa tất cả lịch sử in và gõ trong DataGrid không?
+(Các tệp lịch sử đã lưu cũng được khởi tạo)</value>
+  </data>
+  <data name="Loc_ed64aa6f" xml:space="preserve">
+    <value>Đặt lại toàn bộ lịch sử</value>
+  </data>
+  <data name="Loc_37061219" xml:space="preserve">
+    <value>Tất cả hồ sơ đã được thiết lập lại.</value>
+  </data>
+  <data name="Loc_a65f261e" xml:space="preserve">
+    <value>Không có máy in được kết nối.</value>
+  </data>
+  <data name="Loc_8dbf4e52" xml:space="preserve">
+    <value>Bạn có muốn khôi phục cài đặt gốc cho tất cả cài đặt trên máy in của mình không?
 
-⚠️ Thận trọng: Sau khi khởi tạo xong, phải thực hiện lại hiệu chỉnh cảm biến.</value></data><data name="Loc_c75fd1fa" xml:space="preserve"><value>Xác nhận khôi phục cài đặt gốc máy in</value></data><data name="Loc_5722780f" xml:space="preserve"><value>Lệnh {0} đã được gửi.</value></data><data name="Loc_2f1731f3" xml:space="preserve"><value>Lệnh {0} đã được gửi thành công.</value></data><data name="Loc_052f06c8" xml:space="preserve"><value>điều khiển máy in</value></data><data name="Loc_78fef640" xml:space="preserve"><value>{0} Truyền không thành công: {1}</value></data><data name="Loc_7142497b" xml:space="preserve"><value>Lỗi chạy: {0}</value></data><data name="Loc_69588ea1" xml:space="preserve"><value>{0} lỗi thực thi: {1}</value></data><data name="Loc_79e67b3a" xml:space="preserve"><value>Không có máy in nào được chọn. Vui lòng chọn một máy in.</value></data><data name="Loc_53d8f047" xml:space="preserve"><value>In thông báo</value></data><data name="Loc_985b8625" xml:space="preserve"><value>Tạo bản in không thành công: {0}</value></data><data name="Loc_39d3743d" xml:space="preserve"><value>Không có dữ liệu lịch sử để in.</value></data><data name="Loc_588f1154" xml:space="preserve"><value>Số bắt đầu ({0}) lớn hơn số kết thúc ({1}). Vui lòng nhập phạm vi chính xác.</value></data><data name="Loc_04b5f7a1" xml:space="preserve"><value>lỗi phạm vi</value></data><data name="Loc_371d5ee5" xml:space="preserve"><value>Không có bản ghi nào tương ứng với phần được chỉ định (Số{0} đến Số{1}).</value></data><data name="Loc_4e9823cb" xml:space="preserve"><value>Đã hoàn tất in nhiều trang lồng nhau: {0} trang × {1} tờ</value></data><data name="Loc_f8d8b526" xml:space="preserve"><value>Đã in xong một bản: {0} tờ</value></data><data name="Loc_bcc47a34" xml:space="preserve"><value>Đã in 1 nhãn kiểm tra ({0}x{1}mm)</value></data><data name="Loc_86f9ab44" xml:space="preserve"><value>In thử không thành công: {0}</value></data><data name="Loc_27a73fb7" xml:space="preserve"><value>1 nhãn kiểm tra được in</value></data><data name="Loc_01e6b4d1" xml:space="preserve"><value>Vui lòng nhập dữ liệu cần ghi.</value></data><data name="Loc_1b398562" xml:space="preserve"><value>Bản ghi đã lưu (tổng cộng {0} trường hợp): Số{1}~Số.{2}</value></data><data name="Loc_40427942" xml:space="preserve"><value>Không có bản ghi nào để in hàng loạt.</value></data><data name="Loc_25e8caf5" xml:space="preserve"><value>Bạn có muốn in nhãn hàng loạt cho tất cả các mục {0} trong danh sách không?</value></data><data name="Loc_a347eaa9" xml:space="preserve"><value>Kiểm tra bản in đầy đủ</value></data><data name="Loc_776a1abd" xml:space="preserve"><value>Tất cả các bản in đã hoàn thành: {1} trên tổng số {0} đều thành công (số bản sao: {2})</value></data><data name="Loc_e935dc24" xml:space="preserve"><value>Không có dữ liệu chưa được in.</value></data><data name="Loc_17ad11eb" xml:space="preserve"><value>Bạn có muốn in tổng cộng {0} mục chưa in không?</value></data><data name="Loc_e2ddc783" xml:space="preserve"><value>Kiểm tra đầu ra chưa in</value></data><data name="Loc_a380ca9f" xml:space="preserve"><value>Đã hoàn thành bản in chưa in: {1} trên tổng số {0} đã thành công (số trang: {2})</value></data><data name="Loc_989ba59f" xml:space="preserve"><value>Vui lòng chọn dữ liệu để in. (chọn hộp kiểm hoặc nhấp vào hàng)</value></data><data name="Loc_ceb23784" xml:space="preserve"><value>Đã hoàn thành đầu ra đã chọn: {1} trên tổng số {0} trường hợp đã thành công (số bản sao: {2})</value></data><data name="Loc_166a75ae" xml:space="preserve"><value>Liên kết Excel của phần tử được chọn đã bị hủy. Bạn có thể chỉnh sửa nó trực tiếp.</value></data><data name="Loc_c43897ce" xml:space="preserve"><value>Liên kết Excel cho cột {0} đã bị tắt. Có thể nhập trực tiếp.</value></data><data name="Loc_fdf978d9" xml:space="preserve"><value>Chia đều độ rộng cột của bảng.</value></data><data name="Loc_5ef79fb6" xml:space="preserve"><value>Chia đều chiều cao hàng của bảng.</value></data><data name="Loc_87e04b4d" xml:space="preserve"><value>Tất cả định dạng riêng lẻ trong bảng đã được đặt lại và khôi phục về phông chữ mặc định.</value></data><data name="Loc_b90d3313" xml:space="preserve"><value>Tải mẫu không thành công: {0}</value></data><data name="Loc_f808cd83" xml:space="preserve"><value>Đã tải mẫu thành công: {0}</value></data><data name="Loc_e5272028" xml:space="preserve"><value>Không tải được hình ảnh: {0}</value></data><data name="Loc_98f5004c" xml:space="preserve"><value>Hình ảnh trang PDF 1 đã được thêm vào nhãn: {0}</value></data><data name="Loc_733619c5" xml:space="preserve"><value>Kết xuất trang PDF không thành công.</value></data><data name="Loc_6ccef14b" xml:space="preserve"><value>Chụp lưới (1mm) được bật.</value></data><data name="Loc_447af91c" xml:space="preserve"><value>Chụp lưới bị vô hiệu hóa (chuyển động tự do 0,1mm).</value></data><data name="Loc_896ee435" xml:space="preserve"><value>Bạn đã chuyển sang trang {0} / {1}.</value></data><data name="Loc_7a5c894f" xml:space="preserve"><value>Một trang mới ({0}page) đã được thêm vào.</value></data><data name="Loc_be7137e7" xml:space="preserve"><value>Trang hiện tại đã được sao chép và thêm dưới dạng trang {0}.</value></data><data name="Loc_b1166f94" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa trang {0}({1}P) không?
-Tất cả các thành phần trong trang đều bị xóa cùng nhau.</value></data><data name="Loc_6ce1d17d" xml:space="preserve"><value>Xác nhận xóa trang</value></data><data name="Loc_0e8bfbfa" xml:space="preserve"><value>Trang này đã bị xóa. (hiện tại là {0}/{1} trang)</value></data><data name="Loc_f5220c66" xml:space="preserve"><value>Đã chuyển trang {0} sang vị trí trang {1}.</value></data><data name="Loc_863ae6e8" xml:space="preserve"><value>Chuyển đổi tài liệu: {0}</value></data><data name="Loc_3b2ed90c" xml:space="preserve"><value>Tài liệu{0}</value></data><data name="Loc_fce6b183" xml:space="preserve"><value>Tôi đã đóng tất cả các tab mẫu đang mở.</value></data><data name="Loc_e29e1ee8" xml:space="preserve"><value>Không còn hành động nào để hoàn tác nữa.</value></data><data name="Loc_6575373b" xml:space="preserve"><value>Hoàn tác hoàn tất (Ctrl+Z).</value></data><data name="Loc_d737c4f9" xml:space="preserve"><value>Không còn nhiệm vụ nào để làm lại.</value></data><data name="Loc_a0c053bf" xml:space="preserve"><value>Làm lại hoàn tất (Ctrl+Y).</value></data><data name="Loc_cd4d4238" xml:space="preserve"><value>Không có phần tử nào được sao chép trong bảng nhớ tạm (sao chép chúng trước bằng Ctrl+C).</value></data><data name="Loc_c4175041" xml:space="preserve"><value>Phần tử đã được dán (Ctrl+V).</value></data><data name="Loc_21235420" xml:space="preserve"><value>Tất cả phần tử {0} đều được chọn (Ctrl+A).</value></data><data name="Loc_46a4d2f3" xml:space="preserve"><value>Phần tử được chọn đã {0} dựa trên nhãn của nó.</value></data><data name="Loc_86da4bf9" xml:space="preserve"><value>Để phân bố khoảng cách bằng nhau theo chiều ngang, bạn phải chọn 3 phần tử trở lên.</value></data><data name="Loc_e8e54643" xml:space="preserve"><value>Phân phối khoảng cách bằng nhau theo chiều dọc yêu cầu phải chọn ba phần tử trở lên.</value></data><data name="Loc_b080538c" xml:space="preserve"><value>{0} phần tử được chọn đã là {1}.</value></data><data name="Loc_13b29cd6" xml:space="preserve"><value>Các phần tử {0} được đưa lên phía trước.</value></data><data name="Loc_54f446e3" xml:space="preserve"><value>Phần tử được chọn đã được đưa lên phía trước.</value></data><data name="Loc_0585b81b" xml:space="preserve"><value>Các phần tử {0} đã được gửi đến cuối.</value></data><data name="Loc_80e64ab6" xml:space="preserve"><value>Các phần tử được chọn đã được gửi ra phía sau.</value></data><data name="Loc_7b1d8136" xml:space="preserve"><value>Đã di chuyển các phần tử {0} tiến lên một bước.</value></data><data name="Loc_7b313e8e" xml:space="preserve"><value>Đưa phần tử được chọn tiến lên một bước.</value></data><data name="Loc_3df1a6ba" xml:space="preserve"><value>Các phần tử {0} đã được gửi lùi lại một bước.</value></data><data name="Loc_bbe2748d" xml:space="preserve"><value>Phần tử được chọn đã được gửi lùi lại một bước.</value></data><data name="Loc_43c4e57b" xml:space="preserve"><value>Tất cả các thành phần nhãn đã bị xóa (Del).</value></data><data name="Loc_8761d7cd" xml:space="preserve"><value>Các phần tử {0} đã bị xóa (Del).</value></data><data name="Loc_b916039c" xml:space="preserve"><value>Thành phần nhãn được chọn đã bị xóa (Del).</value></data><data name="Loc_9ee8ef90" xml:space="preserve"><value>Liên kết Excel đã bị vô hiệu hóa.</value></data><data name="Loc_3e96b623" xml:space="preserve"><value>Đã xảy ra lỗi khi mở link: {0}</value></data><data name="Loc_15a884a8" xml:space="preserve"><value>Đã xảy ra lỗi khi mở link tải: {0}</value></data><data name="Loc_a04bc956" xml:space="preserve"><value>{0}nhiệt</value></data><data name="Loc_55f426fd" xml:space="preserve"><value>[{0}column: {1}] Cài đặt định dạng và mã vạch</value></data><data name="Loc_2718fb7b" xml:space="preserve"><value>[{0}] Đang kết nối</value></data><data name="Loc_778b432d" xml:space="preserve"><value>Chọn cột Excel cần liên kết với thành phần nhãn đã chọn từ hộp tổ hợp.</value></data><data name="Loc_86ba0120" xml:space="preserve"><value>📋 Ánh xạ cột phần tử được chọn</value></data><data name="Loc_1c067a5c" xml:space="preserve"><value>✔️ Áp dụng ánh xạ cho các phần tử đã chọn</value></data><data name="Loc_f4e07348" xml:space="preserve"><value>Cột liên kết: {0}</value></data><data name="Loc_e7d3038f" xml:space="preserve"><value>Ngắt kết nối (duy trì giá trị đầu vào trực tiếp)</value></data><data name="Loc_dfb69d80" xml:space="preserve"><value>Các cột được ánh xạ: {0} / tối đa 8</value></data><data name="Loc_f8b30540" xml:space="preserve"><value>Vui lòng ánh xạ cột Excel tới ít nhất một mục.</value></data><data name="Loc_c635219e" xml:space="preserve"><value>Vui lòng nhập tên tiêu đề cột mới cho [cột {0}]:</value></data><data name="Loc_b8d28100" xml:space="preserve"><value>Vui lòng nhập tên tiêu đề.</value></data><data name="Loc_ce153196" xml:space="preserve"><value>Nhập đúng kích thước ngang và dọc (1 đến {0} mm) và nhấn nút Lưu.</value></data><data name="Loc_b32945f4" xml:space="preserve"><value>lỗi đầu vào</value></data><data name="Loc_faedb3ac" xml:space="preserve"><value>Đây là thông số kỹ thuật tùy chỉnh đã được đăng ký. ({0:0.#} x {1:0.#}mm)</value></data><data name="Loc_b92b57fe" xml:space="preserve"><value>Thông số kỹ thuật {0:0.#} x {1:0.#} mm đã được đăng ký trong 'Thông số kỹ thuật tùy chỉnh đã lưu của tôi'.</value></data><data name="Loc_3b75bbee" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa kích thước tùy chỉnh [{0:0.#} x {1:0.#} mm] khỏi danh sách không?</value></data><data name="Loc_41290efb" xml:space="preserve"><value>Xác nhận xóa thông số kỹ thuật</value></data><data name="Loc_8839f16f" xml:space="preserve"><value>Vui lòng nhập đúng kích thước ngang và dọc (1 đến {0} mm).</value></data><data name="Loc_c8585518" xml:space="preserve"><value>Vui lòng nhập đúng kích thước ngang và dọc (mm).</value></data><data name="Loc_a28761ef" xml:space="preserve"><value>Vui lòng chọn mục tiêu chuẩn cần sửa đổi từ danh sách trước.</value></data><data name="Loc_2bfe8013" xml:space="preserve"><value>Ít nhất một tiêu chuẩn giấy phải được duy trì.</value></data><data name="Loc_0481cfe6" xml:space="preserve"><value>Không thể xóa được</value></data><data name="Loc_137ec97d" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa thông số '{0}' không?</value></data><data name="Loc_f34c0dec" xml:space="preserve"><value>Xác nhận xóa</value></data><data name="Loc_8af03ef1" xml:space="preserve"><value>Hãy chọn mục tiêu chuẩn bạn muốn xóa khỏi danh sách.</value></data><data name="Loc_bcec5695" xml:space="preserve"><value>Bạn có muốn đặt lại danh sách thông số kỹ thuật được sử dụng thường xuyên về mặc định của hệ thống không?</value></data><data name="Loc_deaba096" xml:space="preserve"><value>Đối với chiều rộng, vui lòng nhập số hợp lệ trong khoảng từ 5mm đến 500mm.</value></data><data name="Loc_9ff8ab2e" xml:space="preserve"><value>Đối với chiều cao, vui lòng nhập số hợp lệ trong khoảng từ 5mm đến 500mm.</value></data><data name="Loc_3979f470" xml:space="preserve"><value>Không thể tìm thấy tệp PDF được chỉ định.</value></data><data name="Loc_485dd01b" xml:space="preserve"><value>lỗi tập tin</value></data><data name="Loc_3def090f" xml:space="preserve"><value>Kích thước giấy được đặt thành {0}x{1} mm.</value></data><data name="Loc_a0da506d" xml:space="preserve"><value>Tiêu chuẩn được chọn đã được lưu dưới dạng '{0}' ({1}x{2}mm).</value></data><data name="Loc_3c7c8a14" xml:space="preserve"><value>Đầu tiên chọn chip chuẩn giấy muốn xóa.</value></data><data name="Loc_a0a4766e" xml:space="preserve"><value>Ít nhất một tiêu chuẩn phải được duy trì.</value></data><data name="Loc_681c86be" xml:space="preserve"><value>Thông số '{0}' đã bị xóa.</value></data><data name="Loc_a2175f8f" xml:space="preserve"><value>Tiêu chuẩn '{0}' ({1}x{2}mm) đã được đăng ký.</value></data><data name="Loc_4eb54d39" xml:space="preserve"><value>'{0}' ({1}x{2}mm) đã được thêm vào các tiêu chuẩn được sử dụng thường xuyên.</value></data><data name="Loc_1725bbc3" xml:space="preserve"><value>Danh sách các tiêu chuẩn giấy thường được sử dụng đã được cập nhật.</value></data><data name="Loc_7601480e" xml:space="preserve"><value>Bạn có chắc chắn muốn xóa thông số '{0}' ({1}x{2}mm) không?</value></data><data name="Loc_4e2f605d" xml:space="preserve"><value>Vui lòng nhập tên tiêu chuẩn.</value></data><data name="Loc_1b676c81" xml:space="preserve"><value>Vui lòng nhập đúng chiều rộng ngang (mm).</value></data><data name="Loc_7182dd60" xml:space="preserve"><value>Vui lòng nhập đúng chiều cao thẳng đứng (mm).</value></data><data name="Loc_2b6cff03" xml:space="preserve"><value>Chiều rộng ngang phải được đặt trong khoảng từ 10mm đến 300mm.</value></data><data name="Loc_49f1fd31" xml:space="preserve"><value>Chiều cao dọc phải được đặt trong khoảng từ 10mm đến 300mm.</value></data><data name="Loc_285a968a" xml:space="preserve"><value>Trước tiên hãy chọn mục tiêu chuẩn cần sửa đổi.</value></data><data name="Loc_ec63f3c3" xml:space="preserve"><value>Chọn tiêu chuẩn nhãn từ danh sách để bắt đầu.</value></data><data name="Loc_e573e14b" xml:space="preserve"><value>Chọn tiêu chuẩn để sửa đổi từ danh sách.</value></data><data name="Loc_8d5af601" xml:space="preserve"><value>Trước tiên hãy chọn máy in bạn sẽ sử dụng để in.</value></data><data name="Loc_b52b8d1e" xml:space="preserve"><value>Chọn máy in</value></data><data name="Loc_4fa0cced" xml:space="preserve"><value>ℹ️ {0} máy in nhãn được cài đặt trên hệ thống được phát hiện</value></data><data name="Loc_99719cc8" xml:space="preserve"><value>⚠️Chưa cài đặt máy in nhãn. Sau khi cài đặt trình điều khiển, nhấp vào [🔄 Làm mới].</value></data><data name="Loc_f6bc098a" xml:space="preserve"><value>Trạng thái: 🔴Không có máy in</value></data><data name="Loc_120cbce1" xml:space="preserve"><value>Cổng: {0}_PH1__</value></data><data name="Loc_f92d6ad7" xml:space="preserve"><value>Trạng thái: Đã chọn (Bạn có thể kiểm tra xem nó có hoạt động với [Kiểm tra kết nối] bên dưới không)</value></data><data name="Loc_e57f5fb0" xml:space="preserve"><value>✅ Lựa chọn hiện tại: [{0}] ({1}: {2})</value></data><data name="Loc_46137898" xml:space="preserve"><value>Tình trạng: Không có sẵn</value></data><data name="Loc_84a3febf" xml:space="preserve"><value>Vui lòng chọn máy in để kết nối trước.</value></data><data name="Loc_bff7686a" xml:space="preserve"><value>[{0}] Kết nối với máy in đã được thiết lập!
+⚠️ Thận trọng: Sau khi khởi tạo xong, phải thực hiện lại hiệu chỉnh cảm biến.</value>
+  </data>
+  <data name="Loc_c75fd1fa" xml:space="preserve">
+    <value>Xác nhận khôi phục cài đặt gốc máy in</value>
+  </data>
+  <data name="Loc_5722780f" xml:space="preserve">
+    <value>Lệnh {0} đã được gửi.</value>
+  </data>
+  <data name="Loc_2f1731f3" xml:space="preserve">
+    <value>Lệnh {0} đã được gửi thành công.</value>
+  </data>
+  <data name="Loc_052f06c8" xml:space="preserve">
+    <value>điều khiển máy in</value>
+  </data>
+  <data name="Loc_78fef640" xml:space="preserve">
+    <value>{0} Truyền không thành công: {1}</value>
+  </data>
+  <data name="Loc_7142497b" xml:space="preserve">
+    <value>Lỗi chạy: {0}</value>
+  </data>
+  <data name="Loc_69588ea1" xml:space="preserve">
+    <value>{0} lỗi thực thi: {1}</value>
+  </data>
+  <data name="Loc_79e67b3a" xml:space="preserve">
+    <value>Không có máy in nào được chọn. Vui lòng chọn một máy in.</value>
+  </data>
+  <data name="Loc_53d8f047" xml:space="preserve">
+    <value>In thông báo</value>
+  </data>
+  <data name="Loc_985b8625" xml:space="preserve">
+    <value>Tạo bản in không thành công: {0}</value>
+  </data>
+  <data name="Loc_39d3743d" xml:space="preserve">
+    <value>Không có dữ liệu lịch sử để in.</value>
+  </data>
+  <data name="Loc_588f1154" xml:space="preserve">
+    <value>Số bắt đầu ({0}) lớn hơn số kết thúc ({1}). Vui lòng nhập phạm vi chính xác.</value>
+  </data>
+  <data name="Loc_04b5f7a1" xml:space="preserve">
+    <value>lỗi phạm vi</value>
+  </data>
+  <data name="Loc_371d5ee5" xml:space="preserve">
+    <value>Không có bản ghi nào tương ứng với phần được chỉ định (Số{0} đến Số{1}).</value>
+  </data>
+  <data name="Loc_4e9823cb" xml:space="preserve">
+    <value>Đã hoàn tất in nhiều trang lồng nhau: {0} trang × {1} tờ</value>
+  </data>
+  <data name="Loc_f8d8b526" xml:space="preserve">
+    <value>Đã in xong một bản: {0} tờ</value>
+  </data>
+  <data name="Loc_bcc47a34" xml:space="preserve">
+    <value>Đã in 1 nhãn kiểm tra ({0}x{1}mm)</value>
+  </data>
+  <data name="Loc_86f9ab44" xml:space="preserve">
+    <value>In thử không thành công: {0}</value>
+  </data>
+  <data name="Loc_27a73fb7" xml:space="preserve">
+    <value>1 nhãn kiểm tra được in</value>
+  </data>
+  <data name="Loc_01e6b4d1" xml:space="preserve">
+    <value>Vui lòng nhập dữ liệu cần ghi.</value>
+  </data>
+  <data name="Loc_1b398562" xml:space="preserve">
+    <value>Bản ghi đã lưu (tổng cộng {0} trường hợp): Số{1}~Số.{2}</value>
+  </data>
+  <data name="Loc_40427942" xml:space="preserve">
+    <value>Không có bản ghi nào để in hàng loạt.</value>
+  </data>
+  <data name="Loc_25e8caf5" xml:space="preserve">
+    <value>Bạn có muốn in nhãn hàng loạt cho tất cả các mục {0} trong danh sách không?</value>
+  </data>
+  <data name="Loc_a347eaa9" xml:space="preserve">
+    <value>Kiểm tra bản in đầy đủ</value>
+  </data>
+  <data name="Loc_776a1abd" xml:space="preserve">
+    <value>Tất cả các bản in đã hoàn thành: {1} trên tổng số {0} đều thành công (số bản sao: {2})</value>
+  </data>
+  <data name="Loc_e935dc24" xml:space="preserve">
+    <value>Không có dữ liệu chưa được in.</value>
+  </data>
+  <data name="Loc_17ad11eb" xml:space="preserve">
+    <value>Bạn có muốn in tổng cộng {0} mục chưa in không?</value>
+  </data>
+  <data name="Loc_e2ddc783" xml:space="preserve">
+    <value>Kiểm tra đầu ra chưa in</value>
+  </data>
+  <data name="Loc_a380ca9f" xml:space="preserve">
+    <value>Đã hoàn thành bản in chưa in: {1} trên tổng số {0} đã thành công (số trang: {2})</value>
+  </data>
+  <data name="Loc_989ba59f" xml:space="preserve">
+    <value>Vui lòng chọn dữ liệu để in. (chọn hộp kiểm hoặc nhấp vào hàng)</value>
+  </data>
+  <data name="Loc_ceb23784" xml:space="preserve">
+    <value>Đã hoàn thành đầu ra đã chọn: {1} trên tổng số {0} trường hợp đã thành công (số bản sao: {2})</value>
+  </data>
+  <data name="Loc_166a75ae" xml:space="preserve">
+    <value>Liên kết Excel của phần tử được chọn đã bị hủy. Bạn có thể chỉnh sửa nó trực tiếp.</value>
+  </data>
+  <data name="Loc_c43897ce" xml:space="preserve">
+    <value>Liên kết Excel cho cột {0} đã bị tắt. Có thể nhập trực tiếp.</value>
+  </data>
+  <data name="Loc_fdf978d9" xml:space="preserve">
+    <value>Chia đều độ rộng cột của bảng.</value>
+  </data>
+  <data name="Loc_5ef79fb6" xml:space="preserve">
+    <value>Chia đều chiều cao hàng của bảng.</value>
+  </data>
+  <data name="Loc_87e04b4d" xml:space="preserve">
+    <value>Tất cả định dạng riêng lẻ trong bảng đã được đặt lại và khôi phục về phông chữ mặc định.</value>
+  </data>
+  <data name="Loc_b90d3313" xml:space="preserve">
+    <value>Tải mẫu không thành công: {0}</value>
+  </data>
+  <data name="Loc_f808cd83" xml:space="preserve">
+    <value>Đã tải mẫu thành công: {0}</value>
+  </data>
+  <data name="Loc_e5272028" xml:space="preserve">
+    <value>Không tải được hình ảnh: {0}</value>
+  </data>
+  <data name="Loc_98f5004c" xml:space="preserve">
+    <value>Hình ảnh trang PDF 1 đã được thêm vào nhãn: {0}</value>
+  </data>
+  <data name="Loc_733619c5" xml:space="preserve">
+    <value>Kết xuất trang PDF không thành công.</value>
+  </data>
+  <data name="Loc_6ccef14b" xml:space="preserve">
+    <value>Chụp lưới (1mm) được bật.</value>
+  </data>
+  <data name="Loc_447af91c" xml:space="preserve">
+    <value>Chụp lưới bị vô hiệu hóa (chuyển động tự do 0,1mm).</value>
+  </data>
+  <data name="Loc_896ee435" xml:space="preserve">
+    <value>Bạn đã chuyển sang trang {0} / {1}.</value>
+  </data>
+  <data name="Loc_7a5c894f" xml:space="preserve">
+    <value>Một trang mới ({0}page) đã được thêm vào.</value>
+  </data>
+  <data name="Loc_be7137e7" xml:space="preserve">
+    <value>Trang hiện tại đã được sao chép và thêm dưới dạng trang {0}.</value>
+  </data>
+  <data name="Loc_b1166f94" xml:space="preserve">
+    <value>Bạn có chắc chắn muốn xóa trang {0}({1}P) không?
+Tất cả các thành phần trong trang đều bị xóa cùng nhau.</value>
+  </data>
+  <data name="Loc_6ce1d17d" xml:space="preserve">
+    <value>Xác nhận xóa trang</value>
+  </data>
+  <data name="Loc_0e8bfbfa" xml:space="preserve">
+    <value>Trang này đã bị xóa. (hiện tại là {0}/{1} trang)</value>
+  </data>
+  <data name="Loc_f5220c66" xml:space="preserve">
+    <value>Đã chuyển trang {0} sang vị trí trang {1}.</value>
+  </data>
+  <data name="Loc_863ae6e8" xml:space="preserve">
+    <value>Chuyển đổi tài liệu: {0}</value>
+  </data>
+  <data name="Loc_3b2ed90c" xml:space="preserve">
+    <value>Tài liệu{0}</value>
+  </data>
+  <data name="Loc_fce6b183" xml:space="preserve">
+    <value>Tôi đã đóng tất cả các tab mẫu đang mở.</value>
+  </data>
+  <data name="Loc_e29e1ee8" xml:space="preserve">
+    <value>Không còn hành động nào để hoàn tác nữa.</value>
+  </data>
+  <data name="Loc_6575373b" xml:space="preserve">
+    <value>Hoàn tác hoàn tất (Ctrl+Z).</value>
+  </data>
+  <data name="Loc_d737c4f9" xml:space="preserve">
+    <value>Không còn nhiệm vụ nào để làm lại.</value>
+  </data>
+  <data name="Loc_a0c053bf" xml:space="preserve">
+    <value>Làm lại hoàn tất (Ctrl+Y).</value>
+  </data>
+  <data name="Loc_cd4d4238" xml:space="preserve">
+    <value>Không có phần tử nào được sao chép trong bảng nhớ tạm (sao chép chúng trước bằng Ctrl+C).</value>
+  </data>
+  <data name="Loc_c4175041" xml:space="preserve">
+    <value>Phần tử đã được dán (Ctrl+V).</value>
+  </data>
+  <data name="Loc_21235420" xml:space="preserve">
+    <value>Tất cả phần tử {0} đều được chọn (Ctrl+A).</value>
+  </data>
+  <data name="Loc_46a4d2f3" xml:space="preserve">
+    <value>Phần tử được chọn đã {0} dựa trên nhãn của nó.</value>
+  </data>
+  <data name="Loc_86da4bf9" xml:space="preserve">
+    <value>Để phân bố khoảng cách bằng nhau theo chiều ngang, bạn phải chọn 3 phần tử trở lên.</value>
+  </data>
+  <data name="Loc_e8e54643" xml:space="preserve">
+    <value>Phân phối khoảng cách bằng nhau theo chiều dọc yêu cầu phải chọn ba phần tử trở lên.</value>
+  </data>
+  <data name="Loc_b080538c" xml:space="preserve">
+    <value>{0} phần tử được chọn đã là {1}.</value>
+  </data>
+  <data name="Loc_13b29cd6" xml:space="preserve">
+    <value>Các phần tử {0} được đưa lên phía trước.</value>
+  </data>
+  <data name="Loc_54f446e3" xml:space="preserve">
+    <value>Phần tử được chọn đã được đưa lên phía trước.</value>
+  </data>
+  <data name="Loc_0585b81b" xml:space="preserve">
+    <value>Các phần tử {0} đã được gửi đến cuối.</value>
+  </data>
+  <data name="Loc_80e64ab6" xml:space="preserve">
+    <value>Các phần tử được chọn đã được gửi ra phía sau.</value>
+  </data>
+  <data name="Loc_7b1d8136" xml:space="preserve">
+    <value>Đã di chuyển các phần tử {0} tiến lên một bước.</value>
+  </data>
+  <data name="Loc_7b313e8e" xml:space="preserve">
+    <value>Đưa phần tử được chọn tiến lên một bước.</value>
+  </data>
+  <data name="Loc_3df1a6ba" xml:space="preserve">
+    <value>Các phần tử {0} đã được gửi lùi lại một bước.</value>
+  </data>
+  <data name="Loc_bbe2748d" xml:space="preserve">
+    <value>Phần tử được chọn đã được gửi lùi lại một bước.</value>
+  </data>
+  <data name="Loc_43c4e57b" xml:space="preserve">
+    <value>Tất cả các thành phần nhãn đã bị xóa (Del).</value>
+  </data>
+  <data name="Loc_8761d7cd" xml:space="preserve">
+    <value>Các phần tử {0} đã bị xóa (Del).</value>
+  </data>
+  <data name="Loc_b916039c" xml:space="preserve">
+    <value>Thành phần nhãn được chọn đã bị xóa (Del).</value>
+  </data>
+  <data name="Loc_9ee8ef90" xml:space="preserve">
+    <value>Liên kết Excel đã bị vô hiệu hóa.</value>
+  </data>
+  <data name="Loc_3e96b623" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi mở link: {0}</value>
+  </data>
+  <data name="Loc_15a884a8" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi mở link tải: {0}</value>
+  </data>
+  <data name="Loc_a04bc956" xml:space="preserve">
+    <value>{0}nhiệt</value>
+  </data>
+  <data name="Loc_55f426fd" xml:space="preserve">
+    <value>[{0}column: {1}] Cài đặt định dạng và mã vạch</value>
+  </data>
+  <data name="Loc_2718fb7b" xml:space="preserve">
+    <value>[{0}] Đang kết nối</value>
+  </data>
+  <data name="Loc_778b432d" xml:space="preserve">
+    <value>Chọn cột Excel cần liên kết với thành phần nhãn đã chọn từ hộp tổ hợp.</value>
+  </data>
+  <data name="Loc_86ba0120" xml:space="preserve">
+    <value>📋 Ánh xạ cột phần tử được chọn</value>
+  </data>
+  <data name="Loc_1c067a5c" xml:space="preserve">
+    <value>✔️ Áp dụng ánh xạ cho các phần tử đã chọn</value>
+  </data>
+  <data name="Loc_f4e07348" xml:space="preserve">
+    <value>Cột liên kết: {0}</value>
+  </data>
+  <data name="Loc_e7d3038f" xml:space="preserve">
+    <value>Ngắt kết nối (duy trì giá trị đầu vào trực tiếp)</value>
+  </data>
+  <data name="Loc_dfb69d80" xml:space="preserve">
+    <value>Các cột được ánh xạ: {0} / tối đa 8</value>
+  </data>
+  <data name="Loc_f8b30540" xml:space="preserve">
+    <value>Vui lòng ánh xạ cột Excel tới ít nhất một mục.</value>
+  </data>
+  <data name="Loc_c635219e" xml:space="preserve">
+    <value>Vui lòng nhập tên tiêu đề cột mới cho [cột {0}]:</value>
+  </data>
+  <data name="Loc_b8d28100" xml:space="preserve">
+    <value>Vui lòng nhập tên tiêu đề.</value>
+  </data>
+  <data name="Loc_ce153196" xml:space="preserve">
+    <value>Nhập đúng kích thước ngang và dọc (1 đến {0} mm) và nhấn nút Lưu.</value>
+  </data>
+  <data name="Loc_b32945f4" xml:space="preserve">
+    <value>lỗi đầu vào</value>
+  </data>
+  <data name="Loc_faedb3ac" xml:space="preserve">
+    <value>Đây là thông số kỹ thuật tùy chỉnh đã được đăng ký. ({0:0.#} x {1:0.#}mm)</value>
+  </data>
+  <data name="Loc_b92b57fe" xml:space="preserve">
+    <value>Thông số kỹ thuật {0:0.#} x {1:0.#} mm đã được đăng ký trong 'Thông số kỹ thuật tùy chỉnh đã lưu của tôi'.</value>
+  </data>
+  <data name="Loc_3b75bbee" xml:space="preserve">
+    <value>Bạn có chắc chắn muốn xóa kích thước tùy chỉnh [{0:0.#} x {1:0.#} mm] khỏi danh sách không?</value>
+  </data>
+  <data name="Loc_41290efb" xml:space="preserve">
+    <value>Xác nhận xóa thông số kỹ thuật</value>
+  </data>
+  <data name="Loc_8839f16f" xml:space="preserve">
+    <value>Vui lòng nhập đúng kích thước ngang và dọc (1 đến {0} mm).</value>
+  </data>
+  <data name="Loc_c8585518" xml:space="preserve">
+    <value>Vui lòng nhập đúng kích thước ngang và dọc (mm).</value>
+  </data>
+  <data name="Loc_a28761ef" xml:space="preserve">
+    <value>Vui lòng chọn mục tiêu chuẩn cần sửa đổi từ danh sách trước.</value>
+  </data>
+  <data name="Loc_2bfe8013" xml:space="preserve">
+    <value>Ít nhất một tiêu chuẩn giấy phải được duy trì.</value>
+  </data>
+  <data name="Loc_0481cfe6" xml:space="preserve">
+    <value>Không thể xóa được</value>
+  </data>
+  <data name="Loc_137ec97d" xml:space="preserve">
+    <value>Bạn có chắc chắn muốn xóa thông số '{0}' không?</value>
+  </data>
+  <data name="Loc_f34c0dec" xml:space="preserve">
+    <value>Xác nhận xóa</value>
+  </data>
+  <data name="Loc_8af03ef1" xml:space="preserve">
+    <value>Hãy chọn mục tiêu chuẩn bạn muốn xóa khỏi danh sách.</value>
+  </data>
+  <data name="Loc_bcec5695" xml:space="preserve">
+    <value>Bạn có muốn đặt lại danh sách thông số kỹ thuật được sử dụng thường xuyên về mặc định của hệ thống không?</value>
+  </data>
+  <data name="Loc_deaba096" xml:space="preserve">
+    <value>Đối với chiều rộng, vui lòng nhập số hợp lệ trong khoảng từ 5mm đến 500mm.</value>
+  </data>
+  <data name="Loc_9ff8ab2e" xml:space="preserve">
+    <value>Đối với chiều cao, vui lòng nhập số hợp lệ trong khoảng từ 5mm đến 500mm.</value>
+  </data>
+  <data name="Loc_3979f470" xml:space="preserve">
+    <value>Không thể tìm thấy tệp PDF được chỉ định.</value>
+  </data>
+  <data name="Loc_485dd01b" xml:space="preserve">
+    <value>lỗi tập tin</value>
+  </data>
+  <data name="Loc_3def090f" xml:space="preserve">
+    <value>Kích thước giấy được đặt thành {0}x{1} mm.</value>
+  </data>
+  <data name="Loc_a0da506d" xml:space="preserve">
+    <value>Tiêu chuẩn được chọn đã được lưu dưới dạng '{0}' ({1}x{2}mm).</value>
+  </data>
+  <data name="Loc_3c7c8a14" xml:space="preserve">
+    <value>Đầu tiên chọn chip chuẩn giấy muốn xóa.</value>
+  </data>
+  <data name="Loc_a0a4766e" xml:space="preserve">
+    <value>Ít nhất một tiêu chuẩn phải được duy trì.</value>
+  </data>
+  <data name="Loc_681c86be" xml:space="preserve">
+    <value>Thông số '{0}' đã bị xóa.</value>
+  </data>
+  <data name="Loc_a2175f8f" xml:space="preserve">
+    <value>Tiêu chuẩn '{0}' ({1}x{2}mm) đã được đăng ký.</value>
+  </data>
+  <data name="Loc_4eb54d39" xml:space="preserve">
+    <value>'{0}' ({1}x{2}mm) đã được thêm vào các tiêu chuẩn được sử dụng thường xuyên.</value>
+  </data>
+  <data name="Loc_1725bbc3" xml:space="preserve">
+    <value>Danh sách các tiêu chuẩn giấy thường được sử dụng đã được cập nhật.</value>
+  </data>
+  <data name="Loc_7601480e" xml:space="preserve">
+    <value>Bạn có chắc chắn muốn xóa thông số '{0}' ({1}x{2}mm) không?</value>
+  </data>
+  <data name="Loc_4e2f605d" xml:space="preserve">
+    <value>Vui lòng nhập tên tiêu chuẩn.</value>
+  </data>
+  <data name="Loc_1b676c81" xml:space="preserve">
+    <value>Vui lòng nhập đúng chiều rộng ngang (mm).</value>
+  </data>
+  <data name="Loc_7182dd60" xml:space="preserve">
+    <value>Vui lòng nhập đúng chiều cao thẳng đứng (mm).</value>
+  </data>
+  <data name="Loc_2b6cff03" xml:space="preserve">
+    <value>Chiều rộng ngang phải được đặt trong khoảng từ 10mm đến 300mm.</value>
+  </data>
+  <data name="Loc_49f1fd31" xml:space="preserve">
+    <value>Chiều cao dọc phải được đặt trong khoảng từ 10mm đến 300mm.</value>
+  </data>
+  <data name="Loc_285a968a" xml:space="preserve">
+    <value>Trước tiên hãy chọn mục tiêu chuẩn cần sửa đổi.</value>
+  </data>
+  <data name="Loc_ec63f3c3" xml:space="preserve">
+    <value>Chọn tiêu chuẩn nhãn từ danh sách để bắt đầu.</value>
+  </data>
+  <data name="Loc_e573e14b" xml:space="preserve">
+    <value>Chọn tiêu chuẩn để sửa đổi từ danh sách.</value>
+  </data>
+  <data name="Loc_8d5af601" xml:space="preserve">
+    <value>Trước tiên hãy chọn máy in bạn sẽ sử dụng để in.</value>
+  </data>
+  <data name="Loc_b52b8d1e" xml:space="preserve">
+    <value>Chọn máy in</value>
+  </data>
+  <data name="Loc_4fa0cced" xml:space="preserve">
+    <value>ℹ️ {0} máy in nhãn được cài đặt trên hệ thống được phát hiện</value>
+  </data>
+  <data name="Loc_99719cc8" xml:space="preserve">
+    <value>⚠️Chưa cài đặt máy in nhãn. Sau khi cài đặt trình điều khiển, nhấp vào [🔄 Làm mới].</value>
+  </data>
+  <data name="Loc_f6bc098a" xml:space="preserve">
+    <value>Trạng thái: 🔴Không có máy in</value>
+  </data>
+  <data name="Loc_120cbce1" xml:space="preserve">
+    <value>Cổng: {0}_PH1__</value>
+  </data>
+  <data name="Loc_f92d6ad7" xml:space="preserve">
+    <value>Trạng thái: Đã chọn (Bạn có thể kiểm tra xem nó có hoạt động với [Kiểm tra kết nối] bên dưới không)</value>
+  </data>
+  <data name="Loc_e57f5fb0" xml:space="preserve">
+    <value>✅ Lựa chọn hiện tại: [{0}] ({1}: {2})</value>
+  </data>
+  <data name="Loc_46137898" xml:space="preserve">
+    <value>Tình trạng: Không có sẵn</value>
+  </data>
+  <data name="Loc_84a3febf" xml:space="preserve">
+    <value>Vui lòng chọn máy in để kết nối trước.</value>
+  </data>
+  <data name="Loc_bff7686a" xml:space="preserve">
+    <value>[{0}] Kết nối với máy in đã được thiết lập!
 
-Hãy thử chạy [📄 Kiểm tra kết nối] hoặc [🎯 Cảm biến giấy] bên dưới mà không đóng cửa sổ.</value></data><data name="Loc_6d04fc39" xml:space="preserve"><value>Kết nối máy in hoàn tất</value></data><data name="Loc_5083d2a1" xml:space="preserve"><value>Vui lòng chọn máy in trước.</value></data><data name="Loc_24ecab42" xml:space="preserve"><value>[{0}] Lệnh kiểm tra kết nối (nạp một nhãn) tới máy in đã được gửi thành công.</value></data><data name="Loc_36175d05" xml:space="preserve"><value>Kiểm tra kết nối đã hoàn tất</value></data><data name="Loc_6de3104c" xml:space="preserve"><value>Không gửi được lệnh kiểm tra kết nối: {0}
+Hãy thử chạy [📄 Kiểm tra kết nối] hoặc [🎯 Cảm biến giấy] bên dưới mà không đóng cửa sổ.</value>
+  </data>
+  <data name="Loc_6d04fc39" xml:space="preserve">
+    <value>Kết nối máy in hoàn tất</value>
+  </data>
+  <data name="Loc_5083d2a1" xml:space="preserve">
+    <value>Vui lòng chọn máy in trước.</value>
+  </data>
+  <data name="Loc_24ecab42" xml:space="preserve">
+    <value>[{0}] Lệnh kiểm tra kết nối (nạp một nhãn) tới máy in đã được gửi thành công.</value>
+  </data>
+  <data name="Loc_36175d05" xml:space="preserve">
+    <value>Kiểm tra kết nối đã hoàn tất</value>
+  </data>
+  <data name="Loc_6de3104c" xml:space="preserve">
+    <value>Không gửi được lệnh kiểm tra kết nối: {0}
 
-Kiểm tra nguồn máy in và trạng thái kết nối USB.</value></data><data name="Loc_23f2e619" xml:space="preserve"><value>Lỗi kiểm tra kết nối: {0}</value></data><data name="Loc_2510955a" xml:space="preserve"><value>[{0}] Lệnh cảm biến giấy (tự động đo và hiệu chỉnh) đã được gửi tới máy in.
-Nạp 1 đến 2 tờ giấy và hoàn thành phép đo cảm biến.</value></data><data name="Loc_e49c128f" xml:space="preserve"><value>Cảm biến giấy đã hoàn thành</value></data><data name="Loc_3f4f8610" xml:space="preserve"><value>Việc truyền lệnh cảm biến giấy không thành công: {0}
+Kiểm tra nguồn máy in và trạng thái kết nối USB.</value>
+  </data>
+  <data name="Loc_23f2e619" xml:space="preserve">
+    <value>Lỗi kiểm tra kết nối: {0}</value>
+  </data>
+  <data name="Loc_2510955a" xml:space="preserve">
+    <value>[{0}] Lệnh cảm biến giấy (tự động đo và hiệu chỉnh) đã được gửi tới máy in.
+Nạp 1 đến 2 tờ giấy và hoàn thành phép đo cảm biến.</value>
+  </data>
+  <data name="Loc_e49c128f" xml:space="preserve">
+    <value>Cảm biến giấy đã hoàn thành</value>
+  </data>
+  <data name="Loc_3f4f8610" xml:space="preserve">
+    <value>Việc truyền lệnh cảm biến giấy không thành công: {0}
 
-Kiểm tra kết nối cáp và nguồn điện của máy in.</value></data><data name="Loc_dfe8cfa3" xml:space="preserve"><value>Lỗi cảm biến giấy: {0}</value></data><data name="Loc_2f21f8b8" xml:space="preserve"><value>[{0}] Bạn có muốn in nhãn Tự chẩn đoán phần cứng (SELFTEST) bằng máy in của mình không?</value></data><data name="Loc_d8493a55" xml:space="preserve"><value>Tự kiểm tra in ấn</value></data><data name="Loc_d080b269" xml:space="preserve"><value>Lệnh in tự kiểm tra đã được gửi.</value></data><data name="Loc_4ed1c7b4" xml:space="preserve"><value>tự kiểm tra</value></data><data name="Loc_b5d55fb1" xml:space="preserve"><value>Truyền lệnh không thành công: {0}
+Kiểm tra kết nối cáp và nguồn điện của máy in.</value>
+  </data>
+  <data name="Loc_dfe8cfa3" xml:space="preserve">
+    <value>Lỗi cảm biến giấy: {0}</value>
+  </data>
+  <data name="Loc_2f21f8b8" xml:space="preserve">
+    <value>[{0}] Bạn có muốn in nhãn Tự chẩn đoán phần cứng (SELFTEST) bằng máy in của mình không?</value>
+  </data>
+  <data name="Loc_d8493a55" xml:space="preserve">
+    <value>Tự kiểm tra in ấn</value>
+  </data>
+  <data name="Loc_d080b269" xml:space="preserve">
+    <value>Lệnh in tự kiểm tra đã được gửi.</value>
+  </data>
+  <data name="Loc_4ed1c7b4" xml:space="preserve">
+    <value>tự kiểm tra</value>
+  </data>
+  <data name="Loc_b5d55fb1" xml:space="preserve">
+    <value>Truyền lệnh không thành công: {0}
 
-Kiểm tra kết nối cáp và nguồn máy in.</value></data><data name="Loc_ba9d7434" xml:space="preserve"><value>Lỗi lệnh tự kiểm tra: {0}</value></data><data name="Loc_00566ab4" xml:space="preserve"><value>Chi tiết máy in (TSPL)</value></data><data name="Loc_7110f177" xml:space="preserve"><value>Truy xuất thông tin máy in không thành công: {0}</value></data><data name="Loc_28c960db" xml:space="preserve"><value>Vui lòng chọn máy in để kết nối.</value></data><data name="Loc_3df66f65" xml:space="preserve"><value>Tổng cộng {0} trường hợp được liên kết</value></data><data name="Loc_217e0f7c" xml:space="preserve"><value>In tất cả dữ liệu (1 đến {0} hàng, tổng số {1} mục)</value></data><data name="Loc_90b35c63" xml:space="preserve"><value>Chỉ in trang xem trước hiện tại (dòng {0})</value></data><data name="Loc_1372687b" xml:space="preserve"><value>In toàn bộ trang (1 đến {0} trang, tổng cộng {1} tờ)</value></data><data name="Loc_d685dde3" xml:space="preserve"><value>Chỉ in trang hiện tại (trang {0})</value></data><data name="Loc_dbb7b5b1" xml:space="preserve"><value>{0}열 × {1}행 · 전체 {2:0.#}×{3:0.#}mm</value></data><data name="Loc_7bc9a66c" xml:space="preserve"><value>Đã xảy ra lỗi trong lệnh nạp giấy: {0}</value></data><data name="Loc_28058c60" xml:space="preserve"><value>Vui lòng chọn máy in bạn muốn in.</value></data><data name="Loc_91546872" xml:space="preserve"><value>Hàng hiện tại (hàng {0}) đã in xong {1} tờ nhãn.</value></data><data name="Loc_c653cd7e" xml:space="preserve"><value>Vui lòng nhập đúng số trang cần in. (Ví dụ: 1, 3, 5-8)</value></data><data name="Loc_a4b06998" xml:space="preserve"><value>Hướng dẫn nhập trang</value></data><data name="Loc_39a16a49" xml:space="preserve"><value>지정 페이지 인쇄 완료: 총 {0}개 중 {1}건 성공 (각 {2}매)</value></data><data name="Loc_a0d3d4da" xml:space="preserve"><value>Info 폴더를 여는 중 오류가 발생했습니다: {0}</value></data><data name="Loc_019eea1d" xml:space="preserve"><value>라벨마스터 {0} 시작 중...</value></data><data name="Loc_a18bc8e7" xml:space="preserve"><value>Không có máy in nhãn được kết nối.</value></data><data name="Loc_7221932c" xml:space="preserve"><value>Không có máy in nhãn nào được kết nối</value></data><data name="Loc_0b965d57" xml:space="preserve"><value>프린터 미연결</value></data><data name="Loc_ffe055d1" xml:space="preserve"><value>연결된 라벨 프린터가 없거나 전원이 꺼져 있습니다.</value></data><data name="Loc_7fd6f437" xml:space="preserve"><value>Lỗi phát hiện máy in: {0}</value></data><data name="Loc_13a68106" xml:space="preserve"><value>Không thể kiểm tra trạng thái máy in</value></data><data name="Loc_24ffd607" xml:space="preserve"><value>라벨 {0}×{1} mm</value></data><data name="Loc_5c979911" xml:space="preserve"><value>Đã xảy ra lỗi khi mở trang web chính thức: {0}</value></data><data name="Loc_f613c3d8" xml:space="preserve"><value>정품 소모품 몰 링크를 여는 중 오류가 발생했습니다: {0}</value></data><data name="Loc_b4bdfb5c" xml:space="preserve"><value>프린터 연결 상태를 새로고침했습니다.</value></data><data name="Loc_2cfb25dc" xml:space="preserve"><value>프린터 상태</value></data><data name="Loc_8f053f2b" xml:space="preserve"><value>현재 온라인(연결됨) 상태인 라벨 프린터가 없습니다.
-프린터 전원 및 케이블 연결을 확인하세요.</value></data><data name="Loc_ebbc6d89" xml:space="preserve"><value>피드 명령 전송에 실패했습니다. 프린터 오프라인 상태를 확인하세요.</value></data><data name="Loc_2380f59c" xml:space="preserve"><value>피드 명령 오류: {0}</value></data><data name="Loc_25dd8db8" xml:space="preserve"><value>현재 온라인 상태인 라벨 프린터가 없습니다.</value></data><data name="Loc_82429649" xml:space="preserve"><value>홈 정렬 명령 전송에 실패했습니다.</value></data><data name="Loc_49f4fb87" xml:space="preserve"><value>홈 정렬 오류: {0}</value></data><data name="Loc_0de6ea01" xml:space="preserve"><value>센서 자동 측정 및 보정 명령이 전송되었습니다.
-프린터가 용지 1~2장을 급지하며 측정을 완료합니다.</value></data><data name="Loc_a3409825" xml:space="preserve"><value>센서 측정</value></data><data name="Loc_e83c247d" xml:space="preserve"><value>명령 전송에 실패했습니다.</value></data><data name="Loc_2f9e7b98" xml:space="preserve"><value>Lỗi hiệu chỉnh cảm biến: {0}</value></data><data name="Loc_992d613a" xml:space="preserve"><value>[{0}] 프린터로 자체 하드웨어 진단(SELFTEST) 라벨을 인쇄하시겠습니까?
-프린터의 IP, 펌웨어 버전, 센서 전압 등이 인쇄됩니다.</value></data><data name="Loc_c6bda514" xml:space="preserve"><value>셀프 테스트 명령 전송에 실패했습니다.</value></data><data name="Loc_13741cdc" xml:space="preserve"><value>저장일: {0}</value></data><data name="Loc_08de9673" xml:space="preserve"><value>프린터 설정 열기 오류: {0}</value></data><data name="Loc_c09d2c3b" xml:space="preserve"><value>기본 라벨 규격으로 복원되었습니다.</value></data><data name="Loc_b241c8b7" xml:space="preserve"><value>가로(Width) 크기는 1 ~ 500 mm 사이의 정수로 입력해 주세요.</value></data><data name="Loc_d6c530f0" xml:space="preserve"><value>입력 확인</value></data><data name="Loc_9bc7f391" xml:space="preserve"><value>세로(Height) 크기는 1 ~ 500 mm 사이의 정수로 입력해 주세요.</value></data><data name="Loc_acd8b0c0" xml:space="preserve"><value>💾 저장 후 터치 완료</value></data><data name="Loc_4c6afe12" xml:space="preserve"><value>편집한 서식을 저장하고 터치 메뉴 카드 설정으로 돌아갑니다.</value></data><data name="Loc_b0a050e5" xml:space="preserve"><value>등록할 라벨 디자인이 없습니다.</value></data><data name="Loc_4f53cb47" xml:space="preserve"><value>현재 라벨 서식을 저장하지 못했습니다.</value></data><data name="Loc_9af3c3c7" xml:space="preserve"><value>⚡ '{0}' 메뉴가 터치 패드 [{1}] 카테고리에 등록되었습니다.</value></data><data name="Loc_c4ce4b03" xml:space="preserve"><value>터치 패드 등록 중 오류가 발생했습니다: {0}</value></data><data name="Loc_d2210158" xml:space="preserve"><value>최소 1개 이상의 페이지가 필요합니다.</value></data><data name="Loc_4c791c33" xml:space="preserve"><value>지원되는 파일(이미지, PDF, 엑셀 *.xlsx/*.xls, 템플릿 *.lbm)을 드래그해 주세요.</value></data><data name="Loc_b25e21ad" xml:space="preserve"><value>파일 형식 알림</value></data><data name="Loc_7665e6db" xml:space="preserve"><value>구매 완료</value></data><data name="Loc_5cc1f97d" xml:space="preserve"><value>🟢 이미 영구 라이선스를 보유하고 계십니다.</value></data><data name="Loc_d3591602" xml:space="preserve"><value>모든 기능을 횟수와 기간 제한 없이 사용하실 수 있습니다.</value></data><data name="Loc_53cc9bb4" xml:space="preserve"><value>✓ 이미 보유 중인 기능입니다</value></data><data name="Loc_87b03ca8" xml:space="preserve"><value>체험 D-{0} · 오늘 0/3회</value></data><data name="Loc_15958fbf" xml:space="preserve"><value>⏳ 오늘 무료 체험 티켓(3회)을 모두 사용하셨습니다.</value></data><data name="Loc_a1837156" xml:space="preserve"><value>내일 자정(00:00)에 티켓 3회가 다시 충전됩니다. (남은 체험 기간: {0}일)
-기다리지 않고 지금 바로 영구 소장 구매하시면 무제한으로 즉시 출력할 수 있습니다.</value></data><data name="Loc_552a0ba1" xml:space="preserve"><value>체험 D-{0} · {1}/3회</value></data><data name="Loc_c8faca64" xml:space="preserve"><value>🎁 현재 7일 무료 체험 중입니다 (남은 일수: {0}일)</value></data><data name="Loc_bded3015" xml:space="preserve"><value>오늘 남은 무료 티켓: {0}/{1}회. 영구 구매 시 티켓 제한과 체험 만료 없이 평생 사용 가능합니다.</value></data><data name="Loc_61597d10" xml:space="preserve"><value>체험 만료 · 잠김</value></data><data name="Loc_d2f8196b" xml:space="preserve"><value>체험 기간 만료 후에는 해당 스튜디오 진입이 차단됩니다.
-Microsoft Store에서 단품으로 영구 잠금 해제하시면 바로 이어서 사용하실 수 있습니다.</value></data><data name="Loc_33cda942" xml:space="preserve"><value>⏳ Microsoft Store 결제창 연결 중...</value></data><data name="Loc_6865fdda" xml:space="preserve"><value>동기화 완료</value></data><data name="Loc_f8e38de9" xml:space="preserve"><value>열 수 있는 PDF 페이지가 없습니다.</value></data><data name="Loc_72dc2818" xml:space="preserve"><value>⚠️ 구분선이 바코드/글자에 {0}곳 걸렸습니다 (감지된 행: {1}행). [✨ AI 자동 감지·정렬]을 눌러보세요.</value></data><data name="Loc_489abfec" xml:space="preserve"><value>'{0}' 규격이 저장되었습니다.</value></data><data name="Loc_dbe0a5e5" xml:space="preserve"><value>프리셋 저장</value></data><data name="Loc_a10551be" xml:space="preserve"><value>최소 1개 이상의 프리셋이 유지되어야 합니다.</value></data><data name="Loc_56c3c658" xml:space="preserve"><value>'{0}' 프리셋을 삭제하시겠습니까?</value></data><data name="Loc_60731c97" xml:space="preserve"><value>유통기한: {0:yyyy-MM-dd}</value></data><data name="Loc_ceabf283" xml:space="preserve"><value>⏳ 바코드 분할 및 여백 트리밍 중...</value></data><data name="Loc_6a0dda9a" xml:space="preserve"><value>출력할 라벨이 없습니다.</value></data><data name="Loc_9cd53d09" xml:space="preserve"><value>상단에서 출력할 프린터를 선택해 주세요.</value></data><data name="Loc_0b4154de" xml:space="preserve"><value>⏳ 총 {0}개 라벨 인쇄 전송 중...</value></data><data name="Loc_b6e18b12" xml:space="preserve"><value>⏳ {0} / {1} 라벨 인쇄 전송 중...</value></data><data name="Loc_8f068c85" xml:space="preserve"><value>✅ 총 {0}개 × {1}매 출력 완료!</value></data><data name="Loc_91f7aedd" xml:space="preserve"><value>❌ 출력 실패: {0}</value></data><data name="Loc_e876303f" xml:space="preserve"><value>인쇄 오류</value></data><data name="Loc_f4c1c911" xml:space="preserve"><value>저장할 라벨이 없습니다.</value></data><data name="Loc_19d4f04e" xml:space="preserve"><value>⏳ {0} / {1} PDF 페이지 생성 중...</value></data><data name="Loc_d69f65da" xml:space="preserve"><value>📄 저장 완료: {0}</value></data><data name="Loc_ab6ae165" xml:space="preserve"><value>❌ PDF 저장 실패: {0}</value></data><data name="Loc_05990fc4" xml:space="preserve"><value>PDF 저장 오류: {0}</value></data><data name="Loc_aa43af90" xml:space="preserve"><value>바코드 번호를 입력해 주세요.</value></data><data name="Loc_dc462836" xml:space="preserve"><value>EAN-13 규격은 숫자 12~13자리를 입력해야 합니다.</value></data><data name="Loc_27d3a3f8" xml:space="preserve"><value>미리보기 오류: {0}</value></data><data name="Loc_e7138cfd" xml:space="preserve"><value>상단에서 프린터를 선택해 주세요.</value></data><data name="Loc_7231988a" xml:space="preserve"><value>단독 바코드 라벨 {0}매 출력이 전송되었습니다.</value></data><data name="Loc_d9868d85" xml:space="preserve"><value>출력 완료</value></data><data name="Loc_97edc4d7" xml:space="preserve"><value>출력 실패: {0}</value></data><data name="Loc_37dd4fea" xml:space="preserve"><value>바코드 생성/인쇄 오류: {0}</value></data><data name="Loc_cf819f98" xml:space="preserve"><value>↺ 현재 리본 설정이 기본값으로 초기화되었습니다.</value></data><data name="Loc_af575c93" xml:space="preserve"><value>↺ 리본 스튜디오의 모든 설정과 저장 목록이 초기화되었습니다.</value></data><data name="Loc_2dd627d5" xml:space="preserve"><value>📋 '{0}' 템플릿을 불러왔습니다.</value></data><data name="Loc_53cfb820" xml:space="preserve"><value>💾 '{0}' 리본 템플릿이 저장되었습니다.</value></data><data name="Loc_164daa1e" xml:space="preserve"><value>'{0}' 리본 템플릿을 삭제하시겠습니까?</value></data><data name="Loc_cd437a9d" xml:space="preserve"><value>템플릿 삭제</value></data><data name="Loc_995b5be0" xml:space="preserve"><value>🗑 '{0}' 템플릿이 삭제되었습니다.</value></data><data name="Loc_e9fe4e0a" xml:space="preserve"><value>삭제할 템플릿을 먼저 목록에서 선택해 주세요.</value></data><data name="Loc_2cea9fe9" xml:space="preserve"><value>저장할 경조사어 문구를 입력해 주세요.</value></data><data name="Loc_c15eda1c" xml:space="preserve"><value>'{0}' 문구를 삭제하시겠습니까?</value></data><data name="Loc_73768d45" xml:space="preserve"><value>문구 삭제</value></data><data name="Loc_24414eb1" xml:space="preserve"><value>'{0}' 항목을 삭제하시겠습니까?</value></data><data name="Loc_1076fc0f" xml:space="preserve"><value>저장할 보내는 분 문구를 입력해 주세요.</value></data><data name="Loc_cbc77b13" xml:space="preserve"><value>⏳ 화환 리본 인쇄 데이터를 프린터로 전송 중...</value></data><data name="Loc_32f1dac6" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] 화환 리본 출력 전송 완료!</value></data><data name="Loc_cf8a979e" xml:space="preserve"><value>화환 리본 출력이 프린터로 전송되었습니다.</value></data><data name="Loc_c27278e1" xml:space="preserve"><value>↔ '{0}' 위치가 변경되었습니다. (ESC로 편집 종료)</value></data><data name="Loc_9121d503" xml:space="preserve"><value>✅ 편집 모드가 종료되었습니다. (카드를 터치하면 즉시 인쇄됩니다)</value></data><data name="Loc_697b7dd1" xml:space="preserve"><value>✅ 날짜 · 시간 · 순번 양식이 저장되었습니다.</value></data><data name="Loc_048f42e0" xml:space="preserve"><value>카테고리 이름을 입력해 주세요.</value></data><data name="Loc_e20677c0" xml:space="preserve"><value>'전체'는 기본 탭 이름이므로 사용할 수 없습니다.</value></data><data name="Loc_71c388f9" xml:space="preserve"><value>'{0}' 카테고리는 이미 존재합니다.</value></data><data name="Loc_691d065e" xml:space="preserve"><value>중복 확인</value></data><data name="Loc_2508224a" xml:space="preserve"><value>✅ '{0}' 카테고리가 추가되었습니다.</value></data><data name="Loc_3e96e2de" xml:space="preserve"><value>✎ 카테고리가 '{0}' → '{1}'(으)로 변경되었습니다.</value></data><data name="Loc_1d3c263d" xml:space="preserve"><value>🗑 '{0}' 카테고리가 삭제되었습니다.</value></data><data name="Loc_e823dbce" xml:space="preserve"><value>🎨 '{0}' 연결 라벨 디자인이 업데이트되었습니다.</value></data><data name="Loc_e70904e6" xml:space="preserve"><value>편집화면을 여는 중 오류가 발생했습니다: {0}</value></data><data name="Loc_1b95a6e5" xml:space="preserve"><value>🗑 '{0}' 메뉴가 삭제되었습니다.</value></data><data name="Loc_b5f13230" xml:space="preserve"><value>✅ '{0}' 메뉴 설정이 저장되었습니다.</value></data><data name="Loc_4a3d8ae7" xml:space="preserve"><value>📋 '{0}' 메뉴가 복제되었습니다.</value></data><data name="Loc_8e6b9080" xml:space="preserve"><value>⏳ Đang in {0} ({2})...</value></data><data name="Loc_b45fd545" xml:space="preserve"><value>✅ [{0:HH:mm:ss}] {1} ({3}) đã in</value></data><data name="Loc_c2ce4984" xml:space="preserve"><value>변경할 터치 메뉴 카드가 없습니다.</value></data><data name="Loc_91fc4ecf" xml:space="preserve"><value>유효한 가로(15~210mm), 세로(10~300mm) 숫자를 입력해 주세요.</value></data><data name="Loc_720a2076" xml:space="preserve"><value>📐 총 {0}개 카드의 용지 규격이 {1:0}×{2:0} mm로 일괄 변경되었습니다.</value></data><data name="Loc_bf0e8b7c" xml:space="preserve"><value>변경 대상 카드가 없습니다.</value></data><data name="Loc_1cdada32" xml:space="preserve"><value>➕ '{0}' 메뉴가 '{1}' 카테고리에 추가되었습니다.</value></data><data name="Loc_21a95007" xml:space="preserve"><value>터치 패드 설정이 저장되었습니다.</value></data><data name="Loc_1ec962d6" xml:space="preserve"><value>내보내기 완료</value></data><data name="Loc_8294f45f" xml:space="preserve"><value>{0}개의 메뉴 카드를 불러왔습니다.</value></data><data name="Loc_4cd9a045" xml:space="preserve"><value>가져오기 완료</value></data><data name="Loc_30f3519b" xml:space="preserve"><value>가져오기 오류: {0}</value></data><data name="Loc_5d1ddc47" xml:space="preserve"><value>최소 1개 이상의 폰트가 유지되어야 합니다.</value></data><data name="Loc_81cc3343" xml:space="preserve"><value>설정할 프린터를 먼저 선택해 주세요.</value></data><data name="Loc_84aa9624" xml:space="preserve"><value>와이파이 이름(SSID)을 입력해 주세요.</value></data><data name="Loc_8baec352" xml:space="preserve"><value>메뉴(버튼) 이름을 입력해 주세요.</value></data><data name="Loc_d72cc21b" xml:space="preserve"><value>연결할 라벨 서식(.lbm)을 선택하거나 [편집화면에서 새로 디자인]을 눌러 서식을 먼저 만들어 주세요.</value></data><data name="Loc_7655d5e1" xml:space="preserve"><value>서식 선택 필요</value></data><data name="Loc_c0975516" xml:space="preserve"><value>고급 설정</value></data><data name="Loc_bbd77a91" xml:space="preserve"><value>프린터 변경 중 오류가 발생했습니다: {0}</value></data><data name="Loc_61dfece5" xml:space="preserve"><value>프린터 목록 업데이트 중 오류가 발생했습니다: {0}</value></data><data name="Loc_cd6b4bb0" xml:space="preserve"><value>CALIBRATION 명령어 전송 실패: {0}</value></data><data name="Loc_7c5f46bd" xml:space="preserve"><value>바코드 컬럼 선택</value></data><data name="Loc_d3ae9586" xml:space="preserve"><value>바코드로 사용할 컬럼을 선택하세요:</value></data><data name="Loc_cea1abe9" xml:space="preserve"><value>컬럼 정보를 불러오는 중 오류가 발생했습니다: {0}</value></data><data name="Loc_1f87d755" xml:space="preserve"><value>컬럼을 선택해주세요.</value></data><data name="Loc_2b2fab61" xml:space="preserve"><value>첫 번째 행 미리보기:</value></data><data name="Loc_ef5ea17c" xml:space="preserve"><value>컬럼 설정</value></data><data name="Loc_87438e62" xml:space="preserve"><value>사용할 컬럼을 선택해주세요.</value></data><data name="Loc_0424120c" xml:space="preserve"><value>미리보기 업데이트 중 오류: {0}</value></data><data name="Loc_471e7051" xml:space="preserve"><value>최소 하나의 컬럼을 선택해주세요.</value></data><data name="Loc_6d3bdc5f" xml:space="preserve"><value>비주얼 라벨 레이아웃 에디터</value></data><data name="Loc_40646958" xml:space="preserve"><value>모든 설정을 기본값으로 초기화하시겠습니까?</value></data><data name="Loc_2d7cf974" xml:space="preserve"><value>초기화</value></data><data name="Loc_7220990c" xml:space="preserve"><value>레이아웃 설정 내보내기</value></data><data name="Loc_f4d94266" xml:space="preserve"><value>레이아웃 설정이 성공적으로 내보내졌습니다.</value></data><data name="Loc_2161a495" xml:space="preserve"><value>내보내기 오류: {0}</value></data><data name="Loc_e669c35d" xml:space="preserve"><value>레이아웃 설정 가져오기</value></data><data name="Loc_50b2d806" xml:space="preserve"><value>레이아웃 설정을 성공적으로 가져왔습니다.</value></data><data name="Loc_a0a456de" xml:space="preserve"><value>편집 중: {0}</value></data><data name="Loc_774fe686" xml:space="preserve"><value>라이선스 파일을 찾을 수 없습니다.</value></data><data name="Loc_c110ef2e" xml:space="preserve"><value>라이선스 파일을 읽는 중 오류가 발생했습니다: {0}</value></data><data name="Loc_3c9a268c" xml:space="preserve"><value>본 프로그램은 체험판(Demo) 버전입니다.
-엑셀 데이터 로드 시 최대 5행으로 기능이 제한됩니다.</value></data><data name="Loc_8e5ef88c" xml:space="preserve"><value>컬럼1</value></data><data name="Loc_353e78e5" xml:space="preserve"><value>컬럼2</value></data><data name="Loc_e290c9bf" xml:space="preserve"><value>컬럼3</value></data><data name="Loc_3d161d55" xml:space="preserve"><value>컬럼4</value></data><data name="Loc_a1f4a32f" xml:space="preserve"><value>프린터가 선택되지 않았습니다.</value></data><data name="Loc_217ddf35" xml:space="preserve"><value>인쇄할 데이터가 없습니다.</value></data><data name="Loc_bd022806" xml:space="preserve"><value>인쇄 중 메모리 접근 오류가 발생했습니다: {0}</value></data><data name="Loc_d8647479" xml:space="preserve"><value>출력할 데이터가 없습니다.</value></data><data name="Loc_c6c4d9d1" xml:space="preserve"><value>출력 처리 중 오류가 발생했습니다: {0}</value></data><data name="Loc_0b469415" xml:space="preserve"><value>프린터 준비중..</value></data><data name="Loc_f0ff96b0" xml:space="preserve"><value>연결된 프린터 없음</value></data><data name="Loc_c34a418a" xml:space="preserve"><value>시리얼번호 매칭 실패</value></data><data name="Loc_b6e744b0" xml:space="preserve"><value>레이아웃 설정 창을 열 수 없습니다.
-{0}</value></data><data name="Loc_6206746c" xml:space="preserve"><value>엑셀 데이터가 로드되지 않았습니다.
-먼저 엑셀 연동을 활성화하고 파일을 선택해주세요.</value></data><data name="Loc_de335bb3" xml:space="preserve"><value>연동 파일: {0}</value></data><data name="Loc_623bf18e" xml:space="preserve"><value>컬럼1:</value></data><data name="Loc_bca77965" xml:space="preserve"><value>컬럼2:</value></data><data name="Loc_df4ffc77" xml:space="preserve"><value>컬럼3:</value></data><data name="Loc_e7535a03" xml:space="preserve"><value>컬럼4:</value></data><data name="Loc_db22657f" xml:space="preserve"><value>링크를 열 수 없습니다.
-{0}</value></data><data name="Loc_68850ae9" xml:space="preserve"><value>공통문구</value></data><data name="Loc_27b897ce" xml:space="preserve"><value>엑셀 파일(.xlsx, .xlsm, .csv)만 지원합니다.</value></data><data name="Loc_f24d13ed" xml:space="preserve"><value>엑셀 파일 열기 오류: {0}</value></data><data name="Loc_c3c2d311" xml:space="preserve"><value>HOME 명령어 전송 실패: {0}</value></data><data name="Loc_599cb1c0" xml:space="preserve"><value>엑셀 데이터가 로드되지 않았습니다.</value></data><data name="Loc_6661f89c" xml:space="preserve"><value>검색할 값을 입력해주세요.</value></data><data name="Loc_7acc2071" xml:space="preserve"><value>입력한 값과 일치하는 행을 찾을 수 없습니다.</value></data><data name="Loc_3ddaaac5" xml:space="preserve"><value>검색 실패</value></data><data name="Loc_73261f67" xml:space="preserve"><value>검색 중 오류가 발생했습니다: {0}</value></data><data name="Loc_1b274a1e" xml:space="preserve"><value>라벨 크기: {0}x{1}mm</value></data><data name="Loc_e5a0536d" xml:space="preserve"><value>엑셀 파일 선택</value></data><data name="Loc_b4b319f5" xml:space="preserve"><value>CSV 파일이 성공적으로 로드되었습니다.
+Kiểm tra kết nối cáp và nguồn máy in.</value>
+  </data>
+  <data name="Loc_ba9d7434" xml:space="preserve">
+    <value>Lỗi lệnh tự kiểm tra: {0}</value>
+  </data>
+  <data name="Loc_00566ab4" xml:space="preserve">
+    <value>Chi tiết máy in (TSPL)</value>
+  </data>
+  <data name="Loc_7110f177" xml:space="preserve">
+    <value>Truy xuất thông tin máy in không thành công: {0}</value>
+  </data>
+  <data name="Loc_28c960db" xml:space="preserve">
+    <value>Vui lòng chọn máy in để kết nối.</value>
+  </data>
+  <data name="Loc_3df66f65" xml:space="preserve">
+    <value>Tổng cộng {0} trường hợp được liên kết</value>
+  </data>
+  <data name="Loc_217e0f7c" xml:space="preserve">
+    <value>In tất cả dữ liệu (1 đến {0} hàng, tổng số {1} mục)</value>
+  </data>
+  <data name="Loc_90b35c63" xml:space="preserve">
+    <value>Chỉ in trang xem trước hiện tại (dòng {0})</value>
+  </data>
+  <data name="Loc_1372687b" xml:space="preserve">
+    <value>In toàn bộ trang (1 đến {0} trang, tổng cộng {1} tờ)</value>
+  </data>
+  <data name="Loc_d685dde3" xml:space="preserve">
+    <value>Chỉ in trang hiện tại (trang {0})</value>
+  </data>
+  <data name="Loc_dbb7b5b1" xml:space="preserve">
+    <value>{0}열 × {1}행 · 전체 {2:0.#}×{3:0.#}mm</value>
+  </data>
+  <data name="Loc_7bc9a66c" xml:space="preserve">
+    <value>Đã xảy ra lỗi trong lệnh nạp giấy: {0}</value>
+  </data>
+  <data name="Loc_28058c60" xml:space="preserve">
+    <value>Vui lòng chọn máy in bạn muốn in.</value>
+  </data>
+  <data name="Loc_91546872" xml:space="preserve">
+    <value>Hàng hiện tại (hàng {0}) đã in xong {1} tờ nhãn.</value>
+  </data>
+  <data name="Loc_c653cd7e" xml:space="preserve">
+    <value>Vui lòng nhập đúng số trang cần in. (Ví dụ: 1, 3, 5-8)</value>
+  </data>
+  <data name="Loc_a4b06998" xml:space="preserve">
+    <value>Hướng dẫn nhập trang</value>
+  </data>
+  <data name="Loc_39a16a49" xml:space="preserve">
+    <value>지정 페이지 인쇄 완료: 총 {0}개 중 {1}건 성공 (각 {2}매)</value>
+  </data>
+  <data name="Loc_a0d3d4da" xml:space="preserve">
+    <value>Info 폴더를 여는 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_019eea1d" xml:space="preserve">
+    <value>라벨마스터 {0} 시작 중...</value>
+  </data>
+  <data name="Loc_a18bc8e7" xml:space="preserve">
+    <value>Không có máy in nhãn được kết nối.</value>
+  </data>
+  <data name="Loc_7221932c" xml:space="preserve">
+    <value>Không có máy in nhãn nào được kết nối</value>
+  </data>
+  <data name="Loc_0b965d57" xml:space="preserve">
+    <value>프린터 미연결</value>
+  </data>
+  <data name="Loc_ffe055d1" xml:space="preserve">
+    <value>연결된 라벨 프린터가 없거나 전원이 꺼져 있습니다.</value>
+  </data>
+  <data name="Loc_7fd6f437" xml:space="preserve">
+    <value>Lỗi phát hiện máy in: {0}</value>
+  </data>
+  <data name="Loc_13a68106" xml:space="preserve">
+    <value>Không thể kiểm tra trạng thái máy in</value>
+  </data>
+  <data name="Loc_24ffd607" xml:space="preserve">
+    <value>라벨 {0}×{1} mm</value>
+  </data>
+  <data name="Loc_5c979911" xml:space="preserve">
+    <value>Đã xảy ra lỗi khi mở trang web chính thức: {0}</value>
+  </data>
+  <data name="Loc_f613c3d8" xml:space="preserve">
+    <value>정품 소모품 몰 링크를 여는 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_b4bdfb5c" xml:space="preserve">
+    <value>프린터 연결 상태를 새로고침했습니다.</value>
+  </data>
+  <data name="Loc_2cfb25dc" xml:space="preserve">
+    <value>프린터 상태</value>
+  </data>
+  <data name="Loc_8f053f2b" xml:space="preserve">
+    <value>현재 온라인(연결됨) 상태인 라벨 프린터가 없습니다.
+프린터 전원 및 케이블 연결을 확인하세요.</value>
+  </data>
+  <data name="Loc_ebbc6d89" xml:space="preserve">
+    <value>피드 명령 전송에 실패했습니다. 프린터 오프라인 상태를 확인하세요.</value>
+  </data>
+  <data name="Loc_2380f59c" xml:space="preserve">
+    <value>피드 명령 오류: {0}</value>
+  </data>
+  <data name="Loc_25dd8db8" xml:space="preserve">
+    <value>현재 온라인 상태인 라벨 프린터가 없습니다.</value>
+  </data>
+  <data name="Loc_82429649" xml:space="preserve">
+    <value>홈 정렬 명령 전송에 실패했습니다.</value>
+  </data>
+  <data name="Loc_49f4fb87" xml:space="preserve">
+    <value>홈 정렬 오류: {0}</value>
+  </data>
+  <data name="Loc_0de6ea01" xml:space="preserve">
+    <value>센서 자동 측정 및 보정 명령이 전송되었습니다.
+프린터가 용지 1~2장을 급지하며 측정을 완료합니다.</value>
+  </data>
+  <data name="Loc_a3409825" xml:space="preserve">
+    <value>센서 측정</value>
+  </data>
+  <data name="Loc_e83c247d" xml:space="preserve">
+    <value>명령 전송에 실패했습니다.</value>
+  </data>
+  <data name="Loc_2f9e7b98" xml:space="preserve">
+    <value>Lỗi hiệu chỉnh cảm biến: {0}</value>
+  </data>
+  <data name="Loc_992d613a" xml:space="preserve">
+    <value>[{0}] 프린터로 자체 하드웨어 진단(SELFTEST) 라벨을 인쇄하시겠습니까?
+프린터의 IP, 펌웨어 버전, 센서 전압 등이 인쇄됩니다.</value>
+  </data>
+  <data name="Loc_c6bda514" xml:space="preserve">
+    <value>셀프 테스트 명령 전송에 실패했습니다.</value>
+  </data>
+  <data name="Loc_13741cdc" xml:space="preserve">
+    <value>저장일: {0}</value>
+  </data>
+  <data name="Loc_08de9673" xml:space="preserve">
+    <value>프린터 설정 열기 오류: {0}</value>
+  </data>
+  <data name="Loc_c09d2c3b" xml:space="preserve">
+    <value>기본 라벨 규격으로 복원되었습니다.</value>
+  </data>
+  <data name="Loc_b241c8b7" xml:space="preserve">
+    <value>가로(Width) 크기는 1 ~ 500 mm 사이의 정수로 입력해 주세요.</value>
+  </data>
+  <data name="Loc_d6c530f0" xml:space="preserve">
+    <value>입력 확인</value>
+  </data>
+  <data name="Loc_9bc7f391" xml:space="preserve">
+    <value>세로(Height) 크기는 1 ~ 500 mm 사이의 정수로 입력해 주세요.</value>
+  </data>
+  <data name="Loc_acd8b0c0" xml:space="preserve">
+    <value>💾 저장 후 터치 완료</value>
+  </data>
+  <data name="Loc_4c6afe12" xml:space="preserve">
+    <value>편집한 서식을 저장하고 터치 메뉴 카드 설정으로 돌아갑니다.</value>
+  </data>
+  <data name="Loc_b0a050e5" xml:space="preserve">
+    <value>등록할 라벨 디자인이 없습니다.</value>
+  </data>
+  <data name="Loc_4f53cb47" xml:space="preserve">
+    <value>현재 라벨 서식을 저장하지 못했습니다.</value>
+  </data>
+  <data name="Loc_9af3c3c7" xml:space="preserve">
+    <value>⚡ '{0}' 메뉴가 터치 패드 [{1}] 카테고리에 등록되었습니다.</value>
+  </data>
+  <data name="Loc_c4ce4b03" xml:space="preserve">
+    <value>터치 패드 등록 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_d2210158" xml:space="preserve">
+    <value>최소 1개 이상의 페이지가 필요합니다.</value>
+  </data>
+  <data name="Loc_4c791c33" xml:space="preserve">
+    <value>지원되는 파일(이미지, PDF, 엑셀 *.xlsx/*.xls, 템플릿 *.lbm)을 드래그해 주세요.</value>
+  </data>
+  <data name="Loc_b25e21ad" xml:space="preserve">
+    <value>파일 형식 알림</value>
+  </data>
+  <data name="Loc_7665e6db" xml:space="preserve">
+    <value>구매 완료</value>
+  </data>
+  <data name="Loc_5cc1f97d" xml:space="preserve">
+    <value>🟢 이미 영구 라이선스를 보유하고 계십니다.</value>
+  </data>
+  <data name="Loc_d3591602" xml:space="preserve">
+    <value>모든 기능을 횟수와 기간 제한 없이 사용하실 수 있습니다.</value>
+  </data>
+  <data name="Loc_53cc9bb4" xml:space="preserve">
+    <value>✓ 이미 보유 중인 기능입니다</value>
+  </data>
+  <data name="Loc_87b03ca8" xml:space="preserve">
+    <value>체험 D-{0} · 오늘 0/3회</value>
+  </data>
+  <data name="Loc_15958fbf" xml:space="preserve">
+    <value>⏳ 오늘 무료 체험 티켓(3회)을 모두 사용하셨습니다.</value>
+  </data>
+  <data name="Loc_a1837156" xml:space="preserve">
+    <value>내일 자정(00:00)에 티켓 3회가 다시 충전됩니다. (남은 체험 기간: {0}일)
+기다리지 않고 지금 바로 영구 소장 구매하시면 무제한으로 즉시 출력할 수 있습니다.</value>
+  </data>
+  <data name="Loc_552a0ba1" xml:space="preserve">
+    <value>체험 D-{0} · {1}/3회</value>
+  </data>
+  <data name="Loc_c8faca64" xml:space="preserve">
+    <value>🎁 현재 7일 무료 체험 중입니다 (남은 일수: {0}일)</value>
+  </data>
+  <data name="Loc_bded3015" xml:space="preserve">
+    <value>오늘 남은 무료 티켓: {0}/{1}회. 영구 구매 시 티켓 제한과 체험 만료 없이 평생 사용 가능합니다.</value>
+  </data>
+  <data name="Loc_61597d10" xml:space="preserve">
+    <value>체험 만료 · 잠김</value>
+  </data>
+  <data name="Loc_d2f8196b" xml:space="preserve">
+    <value>체험 기간 만료 후에는 해당 스튜디오 진입이 차단됩니다.
+Microsoft Store에서 단품으로 영구 잠금 해제하시면 바로 이어서 사용하실 수 있습니다.</value>
+  </data>
+  <data name="Loc_33cda942" xml:space="preserve">
+    <value>⏳ Microsoft Store 결제창 연결 중...</value>
+  </data>
+  <data name="Loc_6865fdda" xml:space="preserve">
+    <value>동기화 완료</value>
+  </data>
+  <data name="Loc_f8e38de9" xml:space="preserve">
+    <value>열 수 있는 PDF 페이지가 없습니다.</value>
+  </data>
+  <data name="Loc_72dc2818" xml:space="preserve">
+    <value>⚠️ 구분선이 바코드/글자에 {0}곳 걸렸습니다 (감지된 행: {1}행). [✨ AI 자동 감지·정렬]을 눌러보세요.</value>
+  </data>
+  <data name="Loc_489abfec" xml:space="preserve">
+    <value>'{0}' 규격이 저장되었습니다.</value>
+  </data>
+  <data name="Loc_dbe0a5e5" xml:space="preserve">
+    <value>프리셋 저장</value>
+  </data>
+  <data name="Loc_a10551be" xml:space="preserve">
+    <value>최소 1개 이상의 프리셋이 유지되어야 합니다.</value>
+  </data>
+  <data name="Loc_56c3c658" xml:space="preserve">
+    <value>'{0}' 프리셋을 삭제하시겠습니까?</value>
+  </data>
+  <data name="Loc_60731c97" xml:space="preserve">
+    <value>유통기한: {0:yyyy-MM-dd}</value>
+  </data>
+  <data name="Loc_ceabf283" xml:space="preserve">
+    <value>⏳ 바코드 분할 및 여백 트리밍 중...</value>
+  </data>
+  <data name="Loc_6a0dda9a" xml:space="preserve">
+    <value>출력할 라벨이 없습니다.</value>
+  </data>
+  <data name="Loc_9cd53d09" xml:space="preserve">
+    <value>상단에서 출력할 프린터를 선택해 주세요.</value>
+  </data>
+  <data name="Loc_0b4154de" xml:space="preserve">
+    <value>⏳ 총 {0}개 라벨 인쇄 전송 중...</value>
+  </data>
+  <data name="Loc_b6e18b12" xml:space="preserve">
+    <value>⏳ {0} / {1} 라벨 인쇄 전송 중...</value>
+  </data>
+  <data name="Loc_8f068c85" xml:space="preserve">
+    <value>✅ 총 {0}개 × {1}매 출력 완료!</value>
+  </data>
+  <data name="Loc_91f7aedd" xml:space="preserve">
+    <value>❌ 출력 실패: {0}</value>
+  </data>
+  <data name="Loc_e876303f" xml:space="preserve">
+    <value>인쇄 오류</value>
+  </data>
+  <data name="Loc_f4c1c911" xml:space="preserve">
+    <value>저장할 라벨이 없습니다.</value>
+  </data>
+  <data name="Loc_19d4f04e" xml:space="preserve">
+    <value>⏳ {0} / {1} PDF 페이지 생성 중...</value>
+  </data>
+  <data name="Loc_d69f65da" xml:space="preserve">
+    <value>📄 저장 완료: {0}</value>
+  </data>
+  <data name="Loc_ab6ae165" xml:space="preserve">
+    <value>❌ PDF 저장 실패: {0}</value>
+  </data>
+  <data name="Loc_05990fc4" xml:space="preserve">
+    <value>PDF 저장 오류: {0}</value>
+  </data>
+  <data name="Loc_aa43af90" xml:space="preserve">
+    <value>바코드 번호를 입력해 주세요.</value>
+  </data>
+  <data name="Loc_dc462836" xml:space="preserve">
+    <value>EAN-13 규격은 숫자 12~13자리를 입력해야 합니다.</value>
+  </data>
+  <data name="Loc_27d3a3f8" xml:space="preserve">
+    <value>미리보기 오류: {0}</value>
+  </data>
+  <data name="Loc_e7138cfd" xml:space="preserve">
+    <value>상단에서 프린터를 선택해 주세요.</value>
+  </data>
+  <data name="Loc_7231988a" xml:space="preserve">
+    <value>단독 바코드 라벨 {0}매 출력이 전송되었습니다.</value>
+  </data>
+  <data name="Loc_d9868d85" xml:space="preserve">
+    <value>출력 완료</value>
+  </data>
+  <data name="Loc_97edc4d7" xml:space="preserve">
+    <value>출력 실패: {0}</value>
+  </data>
+  <data name="Loc_37dd4fea" xml:space="preserve">
+    <value>바코드 생성/인쇄 오류: {0}</value>
+  </data>
+  <data name="Loc_cf819f98" xml:space="preserve">
+    <value>↺ 현재 리본 설정이 기본값으로 초기화되었습니다.</value>
+  </data>
+  <data name="Loc_af575c93" xml:space="preserve">
+    <value>↺ 리본 스튜디오의 모든 설정과 저장 목록이 초기화되었습니다.</value>
+  </data>
+  <data name="Loc_2dd627d5" xml:space="preserve">
+    <value>📋 '{0}' 템플릿을 불러왔습니다.</value>
+  </data>
+  <data name="Loc_53cfb820" xml:space="preserve">
+    <value>💾 '{0}' 리본 템플릿이 저장되었습니다.</value>
+  </data>
+  <data name="Loc_164daa1e" xml:space="preserve">
+    <value>'{0}' 리본 템플릿을 삭제하시겠습니까?</value>
+  </data>
+  <data name="Loc_cd437a9d" xml:space="preserve">
+    <value>템플릿 삭제</value>
+  </data>
+  <data name="Loc_995b5be0" xml:space="preserve">
+    <value>🗑 '{0}' 템플릿이 삭제되었습니다.</value>
+  </data>
+  <data name="Loc_e9fe4e0a" xml:space="preserve">
+    <value>삭제할 템플릿을 먼저 목록에서 선택해 주세요.</value>
+  </data>
+  <data name="Loc_2cea9fe9" xml:space="preserve">
+    <value>저장할 경조사어 문구를 입력해 주세요.</value>
+  </data>
+  <data name="Loc_c15eda1c" xml:space="preserve">
+    <value>'{0}' 문구를 삭제하시겠습니까?</value>
+  </data>
+  <data name="Loc_73768d45" xml:space="preserve">
+    <value>문구 삭제</value>
+  </data>
+  <data name="Loc_24414eb1" xml:space="preserve">
+    <value>'{0}' 항목을 삭제하시겠습니까?</value>
+  </data>
+  <data name="Loc_1076fc0f" xml:space="preserve">
+    <value>저장할 보내는 분 문구를 입력해 주세요.</value>
+  </data>
+  <data name="Loc_cbc77b13" xml:space="preserve">
+    <value>⏳ 화환 리본 인쇄 데이터를 프린터로 전송 중...</value>
+  </data>
+  <data name="Loc_32f1dac6" xml:space="preserve">
+    <value>✅ [{0:HH:mm:ss}] 화환 리본 출력 전송 완료!</value>
+  </data>
+  <data name="Loc_cf8a979e" xml:space="preserve">
+    <value>화환 리본 출력이 프린터로 전송되었습니다.</value>
+  </data>
+  <data name="Loc_c27278e1" xml:space="preserve">
+    <value>↔ '{0}' 위치가 변경되었습니다. (ESC로 편집 종료)</value>
+  </data>
+  <data name="Loc_9121d503" xml:space="preserve">
+    <value>✅ 편집 모드가 종료되었습니다. (카드를 터치하면 즉시 인쇄됩니다)</value>
+  </data>
+  <data name="Loc_697b7dd1" xml:space="preserve">
+    <value>✅ 날짜 · 시간 · 순번 양식이 저장되었습니다.</value>
+  </data>
+  <data name="Loc_048f42e0" xml:space="preserve">
+    <value>카테고리 이름을 입력해 주세요.</value>
+  </data>
+  <data name="Loc_e20677c0" xml:space="preserve">
+    <value>'전체'는 기본 탭 이름이므로 사용할 수 없습니다.</value>
+  </data>
+  <data name="Loc_71c388f9" xml:space="preserve">
+    <value>'{0}' 카테고리는 이미 존재합니다.</value>
+  </data>
+  <data name="Loc_691d065e" xml:space="preserve">
+    <value>중복 확인</value>
+  </data>
+  <data name="Loc_2508224a" xml:space="preserve">
+    <value>✅ '{0}' 카테고리가 추가되었습니다.</value>
+  </data>
+  <data name="Loc_3e96e2de" xml:space="preserve">
+    <value>✎ 카테고리가 '{0}' → '{1}'(으)로 변경되었습니다.</value>
+  </data>
+  <data name="Loc_1d3c263d" xml:space="preserve">
+    <value>🗑 '{0}' 카테고리가 삭제되었습니다.</value>
+  </data>
+  <data name="Loc_e823dbce" xml:space="preserve">
+    <value>🎨 '{0}' 연결 라벨 디자인이 업데이트되었습니다.</value>
+  </data>
+  <data name="Loc_e70904e6" xml:space="preserve">
+    <value>편집화면을 여는 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_1b95a6e5" xml:space="preserve">
+    <value>🗑 '{0}' 메뉴가 삭제되었습니다.</value>
+  </data>
+  <data name="Loc_b5f13230" xml:space="preserve">
+    <value>✅ '{0}' 메뉴 설정이 저장되었습니다.</value>
+  </data>
+  <data name="Loc_4a3d8ae7" xml:space="preserve">
+    <value>📋 '{0}' 메뉴가 복제되었습니다.</value>
+  </data>
+  <data name="Loc_8e6b9080" xml:space="preserve">
+    <value>⏳ Đang in {0} ({2})...</value>
+  </data>
+  <data name="Loc_b45fd545" xml:space="preserve">
+    <value>✅ [{0:HH:mm:ss}] {1} ({3}) đã in</value>
+  </data>
+  <data name="Loc_c2ce4984" xml:space="preserve">
+    <value>변경할 터치 메뉴 카드가 없습니다.</value>
+  </data>
+  <data name="Loc_91fc4ecf" xml:space="preserve">
+    <value>유효한 가로(15~210mm), 세로(10~300mm) 숫자를 입력해 주세요.</value>
+  </data>
+  <data name="Loc_720a2076" xml:space="preserve">
+    <value>📐 총 {0}개 카드의 용지 규격이 {1:0}×{2:0} mm로 일괄 변경되었습니다.</value>
+  </data>
+  <data name="Loc_bf0e8b7c" xml:space="preserve">
+    <value>변경 대상 카드가 없습니다.</value>
+  </data>
+  <data name="Loc_1cdada32" xml:space="preserve">
+    <value>➕ '{0}' 메뉴가 '{1}' 카테고리에 추가되었습니다.</value>
+  </data>
+  <data name="Loc_21a95007" xml:space="preserve">
+    <value>터치 패드 설정이 저장되었습니다.</value>
+  </data>
+  <data name="Loc_1ec962d6" xml:space="preserve">
+    <value>내보내기 완료</value>
+  </data>
+  <data name="Loc_8294f45f" xml:space="preserve">
+    <value>{0}개의 메뉴 카드를 불러왔습니다.</value>
+  </data>
+  <data name="Loc_4cd9a045" xml:space="preserve">
+    <value>가져오기 완료</value>
+  </data>
+  <data name="Loc_30f3519b" xml:space="preserve">
+    <value>가져오기 오류: {0}</value>
+  </data>
+  <data name="Loc_5d1ddc47" xml:space="preserve">
+    <value>최소 1개 이상의 폰트가 유지되어야 합니다.</value>
+  </data>
+  <data name="Loc_81cc3343" xml:space="preserve">
+    <value>설정할 프린터를 먼저 선택해 주세요.</value>
+  </data>
+  <data name="Loc_84aa9624" xml:space="preserve">
+    <value>와이파이 이름(SSID)을 입력해 주세요.</value>
+  </data>
+  <data name="Loc_8baec352" xml:space="preserve">
+    <value>메뉴(버튼) 이름을 입력해 주세요.</value>
+  </data>
+  <data name="Loc_d72cc21b" xml:space="preserve">
+    <value>연결할 라벨 서식(.lbm)을 선택하거나 [편집화면에서 새로 디자인]을 눌러 서식을 먼저 만들어 주세요.</value>
+  </data>
+  <data name="Loc_7655d5e1" xml:space="preserve">
+    <value>서식 선택 필요</value>
+  </data>
+  <data name="Loc_c0975516" xml:space="preserve">
+    <value>고급 설정</value>
+  </data>
+  <data name="Loc_bbd77a91" xml:space="preserve">
+    <value>프린터 변경 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_61dfece5" xml:space="preserve">
+    <value>프린터 목록 업데이트 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_cd6b4bb0" xml:space="preserve">
+    <value>CALIBRATION 명령어 전송 실패: {0}</value>
+  </data>
+  <data name="Loc_7c5f46bd" xml:space="preserve">
+    <value>바코드 컬럼 선택</value>
+  </data>
+  <data name="Loc_d3ae9586" xml:space="preserve">
+    <value>바코드로 사용할 컬럼을 선택하세요:</value>
+  </data>
+  <data name="Loc_cea1abe9" xml:space="preserve">
+    <value>컬럼 정보를 불러오는 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_1f87d755" xml:space="preserve">
+    <value>컬럼을 선택해주세요.</value>
+  </data>
+  <data name="Loc_2b2fab61" xml:space="preserve">
+    <value>첫 번째 행 미리보기:</value>
+  </data>
+  <data name="Loc_ef5ea17c" xml:space="preserve">
+    <value>컬럼 설정</value>
+  </data>
+  <data name="Loc_87438e62" xml:space="preserve">
+    <value>사용할 컬럼을 선택해주세요.</value>
+  </data>
+  <data name="Loc_0424120c" xml:space="preserve">
+    <value>미리보기 업데이트 중 오류: {0}</value>
+  </data>
+  <data name="Loc_471e7051" xml:space="preserve">
+    <value>최소 하나의 컬럼을 선택해주세요.</value>
+  </data>
+  <data name="Loc_6d3bdc5f" xml:space="preserve">
+    <value>비주얼 라벨 레이아웃 에디터</value>
+  </data>
+  <data name="Loc_40646958" xml:space="preserve">
+    <value>모든 설정을 기본값으로 초기화하시겠습니까?</value>
+  </data>
+  <data name="Loc_2d7cf974" xml:space="preserve">
+    <value>초기화</value>
+  </data>
+  <data name="Loc_7220990c" xml:space="preserve">
+    <value>레이아웃 설정 내보내기</value>
+  </data>
+  <data name="Loc_f4d94266" xml:space="preserve">
+    <value>레이아웃 설정이 성공적으로 내보내졌습니다.</value>
+  </data>
+  <data name="Loc_2161a495" xml:space="preserve">
+    <value>내보내기 오류: {0}</value>
+  </data>
+  <data name="Loc_e669c35d" xml:space="preserve">
+    <value>레이아웃 설정 가져오기</value>
+  </data>
+  <data name="Loc_50b2d806" xml:space="preserve">
+    <value>레이아웃 설정을 성공적으로 가져왔습니다.</value>
+  </data>
+  <data name="Loc_a0a456de" xml:space="preserve">
+    <value>편집 중: {0}</value>
+  </data>
+  <data name="Loc_774fe686" xml:space="preserve">
+    <value>라이선스 파일을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Loc_c110ef2e" xml:space="preserve">
+    <value>라이선스 파일을 읽는 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_3c9a268c" xml:space="preserve">
+    <value>본 프로그램은 체험판(Demo) 버전입니다.
+엑셀 데이터 로드 시 최대 5행으로 기능이 제한됩니다.</value>
+  </data>
+  <data name="Loc_8e5ef88c" xml:space="preserve">
+    <value>컬럼1</value>
+  </data>
+  <data name="Loc_353e78e5" xml:space="preserve">
+    <value>컬럼2</value>
+  </data>
+  <data name="Loc_e290c9bf" xml:space="preserve">
+    <value>컬럼3</value>
+  </data>
+  <data name="Loc_3d161d55" xml:space="preserve">
+    <value>컬럼4</value>
+  </data>
+  <data name="Loc_a1f4a32f" xml:space="preserve">
+    <value>프린터가 선택되지 않았습니다.</value>
+  </data>
+  <data name="Loc_217ddf35" xml:space="preserve">
+    <value>인쇄할 데이터가 없습니다.</value>
+  </data>
+  <data name="Loc_bd022806" xml:space="preserve">
+    <value>인쇄 중 메모리 접근 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_d8647479" xml:space="preserve">
+    <value>출력할 데이터가 없습니다.</value>
+  </data>
+  <data name="Loc_c6c4d9d1" xml:space="preserve">
+    <value>출력 처리 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_0b469415" xml:space="preserve">
+    <value>프린터 준비중..</value>
+  </data>
+  <data name="Loc_f0ff96b0" xml:space="preserve">
+    <value>연결된 프린터 없음</value>
+  </data>
+  <data name="Loc_c34a418a" xml:space="preserve">
+    <value>시리얼번호 매칭 실패</value>
+  </data>
+  <data name="Loc_b6e744b0" xml:space="preserve">
+    <value>레이아웃 설정 창을 열 수 없습니다.
+{0}</value>
+  </data>
+  <data name="Loc_6206746c" xml:space="preserve">
+    <value>엑셀 데이터가 로드되지 않았습니다.
+먼저 엑셀 연동을 활성화하고 파일을 선택해주세요.</value>
+  </data>
+  <data name="Loc_de335bb3" xml:space="preserve">
+    <value>연동 파일: {0}</value>
+  </data>
+  <data name="Loc_623bf18e" xml:space="preserve">
+    <value>컬럼1:</value>
+  </data>
+  <data name="Loc_bca77965" xml:space="preserve">
+    <value>컬럼2:</value>
+  </data>
+  <data name="Loc_df4ffc77" xml:space="preserve">
+    <value>컬럼3:</value>
+  </data>
+  <data name="Loc_e7535a03" xml:space="preserve">
+    <value>컬럼4:</value>
+  </data>
+  <data name="Loc_db22657f" xml:space="preserve">
+    <value>링크를 열 수 없습니다.
+{0}</value>
+  </data>
+  <data name="Loc_68850ae9" xml:space="preserve">
+    <value>공통문구</value>
+  </data>
+  <data name="Loc_27b897ce" xml:space="preserve">
+    <value>엑셀 파일(.xlsx, .xlsm, .csv)만 지원합니다.</value>
+  </data>
+  <data name="Loc_f24d13ed" xml:space="preserve">
+    <value>엑셀 파일 열기 오류: {0}</value>
+  </data>
+  <data name="Loc_c3c2d311" xml:space="preserve">
+    <value>HOME 명령어 전송 실패: {0}</value>
+  </data>
+  <data name="Loc_599cb1c0" xml:space="preserve">
+    <value>엑셀 데이터가 로드되지 않았습니다.</value>
+  </data>
+  <data name="Loc_6661f89c" xml:space="preserve">
+    <value>검색할 값을 입력해주세요.</value>
+  </data>
+  <data name="Loc_7acc2071" xml:space="preserve">
+    <value>입력한 값과 일치하는 행을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Loc_3ddaaac5" xml:space="preserve">
+    <value>검색 실패</value>
+  </data>
+  <data name="Loc_73261f67" xml:space="preserve">
+    <value>검색 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_1b274a1e" xml:space="preserve">
+    <value>라벨 크기: {0}x{1}mm</value>
+  </data>
+  <data name="Loc_e5a0536d" xml:space="preserve">
+    <value>엑셀 파일 선택</value>
+  </data>
+  <data name="Loc_b4b319f5" xml:space="preserve">
+    <value>CSV 파일이 성공적으로 로드되었습니다.
 총 {0}개의 행이 있습니다.
-첫 번째 컬럼이 바코드로 사용됩니다.</value></data><data name="Loc_1e06f391" xml:space="preserve"><value>CSV 파일에서 데이터를 읽을 수 없습니다.</value></data><data name="Loc_b781a676" xml:space="preserve"><value>구버전 엑셀 파일(.xls)은 지원되지 않습니다.
-Excel에서 '다른 이름으로 저장'을 통해 'Excel 통합 문서(*.xlsx)' 형식으로 저장한 후 다시 선택해 주세요.</value></data><data name="Loc_ef79fdea" xml:space="preserve"><value>지원되지 않는 파일 형식입니다.
-'.xlsx', '.xlsm' 또는 '.csv' 파일만 지원합니다.</value></data><data name="Loc_fb82a988" xml:space="preserve"><value>엑셀 데이터 로드 오류: {0}</value></data><data name="Loc_ebc49fbe" xml:space="preserve"><value>워크시트를 찾을 수 없습니다.</value></data><data name="Loc_233936e0" xml:space="preserve"><value>엑셀 파일에 데이터가 없습니다.</value></data><data name="Loc_9e6f418f" xml:space="preserve"><value>엑셀 파일이 성공적으로 로드되었습니다.
+첫 번째 컬럼이 바코드로 사용됩니다.</value>
+  </data>
+  <data name="Loc_1e06f391" xml:space="preserve">
+    <value>CSV 파일에서 데이터를 읽을 수 없습니다.</value>
+  </data>
+  <data name="Loc_b781a676" xml:space="preserve">
+    <value>구버전 엑셀 파일(.xls)은 지원되지 않습니다.
+Excel에서 '다른 이름으로 저장'을 통해 'Excel 통합 문서(*.xlsx)' 형식으로 저장한 후 다시 선택해 주세요.</value>
+  </data>
+  <data name="Loc_ef79fdea" xml:space="preserve">
+    <value>지원되지 않는 파일 형식입니다.
+'.xlsx', '.xlsm' 또는 '.csv' 파일만 지원합니다.</value>
+  </data>
+  <data name="Loc_fb82a988" xml:space="preserve">
+    <value>엑셀 데이터 로드 오류: {0}</value>
+  </data>
+  <data name="Loc_ebc49fbe" xml:space="preserve">
+    <value>워크시트를 찾을 수 없습니다.</value>
+  </data>
+  <data name="Loc_233936e0" xml:space="preserve">
+    <value>엑셀 파일에 데이터가 없습니다.</value>
+  </data>
+  <data name="Loc_9e6f418f" xml:space="preserve">
+    <value>엑셀 파일이 성공적으로 로드되었습니다.
 총 {0}개의 행이 있습니다.
 
 선택된 컬럼들:
-{1}</value></data><data name="Loc_c1b8c761" xml:space="preserve"><value>선택된 컬럼에 유효한 데이터가 없습니다.</value></data><data name="Loc_337c2930" xml:space="preserve"><value>엑셀 파일 처리 중 오류가 발생했습니다: {0}</value></data><data name="Loc_82d746c4" xml:space="preserve"><value>지원하지 않는 파일 형식입니다.
-CSV, XLSX, XLS 파일만 지원됩니다.</value></data><data name="Loc_81f57e13" xml:space="preserve"><value>엑셀 파일 읽기 중 오류가 발생했습니다: {0}</value></data><data name="Loc_e02fb3db" xml:space="preserve"><value>엑셀에서 '{0}'를 찾을 수 없습니다.
-기본 바코드만 출력됩니다.</value></data><data name="Loc_85f5ea2a" xml:space="preserve"><value>엑셀 연동 처리 오류: {0}</value></data><data name="Loc_e73cc226" xml:space="preserve"><value>엑셀 데이터가 로드되지 않았습니다.
-먼저 엑셀 파일을 선택해주세요.</value></data><data name="Loc_a036ed69" xml:space="preserve"><value>출력 확인</value></data><data name="Loc_3da2a70f" xml:space="preserve"><value>출력할 유효한 데이터가 없습니다.</value></data><data name="Loc_845788c3" xml:space="preserve"><value>엑셀 구간 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_6f341a80" xml:space="preserve"><value>인쇄할 컬럼이 선택되지 않았습니다.
-컬럼 위치 설정에서 최소 1개 이상의 컬럼을 활성화해주세요.</value></data><data name="Loc_64f4fd41" xml:space="preserve"><value>전체 출력 확인</value></data><data name="Loc_b101d068" xml:space="preserve"><value>다중 컬럼 엑셀 구간 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_d8f55699" xml:space="preserve"><value>프로그램 정보를 열 수 없습니다: {0}</value></data><data name="Loc_d9dd0e00" xml:space="preserve"><value>프로젝트 저장</value></data><data name="Loc_779ff377" xml:space="preserve"><value>프로젝트가 저장되었습니다.</value></data><data name="Loc_64e12b18" xml:space="preserve"><value>저장 오류: {0}</value></data><data name="Loc_2575d370" xml:space="preserve"><value>프로젝트 불러오기</value></data><data name="Loc_4fdfb0e3" xml:space="preserve"><value>프로젝트를 불러왔습니다.</value></data><data name="Loc_bb9b464b" xml:space="preserve"><value>불러오기 오류: {0}</value></data><data name="Loc_daf7149c" xml:space="preserve"><value>라이센스 정보를 열 수 없습니다: {0}</value></data><data name="Loc_8ecfb74a" xml:space="preserve"><value>가격</value></data><data name="Loc_af5c7201" xml:space="preserve"><value>비고</value></data><data name="Loc_9757db00" xml:space="preserve"><value>AdjustForm을 열 수 없습니다.
-{0}</value></data><data name="Loc_9b1382e2" xml:space="preserve"><value>컬럼 {0}:</value></data><data name="Loc_8c71db4a" xml:space="preserve"><value>컬럼 1(품명):</value></data><data name="Loc_1c71459f" xml:space="preserve"><value>컬럼 2(가격):</value></data><data name="Loc_bc3588a5" xml:space="preserve"><value>컬럼 3(비고):</value></data><data name="Loc_893557b4" xml:space="preserve"><value>컬럼 4(바코드):</value></data><data name="Loc_167306db" xml:space="preserve"><value>공용문구</value></data><data name="Loc_cc996616" xml:space="preserve"><value>엑셀 파일(.xlsx, .xls, .csv)만 지원합니다.</value></data><data name="Loc_14e0ca97" xml:space="preserve"><value>엑셀 파일의 모든 데이터를 출력하시겠습니까?
+{1}</value>
+  </data>
+  <data name="Loc_c1b8c761" xml:space="preserve">
+    <value>선택된 컬럼에 유효한 데이터가 없습니다.</value>
+  </data>
+  <data name="Loc_337c2930" xml:space="preserve">
+    <value>엑셀 파일 처리 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_82d746c4" xml:space="preserve">
+    <value>지원하지 않는 파일 형식입니다.
+CSV, XLSX, XLS 파일만 지원됩니다.</value>
+  </data>
+  <data name="Loc_81f57e13" xml:space="preserve">
+    <value>엑셀 파일 읽기 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_e02fb3db" xml:space="preserve">
+    <value>엑셀에서 '{0}'를 찾을 수 없습니다.
+기본 바코드만 출력됩니다.</value>
+  </data>
+  <data name="Loc_85f5ea2a" xml:space="preserve">
+    <value>엑셀 연동 처리 오류: {0}</value>
+  </data>
+  <data name="Loc_e73cc226" xml:space="preserve">
+    <value>엑셀 데이터가 로드되지 않았습니다.
+먼저 엑셀 파일을 선택해주세요.</value>
+  </data>
+  <data name="Loc_a036ed69" xml:space="preserve">
+    <value>출력 확인</value>
+  </data>
+  <data name="Loc_3da2a70f" xml:space="preserve">
+    <value>출력할 유효한 데이터가 없습니다.</value>
+  </data>
+  <data name="Loc_845788c3" xml:space="preserve">
+    <value>엑셀 구간 출력 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_6f341a80" xml:space="preserve">
+    <value>인쇄할 컬럼이 선택되지 않았습니다.
+컬럼 위치 설정에서 최소 1개 이상의 컬럼을 활성화해주세요.</value>
+  </data>
+  <data name="Loc_64f4fd41" xml:space="preserve">
+    <value>전체 출력 확인</value>
+  </data>
+  <data name="Loc_b101d068" xml:space="preserve">
+    <value>다중 컬럼 엑셀 구간 출력 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_d8f55699" xml:space="preserve">
+    <value>프로그램 정보를 열 수 없습니다: {0}</value>
+  </data>
+  <data name="Loc_d9dd0e00" xml:space="preserve">
+    <value>프로젝트 저장</value>
+  </data>
+  <data name="Loc_779ff377" xml:space="preserve">
+    <value>프로젝트가 저장되었습니다.</value>
+  </data>
+  <data name="Loc_64e12b18" xml:space="preserve">
+    <value>저장 오류: {0}</value>
+  </data>
+  <data name="Loc_2575d370" xml:space="preserve">
+    <value>프로젝트 불러오기</value>
+  </data>
+  <data name="Loc_4fdfb0e3" xml:space="preserve">
+    <value>프로젝트를 불러왔습니다.</value>
+  </data>
+  <data name="Loc_bb9b464b" xml:space="preserve">
+    <value>불러오기 오류: {0}</value>
+  </data>
+  <data name="Loc_daf7149c" xml:space="preserve">
+    <value>라이센스 정보를 열 수 없습니다: {0}</value>
+  </data>
+  <data name="Loc_8ecfb74a" xml:space="preserve">
+    <value>가격</value>
+  </data>
+  <data name="Loc_af5c7201" xml:space="preserve">
+    <value>비고</value>
+  </data>
+  <data name="Loc_9757db00" xml:space="preserve">
+    <value>AdjustForm을 열 수 없습니다.
+{0}</value>
+  </data>
+  <data name="Loc_9b1382e2" xml:space="preserve">
+    <value>컬럼 {0}:</value>
+  </data>
+  <data name="Loc_8c71db4a" xml:space="preserve">
+    <value>컬럼 1(품명):</value>
+  </data>
+  <data name="Loc_1c71459f" xml:space="preserve">
+    <value>컬럼 2(가격):</value>
+  </data>
+  <data name="Loc_bc3588a5" xml:space="preserve">
+    <value>컬럼 3(비고):</value>
+  </data>
+  <data name="Loc_893557b4" xml:space="preserve">
+    <value>컬럼 4(바코드):</value>
+  </data>
+  <data name="Loc_167306db" xml:space="preserve">
+    <value>공용문구</value>
+  </data>
+  <data name="Loc_cc996616" xml:space="preserve">
+    <value>엑셀 파일(.xlsx, .xls, .csv)만 지원합니다.</value>
+  </data>
+  <data name="Loc_14e0ca97" xml:space="preserve">
+    <value>엑셀 파일의 모든 데이터를 출력하시겠습니까?
 
-총 {0}개의 행이 있습니다.</value></data><data name="Loc_1610c525" xml:space="preserve"><value>엑셀 전체 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_f42ca448" xml:space="preserve"><value>엑셀 파일의 모든 데이터를 출력하시겠습니까?
+총 {0}개의 행이 있습니다.</value>
+  </data>
+  <data name="Loc_1610c525" xml:space="preserve">
+    <value>엑셀 전체 출력 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_f42ca448" xml:space="preserve">
+    <value>엑셀 파일의 모든 데이터를 출력하시겠습니까?
 
 총 {0}개의 행이 있습니다.
-선택된 컬럼 수: {1}개</value></data><data name="Loc_bf48954d" xml:space="preserve"><value>다중 컬럼 엑셀 전체 출력 중 오류가 발생했습니다: {0}</value></data><data name="Loc_bf21a742" xml:space="preserve"><value>위치 조절</value></data><data name="Loc_856a60a1" xml:space="preserve"><value>가로 폭</value></data><data name="Loc_9806b858" xml:space="preserve"><value>저장 중 오류가 발생했습니다: {0}</value></data><data name="Loc_b782b0a3" xml:space="preserve"><value>저장 오류</value></data><data name="Loc_b0a1a9a5" xml:space="preserve"><value>인쇄 준비중 (0%)</value></data><data name="Loc_b0ee86e1" xml:space="preserve"><value>인쇄준비중 ({0}%) </value></data><data name="Loc_07bad201" xml:space="preserve"><value>전송 완료: {0} / {1} 페이지
-실제 출력: {2} / {3} 페이지</value></data><data name="Loc_6e0f4916" xml:space="preserve"><value>오류: {0}번째 인쇄 도중 멈춤</value></data><data name="Loc_83633849" xml:space="preserve"><value>인쇄가 완료되었습니다.</value></data><data name="Loc_133815d2" xml:space="preserve"><value>로그인에 실패하였습니다.</value></data><data name="PdfOpenBtnShort" xml:space="preserve"><value>📂 Mở PDF</value></data><data name="TouchQrHint" xml:space="preserve"><value>Nhập văn bản hoặc URL cho mã QR</value></data><data name="TouchBarcodeHint" xml:space="preserve"><value>Nhập mã vạch (để trống nếu in không kèm mã vạch)</value></data><data name="PrinterConnectedSpoolerFmt" xml:space="preserve"><value>✅ [{0}] Đã kết nối (Chế độ Spooler Windows)</value></data><data name="PrinterConnectedSerialFmt" xml:space="preserve"><value>✅ [{0}] Đã kết nối (Số sê-ri: {1})</value></data><data name="PrinterReadySpoolerBadge" xml:space="preserve"><value>🟢 Sẵn sàng (Chế độ Spooler)</value></data><data name="PrinterReadyBadge" xml:space="preserve"><value>🟢 Sẵn sàng (Ready)</value></data><data name="PrinterQueryFailedFmt" xml:space="preserve"><value>❌ Lỗi truy vấn thông tin: {0}</value></data><data name="HwSpecCommMode" xml:space="preserve"><value>Chế độ giao tiếp</value></data><data name="HwSpecTsplBidi" xml:space="preserve"><value>Chế độ hai chiều TSPL</value></data><data name="HwSpecSpoolerMode" xml:space="preserve"><value>Chế độ Spooler Windows</value></data><data name="HwSpecResolution" xml:space="preserve"><value>Độ phân giải</value></data><data name="HwSpecManualSuffix" xml:space="preserve"><value>(Thủ công)</value></data><data name="HwSpecModel" xml:space="preserve"><value>Mẫu máy</value></data><data name="HwSpecSerial" xml:space="preserve"><value>Số sê-ri</value></data><data name="HwSpecFirmware" xml:space="preserve"><value>Firmware</value></data><data name="HwSpecMileage" xml:space="preserve"><value>Quãng đường in</value></data><data name="HwSpecSensorType" xml:space="preserve"><value>Loại cảm biến</value></data><data name="HwSpecPaperWidth" xml:space="preserve"><value>Chiều rộng giấy</value></data><data name="HwSpecPaperLength" xml:space="preserve"><value>Chiều dài giấy</value></data><data name="HwSpecGap" xml:space="preserve"><value>Khe hở (Gap)</value></data><data name="HwSpecBline" xml:space="preserve"><value>Vạch đen (Bline)</value></data><data name="HwSpecRibbon" xml:space="preserve"><value>Ruy băng</value></data><data name="HwSpecCutter" xml:space="preserve"><value>Dao cắt</value></data><data name="HwSpecPostPrint" xml:space="preserve"><value>Sau khi in</value></data><data name="HwSpecPrintSpeed" xml:space="preserve"><value>Tốc độ in</value></data><data name="HwSpecPrintDensity" xml:space="preserve"><value>Độ đậm in</value></data><data name="HwSpecGapInt" xml:space="preserve"><value>Độ nhạy khe hở</value></data><data name="HwSpecBlineInt" xml:space="preserve"><value>Độ nhạy vạch đen</value></data><data name="HwSpecContInt" xml:space="preserve"><value>Độ nhạy giấy liên tục</value></data><data name="HwSpecFeedOffset" xml:space="preserve"><value>Độ lệch nạp giấy</value></data><data name="HwSpecLimitFeed" xml:space="preserve"><value>Giới hạn nạp giấy</value></data><data name="HwSpecRefPoint" xml:space="preserve"><value>Điểm tham chiếu</value></data><data name="HwSpecIpAddr" xml:space="preserve"><value>Địa chỉ IP</value></data><data name="HwSpecMacAddr" xml:space="preserve"><value>Địa chỉ MAC</value></data><data name="HwSpecComPort" xml:space="preserve"><value>Cổng COM</value></data><data name="HwSpecConnPort" xml:space="preserve"><value>Cổng kết nối</value></data><data name="HwSpecConnType" xml:space="preserve"><value>Loại kết nối</value></data><data name="HwSpecLiveStatus" xml:space="preserve"><value>Trạng thái thực</value></data><data name="HwStatusReady" xml:space="preserve"><value>Sẵn sàng</value></data><data name="HwStatusReadySpooler" xml:space="preserve"><value>Sẵn sàng (Chế độ Spooler)</value></data><data name="HwStatusReadyBtSerial" xml:space="preserve"><value>Sẵn sàng (Bluetooth Serial)</value></data><data name="HwStatusOfflineUsb" xml:space="preserve"><value>Ngoại tuyến (Mất kết nối USB / Tắt nguồn)</value></data><data name="HwStatusOfflineNet" xml:space="preserve"><value>Ngoại tuyến (Không phản hồi mạng / Tắt nguồn)</value></data><data name="HwStatusOfflineBt" xml:space="preserve"><value>Ngoại tuyến (Mất Bluetooth / Tắt nguồn)</value></data><data name="HwStatusOfflineNoResp" xml:space="preserve"><value>Ngoại tuyến (Không phản hồi)</value></data><data name="HwStatusOfflineWork" xml:space="preserve"><value>Ngoại tuyến (Work Offline)</value></data><data name="TouchToastEditModeHint" xml:space="preserve"><value>⚙️ Chế độ sửa: Kéo để xếp · Nhấn để sửa · ESC thoát</value></data><data name="RibbonTopMarginLabel" xml:space="preserve"><value>Lề trên</value></data><data name="BtDiscTitle" xml:space="preserve"><value>Thiết bị Bluetooth xung quanh</value></data><data name="BtDiscOpenBtn" xml:space="preserve"><value>📡 Quét lân cận</value></data><data name="BtDiscOpenTip" xml:space="preserve"><value>Tìm máy in Bluetooth xung quanh và ghép nối trực tiếp trong ứng dụng. (Không cần driver)</value></data><data name="BtDiscHint" xml:space="preserve"><value>Bật máy in và đặt ở chế độ ghép nối (có thể tìm thấy). Chỉ máy in Bluetooth cổ điển (SPP) mới in qua cổng nối tiếp.</value></data><data name="BtDiscColName" xml:space="preserve"><value>Tên thiết bị</value></data><data name="BtDiscColMac" xml:space="preserve"><value>Địa chỉ MAC</value></data><data name="BtDiscColStatus" xml:space="preserve"><value>Trạng thái</value></data><data name="BtDiscColPort" xml:space="preserve"><value>Cổng</value></data><data name="BtDiscStatusPaired" xml:space="preserve"><value>Đã ghép nối</value></data><data name="BtDiscStatusUnpaired" xml:space="preserve"><value>Chưa ghép nối</value></data><data name="BtDiscStatusConnected" xml:space="preserve"><value>Đã kết nối</value></data><data name="BtDiscScanBtn" xml:space="preserve"><value>🔄 Quét lại</value></data><data name="BtDiscPairBtn" xml:space="preserve"><value>🔗 Ghép nối mục đã chọn</value></data><data name="BtDiscCloseBtn" xml:space="preserve"><value>Đóng</value></data><data name="BtDiscShowAll" xml:space="preserve"><value>Hiện cả thiết bị không phải máy in</value></data><data name="BtDiscPinLabel" xml:space="preserve"><value>PIN (tùy chọn)</value></data><data name="BtDiscScanning" xml:space="preserve"><value>⏳ Đang quét thiết bị Bluetooth xung quanh... (khoảng 10 giây)</value></data><data name="BtDiscFoundFmt" xml:space="preserve"><value>✅ Tìm thấy {0} thiết bị ({1} máy in)</value></data><data name="BtDiscNoneFound" xml:space="preserve"><value>Không tìm thấy thiết bị Bluetooth nào. Hãy đảm bảo máy in đang ở chế độ dò tìm.</value></data><data name="BtDiscNoAdapter" xml:space="preserve"><value>Không tìm thấy bộ thu phát Bluetooth hoặc đang tắt. Hãy bật Bluetooth trong Cài đặt Windows.</value></data><data name="BtDiscSelectFirst" xml:space="preserve"><value>Hãy chọn một thiết bị trong danh sách để ghép nối.</value></data><data name="BtDiscPairingFmt" xml:space="preserve"><value>⏳ Đang ghép nối [{0}] và thiết lập cổng nối tiếp (SPP)...</value></data><data name="BtDiscPairSuccessFmt" xml:space="preserve"><value>✅ Đã ghép nối [{0}] · Đã gán cổng {1}.</value></data><data name="BtDiscPairNoPortFmt" xml:space="preserve"><value>Đã ghép nối [{0}] nhưng chưa tạo được cổng COM. Hãy quét lại sau ít phút hoặc kiểm tra hỗ trợ SPP.</value></data><data name="BtDiscPairFailFmt" xml:space="preserve"><value>❌ Ghép nối thất bại: {0}</value></data><data name="BtDiscAlreadyPairedFmt" xml:space="preserve"><value>✅ [{0}] đã được ghép nối · Cổng {1}</value></data><data name="BtDiscConnectedToast" xml:space="preserve"><value>✅ Đã chọn máy in Bluetooth [{0}] ({1}) làm thiết bị kết nối.</value></data><data name="BtDiscRowPairBtn" xml:space="preserve"><value>Ghép nối</value></data>
+선택된 컬럼 수: {1}개</value>
+  </data>
+  <data name="Loc_bf48954d" xml:space="preserve">
+    <value>다중 컬럼 엑셀 전체 출력 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_bf21a742" xml:space="preserve">
+    <value>위치 조절</value>
+  </data>
+  <data name="Loc_856a60a1" xml:space="preserve">
+    <value>가로 폭</value>
+  </data>
+  <data name="Loc_9806b858" xml:space="preserve">
+    <value>저장 중 오류가 발생했습니다: {0}</value>
+  </data>
+  <data name="Loc_b782b0a3" xml:space="preserve">
+    <value>저장 오류</value>
+  </data>
+  <data name="Loc_b0a1a9a5" xml:space="preserve">
+    <value>인쇄 준비중 (0%)</value>
+  </data>
+  <data name="Loc_b0ee86e1" xml:space="preserve">
+    <value>인쇄준비중 ({0}%) </value>
+  </data>
+  <data name="Loc_07bad201" xml:space="preserve">
+    <value>전송 완료: {0} / {1} 페이지
+실제 출력: {2} / {3} 페이지</value>
+  </data>
+  <data name="Loc_6e0f4916" xml:space="preserve">
+    <value>오류: {0}번째 인쇄 도중 멈춤</value>
+  </data>
+  <data name="Loc_83633849" xml:space="preserve">
+    <value>인쇄가 완료되었습니다.</value>
+  </data>
+  <data name="Loc_133815d2" xml:space="preserve">
+    <value>로그인에 실패하였습니다.</value>
+  </data>
+  <data name="PdfOpenBtnShort" xml:space="preserve">
+    <value>📂 Mở PDF</value>
+  </data>
+  <data name="TouchQrHint" xml:space="preserve">
+    <value>Nhập văn bản hoặc URL cho mã QR</value>
+  </data>
+  <data name="TouchBarcodeHint" xml:space="preserve">
+    <value>Nhập mã vạch (để trống nếu in không kèm mã vạch)</value>
+  </data>
+  <data name="PrinterConnectedSpoolerFmt" xml:space="preserve">
+    <value>✅ [{0}] Đã kết nối (Chế độ Spooler Windows)</value>
+  </data>
+  <data name="PrinterConnectedSerialFmt" xml:space="preserve">
+    <value>✅ [{0}] Đã kết nối (Số sê-ri: {1})</value>
+  </data>
+  <data name="PrinterReadySpoolerBadge" xml:space="preserve">
+    <value>🟢 Sẵn sàng (Chế độ Spooler)</value>
+  </data>
+  <data name="PrinterReadyBadge" xml:space="preserve">
+    <value>🟢 Sẵn sàng (Ready)</value>
+  </data>
+  <data name="PrinterQueryFailedFmt" xml:space="preserve">
+    <value>❌ Lỗi truy vấn thông tin: {0}</value>
+  </data>
+  <data name="HwSpecCommMode" xml:space="preserve">
+    <value>Chế độ giao tiếp</value>
+  </data>
+  <data name="HwSpecTsplBidi" xml:space="preserve">
+    <value>Chế độ hai chiều TSPL</value>
+  </data>
+  <data name="HwSpecSpoolerMode" xml:space="preserve">
+    <value>Chế độ Spooler Windows</value>
+  </data>
+  <data name="HwSpecResolution" xml:space="preserve">
+    <value>Độ phân giải</value>
+  </data>
+  <data name="HwSpecManualSuffix" xml:space="preserve">
+    <value>(Thủ công)</value>
+  </data>
+  <data name="HwSpecModel" xml:space="preserve">
+    <value>Mẫu máy</value>
+  </data>
+  <data name="HwSpecSerial" xml:space="preserve">
+    <value>Số sê-ri</value>
+  </data>
+  <data name="HwSpecFirmware" xml:space="preserve">
+    <value>Firmware</value>
+  </data>
+  <data name="HwSpecMileage" xml:space="preserve">
+    <value>Quãng đường in</value>
+  </data>
+  <data name="HwSpecSensorType" xml:space="preserve">
+    <value>Loại cảm biến</value>
+  </data>
+  <data name="HwSpecPaperWidth" xml:space="preserve">
+    <value>Chiều rộng giấy</value>
+  </data>
+  <data name="HwSpecPaperLength" xml:space="preserve">
+    <value>Chiều dài giấy</value>
+  </data>
+  <data name="HwSpecGap" xml:space="preserve">
+    <value>Khe hở (Gap)</value>
+  </data>
+  <data name="HwSpecBline" xml:space="preserve">
+    <value>Vạch đen (Bline)</value>
+  </data>
+  <data name="HwSpecRibbon" xml:space="preserve">
+    <value>Ruy băng</value>
+  </data>
+  <data name="HwSpecCutter" xml:space="preserve">
+    <value>Dao cắt</value>
+  </data>
+  <data name="HwSpecPostPrint" xml:space="preserve">
+    <value>Sau khi in</value>
+  </data>
+  <data name="HwSpecPrintSpeed" xml:space="preserve">
+    <value>Tốc độ in</value>
+  </data>
+  <data name="HwSpecPrintDensity" xml:space="preserve">
+    <value>Độ đậm in</value>
+  </data>
+  <data name="HwSpecGapInt" xml:space="preserve">
+    <value>Độ nhạy khe hở</value>
+  </data>
+  <data name="HwSpecBlineInt" xml:space="preserve">
+    <value>Độ nhạy vạch đen</value>
+  </data>
+  <data name="HwSpecContInt" xml:space="preserve">
+    <value>Độ nhạy giấy liên tục</value>
+  </data>
+  <data name="HwSpecFeedOffset" xml:space="preserve">
+    <value>Độ lệch nạp giấy</value>
+  </data>
+  <data name="HwSpecLimitFeed" xml:space="preserve">
+    <value>Giới hạn nạp giấy</value>
+  </data>
+  <data name="HwSpecRefPoint" xml:space="preserve">
+    <value>Điểm tham chiếu</value>
+  </data>
+  <data name="HwSpecIpAddr" xml:space="preserve">
+    <value>Địa chỉ IP</value>
+  </data>
+  <data name="HwSpecMacAddr" xml:space="preserve">
+    <value>Địa chỉ MAC</value>
+  </data>
+  <data name="HwSpecComPort" xml:space="preserve">
+    <value>Cổng COM</value>
+  </data>
+  <data name="HwSpecConnPort" xml:space="preserve">
+    <value>Cổng kết nối</value>
+  </data>
+  <data name="HwSpecConnType" xml:space="preserve">
+    <value>Loại kết nối</value>
+  </data>
+  <data name="HwSpecLiveStatus" xml:space="preserve">
+    <value>Trạng thái thực</value>
+  </data>
+  <data name="HwStatusReady" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="HwStatusReadySpooler" xml:space="preserve">
+    <value>Sẵn sàng (Chế độ Spooler)</value>
+  </data>
+  <data name="HwStatusReadyBtSerial" xml:space="preserve">
+    <value>Sẵn sàng (Bluetooth Serial)</value>
+  </data>
+  <data name="HwStatusOfflineUsb" xml:space="preserve">
+    <value>Ngoại tuyến (Mất kết nối USB / Tắt nguồn)</value>
+  </data>
+  <data name="HwStatusOfflineNet" xml:space="preserve">
+    <value>Ngoại tuyến (Không phản hồi mạng / Tắt nguồn)</value>
+  </data>
+  <data name="HwStatusOfflineBt" xml:space="preserve">
+    <value>Ngoại tuyến (Mất Bluetooth / Tắt nguồn)</value>
+  </data>
+  <data name="HwStatusOfflineNoResp" xml:space="preserve">
+    <value>Ngoại tuyến (Không phản hồi)</value>
+  </data>
+  <data name="HwStatusOfflineWork" xml:space="preserve">
+    <value>Ngoại tuyến (Work Offline)</value>
+  </data>
+  <data name="TouchToastEditModeHint" xml:space="preserve">
+    <value>⚙️ Chế độ sửa: Kéo để xếp · Nhấn để sửa · ESC thoát</value>
+  </data>
+  <data name="RibbonTopMarginLabel" xml:space="preserve">
+    <value>Lề trên</value>
+  </data>
+  <data name="BtDiscTitle" xml:space="preserve">
+    <value>Thiết bị Bluetooth xung quanh</value>
+  </data>
+  <data name="BtDiscOpenBtn" xml:space="preserve">
+    <value>📡 Quét lân cận</value>
+  </data>
+  <data name="BtDiscOpenTip" xml:space="preserve">
+    <value>Tìm máy in Bluetooth xung quanh và ghép nối trực tiếp trong ứng dụng. (Không cần driver)</value>
+  </data>
+  <data name="BtDiscHint" xml:space="preserve">
+    <value>Bật máy in và đặt ở chế độ ghép nối (có thể tìm thấy). Chỉ máy in Bluetooth cổ điển (SPP) mới in qua cổng nối tiếp.</value>
+  </data>
+  <data name="BtDiscColName" xml:space="preserve">
+    <value>Tên thiết bị</value>
+  </data>
+  <data name="BtDiscColMac" xml:space="preserve">
+    <value>Địa chỉ MAC</value>
+  </data>
+  <data name="BtDiscColStatus" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="BtDiscColPort" xml:space="preserve">
+    <value>Cổng</value>
+  </data>
+  <data name="BtDiscStatusPaired" xml:space="preserve">
+    <value>Đã ghép nối</value>
+  </data>
+  <data name="BtDiscStatusUnpaired" xml:space="preserve">
+    <value>Chưa ghép nối</value>
+  </data>
+  <data name="BtDiscStatusConnected" xml:space="preserve">
+    <value>Đã kết nối</value>
+  </data>
+  <data name="BtDiscScanBtn" xml:space="preserve">
+    <value>🔄 Quét lại</value>
+  </data>
+  <data name="BtDiscPairBtn" xml:space="preserve">
+    <value>🔗 Ghép nối mục đã chọn</value>
+  </data>
+  <data name="BtDiscCloseBtn" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="BtDiscShowAll" xml:space="preserve">
+    <value>Hiện cả thiết bị không phải máy in</value>
+  </data>
+  <data name="BtDiscPinLabel" xml:space="preserve">
+    <value>PIN (tùy chọn)</value>
+  </data>
+  <data name="BtDiscScanning" xml:space="preserve">
+    <value>⏳ Đang quét thiết bị Bluetooth xung quanh... (khoảng 10 giây)</value>
+  </data>
+  <data name="BtDiscFoundFmt" xml:space="preserve">
+    <value>✅ Tìm thấy {0} thiết bị ({1} máy in)</value>
+  </data>
+  <data name="BtDiscNoneFound" xml:space="preserve">
+    <value>Không tìm thấy thiết bị Bluetooth nào. Hãy đảm bảo máy in đang ở chế độ dò tìm.</value>
+  </data>
+  <data name="BtDiscNoAdapter" xml:space="preserve">
+    <value>Không tìm thấy bộ thu phát Bluetooth hoặc đang tắt. Hãy bật Bluetooth trong Cài đặt Windows.</value>
+  </data>
+  <data name="BtDiscSelectFirst" xml:space="preserve">
+    <value>Hãy chọn một thiết bị trong danh sách để ghép nối.</value>
+  </data>
+  <data name="BtDiscPairingFmt" xml:space="preserve">
+    <value>⏳ Đang ghép nối [{0}] và thiết lập cổng nối tiếp (SPP)...</value>
+  </data>
+  <data name="BtDiscPairSuccessFmt" xml:space="preserve">
+    <value>✅ Đã ghép nối [{0}] · Đã gán cổng {1}.</value>
+  </data>
+  <data name="BtDiscPairNoPortFmt" xml:space="preserve">
+    <value>Đã ghép nối [{0}] nhưng chưa tạo được cổng COM. Hãy quét lại sau ít phút hoặc kiểm tra hỗ trợ SPP.</value>
+  </data>
+  <data name="BtDiscPairFailFmt" xml:space="preserve">
+    <value>❌ Ghép nối thất bại: {0}</value>
+  </data>
+  <data name="BtDiscAlreadyPairedFmt" xml:space="preserve">
+    <value>✅ [{0}] đã được ghép nối · Cổng {1}</value>
+  </data>
+  <data name="BtDiscConnectedToast" xml:space="preserve">
+    <value>✅ Đã chọn máy in Bluetooth [{0}] ({1}) làm thiết bị kết nối.</value>
+  </data>
+  <data name="BtDiscRowPairBtn" xml:space="preserve">
+    <value>Ghép nối</value>
+  </data>
   <data name="BtPairDeviceNotFoundFmt" xml:space="preserve">
     <value>Không tìm thấy máy in Bluetooth ('{0}') ở gần. Vui lòng kiểm tra nguồn máy in.</value>
   </data>
@@ -3962,7 +6051,6 @@ Vui lòng làm mới hoặc tìm kiếm thiết bị lân cận sau ít phút.</
   <data name="BtSerialSendFailedFmt" xml:space="preserve">
     <value>Gửi qua cổng nối tiếp Bluetooth ({0}) thất bại: {1}</value>
   </data>
-
   <data name="OfflineBannerBadge" xml:space="preserve">
     <value>Sẵn sàng ngoại tuyến</value>
   </data>
@@ -3982,7 +6070,6 @@ cả khi không có mạng</value>
   <data name="OfflineSidebarTag" xml:space="preserve">
     <value>TSPL · Excel · PDF</value>
   </data>
-
   <data name="NavTroubleshootingGuide" xml:space="preserve">
     <value>Hướng dẫn xử lý lỗi in</value>
   </data>
@@ -4049,7 +6136,6 @@ cả khi không có mạng</value>
 • Gỡ mật khẩu bảo vệ và lưu lại dưới dạng "Excel Workbook (.xlsx)".
 • Gỡ mật khẩu khỏi tệp PDF bị khóa trước khi tải lên.</value>
   </data>
-
   <data name="TsErrorPromptTitle" xml:space="preserve">
     <value>Lỗi in ấn</value>
   </data>
@@ -4064,5 +6150,328 @@ Bạn có muốn mở Hướng dẫn xử lý lỗi in không?</value>
   <data name="TsBatchErrorSummaryFmt" xml:space="preserve">
     <value>In thất bại {1}/{0} nhãn.
 ({2})</value>
+  </data>
+  <data name="NavAddonScanPrint" xml:space="preserve">
+    <value>In Quét Nhanh</value>
+  </data>
+  <data name="ScanPrintWindowTitle" xml:space="preserve">
+    <value>In Quét Nhanh - LabelMaster PRO</value>
+  </data>
+  <data name="ScanPrintHeaderTitle" xml:space="preserve">
+    <value>In Quét Nhanh</value>
+  </data>
+  <data name="ScanPrintBackBtn" xml:space="preserve">
+    <value>← Trang chính</value>
+  </data>
+  <data name="ScanPrintPrinterLabel" xml:space="preserve">
+    <value>Máy in:</value>
+  </data>
+  <data name="ScanPrintRefreshPrinterTip" xml:space="preserve">
+    <value>Làm mới danh sách máy in</value>
+  </data>
+  <data name="ScanPrintStatsTodayFmt" xml:space="preserve">
+    <value>Hôm nay: {0}</value>
+  </data>
+  <data name="ScanPrintModeCopy" xml:space="preserve">
+    <value>Sao chép ngay</value>
+  </data>
+  <data name="ScanPrintModeExcel" xml:space="preserve">
+    <value>Tra cứu Excel</value>
+  </data>
+  <data name="ScanPrintPaperSection" xml:space="preserve">
+    <value>📐 Khổ nhãn &amp; Mã vạch</value>
+  </data>
+  <data name="ScanPrintPaperSize" xml:space="preserve">
+    <value>Kích thước (mm)</value>
+  </data>
+  <data name="ScanPrintWidth" xml:space="preserve">
+    <value>R</value>
+  </data>
+  <data name="ScanPrintHeight" xml:space="preserve">
+    <value>C</value>
+  </data>
+  <data name="ScanPrintBarcodeType" xml:space="preserve">
+    <value>Loại mã vạch</value>
+  </data>
+  <data name="ScanPrintCopies" xml:space="preserve">
+    <value>Số bản</value>
+  </data>
+  <data name="ScanPrintHeaderText" xml:space="preserve">
+    <value>Văn bản bổ sung (Tùy chọn)</value>
+  </data>
+  <data name="ScanPrintShowText" xml:space="preserve">
+    <value>Hiện số dưới mã vạch</value>
+  </data>
+  <data name="ScanPrintPrefix" xml:space="preserve">
+    <value>Tiền tố</value>
+  </data>
+  <data name="ScanPrintSuffix" xml:space="preserve">
+    <value>Hậu tố</value>
+  </data>
+  <data name="ScanPrintExcelSection" xml:space="preserve">
+    <value>📊 Ánh xạ Excel</value>
+  </data>
+  <data name="ScanPrintBtnLoadExcel" xml:space="preserve">
+    <value>Mở Excel</value>
+  </data>
+  <data name="ScanPrintBtnClearExcel" xml:space="preserve">
+    <value>Gỡ</value>
+  </data>
+  <data name="ScanPrintNoExcel" xml:space="preserve">
+    <value>Chưa chọn tệp Excel</value>
+  </data>
+  <data name="ScanPrintExcelLoadedRowsFmt" xml:space="preserve">
+    <value>📄 {0} ({1} dòng)</value>
+  </data>
+  <data name="ScanPrintMatchColumn" xml:space="preserve">
+    <value>Cột đối chiếu mã</value>
+  </data>
+  <data name="ScanPrintTitleColumn" xml:space="preserve">
+    <value>Cột tên sản phẩm</value>
+  </data>
+  <data name="ScanPrintSubColumn" xml:space="preserve">
+    <value>Cột mô tả/quy cách</value>
+  </data>
+  <data name="ScanPrintPriceColumn" xml:space="preserve">
+    <value>Cột giá</value>
+  </data>
+  <data name="ScanPrintColumnNone" xml:space="preserve">
+    <value>(Không dùng)</value>
+  </data>
+  <data name="ScanPrintNotFoundFallback" xml:space="preserve">
+    <value>In sao chép mã quét nếu không thấy trong Excel</value>
+  </data>
+  <data name="ScanPrintAutoSection" xml:space="preserve">
+    <value>⚡ Tự động hóa</value>
+  </data>
+  <data name="ScanPrintAutoPrint" xml:space="preserve">
+    <value>Tự động in ngay khi quét (Enter)</value>
+  </data>
+  <data name="ScanPrintAutoFocus" xml:space="preserve">
+    <value>Tự động giữ tiêu điểm ô quét</value>
+  </data>
+  <data name="ScanPrintDupWarn" xml:space="preserve">
+    <value>Cảnh báo khi quét trùng lặp</value>
+  </data>
+  <data name="ScanPrintBeep" xml:space="preserve">
+    <value>Âm thanh thông báo</value>
+  </data>
+  <data name="ScanPrintReadyBadge" xml:space="preserve">
+    <value>Sẵn sàng quét</value>
+  </data>
+  <data name="ScanPrintPausedBadge" xml:space="preserve">
+    <value>Chế độ tay</value>
+  </data>
+  <data name="ScanPrintInputHint" xml:space="preserve">
+    <value>Quét mã vạch hoặc nhập mã rồi nhấn Enter...</value>
+  </data>
+  <data name="ScanPrintBtnPrintNow" xml:space="preserve">
+    <value>🖨️ In ngay</value>
+  </data>
+  <data name="ScanPrintFocusLockPill" xml:space="preserve">
+    <value>🎯 Khóa tiêu điểm BẬT</value>
+  </data>
+  <data name="ScanPrintPreviewTitle" xml:space="preserve">
+    <value>🔍 Xem trước nhãn</value>
+  </data>
+  <data name="ScanPrintHistoryTitle" xml:space="preserve">
+    <value>📋 Lịch sử quét &amp; in</value>
+  </data>
+  <data name="ScanPrintColTime" xml:space="preserve">
+    <value>Giờ</value>
+  </data>
+  <data name="ScanPrintColCode" xml:space="preserve">
+    <value>Mã đã quét</value>
+  </data>
+  <data name="ScanPrintColProduct" xml:space="preserve">
+    <value>Sản phẩm / Nội dung</value>
+  </data>
+  <data name="ScanPrintColCopies" xml:space="preserve">
+    <value>SL</value>
+  </data>
+  <data name="ScanPrintColStatus" xml:space="preserve">
+    <value>Trạng thái</value>
+  </data>
+  <data name="ScanPrintBtnReprint" xml:space="preserve">
+    <value>In lại</value>
+  </data>
+  <data name="ScanPrintBtnExport" xml:space="preserve">
+    <value>Xuất Excel</value>
+  </data>
+  <data name="ScanPrintBtnClearHistory" xml:space="preserve">
+    <value>Xóa hết</value>
+  </data>
+  <data name="ScanPrintStatusReady" xml:space="preserve">
+    <value>Sẵn sàng nhận máy quét — quét mã vạch bất kỳ để in ngay.</value>
+  </data>
+  <data name="ScanPrintStatusPrintedFmt" xml:space="preserve">
+    <value>✅ [{0}] Đã in {1} nhãn</value>
+  </data>
+  <data name="ScanPrintStatusNotFoundFmt" xml:space="preserve">
+    <value>⚠️ [{0}] Không tìm thấy dữ liệu khớp trong Excel.</value>
+  </data>
+  <data name="ScanPrintStatusDuplicateFmt" xml:space="preserve">
+    <value>⚠️ [{0}] Phát hiện quét trùng mã.</value>
+  </data>
+  <data name="ScanPrintStatusFailedFmt" xml:space="preserve">
+    <value>❌ [{0}] Lỗi in: {1}</value>
+  </data>
+  <data name="ScanPrintStatusExcelLoadedFmt" xml:space="preserve">
+    <value>📊 Đã nạp dữ liệu Excel: {0} ({1} mục)</value>
+  </data>
+  <data name="ScanPrintStatusExportedFmt" xml:space="preserve">
+    <value>💾 Đã xuất lịch sử quét: {0}</value>
+  </data>
+  <data name="ScanPrintStatusDupQuestionFmt" xml:space="preserve">
+    <value>Mã vạch [{0}] đã được in trước đó.
+Bạn vẫn muốn in lại không?</value>
+  </data>
+  <data name="ScanPrintEmptyPreviewHint" xml:space="preserve">
+    <value>Quét hoặc nhập mã để xem trước mẫu nhãn in tại đây.</value>
+  </data>
+  <data name="ScanPrintLayoutSection" xml:space="preserve">
+    <value>Bố cục / Thiết kế in</value>
+  </data>
+  <data name="ScanPrintPresetStandard" xml:space="preserve">
+    <value>Chuẩn</value>
+  </data>
+  <data name="ScanPrintPresetCompact" xml:space="preserve">
+    <value>Đơn giản</value>
+  </data>
+  <data name="ScanPrintPresetQr" xml:space="preserve">
+    <value>Chi tiết QR</value>
+  </data>
+  <data name="ScanPrintBtnEditWysiwyg" xml:space="preserve">
+    <value>🎨 Chỉnh sửa thiết kế nhãn</value>
+  </data>
+  <data name="ScanPrintBtnResetPreset" xml:space="preserve">
+    <value>Mặc định</value>
+  </data>
+  <data name="ScanPrintCustomTemplateActive" xml:space="preserve">
+    <value>Đang dùng mẫu tùy chỉnh — tự do chỉnh vị trí, cỡ chữ &amp; số lượng mã vạch</value>
+  </data>
+  <data name="ScanPrintSaveAndReturn" xml:space="preserve">
+    <value>Lưu thiết kế &amp; Quay lại</value>
+  </data>
+  <data name="ScanPrintSaveAndReturnTip" xml:space="preserve">
+    <value>Lưu thiết kế nhãn đã chỉnh và quay lại màn hình In Quét Nhanh.</value>
+  </data>
+  <data name="ScanPrintPresetAdd" xml:space="preserve">
+    <value>+ Thêm</value>
+  </data>
+  <data name="ScanPrintPresetUpdate" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="ScanPrintPresetDelete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="ScanPrintBarcodeScale" xml:space="preserve">
+    <value>Cỡ mã vạch (%)</value>
+  </data>
+  <data name="ScanPrintBarcodeTextSize" xml:space="preserve">
+    <value>Cỡ chữ (pt)</value>
+  </data>
+  <data name="ScanPrintCopySection" xml:space="preserve">
+    <value>🏷️ Cài đặt mã vạch</value>
+  </data>
+  <data name="ScanPrintBarcodeWidth" xml:space="preserve">
+    <value>Rộng mã vạch (%)</value>
+  </data>
+  <data name="ScanPrintBarcodeHeight" xml:space="preserve">
+    <value>Cao mã vạch (%)</value>
+  </data>
+  <data name="ScanPrintBtnSettings" xml:space="preserve">
+    <value>⚙ Cài đặt</value>
+  </data>
+  <data name="ScanPrintBtnManage" xml:space="preserve">
+    <value>Quản lý</value>
+  </data>
+  <data name="ScanPrintSettingsTitle" xml:space="preserve">
+    <value>In Quét Nhanh — Cài đặt chi tiết</value>
+  </data>
+  <data name="ScanPrintDetailBarcodeSection" xml:space="preserve">
+    <value>🏷️ Kích thước &amp; Hiển thị mã vạch</value>
+  </data>
+  <data name="ScanPrintBtnOpenDetailSettings" xml:space="preserve">
+    <value>⚙ Cài đặt chi tiết</value>
+  </data>
+  <data name="ScanPrintBtnCloseSettings" xml:space="preserve">
+    <value>Áp dụng &amp; Đóng</value>
+  </data>
+  <data name="ScanPrintBtnWizard" xml:space="preserve">
+    <value>✨ Hướng dẫn</value>
+  </data>
+  <data name="ScanPrintTemplateLabel" xml:space="preserve">
+    <value>Mẫu thiết kế in</value>
+  </data>
+  <data name="ScanPrintBtnOpenLbm" xml:space="preserve">
+    <value>📂 Mở mẫu (.lbm)</value>
+  </data>
+  <data name="ScanPrintPaperManageTip" xml:space="preserve">
+    <value>Quản lý kích thước giấy</value>
+  </data>
+  <data name="ScanPrintSampleStandard" xml:space="preserve">
+    <value>[Mẫu] Chuẩn (Tên + Thông số/Giá + Mã vạch)</value>
+  </data>
+  <data name="ScanPrintSampleCompact" xml:space="preserve">
+    <value>[Mẫu] Đơn giản (Tên + Mã vạch)</value>
+  </data>
+  <data name="ScanPrintSampleQr" xml:space="preserve">
+    <value>[Mẫu] Nhãn QR Chi tiết</value>
+  </data>
+  <data name="ScanPrintMyTemplateFmt" xml:space="preserve">
+    <value>[Mẫu của tôi] {0}</value>
+  </data>
+  <data name="ScanPrintWizardTitle" xml:space="preserve">
+    <value>In Quét Nhanh — Trình hướng dẫn</value>
+  </data>
+  <data name="ScanPrintWizardStep1" xml:space="preserve">
+    <value>1 · Chế độ/Khổ giấy</value>
+  </data>
+  <data name="ScanPrintWizardStep2" xml:space="preserve">
+    <value>2 · Dữ liệu/Mã vạch</value>
+  </data>
+  <data name="ScanPrintWizardStep3" xml:space="preserve">
+    <value>3 · Mẫu in/Tự động</value>
+  </data>
+  <data name="ScanPrintWizardStep1Desc" xml:space="preserve">
+    <value>Chọn chế độ in quét và kích thước nhãn.</value>
+  </data>
+  <data name="ScanPrintWizardModeCopySub" xml:space="preserve">
+    <value>Sao chép in ngay mã vạch vừa quét</value>
+  </data>
+  <data name="ScanPrintWizardModeExcelSub" xml:space="preserve">
+    <value>Tra cứu dữ liệu từ Excel và in nhãn</value>
+  </data>
+  <data name="ScanPrintWizardOpenEditorCheck" xml:space="preserve">
+    <value>Mở trình thiết kế nhãn ngay sau khi xong</value>
+  </data>
+  <data name="ScanPrintWizardPrev" xml:space="preserve">
+    <value>← Quay lại</value>
+  </data>
+  <data name="ScanPrintWizardNext" xml:space="preserve">
+    <value>Tiếp →</value>
+  </data>
+  <data name="ScanPrintWizardCancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="ScanPrintWizardFinish" xml:space="preserve">
+    <value>✓ Hoàn tất &amp; Bắt đầu</value>
+  </data>
+  <data name="NavUserManual" xml:space="preserve">
+    <value>Hướng dẫn sử dụng</value>
+  </data>
+  <data name="MenuDataDownloadSampleExcel" xml:space="preserve">
+    <value>Tải file Excel mẫu...</value>
+  </data>
+  <data name="MenuToolsExcelGuide" xml:space="preserve">
+    <value>Hướng dẫn sử dụng Excel</value>
+  </data>
+  <data name="AboutLicenseBtn" xml:space="preserve">
+    <value>Xem giấy phép đầy đủ</value>
+  </data>
+  <data name="SampleExcelSavedMsg" xml:space="preserve">
+    <value>Đã lưu file Excel mẫu tại:
+{0}</value>
   </data>
 </root>

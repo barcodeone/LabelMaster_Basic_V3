@@ -98,6 +98,7 @@ namespace BarcodePrint.ViewModel
                 OnPropertyChanged(nameof(IsSelectedElementExcelPending));
                 OnPropertyChanged(nameof(SelectedElementContent));
                 NotifyAllColumnsEffectiveTextChanged();
+                ActiveColumnCountChanged?.Invoke(ActiveColumnCount);
                 UpdatePreview();
 
                 StatusMessage = string.Format(BarcodePrint.Services.LocalizationService.Instance["Loc_1aca34be"], LoadedExcelFileName, Records.Count, LoadedExcelHeaders.Count);
@@ -147,6 +148,7 @@ namespace BarcodePrint.ViewModel
                         SelectedRecord = Records[0];
                     }
                     RefreshTableCells();
+                    ActiveColumnCountChanged?.Invoke(ActiveColumnCount);
                 }
             }
             catch (Exception ex)

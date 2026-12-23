@@ -87,6 +87,11 @@ namespace BarcodePrint.WpfView
             }
         }
 
+        private void OnOpenLicenseClick(object sender, RoutedEventArgs e)
+        {
+            BarcodePrint.Services.EmbeddedDocsService.OpenLicenseNotice();
+        }
+
         private void OnCloseClick(object sender, RoutedEventArgs e)
         {
             Close();

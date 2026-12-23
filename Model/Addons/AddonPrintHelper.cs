@@ -223,6 +223,7 @@ namespace BarcodePrint.Model.Addons
                     int prevOffY = PRINT_INFO_CLASS.PrinterInfo.offset_Y;
                     float prevDpi = PRINT_INFO_CLASS.PrinterInfo.printer_DPI;
                     int prevGap = PRINT_INFO_CLASS.PrinterInfo.nGAP;
+                    double prevBlineOff = PRINT_INFO_CLASS.PrinterInfo.BlineOffset;
                     int prevSpeed = PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed;
                     int prevDark = PRINT_INFO_CLASS.PrinterInfo.nDarkness;
 
@@ -241,7 +242,8 @@ namespace BarcodePrint.Model.Addons
                         else
                         {
                             string pt = settings.PaperType ?? "GAP";
-                            PRINT_INFO_CLASS.PrinterInfo.PaperType = pt == "BLINE"
+                            bool isBline = pt == "BLINE" || string.Equals(pt, "BLACK_MARK", StringComparison.OrdinalIgnoreCase);
+                            PRINT_INFO_CLASS.PrinterInfo.PaperType = isBline
                                 ? PAPER_TYPE.BLINE
                                 : (pt == "CONTINUOUS" ? PAPER_TYPE.CONTINEUS : PAPER_TYPE.GAP);
                         }
@@ -251,10 +253,19 @@ namespace BarcodePrint.Model.Addons
                         PRINT_INFO_CLASS.PrinterInfo.offset_Y = settings.PrinterOffsetY;
                         PRINT_INFO_CLASS.PrinterInfo.printer_DPI = targetDpi;
                         PRINT_INFO_CLASS.PrinterInfo.nGAP = Math.Max(0, settings.GapHeight);
+                        PRINT_INFO_CLASS.PrinterInfo.BlineOffset = settings.BlineOffset;
                         PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed = Math.Max(2, Math.Min(8, settings.PrintSpeed));
                         PRINT_INFO_CLASS.PrinterInfo.nDarkness = Math.Max(1, Math.Min(15, settings.PrintDarkness));
 
-                        string postCmd = BuildAddonPostPrintCommands(postAction, settings.PostPrintOffset, settings.LimitFeedMm, paperHeightMm, isContinuous);
+                        string postCmd = BuildAddonPostPrintCommands(
+                            postAction,
+                            settings.PostPrintOffset,
+                            settings.LimitFeedMm,
+                            paperHeightMm,
+                            isContinuous,
+                            settings.PostPrintCutTrigger,
+                            settings.PostPrintCutInterval,
+                            safeCopies);
                         byte[] tsplBytes = PrintManager.ConvertBitmapToTSPL_(bitmap, safeCopies, postCmd);
 
                         if (svc.SendLabelPrintBytes(printerName, tsplBytes, cachedPrinters, out string tsplErr))
@@ -275,6 +286,7 @@ namespace BarcodePrint.Model.Addons
                         PRINT_INFO_CLASS.PrinterInfo.offset_Y = prevOffY;
                         PRINT_INFO_CLASS.PrinterInfo.printer_DPI = prevDpi;
                         PRINT_INFO_CLASS.PrinterInfo.nGAP = prevGap;
+                        PRINT_INFO_CLASS.PrinterInfo.BlineOffset = prevBlineOff;
                         PRINT_INFO_CLASS.PrinterInfo.nPrintSpeed = prevSpeed;
                         PRINT_INFO_CLASS.PrinterInfo.nDarkness = prevDark;
                     }
@@ -320,7 +332,15 @@ namespace BarcodePrint.Model.Addons
             }
         }
 
-        private static string BuildAddonPostPrintCommands(string postPrintAction, int postPrintOffset, double limitFeedMm, double paperHeightMm = 0, bool isContinuous = false)
+        public static string BuildAddonPostPrintCommands(
+            string postPrintAction,
+            int postPrintOffset,
+            double limitFeedMm,
+            double paperHeightMm = 0,
+            bool isContinuous = false,
+            string cutTrigger = "EVERY_PAGE",
+            int cutInterval = 1,
+            int copies = 1)
         {
             var sb = new System.Text.StringBuilder();
             if (postPrintOffset != 0) sb.Append($"OFFSET {postPrintOffset} mm\r\n");
@@ -336,7 +356,15 @@ namespace BarcodePrint.Model.Addons
             switch (postPrintAction)
             {
                 case "CUTTER":
-                    sb.Append("SET PEEL OFF\r\nSET TEAR OFF\r\nSET CUTTER 1\r\n");
+                    sb.Append("SET PEEL OFF\r\nSET TEAR OFF\r\n");
+                    switch (cutTrigger)
+                    {
+                        case "AFTER_COPIES": sb.Append($"SET CUTTER {Math.Max(1, copies)}\r\n"); break;
+                        case "AFTER_JOB": sb.Append("SET CUTTER BATCH\r\n"); break;
+                        case "CUSTOM_INTERVAL": sb.Append($"SET CUTTER {Math.Max(1, cutInterval)}\r\n"); break;
+                        default: sb.Append("SET CUTTER 1\r\n"); break;
+                    }
+                    sb.Append("SET BACK ON\r\n");
                     break;
                 case "TEAR":
                     sb.Append("SET CUTTER OFF\r\nSET PEEL OFF\r\nSET TEAR ON\r\n");
@@ -349,6 +377,48 @@ namespace BarcodePrint.Model.Addons
                     break;
             }
             return sb.Length > 0 ? sb.ToString() : null;
+        }
+
+        public static string OpenPrinterSettingsDialog(System.Windows.FrameworkElement anchorElement, string currentPrinterName)
+        {
+            try
+            {
+                System.Windows.Window owner = (anchorElement != null ? System.Windows.Window.GetWindow(anchorElement) : null)
+                    ?? System.Windows.Application.Current?.MainWindow;
+                System.Windows.Window validOwner = (owner != null && owner.IsLoaded && owner.IsVisible) ? owner : null;
+
+                var vm = new BarcodePrint.ViewModel.MainViewModel();
+                if (!string.IsNullOrWhiteSpace(currentPrinterName))
+                {
+                    if (vm.AvailablePrinters != null && !vm.AvailablePrinters.Contains(currentPrinterName))
+                    {
+                        vm.AvailablePrinters.Add(currentPrinterName);
+                    }
+                    vm.SelectedPrinterName = currentPrinterName;
+                    vm.TargetPrinterName = currentPrinterName;
+                }
+
+                var win = new BarcodePrint.WpfView.PrinterSettingsWindow
+                {
+                    DataContext = vm,
+                    Owner = validOwner
+                };
+                win.ShowDialog();
+                vm.StopRealtimeStatusMonitoring();
+
+                return !string.IsNullOrWhiteSpace(AppSettings.Default.LastSelectedPrinterName)
+                    ? AppSettings.Default.LastSelectedPrinterName
+                    : vm.SelectedPrinterName;
+            }
+            catch (Exception ex)
+            {
+                System.Windows.MessageBox.Show(
+                    string.Format(LocalizationService.Instance["Loc_08de9673"], ex.Message),
+                    "LabelMaster",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Warning);
+                return null;
+            }
         }
     }
 }

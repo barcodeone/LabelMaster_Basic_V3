@@ -25,7 +25,7 @@ namespace BarcodePrint.Model
         /// <summary>
         /// 실제 표준 바코드 및 QR코드 그래픽 UIElement 생성 (ZXing 기반 정밀 렌더링 & 바코드 위/아래/미표시 텍스트 위치 지원)
         /// </summary>
-        public static FrameworkElement CreateBarcodeVisual(string content, string barcodeType, double fontSize, bool isSelected, bool showText = true, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW")
+        public static FrameworkElement CreateBarcodeVisual(string content, string barcodeType, double fontSize, bool isSelected, bool showText = true, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW", double textFontSizePt = 0.0)
         {
             if (string.IsNullOrEmpty(content))
             {
@@ -38,15 +38,15 @@ namespace BarcodePrint.Model
 
                 if (format == BarcodeFormat.QR_CODE)
                 {
-                    return CreateQrCodeVisual(content, fontSize, isSelected, showText, widthPx, heightPx, textPosition);
+                    return CreateQrCodeVisual(content, fontSize, isSelected, showText, widthPx, heightPx, textPosition, textFontSizePt);
                 }
                 else if (format == BarcodeFormat.DATA_MATRIX || format == BarcodeFormat.AZTEC || format == BarcodeFormat.PDF_417)
                 {
-                    return Create2DVisual(content, format, fontSize, isSelected, showText, widthPx, heightPx, textPosition);
+                    return Create2DVisual(content, format, fontSize, isSelected, showText, widthPx, heightPx, textPosition, textFontSizePt);
                 }
                 else
                 {
-                    return Create1DBarcodeVisual(content, format, fontSize, isSelected, showText, widthPx, heightPx, textPosition);
+                    return Create1DBarcodeVisual(content, format, fontSize, isSelected, showText, widthPx, heightPx, textPosition, textFontSizePt);
                 }
             }
             catch
@@ -92,12 +92,15 @@ namespace BarcodePrint.Model
             }
         }
 
-        private static FrameworkElement CreateQrCodeVisual(string content, double fontSize, bool isSelected, bool showText, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW")
+        private static FrameworkElement CreateQrCodeVisual(string content, double fontSize, bool isSelected, bool showText, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW", double textFontSizePt = 0.0)
         {
             bool isTextVisible = showText && !string.Equals(textPosition, "NONE", StringComparison.OrdinalIgnoreCase);
             double availableW = (widthPx > 0) ? widthPx : Math.Max(52, fontSize * 4.2);
             double availableH = (heightPx > 0) ? heightPx : availableW;
-            double textH = isTextVisible ? Math.Max(12.0, Math.Min(20.0, availableH * 0.22)) : 0.0;
+            double resolvedFontPx = textFontSizePt > 0 ? Math.Max(4.0, textFontSizePt * 1.35) : 0.0;
+            double textH = isTextVisible
+                ? (resolvedFontPx > 0 ? Math.Min(availableH * 0.65, resolvedFontPx * 1.35 + 2.0) : Math.Max(12.0, Math.Min(20.0, availableH * 0.22)))
+                : 0.0;
             double displaySize = isTextVisible ? Math.Min(availableW, Math.Max(10.0, availableH - textH)) : Math.Min(availableW, availableH);
 
             var rootPanel = new StackPanel
@@ -159,7 +162,7 @@ namespace BarcodePrint.Model
                 {
                     Text = content,
                     FontFamily = new FontFamily("Consolas, Malgun Gothic, Segoe UI"),
-                    FontSize = Math.Max(8.0, textH * 0.75),
+                    FontSize = resolvedFontPx > 0 ? resolvedFontPx : Math.Max(8.0, textH * 0.75),
                     FontWeight = FontWeights.SemiBold,
                     Foreground = Brushes.Black,
                     HorizontalAlignment = HorizontalAlignment.Center,
@@ -186,14 +189,17 @@ namespace BarcodePrint.Model
             return rootPanel;
         }
 
-        private static FrameworkElement Create1DBarcodeVisual(string content, BarcodeFormat format, double fontSize, bool isSelected, bool showText, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW")
+        private static FrameworkElement Create1DBarcodeVisual(string content, BarcodeFormat format, double fontSize, bool isSelected, bool showText, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW", double textFontSizePt = 0.0)
         {
             string safeContent = GetSafe1DContent(content, format);
             bool isTextVisible = showText && !string.Equals(textPosition, "NONE", StringComparison.OrdinalIgnoreCase);
 
             double targetWidth = (widthPx > 0) ? widthPx : Math.Max(80.0, (safeContent?.Length ?? 8) * 11.0);
             double totalHeight = (heightPx > 0) ? heightPx : Math.Max(26.0, fontSize * 2.2);
-            double textH = isTextVisible ? Math.Max(12.0, Math.Min(22.0, totalHeight * 0.25)) : 0.0;
+            double resolvedFontPx = textFontSizePt > 0 ? Math.Max(4.0, textFontSizePt * 1.35) : 0.0;
+            double textH = isTextVisible
+                ? (resolvedFontPx > 0 ? Math.Min(totalHeight * 0.65, resolvedFontPx * 1.35 + 2.0) : Math.Max(12.0, Math.Min(22.0, totalHeight * 0.25)))
+                : 0.0;
             double targetHeight = isTextVisible ? Math.Max(8.0, totalHeight - textH) : totalHeight;
 
             var rootPanel = new StackPanel
@@ -265,7 +271,7 @@ namespace BarcodePrint.Model
                 {
                     Text = content,
                     FontFamily = new FontFamily("Consolas, Malgun Gothic, Segoe UI"),
-                    FontSize = Math.Max(8.0, textH * 0.75),
+                    FontSize = resolvedFontPx > 0 ? resolvedFontPx : Math.Max(8.0, textH * 0.75),
                     FontWeight = FontWeights.Bold,
                     Foreground = Brushes.Black,
                     HorizontalAlignment = HorizontalAlignment.Stretch,
@@ -337,12 +343,15 @@ namespace BarcodePrint.Model
             }
         }
 
-        private static FrameworkElement Create2DVisual(string content, BarcodeFormat format, double fontSize, bool isSelected, bool showText = true, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW")
+        private static FrameworkElement Create2DVisual(string content, BarcodeFormat format, double fontSize, bool isSelected, bool showText = true, double widthPx = 0, double heightPx = 0, string textPosition = "BELOW", double textFontSizePt = 0.0)
         {
             bool isTextVisible = showText && !string.Equals(textPosition, "NONE", StringComparison.OrdinalIgnoreCase);
             double availableW = (widthPx > 0) ? widthPx : Math.Max(52, fontSize * 4.2);
             double availableH = (heightPx > 0) ? heightPx : availableW;
-            double textH = isTextVisible ? Math.Max(12.0, Math.Min(20.0, availableH * 0.22)) : 0.0;
+            double resolvedFontPx = textFontSizePt > 0 ? Math.Max(4.0, textFontSizePt * 1.35) : 0.0;
+            double textH = isTextVisible
+                ? (resolvedFontPx > 0 ? Math.Min(availableH * 0.65, resolvedFontPx * 1.35 + 2.0) : Math.Max(12.0, Math.Min(20.0, availableH * 0.22)))
+                : 0.0;
             double displaySize = isTextVisible ? Math.Min(availableW, Math.Max(10.0, availableH - textH)) : Math.Min(availableW, availableH);
 
             var rootPanel = new StackPanel
@@ -404,7 +413,7 @@ namespace BarcodePrint.Model
                 {
                     Text = content,
                     FontFamily = new FontFamily("Consolas, Malgun Gothic, Segoe UI"),
-                    FontSize = Math.Max(8.0, textH * 0.75),
+                    FontSize = resolvedFontPx > 0 ? resolvedFontPx : Math.Max(8.0, textH * 0.75),
                     FontWeight = FontWeights.SemiBold,
                     Foreground = Brushes.Black,
                     HorizontalAlignment = HorizontalAlignment.Center,
@@ -434,12 +443,13 @@ namespace BarcodePrint.Model
         /// <summary>
         /// 203 DPI / 300 DPI 등 인쇄용 비트맵 생성 시 DrawingContext에 화면과 100% 동일한 고화질 바코드/QR코드 비트맵 및 가독 텍스트 렌더링 (WYSIWYG)
         /// </summary>
-        public static void RenderBarcodeOnDc(DrawingContext dc, string content, string barcodeType, double fontSize, double offsetXMm, double offsetYMm, double dotsPerMm, bool showText = true, string textPosition = "BELOW", double widthMm = 0, double heightMm = 0)
+        public static void RenderBarcodeOnDc(DrawingContext dc, string content, string barcodeType, double fontSize, double offsetXMm, double offsetYMm, double dotsPerMm, bool showText = true, string textPosition = "BELOW", double widthMm = 0, double heightMm = 0, double textFontSizePt = 0.0)
         {
             if (string.IsNullOrEmpty(content)) content = "12345678";
 
             bool isTextVisible = showText && !string.Equals(textPosition, "NONE", StringComparison.OrdinalIgnoreCase);
             bool isAbove = string.Equals(textPosition, "ABOVE", StringComparison.OrdinalIgnoreCase);
+            double dpiScale = dotsPerMm / 3.779527559;
 
             double leftPx = offsetXMm * dotsPerMm;
             double topPx = offsetYMm * dotsPerMm;
@@ -455,9 +465,12 @@ namespace BarcodePrint.Model
 
                 double availW = effWMm * dotsPerMm;
                 double availH = effHMm * dotsPerMm;
-                double textH = isTextVisible ? Math.Max(12.0 * (dotsPerMm / 3.7795), Math.Min(20.0 * (dotsPerMm / 3.7795), availH * 0.22)) : 0.0;
+                double customFontPx = textFontSizePt > 0 ? Math.Max(4.0 * dpiScale, textFontSizePt * 1.35 * dpiScale) : 0.0;
+                double textH = isTextVisible
+                    ? (customFontPx > 0 ? Math.Min(availH * 0.65, customFontPx * 1.35 + 2.0 * dpiScale) : Math.Max(12.0 * dpiScale, Math.Min(20.0 * dpiScale, availH * 0.22)))
+                    : 0.0;
                 double displaySize = isTextVisible ? Math.Min(availW, Math.Max(10.0, availH - textH)) : Math.Min(availW, availH);
-                double textFontSize = Math.Max(8.0 * (dotsPerMm / 3.7795), textH * 0.75);
+                double textFontSize = customFontPx > 0 ? customFontPx : Math.Max(8.0 * dpiScale, textH * 0.75);
 
                 var qrWriter = new ZXing.Presentation.BarcodeWriter
                 {
@@ -505,9 +518,12 @@ namespace BarcodePrint.Model
                 double effHMm = (heightMm > 0) ? heightMm : effWMm;
                 double availW = effWMm * dotsPerMm;
                 double availH = effHMm * dotsPerMm;
-                double textH = isTextVisible ? Math.Max(12.0 * (dotsPerMm / 3.7795), Math.Min(20.0 * (dotsPerMm / 3.7795), availH * 0.22)) : 0.0;
+                double customFontPx = textFontSizePt > 0 ? Math.Max(4.0 * dpiScale, textFontSizePt * 1.35 * dpiScale) : 0.0;
+                double textH = isTextVisible
+                    ? (customFontPx > 0 ? Math.Min(availH * 0.65, customFontPx * 1.35 + 2.0 * dpiScale) : Math.Max(12.0 * dpiScale, Math.Min(20.0 * dpiScale, availH * 0.22)))
+                    : 0.0;
                 double displaySize = isTextVisible ? Math.Min(availW, Math.Max(10.0, availH - textH)) : Math.Min(availW, availH);
-                double textFontSize = Math.Max(8.0 * (dotsPerMm / 3.7795), textH * 0.75);
+                double textFontSize = customFontPx > 0 ? customFontPx : Math.Max(8.0 * dpiScale, textH * 0.75);
 
                 var writer = new ZXing.Presentation.BarcodeWriter
                 {
@@ -557,10 +573,13 @@ namespace BarcodePrint.Model
 
                 double totalWidth = effWMm * dotsPerMm;
                 double totalHeight = effHMm * dotsPerMm;
-                double textH = isTextVisible ? Math.Max(12.0 * (dotsPerMm / 3.7795), Math.Min(22.0 * (dotsPerMm / 3.7795), totalHeight * 0.25)) : 0.0;
-                double targetHeight = isTextVisible ? Math.Max(8.0 * (dotsPerMm / 3.7795), totalHeight - textH) : totalHeight;
+                double customFontPx = textFontSizePt > 0 ? Math.Max(4.0 * dpiScale, textFontSizePt * 1.35 * dpiScale) : 0.0;
+                double textH = isTextVisible
+                    ? (customFontPx > 0 ? Math.Min(totalHeight * 0.65, customFontPx * 1.35 + 2.0 * dpiScale) : Math.Max(12.0 * dpiScale, Math.Min(22.0 * dpiScale, totalHeight * 0.25)))
+                    : 0.0;
+                double targetHeight = isTextVisible ? Math.Max(8.0 * dpiScale, totalHeight - textH) : totalHeight;
                 double targetWidth = totalWidth;
-                double textFontSize = Math.Max(8.0 * (dotsPerMm / 3.7795), textH * 0.75);
+                double textFontSize = customFontPx > 0 ? customFontPx : Math.Max(8.0 * dpiScale, textH * 0.75);
 
                 var writer = new ZXing.Presentation.BarcodeWriter
                 {
